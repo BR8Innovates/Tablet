@@ -1,0 +1,1717 @@
+{
+  "info": {
+    "name": "Agent Portal - Quote to Issuance",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Agent Portal APIs for the quote-to-issuance journey only: token, party/KYC, vehicle data, quote, proposal, bind, payment, policy documents and lookups. Claims, endorsements and float balance queries are not included.\n\nOne collection for every client. Nothing client-specific is stored here: the host, tenant, every endpoint path, credentials, agent, organisation and product codes all come from the Postman environment. Import the environment template, duplicate it per client (for example 'ClientA UAT'), fill it and select it. Each request has its full body and there are no scripts: set the variables by hand (log in with 0.1 and copy access_token into token; set effectiveDate and proposalDate; after each call copy the ids named in the request description - quotationNo, policyId, proposalNo, versionSeq, policyNo). VersionSeq changes after every proposal call; use the value of the previous response."
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{token}}",
+        "type": "string"
+      }
+    ]
+  },
+  "item": [
+    {
+      "name": "0 Authentication",
+      "item": [
+        {
+          "name": "0.1 Get Token",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}{{ep_cas_get_token}}",
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"{{username}}\",\n  \"password\": \"{{password}}\",\n  \"tenant_code\": \"{{tenantCode}}\",\n  \"user_source_id\": \"{{userSourceId}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Copy access_token from the response into the variable token. A new login invalidates other tokens of the same user."
+          }
+        }
+      ]
+    },
+    {
+      "name": "1 Party, sales channel and KYC",
+      "item": [
+        {
+          "name": "1.1 Party Search by PAN",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}{{ep_party_query}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"Module\": \"Party\",\n  \"PageNo\": 1,\n  \"PageSize\": 10,\n  \"QueryCondition\": {\n    \"Conditions\": {\n      \"IdNumber\": \"{{panNumber}}\"\n    }\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Results[].EsDocs[].entity_id is the signed PartyId; copy it into partyId."
+          }
+        },
+        {
+          "name": "1.2 Load Party",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}{{ep_party_by_party_id}}?partyId={{partyId}}",
+            "description": "Check PartyStatus 1 and LatestKYCStatus 2. Contact and PAN are masked; copy the Mask-* values from TempData into the unmask request."
+          }
+        },
+        {
+          "name": "1.3 Unmask Entity",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}{{ep_pub_security_unmask_entity}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"Mask-Email\": \"{{maskEmail}}\",\n  \"Mask-BusinessTel\": \"{{maskBusinessTel}}\",\n  \"Mask-IdNumber\": \"{{maskIdNumber}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Returns the real email, mobile and PAN. Copy them, with the name, date of birth, gender and address of the party, into the customer variables used by the proposal requests."
+          }
+        },
+        {
+          "name": "1.4 KYC Initiate",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}{{ep_KycInitiate}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"sourceType\": \"PTY\",\n  \"partyIndicator\": \"E\",\n  \"partyType\": \"IND\",\n  \"partyCode\": \"{{customerNo}}\",\n  \"partyName\": \"{{customerName}}\",\n  \"panNumber\": \"{{idNo}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Returns result.startKycUrl for the customer. Once KYC is done (LatestKYCStatus 2) update the customer details on the proposal before bind."
+          }
+        },
+        {
+          "name": "1.5 Search Sales Channel (AP-01)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}{{ep_channel_search_sclist}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"relatedConditionMap\": {\n    \"pageNo\": 1,\n    \"pageSize\": 10,\n    \"productCode\": \"{{productCode_PCAR}}\",\n    \"productLineCode\": -5,\n    \"effectiveDate\": \"{{effectiveDate}}T00:00:00\"\n  },\n  \"searchCondition\": {\n    \"Conditions\": {\n      \"PartyCode\": \"{{agentCode}}\"\n    },\n    \"FuzzyConditions\": {},\n    \"OrFuzzyConditions\": {},\n    \"FromRangeConditions\": {},\n    \"ToRangeConditions\": {},\n    \"orInConditions\": {\n      \"ScStatus\": [\n        1\n      ]\n    },\n    \"PageNo\": 1,\n    \"PageSize\": 10,\n    \"SortField\": \"index_time\",\n    \"SortType\": \"desc\",\n    \"Module\": \"SalesChannel\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Producer search."
+          }
+        },
+        {
+          "name": "1.6 Load Sales Agreements by Channel ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}{{ep_load_by_channel_id}}?channelId={{channelId}}",
+            "description": "channelId is the signed id from the party search."
+          }
+        }
+      ]
+    },
+    {
+      "name": "2 Vehicle and external data",
+      "item": [
+        {
+          "name": "2.1 Vahan Vehicle Details",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}{{ep_GetVahanVehicleDetails}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"registration_no\": \"{{vehicleReg_PCAR}}\",\n  \"source\": \"Core\",\n  \"stage\": \"Quote\",\n  \"vehicle_class\": \"LMV\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "2.2 Vehicle Data",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}{{ep_GetVehicleData}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"registration_no\": \"{{vehicleReg_PCAR}}\",\n  \"source\": \"Core\",\n  \"stage\": \"Quote\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "2.3 IIB Reference Retrieve",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}{{ep_IIBReferenceRetrieve}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"registration_no\": \"MH31EU6131\",\n  \"source\": \"Core\",\n  \"stage\": \"Quote\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "2.4 IIB Enquiry Receive",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}{{ep_IIBEnquiryReceive}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"registration_no\": \"MH31EU6131\",\n  \"source\": \"Core\",\n  \"stage\": \"Quote\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "2.5 Inspection Numbering",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}{{ep_agentPortal_inspectionNumbering}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "3 PCAR",
+      "item": [
+        {
+          "name": "3.1 Quote Persist",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}{{ep_agentPortal_quotationPersist}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ProductCode\": \"{{productCode_PCAR}}\",\n  \"TechProductCode\": \"{{techProductCode_PCAR}}\",\n  \"InsurerProductCode\": \"{{insurerProductCode_PCAR}}\",\n  \"OrgCode\": \"{{orgCode}}\",\n  \"AgentCode\": \"{{agentCode}}\",\n  \"ChannelType\": \"{{channelType}}\",\n  \"EffectiveDate\": \"{{effectiveDate}}\",\n  \"ProposalDate\": \"{{proposalDate}}\",\n  \"PolicyCustomerList\": [\n    {\n      \"IN_State\": \"26\"\n    }\n  ],\n  \"PolicyLobList\": [\n    {\n      \"PolicyRiskList\": [\n        {\n          \"TPTenure\": 1,\n          \"VehicleCategory\": \"{{vehicleCategory_PCAR}}\",\n          \"CPATerm\": 1,\n          \"EngineCapacity\": 1461,\n          \"PolicyCoverageList\": [\n            {\n              \"ProductElementCode\": \"MOTORTP\",\n              \"PolicyBenefitList\": [\n                {\n                  \"ProductElementCode\": \"BASICTP\"\n                }\n              ]\n            },\n            {\n              \"ProductElementCode\": \"PACOD\",\n              \"SumInsured\": 1500000\n            }\n          ]\n        }\n      ]\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Only the fields a quote needs. Copy QuotationNo and PolicyId from the response into the variables quotationNo and policyId."
+          }
+        },
+        {
+          "name": "3.2 Quote Calculate",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}{{ep_agentPortal_quotationCalculate}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ProductCode\": \"{{productCode_PCAR}}\",\n  \"TechProductCode\": \"{{techProductCode_PCAR}}\",\n  \"InsurerProductCode\": \"{{insurerProductCode_PCAR}}\",\n  \"OrgCode\": \"{{orgCode}}\",\n  \"AgentCode\": \"{{agentCode}}\",\n  \"ChannelType\": \"{{channelType}}\",\n  \"EffectiveDate\": \"{{effectiveDate}}\",\n  \"ProposalDate\": \"{{proposalDate}}\",\n  \"PolicyCustomerList\": [\n    {\n      \"IN_State\": \"26\"\n    }\n  ],\n  \"PolicyLobList\": [\n    {\n      \"PolicyRiskList\": [\n        {\n          \"TPTenure\": 1,\n          \"VehicleCategory\": \"{{vehicleCategory_PCAR}}\",\n          \"CPATerm\": 1,\n          \"EngineCapacity\": 1461,\n          \"PolicyCoverageList\": [\n            {\n              \"ProductElementCode\": \"MOTORTP\",\n              \"PolicyBenefitList\": [\n                {\n                  \"ProductElementCode\": \"BASICTP\"\n                }\n              ]\n            },\n            {\n              \"ProductElementCode\": \"PACOD\",\n              \"SumInsured\": 1500000\n            }\n          ]\n        }\n      ]\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Same body as Quote Persist. Returns DuePremium. Does not need the quote to be saved."
+          }
+        },
+        {
+          "name": "3.3 Quote Print",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}{{ep_agentPortal_quotationPrint}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"QuotationNo\": \"{{quotationNo}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Returns a PDF."
+          }
+        },
+        {
+          "name": "3.4 Proposal Create",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}{{ep_agentPortal_proposalCreate}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"QuotationNo\": \"{{quotationNo}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Copy ProposalNo, PolicyId and VersionSeq from the response into proposalNo, policyId and versionSeq."
+          }
+        },
+        {
+          "name": "3.5 Proposal Save",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}{{ep_agentPortal_proposalSave}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"PolicyId\": \"{{policyId}}\",\n  \"ProposalNo\": \"{{proposalNo}}\",\n  \"QuotationNo\": \"{{quotationNo}}\",\n  \"VersionSeq\": \"{{versionSeq}}\",\n  \"ProductCode\": \"{{productCode_PCAR}}\",\n  \"TechProductCode\": \"{{techProductCode_PCAR}}\",\n  \"InsurerProductCode\": \"{{insurerProductCode_PCAR}}\",\n  \"OrgCode\": \"{{orgCode}}\",\n  \"AgentCode\": \"{{agentCode}}\",\n  \"ChannelType\": \"{{channelType}}\",\n  \"EffectiveDate\": \"{{effectiveDate}}\",\n  \"ProposalDate\": \"{{proposalDate}}\",\n  \"PolicyCustomerList\": [\n    {\n      \"IsPolicyHolder\": \"Y\",\n      \"CustomerType\": \"IndiCustomer\",\n      \"CustomerNo\": \"{{customerNo}}\",\n      \"CustomerPartyId\": \"{{customerPartyId}}\",\n      \"IN_State\": \"26\",\n      \"CustomerName\": \"{{customerName}}\",\n      \"FirstName\": \"{{firstName}}\",\n      \"LastName\": \"{{lastName}}\",\n      \"Gender\": \"{{gender}}\",\n      \"GenderCode\": \"{{gender}}\",\n      \"DateOfBirth\": \"{{dateOfBirth}}\",\n      \"IdNo\": \"{{idNo}}\",\n      \"Email\": \"{{email}}\",\n      \"BusinessTel\": \"{{businessTel}}\",\n      \"AddressLine1\": \"{{addressLine1}}\",\n      \"AddressLine2\": \"{{addressLine2}}\",\n      \"AddressLine3\": \"{{addressLine3}}\",\n      \"IN_PinCode\": \"{{pinCode}}\",\n      \"IsPep\": \"N\",\n      \"IN_Occupation\": \"2\",\n      \"IN_SourceOfIncome\": \"2\",\n      \"AnnualIncome\": 1200000,\n      \"HighRiskCustomer\": \"N\",\n      \"IsVip\": \"N\",\n      \"NegativeListMatch\": \"N\",\n      \"MarketingConsent\": \"Y\",\n      \"DataSharingConsent\": \"Y\",\n      \"TermsAndConditions\": \"Y\",\n      \"DpdaConsent\": \"Y\"\n    }\n  ],\n  \"PolicyLobList\": [\n    {\n      \"PolicyRiskList\": [\n        {\n          \"TPTenure\": 1,\n          \"VehicleCategory\": \"{{vehicleCategory_PCAR}}\",\n          \"CPATerm\": 1,\n          \"EngineCapacity\": 1461,\n          \"PolicyCoverageList\": [\n            {\n              \"ProductElementCode\": \"MOTORTP\",\n              \"PolicyBenefitList\": [\n                {\n                  \"ProductElementCode\": \"BASICTP\"\n                }\n              ]\n            },\n            {\n              \"ProductElementCode\": \"PACOD\",\n              \"SumInsured\": 1500000\n            }\n          ],\n          \"VehicleUsage\": \"PRIVATE\",\n          \"IsPUCCertificateValid\": \"Y\",\n          \"RegistrationNo\": \"{{vehicleReg_PCAR}}\",\n          \"RTOCode\": \"MH12\",\n          \"VehicleMake\": \"101\",\n          \"VehicleModel\": \"101001\",\n          \"Variant\": \"101001001\",\n          \"EngineNo\": \"ENG-PCAR-0001\",\n          \"ChassisNo\": \"CHS-PCAR-0001\",\n          \"FuelType\": \"DIESEL\"\n        }\n      ]\n    }\n  ],\n  \"PremiumCurrencyCode\": \"INR\",\n  \"LocalCurrencyCode\": \"INR\",\n  \"BookCurrencyCode\": \"INR\",\n  \"PremiumLocalExchangeRate\": 1,\n  \"PremiumBookExchangeRate\": 1,\n  \"PolicyAgentList\": [\n    {\n      \"AgentCode\": \"{{agentCode}}\",\n      \"IsLeader\": \"Y\",\n      \"ShareRate\": 1,\n      \"SequenceNumber\": 1\n    }\n  ],\n  \"PolicyPaymentInfoList\": [\n    {\n      \"IsInstallment\": \"N\",\n      \"InstallmentType\": \"10\",\n      \"PayModeCode\": \"120\",\n      \"BillingType\": \"2\"\n    }\n  ],\n  \"PolicyNomineeList\": [\n    {\n      \"NomineeName\": \"Ramesh Sharma\",\n      \"NomineeRelationship\": \"F\",\n      \"NomineeAge\": 60,\n      \"SharePercentage\": 100\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Before this request set the variables: policyId, proposalNo, quotationNo, versionSeq (current VersionSeq: read it from the previous response or Load Proposal). Customer details come from Load Party + Unmask Entity after KYC. After KYC is done update the customer details (variables customerName ... pinCode) from the party master before this request. VersionSeq changes after every call."
+          }
+        },
+        {
+          "name": "3.6 Proposal Calculate",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}{{ep_agentPortal_proposalCalculate}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"PolicyId\": \"{{policyId}}\",\n  \"ProposalNo\": \"{{proposalNo}}\",\n  \"QuotationNo\": \"{{quotationNo}}\",\n  \"VersionSeq\": \"{{versionSeq}}\",\n  \"ProductCode\": \"{{productCode_PCAR}}\",\n  \"TechProductCode\": \"{{techProductCode_PCAR}}\",\n  \"InsurerProductCode\": \"{{insurerProductCode_PCAR}}\",\n  \"OrgCode\": \"{{orgCode}}\",\n  \"AgentCode\": \"{{agentCode}}\",\n  \"ChannelType\": \"{{channelType}}\",\n  \"EffectiveDate\": \"{{effectiveDate}}\",\n  \"ProposalDate\": \"{{proposalDate}}\",\n  \"PolicyCustomerList\": [\n    {\n      \"IsPolicyHolder\": \"Y\",\n      \"CustomerType\": \"IndiCustomer\",\n      \"CustomerNo\": \"{{customerNo}}\",\n      \"CustomerPartyId\": \"{{customerPartyId}}\",\n      \"IN_State\": \"26\",\n      \"CustomerName\": \"{{customerName}}\",\n      \"FirstName\": \"{{firstName}}\",\n      \"LastName\": \"{{lastName}}\",\n      \"Gender\": \"{{gender}}\",\n      \"GenderCode\": \"{{gender}}\",\n      \"DateOfBirth\": \"{{dateOfBirth}}\",\n      \"IdNo\": \"{{idNo}}\",\n      \"Email\": \"{{email}}\",\n      \"BusinessTel\": \"{{businessTel}}\",\n      \"AddressLine1\": \"{{addressLine1}}\",\n      \"AddressLine2\": \"{{addressLine2}}\",\n      \"AddressLine3\": \"{{addressLine3}}\",\n      \"IN_PinCode\": \"{{pinCode}}\",\n      \"IsPep\": \"N\",\n      \"IN_Occupation\": \"2\",\n      \"IN_SourceOfIncome\": \"2\",\n      \"AnnualIncome\": 1200000,\n      \"HighRiskCustomer\": \"N\",\n      \"IsVip\": \"N\",\n      \"NegativeListMatch\": \"N\",\n      \"MarketingConsent\": \"Y\",\n      \"DataSharingConsent\": \"Y\",\n      \"TermsAndConditions\": \"Y\",\n      \"DpdaConsent\": \"Y\"\n    }\n  ],\n  \"PolicyLobList\": [\n    {\n      \"PolicyRiskList\": [\n        {\n          \"TPTenure\": 1,\n          \"VehicleCategory\": \"{{vehicleCategory_PCAR}}\",\n          \"CPATerm\": 1,\n          \"EngineCapacity\": 1461,\n          \"PolicyCoverageList\": [\n            {\n              \"ProductElementCode\": \"MOTORTP\",\n              \"PolicyBenefitList\": [\n                {\n                  \"ProductElementCode\": \"BASICTP\"\n                }\n              ]\n            },\n            {\n              \"ProductElementCode\": \"PACOD\",\n              \"SumInsured\": 1500000\n            }\n          ],\n          \"VehicleUsage\": \"PRIVATE\",\n          \"IsPUCCertificateValid\": \"Y\",\n          \"RegistrationNo\": \"{{vehicleReg_PCAR}}\",\n          \"RTOCode\": \"MH12\",\n          \"VehicleMake\": \"101\",\n          \"VehicleModel\": \"101001\",\n          \"Variant\": \"101001001\",\n          \"EngineNo\": \"ENG-PCAR-0001\",\n          \"ChassisNo\": \"CHS-PCAR-0001\",\n          \"FuelType\": \"DIESEL\"\n        }\n      ]\n    }\n  ],\n  \"PremiumCurrencyCode\": \"INR\",\n  \"LocalCurrencyCode\": \"INR\",\n  \"BookCurrencyCode\": \"INR\",\n  \"PremiumLocalExchangeRate\": 1,\n  \"PremiumBookExchangeRate\": 1,\n  \"PolicyAgentList\": [\n    {\n      \"AgentCode\": \"{{agentCode}}\",\n      \"IsLeader\": \"Y\",\n      \"ShareRate\": 1,\n      \"SequenceNumber\": 1\n    }\n  ],\n  \"PolicyPaymentInfoList\": [\n    {\n      \"IsInstallment\": \"N\",\n      \"InstallmentType\": \"10\",\n      \"PayModeCode\": \"120\",\n      \"BillingType\": \"2\"\n    }\n  ],\n  \"PolicyNomineeList\": [\n    {\n      \"NomineeName\": \"Ramesh Sharma\",\n      \"NomineeRelationship\": \"F\",\n      \"NomineeAge\": 60,\n      \"SharePercentage\": 100\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Before this request set the variables: policyId, proposalNo, quotationNo, versionSeq (current VersionSeq: read it from the previous response or Load Proposal). Customer details come from Load Party + Unmask Entity after KYC."
+          }
+        },
+        {
+          "name": "3.7 Proposal Validate",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}{{ep_agentPortal_proposalValidate}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"PolicyId\": \"{{policyId}}\",\n  \"ProposalNo\": \"{{proposalNo}}\",\n  \"QuotationNo\": \"{{quotationNo}}\",\n  \"VersionSeq\": \"{{versionSeq}}\",\n  \"ProductCode\": \"{{productCode_PCAR}}\",\n  \"TechProductCode\": \"{{techProductCode_PCAR}}\",\n  \"InsurerProductCode\": \"{{insurerProductCode_PCAR}}\",\n  \"OrgCode\": \"{{orgCode}}\",\n  \"AgentCode\": \"{{agentCode}}\",\n  \"ChannelType\": \"{{channelType}}\",\n  \"EffectiveDate\": \"{{effectiveDate}}\",\n  \"ProposalDate\": \"{{proposalDate}}\",\n  \"PolicyCustomerList\": [\n    {\n      \"IsPolicyHolder\": \"Y\",\n      \"CustomerType\": \"IndiCustomer\",\n      \"CustomerNo\": \"{{customerNo}}\",\n      \"CustomerPartyId\": \"{{customerPartyId}}\",\n      \"IN_State\": \"26\",\n      \"CustomerName\": \"{{customerName}}\",\n      \"FirstName\": \"{{firstName}}\",\n      \"LastName\": \"{{lastName}}\",\n      \"Gender\": \"{{gender}}\",\n      \"GenderCode\": \"{{gender}}\",\n      \"DateOfBirth\": \"{{dateOfBirth}}\",\n      \"IdNo\": \"{{idNo}}\",\n      \"Email\": \"{{email}}\",\n      \"BusinessTel\": \"{{businessTel}}\",\n      \"AddressLine1\": \"{{addressLine1}}\",\n      \"AddressLine2\": \"{{addressLine2}}\",\n      \"AddressLine3\": \"{{addressLine3}}\",\n      \"IN_PinCode\": \"{{pinCode}}\",\n      \"IsPep\": \"N\",\n      \"IN_Occupation\": \"2\",\n      \"IN_SourceOfIncome\": \"2\",\n      \"AnnualIncome\": 1200000,\n      \"HighRiskCustomer\": \"N\",\n      \"IsVip\": \"N\",\n      \"NegativeListMatch\": \"N\",\n      \"MarketingConsent\": \"Y\",\n      \"DataSharingConsent\": \"Y\",\n      \"TermsAndConditions\": \"Y\",\n      \"DpdaConsent\": \"Y\"\n    }\n  ],\n  \"PolicyLobList\": [\n    {\n      \"PolicyRiskList\": [\n        {\n          \"TPTenure\": 1,\n          \"VehicleCategory\": \"{{vehicleCategory_PCAR}}\",\n          \"CPATerm\": 1,\n          \"EngineCapacity\": 1461,\n          \"PolicyCoverageList\": [\n            {\n              \"ProductElementCode\": \"MOTORTP\",\n              \"PolicyBenefitList\": [\n                {\n                  \"ProductElementCode\": \"BASICTP\"\n                }\n              ]\n            },\n            {\n              \"ProductElementCode\": \"PACOD\",\n              \"SumInsured\": 1500000\n            }\n          ],\n          \"VehicleUsage\": \"PRIVATE\",\n          \"IsPUCCertificateValid\": \"Y\",\n          \"RegistrationNo\": \"{{vehicleReg_PCAR}}\",\n          \"RTOCode\": \"MH12\",\n          \"VehicleMake\": \"101\",\n          \"VehicleModel\": \"101001\",\n          \"Variant\": \"101001001\",\n          \"EngineNo\": \"ENG-PCAR-0001\",\n          \"ChassisNo\": \"CHS-PCAR-0001\",\n          \"FuelType\": \"DIESEL\"\n        }\n      ]\n    }\n  ],\n  \"PremiumCurrencyCode\": \"INR\",\n  \"LocalCurrencyCode\": \"INR\",\n  \"BookCurrencyCode\": \"INR\",\n  \"PremiumLocalExchangeRate\": 1,\n  \"PremiumBookExchangeRate\": 1,\n  \"PolicyAgentList\": [\n    {\n      \"AgentCode\": \"{{agentCode}}\",\n      \"IsLeader\": \"Y\",\n      \"ShareRate\": 1,\n      \"SequenceNumber\": 1\n    }\n  ],\n  \"PolicyPaymentInfoList\": [\n    {\n      \"IsInstallment\": \"N\",\n      \"InstallmentType\": \"10\",\n      \"PayModeCode\": \"120\",\n      \"BillingType\": \"2\"\n    }\n  ],\n  \"PolicyNomineeList\": [\n    {\n      \"NomineeName\": \"Ramesh Sharma\",\n      \"NomineeRelationship\": \"F\",\n      \"NomineeAge\": 60,\n      \"SharePercentage\": 100\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Before this request set the variables: policyId, proposalNo, quotationNo, versionSeq (current VersionSeq: read it from the previous response or Load Proposal). Customer details come from Load Party + Unmask Entity after KYC. An empty object {} means no error."
+          }
+        },
+        {
+          "name": "3.8 Proposal Send Underwriting",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}{{ep_agentPortal_proposalSendUnderwriting}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"PolicyId\": \"{{policyId}}\",\n  \"ProposalNo\": \"{{proposalNo}}\",\n  \"QuotationNo\": \"{{quotationNo}}\",\n  \"VersionSeq\": \"{{versionSeq}}\",\n  \"ProductCode\": \"{{productCode_PCAR}}\",\n  \"TechProductCode\": \"{{techProductCode_PCAR}}\",\n  \"InsurerProductCode\": \"{{insurerProductCode_PCAR}}\",\n  \"OrgCode\": \"{{orgCode}}\",\n  \"AgentCode\": \"{{agentCode}}\",\n  \"ChannelType\": \"{{channelType}}\",\n  \"EffectiveDate\": \"{{effectiveDate}}\",\n  \"ProposalDate\": \"{{proposalDate}}\",\n  \"PolicyCustomerList\": [\n    {\n      \"IsPolicyHolder\": \"Y\",\n      \"CustomerType\": \"IndiCustomer\",\n      \"CustomerNo\": \"{{customerNo}}\",\n      \"CustomerPartyId\": \"{{customerPartyId}}\",\n      \"IN_State\": \"26\",\n      \"CustomerName\": \"{{customerName}}\",\n      \"FirstName\": \"{{firstName}}\",\n      \"LastName\": \"{{lastName}}\",\n      \"Gender\": \"{{gender}}\",\n      \"GenderCode\": \"{{gender}}\",\n      \"DateOfBirth\": \"{{dateOfBirth}}\",\n      \"IdNo\": \"{{idNo}}\",\n      \"Email\": \"{{email}}\",\n      \"BusinessTel\": \"{{businessTel}}\",\n      \"AddressLine1\": \"{{addressLine1}}\",\n      \"AddressLine2\": \"{{addressLine2}}\",\n      \"AddressLine3\": \"{{addressLine3}}\",\n      \"IN_PinCode\": \"{{pinCode}}\",\n      \"IsPep\": \"N\",\n      \"IN_Occupation\": \"2\",\n      \"IN_SourceOfIncome\": \"2\",\n      \"AnnualIncome\": 1200000,\n      \"HighRiskCustomer\": \"N\",\n      \"IsVip\": \"N\",\n      \"NegativeListMatch\": \"N\",\n      \"MarketingConsent\": \"Y\",\n      \"DataSharingConsent\": \"Y\",\n      \"TermsAndConditions\": \"Y\",\n      \"DpdaConsent\": \"Y\"\n    }\n  ],\n  \"PolicyLobList\": [\n    {\n      \"PolicyRiskList\": [\n        {\n          \"TPTenure\": 1,\n          \"VehicleCategory\": \"{{vehicleCategory_PCAR}}\",\n          \"CPATerm\": 1,\n          \"EngineCapacity\": 1461,\n          \"PolicyCoverageList\": [\n            {\n              \"ProductElementCode\": \"MOTORTP\",\n              \"PolicyBenefitList\": [\n                {\n                  \"ProductElementCode\": \"BASICTP\"\n                }\n              ]\n            },\n            {\n              \"ProductElementCode\": \"PACOD\",\n              \"SumInsured\": 1500000\n            }\n          ],\n          \"VehicleUsage\": \"PRIVATE\",\n          \"IsPUCCertificateValid\": \"Y\",\n          \"RegistrationNo\": \"{{vehicleReg_PCAR}}\",\n          \"RTOCode\": \"MH12\",\n          \"VehicleMake\": \"101\",\n          \"VehicleModel\": \"101001\",\n          \"Variant\": \"101001001\",\n          \"EngineNo\": \"ENG-PCAR-0001\",\n          \"ChassisNo\": \"CHS-PCAR-0001\",\n          \"FuelType\": \"DIESEL\"\n        }\n      ]\n    }\n  ],\n  \"PremiumCurrencyCode\": \"INR\",\n  \"LocalCurrencyCode\": \"INR\",\n  \"BookCurrencyCode\": \"INR\",\n  \"PremiumLocalExchangeRate\": 1,\n  \"PremiumBookExchangeRate\": 1,\n  \"PolicyAgentList\": [\n    {\n      \"AgentCode\": \"{{agentCode}}\",\n      \"IsLeader\": \"Y\",\n      \"ShareRate\": 1,\n      \"SequenceNumber\": 1\n    }\n  ],\n  \"PolicyPaymentInfoList\": [\n    {\n      \"IsInstallment\": \"N\",\n      \"InstallmentType\": \"10\",\n      \"PayModeCode\": \"120\",\n      \"BillingType\": \"2\"\n    }\n  ],\n  \"PolicyNomineeList\": [\n    {\n      \"NomineeName\": \"Ramesh Sharma\",\n      \"NomineeRelationship\": \"F\",\n      \"NomineeAge\": 60,\n      \"SharePercentage\": 100\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Before this request set the variables: policyId, proposalNo, quotationNo, versionSeq (current VersionSeq: read it from the previous response or Load Proposal). Customer details come from Load Party + Unmask Entity after KYC. PCAR only. Expect ProposalStatus 5 and AutoUwResultCode 1."
+          }
+        },
+        {
+          "name": "3.9 Proposal Bind",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}{{ep_agentPortal_proposalBind}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"PolicyId\": \"{{policyId}}\",\n  \"ProposalNo\": \"{{proposalNo}}\",\n  \"QuotationNo\": \"{{quotationNo}}\",\n  \"VersionSeq\": \"{{versionSeq}}\",\n  \"ProductCode\": \"{{productCode_PCAR}}\",\n  \"TechProductCode\": \"{{techProductCode_PCAR}}\",\n  \"InsurerProductCode\": \"{{insurerProductCode_PCAR}}\",\n  \"OrgCode\": \"{{orgCode}}\",\n  \"AgentCode\": \"{{agentCode}}\",\n  \"ChannelType\": \"{{channelType}}\",\n  \"EffectiveDate\": \"{{effectiveDate}}\",\n  \"ProposalDate\": \"{{proposalDate}}\",\n  \"PolicyCustomerList\": [\n    {\n      \"IsPolicyHolder\": \"Y\",\n      \"CustomerType\": \"IndiCustomer\",\n      \"CustomerNo\": \"{{customerNo}}\",\n      \"CustomerPartyId\": \"{{customerPartyId}}\",\n      \"IN_State\": \"26\",\n      \"CustomerName\": \"{{customerName}}\",\n      \"FirstName\": \"{{firstName}}\",\n      \"LastName\": \"{{lastName}}\",\n      \"Gender\": \"{{gender}}\",\n      \"GenderCode\": \"{{gender}}\",\n      \"DateOfBirth\": \"{{dateOfBirth}}\",\n      \"IdNo\": \"{{idNo}}\",\n      \"Email\": \"{{email}}\",\n      \"BusinessTel\": \"{{businessTel}}\",\n      \"AddressLine1\": \"{{addressLine1}}\",\n      \"AddressLine2\": \"{{addressLine2}}\",\n      \"AddressLine3\": \"{{addressLine3}}\",\n      \"IN_PinCode\": \"{{pinCode}}\",\n      \"IsPep\": \"N\",\n      \"IN_Occupation\": \"2\",\n      \"IN_SourceOfIncome\": \"2\",\n      \"AnnualIncome\": 1200000,\n      \"HighRiskCustomer\": \"N\",\n      \"IsVip\": \"N\",\n      \"NegativeListMatch\": \"N\",\n      \"MarketingConsent\": \"Y\",\n      \"DataSharingConsent\": \"Y\",\n      \"TermsAndConditions\": \"Y\",\n      \"DpdaConsent\": \"Y\"\n    }\n  ],\n  \"PolicyLobList\": [\n    {\n      \"PolicyRiskList\": [\n        {\n          \"TPTenure\": 1,\n          \"VehicleCategory\": \"{{vehicleCategory_PCAR}}\",\n          \"CPATerm\": 1,\n          \"EngineCapacity\": 1461,\n          \"PolicyCoverageList\": [\n            {\n              \"ProductElementCode\": \"MOTORTP\",\n              \"PolicyBenefitList\": [\n                {\n                  \"ProductElementCode\": \"BASICTP\"\n                }\n              ]\n            },\n            {\n              \"ProductElementCode\": \"PACOD\",\n              \"SumInsured\": 1500000\n            }\n          ],\n          \"VehicleUsage\": \"PRIVATE\",\n          \"IsPUCCertificateValid\": \"Y\",\n          \"RegistrationNo\": \"{{vehicleReg_PCAR}}\",\n          \"RTOCode\": \"MH12\",\n          \"VehicleMake\": \"101\",\n          \"VehicleModel\": \"101001\",\n          \"Variant\": \"101001001\",\n          \"EngineNo\": \"ENG-PCAR-0001\",\n          \"ChassisNo\": \"CHS-PCAR-0001\",\n          \"FuelType\": \"DIESEL\"\n        }\n      ]\n    }\n  ],\n  \"PremiumCurrencyCode\": \"INR\",\n  \"LocalCurrencyCode\": \"INR\",\n  \"BookCurrencyCode\": \"INR\",\n  \"PremiumLocalExchangeRate\": 1,\n  \"PremiumBookExchangeRate\": 1,\n  \"PolicyAgentList\": [\n    {\n      \"AgentCode\": \"{{agentCode}}\",\n      \"IsLeader\": \"Y\",\n      \"ShareRate\": 1,\n      \"SequenceNumber\": 1\n    }\n  ],\n  \"PolicyPaymentInfoList\": [\n    {\n      \"IsInstallment\": \"N\",\n      \"InstallmentType\": \"10\",\n      \"PayModeCode\": \"120\",\n      \"BillingType\": \"2\"\n    }\n  ],\n  \"PolicyNomineeList\": [\n    {\n      \"NomineeName\": \"Ramesh Sharma\",\n      \"NomineeRelationship\": \"F\",\n      \"NomineeAge\": 60,\n      \"SharePercentage\": 100\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Before this request set the variables: policyId, proposalNo, quotationNo, versionSeq (current VersionSeq: read it from the previous response or Load Proposal). Customer details come from Load Party + Unmask Entity after KYC. Customer details must be the party master values (KYC done), else the proposal is not bound (ProposalStatus stays 1, EA-PA-UW-B0024). Expect ProposalStatus 2."
+          }
+        },
+        {
+          "name": "3.10 Proposal Send Prepayment (float)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}{{ep_agentPortal_proposalSendPrepayment}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"PolicyId\": \"{{policyId}}\",\n  \"ProposalNo\": \"{{proposalNo}}\",\n  \"QuotationNo\": \"{{quotationNo}}\",\n  \"VersionSeq\": \"{{versionSeq}}\",\n  \"ProductCode\": \"{{productCode_PCAR}}\",\n  \"TechProductCode\": \"{{techProductCode_PCAR}}\",\n  \"InsurerProductCode\": \"{{insurerProductCode_PCAR}}\",\n  \"OrgCode\": \"{{orgCode}}\",\n  \"AgentCode\": \"{{agentCode}}\",\n  \"ChannelType\": \"{{channelType}}\",\n  \"EffectiveDate\": \"{{effectiveDate}}\",\n  \"ProposalDate\": \"{{proposalDate}}\",\n  \"PolicyCustomerList\": [\n    {\n      \"IsPolicyHolder\": \"Y\",\n      \"CustomerType\": \"IndiCustomer\",\n      \"CustomerNo\": \"{{customerNo}}\",\n      \"CustomerPartyId\": \"{{customerPartyId}}\",\n      \"IN_State\": \"26\",\n      \"CustomerName\": \"{{customerName}}\",\n      \"FirstName\": \"{{firstName}}\",\n      \"LastName\": \"{{lastName}}\",\n      \"Gender\": \"{{gender}}\",\n      \"GenderCode\": \"{{gender}}\",\n      \"DateOfBirth\": \"{{dateOfBirth}}\",\n      \"IdNo\": \"{{idNo}}\",\n      \"Email\": \"{{email}}\",\n      \"BusinessTel\": \"{{businessTel}}\",\n      \"AddressLine1\": \"{{addressLine1}}\",\n      \"AddressLine2\": \"{{addressLine2}}\",\n      \"AddressLine3\": \"{{addressLine3}}\",\n      \"IN_PinCode\": \"{{pinCode}}\",\n      \"IsPep\": \"N\",\n      \"IN_Occupation\": \"2\",\n      \"IN_SourceOfIncome\": \"2\",\n      \"AnnualIncome\": 1200000,\n      \"HighRiskCustomer\": \"N\",\n      \"IsVip\": \"N\",\n      \"NegativeListMatch\": \"N\",\n      \"MarketingConsent\": \"Y\",\n      \"DataSharingConsent\": \"Y\",\n      \"TermsAndConditions\": \"Y\",\n      \"DpdaConsent\": \"Y\"\n    }\n  ],\n  \"PolicyLobList\": [\n    {\n      \"PolicyRiskList\": [\n        {\n          \"TPTenure\": 1,\n          \"VehicleCategory\": \"{{vehicleCategory_PCAR}}\",\n          \"CPATerm\": 1,\n          \"EngineCapacity\": 1461,\n          \"PolicyCoverageList\": [\n            {\n              \"ProductElementCode\": \"MOTORTP\",\n              \"PolicyBenefitList\": [\n                {\n                  \"ProductElementCode\": \"BASICTP\"\n                }\n              ]\n            },\n            {\n              \"ProductElementCode\": \"PACOD\",\n              \"SumInsured\": 1500000\n            }\n          ],\n          \"VehicleUsage\": \"PRIVATE\",\n          \"IsPUCCertificateValid\": \"Y\",\n          \"RegistrationNo\": \"{{vehicleReg_PCAR}}\",\n          \"RTOCode\": \"MH12\",\n          \"VehicleMake\": \"101\",\n          \"VehicleModel\": \"101001\",\n          \"Variant\": \"101001001\",\n          \"EngineNo\": \"ENG-PCAR-0001\",\n          \"ChassisNo\": \"CHS-PCAR-0001\",\n          \"FuelType\": \"DIESEL\"\n        }\n      ]\n    }\n  ],\n  \"PremiumCurrencyCode\": \"INR\",\n  \"LocalCurrencyCode\": \"INR\",\n  \"BookCurrencyCode\": \"INR\",\n  \"PremiumLocalExchangeRate\": 1,\n  \"PremiumBookExchangeRate\": 1,\n  \"PolicyAgentList\": [\n    {\n      \"AgentCode\": \"{{agentCode}}\",\n      \"IsLeader\": \"Y\",\n      \"ShareRate\": 1,\n      \"SequenceNumber\": 1\n    }\n  ],\n  \"PolicyPaymentInfoList\": [\n    {\n      \"IsInstallment\": \"N\",\n      \"InstallmentType\": \"10\",\n      \"PayModeCode\": \"120\",\n      \"BillingType\": \"2\"\n    }\n  ],\n  \"PolicyNomineeList\": [\n    {\n      \"NomineeName\": \"Ramesh Sharma\",\n      \"NomineeRelationship\": \"F\",\n      \"NomineeAge\": 60,\n      \"SharePercentage\": 100\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Before this request set the variables: policyId, proposalNo, quotationNo, versionSeq (current VersionSeq: read it from the previous response or Load Proposal). Customer details come from Load Party + Unmask Entity after KYC. Float issuance: PayModeCode 120, BillingType 2. Expect ProposalStatus 6, then 3 after about 15 seconds. The agent needs available float."
+          }
+        },
+        {
+          "name": "3.11 Load Proposal / Policy",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}{{ep_proposal_load}}?policyId={{policyId}}",
+            "description": "Read PolicyNo, ProposalStatus 3 and the current VersionSeq. Copy policyNo into the variable policyNo."
+          }
+        },
+        {
+          "name": "3.12 Query Commission by PolicyNo",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}{{ep_commission_query_commission}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"Module\": \"SalesCommission\",\n  \"PageNo\": 1,\n  \"PageSize\": 10,\n  \"Conditions\": {\n    \"PolicyNo\": \"{{policyNo}}\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Expect CommissionStatus 2 (Waiting for Issue), 15%."
+          }
+        },
+        {
+          "name": "3.13 Document Type Tree (policy schedule)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}{{ep_attachment_get_tree_data}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"BusinessType\": \"002\",\n  \"BusinessId\": \"\",\n  \"BusinessNo\": \"{{proposalNo}}\",\n  \"ProductLine\": \"01\",\n  \"ProductCode\": \"{{insurerProductCode_PCAR}}\",\n  \"CategoryList\": [],\n  \"UseAuthority\": \"false\",\n  \"NeedRootNode\": \"true\",\n  \"PageReadOnly\": \"false\",\n  \"NeedRecycle\": \"true\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "About 20 seconds after issue; the schedule is Path 01 of the ProposalNo (BusinessType 002)."
+          }
+        },
+        {
+          "name": "3.14 Query Files (policy)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}{{ep_attachment_query_file}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"BusinessType\": \"002\",\n  \"BusinessNo\": \"{{proposalNo}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Lists the files with AttachFileId."
+          }
+        },
+        {
+          "name": "3.15 Proposal Requote (optional, then Bind again)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}{{ep_agentPortal_proposalRequote}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"PolicyId\": \"{{policyId}}\",\n  \"ProposalNo\": \"{{proposalNo}}\",\n  \"QuotationNo\": \"{{quotationNo}}\",\n  \"VersionSeq\": \"{{versionSeq}}\",\n  \"ProductCode\": \"{{productCode_PCAR}}\",\n  \"TechProductCode\": \"{{techProductCode_PCAR}}\",\n  \"InsurerProductCode\": \"{{insurerProductCode_PCAR}}\",\n  \"OrgCode\": \"{{orgCode}}\",\n  \"AgentCode\": \"{{agentCode}}\",\n  \"ChannelType\": \"{{channelType}}\",\n  \"EffectiveDate\": \"{{effectiveDate}}\",\n  \"ProposalDate\": \"{{proposalDate}}\",\n  \"PolicyCustomerList\": [\n    {\n      \"IsPolicyHolder\": \"Y\",\n      \"CustomerType\": \"IndiCustomer\",\n      \"CustomerNo\": \"{{customerNo}}\",\n      \"CustomerPartyId\": \"{{customerPartyId}}\",\n      \"IN_State\": \"26\",\n      \"CustomerName\": \"{{customerName}}\",\n      \"FirstName\": \"{{firstName}}\",\n      \"LastName\": \"{{lastName}}\",\n      \"Gender\": \"{{gender}}\",\n      \"GenderCode\": \"{{gender}}\",\n      \"DateOfBirth\": \"{{dateOfBirth}}\",\n      \"IdNo\": \"{{idNo}}\",\n      \"Email\": \"{{email}}\",\n      \"BusinessTel\": \"{{businessTel}}\",\n      \"AddressLine1\": \"{{addressLine1}}\",\n      \"AddressLine2\": \"{{addressLine2}}\",\n      \"AddressLine3\": \"{{addressLine3}}\",\n      \"IN_PinCode\": \"{{pinCode}}\",\n      \"IsPep\": \"N\",\n      \"IN_Occupation\": \"2\",\n      \"IN_SourceOfIncome\": \"2\",\n      \"AnnualIncome\": 1200000,\n      \"HighRiskCustomer\": \"N\",\n      \"IsVip\": \"N\",\n      \"NegativeListMatch\": \"N\",\n      \"MarketingConsent\": \"Y\",\n      \"DataSharingConsent\": \"Y\",\n      \"TermsAndConditions\": \"Y\",\n      \"DpdaConsent\": \"Y\"\n    }\n  ],\n  \"PolicyLobList\": [\n    {\n      \"PolicyRiskList\": [\n        {\n          \"TPTenure\": 1,\n          \"VehicleCategory\": \"{{vehicleCategory_PCAR}}\",\n          \"CPATerm\": 1,\n          \"EngineCapacity\": 1461,\n          \"PolicyCoverageList\": [\n            {\n              \"ProductElementCode\": \"MOTORTP\",\n              \"PolicyBenefitList\": [\n                {\n                  \"ProductElementCode\": \"BASICTP\"\n                }\n              ]\n            },\n            {\n              \"ProductElementCode\": \"PACOD\",\n              \"SumInsured\": 1500000\n            }\n          ],\n          \"VehicleUsage\": \"PRIVATE\",\n          \"IsPUCCertificateValid\": \"Y\",\n          \"RegistrationNo\": \"{{vehicleReg_PCAR}}\",\n          \"RTOCode\": \"MH12\",\n          \"VehicleMake\": \"101\",\n          \"VehicleModel\": \"101001\",\n          \"Variant\": \"101001001\",\n          \"EngineNo\": \"ENG-PCAR-0001\",\n          \"ChassisNo\": \"CHS-PCAR-0001\",\n          \"FuelType\": \"DIESEL\"\n        }\n      ]\n    }\n  ],\n  \"PremiumCurrencyCode\": \"INR\",\n  \"LocalCurrencyCode\": \"INR\",\n  \"BookCurrencyCode\": \"INR\",\n  \"PremiumLocalExchangeRate\": 1,\n  \"PremiumBookExchangeRate\": 1,\n  \"PolicyAgentList\": [\n    {\n      \"AgentCode\": \"{{agentCode}}\",\n      \"IsLeader\": \"Y\",\n      \"ShareRate\": 1,\n      \"SequenceNumber\": 1\n    }\n  ],\n  \"PolicyPaymentInfoList\": [\n    {\n      \"IsInstallment\": \"N\",\n      \"InstallmentType\": \"10\",\n      \"PayModeCode\": \"120\",\n      \"BillingType\": \"2\"\n    }\n  ],\n  \"PolicyNomineeList\": [\n    {\n      \"NomineeName\": \"Ramesh Sharma\",\n      \"NomineeRelationship\": \"F\",\n      \"NomineeAge\": 60,\n      \"SharePercentage\": 100\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Before this request set the variables: policyId, proposalNo, quotationNo, versionSeq (current VersionSeq: read it from the previous response or Load Proposal). Customer details come from Load Party + Unmask Entity after KYC. Only when the premium or data changed after bind; bind again afterwards."
+          }
+        }
+      ],
+      "description": "Motor Private Car. Every request carries its full body; no script links the requests. Set the variables named in each request description by hand."
+    },
+    {
+      "name": "4 P2W",
+      "item": [
+        {
+          "name": "4.1 Quote Persist",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}{{ep_agentPortal_quotationPersist}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ProductCode\": \"{{productCode_P2W}}\",\n  \"TechProductCode\": \"{{techProductCode_P2W}}\",\n  \"InsurerProductCode\": \"{{insurerProductCode_P2W}}\",\n  \"OrgCode\": \"{{orgCode}}\",\n  \"AgentCode\": \"{{agentCode}}\",\n  \"ChannelType\": \"{{channelType}}\",\n  \"EffectiveDate\": \"{{effectiveDate}}\",\n  \"ProposalDate\": \"{{proposalDate}}\",\n  \"PolicyCustomerList\": [\n    {\n      \"IN_State\": \"26\"\n    }\n  ],\n  \"PolicyLobList\": [\n    {\n      \"PolicyRiskList\": [\n        {\n          \"TPTenure\": 1,\n          \"VehicleCategory\": \"{{vehicleCategory_P2W}}\",\n          \"CPATerm\": 1,\n          \"FuelType\": \"ELECTRIC\",\n          \"PolicyCoverageList\": [\n            {\n              \"ProductElementCode\": \"MOTORTP\",\n              \"PolicyBenefitList\": [\n                {\n                  \"ProductElementCode\": \"BASICTP\"\n                }\n              ]\n            },\n            {\n              \"ProductElementCode\": \"PACOD\",\n              \"SumInsured\": 1500000\n            }\n          ]\n        }\n      ]\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Only the fields a quote needs. Copy QuotationNo and PolicyId from the response into the variables quotationNo and policyId."
+          }
+        },
+        {
+          "name": "4.2 Quote Calculate",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}{{ep_agentPortal_quotationCalculate}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ProductCode\": \"{{productCode_P2W}}\",\n  \"TechProductCode\": \"{{techProductCode_P2W}}\",\n  \"InsurerProductCode\": \"{{insurerProductCode_P2W}}\",\n  \"OrgCode\": \"{{orgCode}}\",\n  \"AgentCode\": \"{{agentCode}}\",\n  \"ChannelType\": \"{{channelType}}\",\n  \"EffectiveDate\": \"{{effectiveDate}}\",\n  \"ProposalDate\": \"{{proposalDate}}\",\n  \"PolicyCustomerList\": [\n    {\n      \"IN_State\": \"26\"\n    }\n  ],\n  \"PolicyLobList\": [\n    {\n      \"PolicyRiskList\": [\n        {\n          \"TPTenure\": 1,\n          \"VehicleCategory\": \"{{vehicleCategory_P2W}}\",\n          \"CPATerm\": 1,\n          \"FuelType\": \"ELECTRIC\",\n          \"PolicyCoverageList\": [\n            {\n              \"ProductElementCode\": \"MOTORTP\",\n              \"PolicyBenefitList\": [\n                {\n                  \"ProductElementCode\": \"BASICTP\"\n                }\n              ]\n            },\n            {\n              \"ProductElementCode\": \"PACOD\",\n              \"SumInsured\": 1500000\n            }\n          ]\n        }\n      ]\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Same body as Quote Persist. Returns DuePremium. Does not need the quote to be saved."
+          }
+        },
+        {
+          "name": "4.3 Quote Print",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}{{ep_agentPortal_quotationPrint}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"QuotationNo\": \"{{quotationNo}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Returns a PDF."
+          }
+        },
+        {
+          "name": "4.4 Proposal Create",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}{{ep_agentPortal_proposalCreate}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"QuotationNo\": \"{{quotationNo}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Copy ProposalNo, PolicyId and VersionSeq from the response into proposalNo, policyId and versionSeq."
+          }
+        },
+        {
+          "name": "4.5 Proposal Save",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}{{ep_agentPortal_proposalSave}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"PolicyId\": \"{{policyId}}\",\n  \"ProposalNo\": \"{{proposalNo}}\",\n  \"QuotationNo\": \"{{quotationNo}}\",\n  \"VersionSeq\": \"{{versionSeq}}\",\n  \"ProductCode\": \"{{productCode_P2W}}\",\n  \"TechProductCode\": \"{{techProductCode_P2W}}\",\n  \"InsurerProductCode\": \"{{insurerProductCode_P2W}}\",\n  \"OrgCode\": \"{{orgCode}}\",\n  \"AgentCode\": \"{{agentCode}}\",\n  \"ChannelType\": \"{{channelType}}\",\n  \"EffectiveDate\": \"{{effectiveDate}}\",\n  \"ProposalDate\": \"{{proposalDate}}\",\n  \"PolicyCustomerList\": [\n    {\n      \"IsPolicyHolder\": \"Y\",\n      \"CustomerType\": \"IndiCustomer\",\n      \"CustomerNo\": \"{{customerNo}}\",\n      \"CustomerPartyId\": \"{{customerPartyId}}\",\n      \"IN_State\": \"26\",\n      \"CustomerName\": \"{{customerName}}\",\n      \"FirstName\": \"{{firstName}}\",\n      \"LastName\": \"{{lastName}}\",\n      \"Gender\": \"{{gender}}\",\n      \"GenderCode\": \"{{gender}}\",\n      \"DateOfBirth\": \"{{dateOfBirth}}\",\n      \"IdNo\": \"{{idNo}}\",\n      \"Email\": \"{{email}}\",\n      \"BusinessTel\": \"{{businessTel}}\",\n      \"AddressLine1\": \"{{addressLine1}}\",\n      \"AddressLine2\": \"{{addressLine2}}\",\n      \"AddressLine3\": \"{{addressLine3}}\",\n      \"IN_PinCode\": \"{{pinCode}}\",\n      \"IsPep\": \"N\",\n      \"IN_Occupation\": \"2\",\n      \"IN_SourceOfIncome\": \"2\",\n      \"AnnualIncome\": 1200000,\n      \"HighRiskCustomer\": \"N\",\n      \"IsVip\": \"N\",\n      \"NegativeListMatch\": \"N\",\n      \"MarketingConsent\": \"Y\",\n      \"DataSharingConsent\": \"Y\",\n      \"TermsAndConditions\": \"Y\",\n      \"DpdaConsent\": \"Y\"\n    }\n  ],\n  \"PolicyLobList\": [\n    {\n      \"PolicyRiskList\": [\n        {\n          \"TPTenure\": 1,\n          \"VehicleCategory\": \"{{vehicleCategory_P2W}}\",\n          \"CPATerm\": 1,\n          \"FuelType\": \"ELECTRIC\",\n          \"PolicyCoverageList\": [\n            {\n              \"ProductElementCode\": \"MOTORTP\",\n              \"PolicyBenefitList\": [\n                {\n                  \"ProductElementCode\": \"BASICTP\"\n                }\n              ]\n            },\n            {\n              \"ProductElementCode\": \"PACOD\",\n              \"SumInsured\": 1500000\n            }\n          ],\n          \"VehicleUsage\": \"PRIVATE\",\n          \"IsPUCCertificateValid\": \"Y\",\n          \"SeatingCapacity\": 2,\n          \"RegistrationNo\": \"{{vehicleReg_P2W}}\",\n          \"RTOCode\": \"MH12\",\n          \"VehicleMake\": \"201\",\n          \"VehicleModel\": \"201001\",\n          \"Variant\": \"201001001\",\n          \"EngineNo\": \"ENG-P2W-0001\",\n          \"ChassisNo\": \"CHS-P2W-0001\"\n        }\n      ]\n    }\n  ],\n  \"PremiumCurrencyCode\": \"INR\",\n  \"LocalCurrencyCode\": \"INR\",\n  \"BookCurrencyCode\": \"INR\",\n  \"PremiumLocalExchangeRate\": 1,\n  \"PremiumBookExchangeRate\": 1,\n  \"PolicyAgentList\": [\n    {\n      \"AgentCode\": \"{{agentCode}}\",\n      \"IsLeader\": \"Y\",\n      \"ShareRate\": 1,\n      \"SequenceNumber\": 1\n    }\n  ],\n  \"PolicyPaymentInfoList\": [\n    {\n      \"IsInstallment\": \"N\",\n      \"InstallmentType\": \"10\",\n      \"PayModeCode\": \"120\",\n      \"BillingType\": \"2\"\n    }\n  ],\n  \"PolicyNomineeList\": [\n    {\n      \"NomineeName\": \"Ramesh Sharma\",\n      \"NomineeRelationship\": \"F\",\n      \"NomineeAge\": 60,\n      \"SharePercentage\": 100\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Before this request set the variables: policyId, proposalNo, quotationNo, versionSeq (current VersionSeq: read it from the previous response or Load Proposal). Customer details come from Load Party + Unmask Entity after KYC. After KYC is done update the customer details (variables customerName ... pinCode) from the party master before this request. VersionSeq changes after every call."
+          }
+        },
+        {
+          "name": "4.6 Proposal Calculate",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}{{ep_agentPortal_proposalCalculate}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"PolicyId\": \"{{policyId}}\",\n  \"ProposalNo\": \"{{proposalNo}}\",\n  \"QuotationNo\": \"{{quotationNo}}\",\n  \"VersionSeq\": \"{{versionSeq}}\",\n  \"ProductCode\": \"{{productCode_P2W}}\",\n  \"TechProductCode\": \"{{techProductCode_P2W}}\",\n  \"InsurerProductCode\": \"{{insurerProductCode_P2W}}\",\n  \"OrgCode\": \"{{orgCode}}\",\n  \"AgentCode\": \"{{agentCode}}\",\n  \"ChannelType\": \"{{channelType}}\",\n  \"EffectiveDate\": \"{{effectiveDate}}\",\n  \"ProposalDate\": \"{{proposalDate}}\",\n  \"PolicyCustomerList\": [\n    {\n      \"IsPolicyHolder\": \"Y\",\n      \"CustomerType\": \"IndiCustomer\",\n      \"CustomerNo\": \"{{customerNo}}\",\n      \"CustomerPartyId\": \"{{customerPartyId}}\",\n      \"IN_State\": \"26\",\n      \"CustomerName\": \"{{customerName}}\",\n      \"FirstName\": \"{{firstName}}\",\n      \"LastName\": \"{{lastName}}\",\n      \"Gender\": \"{{gender}}\",\n      \"GenderCode\": \"{{gender}}\",\n      \"DateOfBirth\": \"{{dateOfBirth}}\",\n      \"IdNo\": \"{{idNo}}\",\n      \"Email\": \"{{email}}\",\n      \"BusinessTel\": \"{{businessTel}}\",\n      \"AddressLine1\": \"{{addressLine1}}\",\n      \"AddressLine2\": \"{{addressLine2}}\",\n      \"AddressLine3\": \"{{addressLine3}}\",\n      \"IN_PinCode\": \"{{pinCode}}\",\n      \"IsPep\": \"N\",\n      \"IN_Occupation\": \"2\",\n      \"IN_SourceOfIncome\": \"2\",\n      \"AnnualIncome\": 1200000,\n      \"HighRiskCustomer\": \"N\",\n      \"IsVip\": \"N\",\n      \"NegativeListMatch\": \"N\",\n      \"MarketingConsent\": \"Y\",\n      \"DataSharingConsent\": \"Y\",\n      \"TermsAndConditions\": \"Y\",\n      \"DpdaConsent\": \"Y\"\n    }\n  ],\n  \"PolicyLobList\": [\n    {\n      \"PolicyRiskList\": [\n        {\n          \"TPTenure\": 1,\n          \"VehicleCategory\": \"{{vehicleCategory_P2W}}\",\n          \"CPATerm\": 1,\n          \"FuelType\": \"ELECTRIC\",\n          \"PolicyCoverageList\": [\n            {\n              \"ProductElementCode\": \"MOTORTP\",\n              \"PolicyBenefitList\": [\n                {\n                  \"ProductElementCode\": \"BASICTP\"\n                }\n              ]\n            },\n            {\n              \"ProductElementCode\": \"PACOD\",\n              \"SumInsured\": 1500000\n            }\n          ],\n          \"VehicleUsage\": \"PRIVATE\",\n          \"IsPUCCertificateValid\": \"Y\",\n          \"SeatingCapacity\": 2,\n          \"RegistrationNo\": \"{{vehicleReg_P2W}}\",\n          \"RTOCode\": \"MH12\",\n          \"VehicleMake\": \"201\",\n          \"VehicleModel\": \"201001\",\n          \"Variant\": \"201001001\",\n          \"EngineNo\": \"ENG-P2W-0001\",\n          \"ChassisNo\": \"CHS-P2W-0001\"\n        }\n      ]\n    }\n  ],\n  \"PremiumCurrencyCode\": \"INR\",\n  \"LocalCurrencyCode\": \"INR\",\n  \"BookCurrencyCode\": \"INR\",\n  \"PremiumLocalExchangeRate\": 1,\n  \"PremiumBookExchangeRate\": 1,\n  \"PolicyAgentList\": [\n    {\n      \"AgentCode\": \"{{agentCode}}\",\n      \"IsLeader\": \"Y\",\n      \"ShareRate\": 1,\n      \"SequenceNumber\": 1\n    }\n  ],\n  \"PolicyPaymentInfoList\": [\n    {\n      \"IsInstallment\": \"N\",\n      \"InstallmentType\": \"10\",\n      \"PayModeCode\": \"120\",\n      \"BillingType\": \"2\"\n    }\n  ],\n  \"PolicyNomineeList\": [\n    {\n      \"NomineeName\": \"Ramesh Sharma\",\n      \"NomineeRelationship\": \"F\",\n      \"NomineeAge\": 60,\n      \"SharePercentage\": 100\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Before this request set the variables: policyId, proposalNo, quotationNo, versionSeq (current VersionSeq: read it from the previous response or Load Proposal). Customer details come from Load Party + Unmask Entity after KYC."
+          }
+        },
+        {
+          "name": "4.7 Proposal Validate",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}{{ep_agentPortal_proposalValidate}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"PolicyId\": \"{{policyId}}\",\n  \"ProposalNo\": \"{{proposalNo}}\",\n  \"QuotationNo\": \"{{quotationNo}}\",\n  \"VersionSeq\": \"{{versionSeq}}\",\n  \"ProductCode\": \"{{productCode_P2W}}\",\n  \"TechProductCode\": \"{{techProductCode_P2W}}\",\n  \"InsurerProductCode\": \"{{insurerProductCode_P2W}}\",\n  \"OrgCode\": \"{{orgCode}}\",\n  \"AgentCode\": \"{{agentCode}}\",\n  \"ChannelType\": \"{{channelType}}\",\n  \"EffectiveDate\": \"{{effectiveDate}}\",\n  \"ProposalDate\": \"{{proposalDate}}\",\n  \"PolicyCustomerList\": [\n    {\n      \"IsPolicyHolder\": \"Y\",\n      \"CustomerType\": \"IndiCustomer\",\n      \"CustomerNo\": \"{{customerNo}}\",\n      \"CustomerPartyId\": \"{{customerPartyId}}\",\n      \"IN_State\": \"26\",\n      \"CustomerName\": \"{{customerName}}\",\n      \"FirstName\": \"{{firstName}}\",\n      \"LastName\": \"{{lastName}}\",\n      \"Gender\": \"{{gender}}\",\n      \"GenderCode\": \"{{gender}}\",\n      \"DateOfBirth\": \"{{dateOfBirth}}\",\n      \"IdNo\": \"{{idNo}}\",\n      \"Email\": \"{{email}}\",\n      \"BusinessTel\": \"{{businessTel}}\",\n      \"AddressLine1\": \"{{addressLine1}}\",\n      \"AddressLine2\": \"{{addressLine2}}\",\n      \"AddressLine3\": \"{{addressLine3}}\",\n      \"IN_PinCode\": \"{{pinCode}}\",\n      \"IsPep\": \"N\",\n      \"IN_Occupation\": \"2\",\n      \"IN_SourceOfIncome\": \"2\",\n      \"AnnualIncome\": 1200000,\n      \"HighRiskCustomer\": \"N\",\n      \"IsVip\": \"N\",\n      \"NegativeListMatch\": \"N\",\n      \"MarketingConsent\": \"Y\",\n      \"DataSharingConsent\": \"Y\",\n      \"TermsAndConditions\": \"Y\",\n      \"DpdaConsent\": \"Y\"\n    }\n  ],\n  \"PolicyLobList\": [\n    {\n      \"PolicyRiskList\": [\n        {\n          \"TPTenure\": 1,\n          \"VehicleCategory\": \"{{vehicleCategory_P2W}}\",\n          \"CPATerm\": 1,\n          \"FuelType\": \"ELECTRIC\",\n          \"PolicyCoverageList\": [\n            {\n              \"ProductElementCode\": \"MOTORTP\",\n              \"PolicyBenefitList\": [\n                {\n                  \"ProductElementCode\": \"BASICTP\"\n                }\n              ]\n            },\n            {\n              \"ProductElementCode\": \"PACOD\",\n              \"SumInsured\": 1500000\n            }\n          ],\n          \"VehicleUsage\": \"PRIVATE\",\n          \"IsPUCCertificateValid\": \"Y\",\n          \"SeatingCapacity\": 2,\n          \"RegistrationNo\": \"{{vehicleReg_P2W}}\",\n          \"RTOCode\": \"MH12\",\n          \"VehicleMake\": \"201\",\n          \"VehicleModel\": \"201001\",\n          \"Variant\": \"201001001\",\n          \"EngineNo\": \"ENG-P2W-0001\",\n          \"ChassisNo\": \"CHS-P2W-0001\"\n        }\n      ]\n    }\n  ],\n  \"PremiumCurrencyCode\": \"INR\",\n  \"LocalCurrencyCode\": \"INR\",\n  \"BookCurrencyCode\": \"INR\",\n  \"PremiumLocalExchangeRate\": 1,\n  \"PremiumBookExchangeRate\": 1,\n  \"PolicyAgentList\": [\n    {\n      \"AgentCode\": \"{{agentCode}}\",\n      \"IsLeader\": \"Y\",\n      \"ShareRate\": 1,\n      \"SequenceNumber\": 1\n    }\n  ],\n  \"PolicyPaymentInfoList\": [\n    {\n      \"IsInstallment\": \"N\",\n      \"InstallmentType\": \"10\",\n      \"PayModeCode\": \"120\",\n      \"BillingType\": \"2\"\n    }\n  ],\n  \"PolicyNomineeList\": [\n    {\n      \"NomineeName\": \"Ramesh Sharma\",\n      \"NomineeRelationship\": \"F\",\n      \"NomineeAge\": 60,\n      \"SharePercentage\": 100\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Before this request set the variables: policyId, proposalNo, quotationNo, versionSeq (current VersionSeq: read it from the previous response or Load Proposal). Customer details come from Load Party + Unmask Entity after KYC. An empty object {} means no error."
+          }
+        },
+        {
+          "name": "4.8 Proposal Bind",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}{{ep_agentPortal_proposalBind}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"PolicyId\": \"{{policyId}}\",\n  \"ProposalNo\": \"{{proposalNo}}\",\n  \"QuotationNo\": \"{{quotationNo}}\",\n  \"VersionSeq\": \"{{versionSeq}}\",\n  \"ProductCode\": \"{{productCode_P2W}}\",\n  \"TechProductCode\": \"{{techProductCode_P2W}}\",\n  \"InsurerProductCode\": \"{{insurerProductCode_P2W}}\",\n  \"OrgCode\": \"{{orgCode}}\",\n  \"AgentCode\": \"{{agentCode}}\",\n  \"ChannelType\": \"{{channelType}}\",\n  \"EffectiveDate\": \"{{effectiveDate}}\",\n  \"ProposalDate\": \"{{proposalDate}}\",\n  \"PolicyCustomerList\": [\n    {\n      \"IsPolicyHolder\": \"Y\",\n      \"CustomerType\": \"IndiCustomer\",\n      \"CustomerNo\": \"{{customerNo}}\",\n      \"CustomerPartyId\": \"{{customerPartyId}}\",\n      \"IN_State\": \"26\",\n      \"CustomerName\": \"{{customerName}}\",\n      \"FirstName\": \"{{firstName}}\",\n      \"LastName\": \"{{lastName}}\",\n      \"Gender\": \"{{gender}}\",\n      \"GenderCode\": \"{{gender}}\",\n      \"DateOfBirth\": \"{{dateOfBirth}}\",\n      \"IdNo\": \"{{idNo}}\",\n      \"Email\": \"{{email}}\",\n      \"BusinessTel\": \"{{businessTel}}\",\n      \"AddressLine1\": \"{{addressLine1}}\",\n      \"AddressLine2\": \"{{addressLine2}}\",\n      \"AddressLine3\": \"{{addressLine3}}\",\n      \"IN_PinCode\": \"{{pinCode}}\",\n      \"IsPep\": \"N\",\n      \"IN_Occupation\": \"2\",\n      \"IN_SourceOfIncome\": \"2\",\n      \"AnnualIncome\": 1200000,\n      \"HighRiskCustomer\": \"N\",\n      \"IsVip\": \"N\",\n      \"NegativeListMatch\": \"N\",\n      \"MarketingConsent\": \"Y\",\n      \"DataSharingConsent\": \"Y\",\n      \"TermsAndConditions\": \"Y\",\n      \"DpdaConsent\": \"Y\"\n    }\n  ],\n  \"PolicyLobList\": [\n    {\n      \"PolicyRiskList\": [\n        {\n          \"TPTenure\": 1,\n          \"VehicleCategory\": \"{{vehicleCategory_P2W}}\",\n          \"CPATerm\": 1,\n          \"FuelType\": \"ELECTRIC\",\n          \"PolicyCoverageList\": [\n            {\n              \"ProductElementCode\": \"MOTORTP\",\n              \"PolicyBenefitList\": [\n                {\n                  \"ProductElementCode\": \"BASICTP\"\n                }\n              ]\n            },\n            {\n              \"ProductElementCode\": \"PACOD\",\n              \"SumInsured\": 1500000\n            }\n          ],\n          \"VehicleUsage\": \"PRIVATE\",\n          \"IsPUCCertificateValid\": \"Y\",\n          \"SeatingCapacity\": 2,\n          \"RegistrationNo\": \"{{vehicleReg_P2W}}\",\n          \"RTOCode\": \"MH12\",\n          \"VehicleMake\": \"201\",\n          \"VehicleModel\": \"201001\",\n          \"Variant\": \"201001001\",\n          \"EngineNo\": \"ENG-P2W-0001\",\n          \"ChassisNo\": \"CHS-P2W-0001\"\n        }\n      ]\n    }\n  ],\n  \"PremiumCurrencyCode\": \"INR\",\n  \"LocalCurrencyCode\": \"INR\",\n  \"BookCurrencyCode\": \"INR\",\n  \"PremiumLocalExchangeRate\": 1,\n  \"PremiumBookExchangeRate\": 1,\n  \"PolicyAgentList\": [\n    {\n      \"AgentCode\": \"{{agentCode}}\",\n      \"IsLeader\": \"Y\",\n      \"ShareRate\": 1,\n      \"SequenceNumber\": 1\n    }\n  ],\n  \"PolicyPaymentInfoList\": [\n    {\n      \"IsInstallment\": \"N\",\n      \"InstallmentType\": \"10\",\n      \"PayModeCode\": \"120\",\n      \"BillingType\": \"2\"\n    }\n  ],\n  \"PolicyNomineeList\": [\n    {\n      \"NomineeName\": \"Ramesh Sharma\",\n      \"NomineeRelationship\": \"F\",\n      \"NomineeAge\": 60,\n      \"SharePercentage\": 100\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Before this request set the variables: policyId, proposalNo, quotationNo, versionSeq (current VersionSeq: read it from the previous response or Load Proposal). Customer details come from Load Party + Unmask Entity after KYC. Customer details must be the party master values (KYC done), else the proposal is not bound (ProposalStatus stays 1, EA-PA-UW-B0024). Expect ProposalStatus 2."
+          }
+        },
+        {
+          "name": "4.9 Proposal Send Prepayment (float)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}{{ep_agentPortal_proposalSendPrepayment}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"PolicyId\": \"{{policyId}}\",\n  \"ProposalNo\": \"{{proposalNo}}\",\n  \"QuotationNo\": \"{{quotationNo}}\",\n  \"VersionSeq\": \"{{versionSeq}}\",\n  \"ProductCode\": \"{{productCode_P2W}}\",\n  \"TechProductCode\": \"{{techProductCode_P2W}}\",\n  \"InsurerProductCode\": \"{{insurerProductCode_P2W}}\",\n  \"OrgCode\": \"{{orgCode}}\",\n  \"AgentCode\": \"{{agentCode}}\",\n  \"ChannelType\": \"{{channelType}}\",\n  \"EffectiveDate\": \"{{effectiveDate}}\",\n  \"ProposalDate\": \"{{proposalDate}}\",\n  \"PolicyCustomerList\": [\n    {\n      \"IsPolicyHolder\": \"Y\",\n      \"CustomerType\": \"IndiCustomer\",\n      \"CustomerNo\": \"{{customerNo}}\",\n      \"CustomerPartyId\": \"{{customerPartyId}}\",\n      \"IN_State\": \"26\",\n      \"CustomerName\": \"{{customerName}}\",\n      \"FirstName\": \"{{firstName}}\",\n      \"LastName\": \"{{lastName}}\",\n      \"Gender\": \"{{gender}}\",\n      \"GenderCode\": \"{{gender}}\",\n      \"DateOfBirth\": \"{{dateOfBirth}}\",\n      \"IdNo\": \"{{idNo}}\",\n      \"Email\": \"{{email}}\",\n      \"BusinessTel\": \"{{businessTel}}\",\n      \"AddressLine1\": \"{{addressLine1}}\",\n      \"AddressLine2\": \"{{addressLine2}}\",\n      \"AddressLine3\": \"{{addressLine3}}\",\n      \"IN_PinCode\": \"{{pinCode}}\",\n      \"IsPep\": \"N\",\n      \"IN_Occupation\": \"2\",\n      \"IN_SourceOfIncome\": \"2\",\n      \"AnnualIncome\": 1200000,\n      \"HighRiskCustomer\": \"N\",\n      \"IsVip\": \"N\",\n      \"NegativeListMatch\": \"N\",\n      \"MarketingConsent\": \"Y\",\n      \"DataSharingConsent\": \"Y\",\n      \"TermsAndConditions\": \"Y\",\n      \"DpdaConsent\": \"Y\"\n    }\n  ],\n  \"PolicyLobList\": [\n    {\n      \"PolicyRiskList\": [\n        {\n          \"TPTenure\": 1,\n          \"VehicleCategory\": \"{{vehicleCategory_P2W}}\",\n          \"CPATerm\": 1,\n          \"FuelType\": \"ELECTRIC\",\n          \"PolicyCoverageList\": [\n            {\n              \"ProductElementCode\": \"MOTORTP\",\n              \"PolicyBenefitList\": [\n                {\n                  \"ProductElementCode\": \"BASICTP\"\n                }\n              ]\n            },\n            {\n              \"ProductElementCode\": \"PACOD\",\n              \"SumInsured\": 1500000\n            }\n          ],\n          \"VehicleUsage\": \"PRIVATE\",\n          \"IsPUCCertificateValid\": \"Y\",\n          \"SeatingCapacity\": 2,\n          \"RegistrationNo\": \"{{vehicleReg_P2W}}\",\n          \"RTOCode\": \"MH12\",\n          \"VehicleMake\": \"201\",\n          \"VehicleModel\": \"201001\",\n          \"Variant\": \"201001001\",\n          \"EngineNo\": \"ENG-P2W-0001\",\n          \"ChassisNo\": \"CHS-P2W-0001\"\n        }\n      ]\n    }\n  ],\n  \"PremiumCurrencyCode\": \"INR\",\n  \"LocalCurrencyCode\": \"INR\",\n  \"BookCurrencyCode\": \"INR\",\n  \"PremiumLocalExchangeRate\": 1,\n  \"PremiumBookExchangeRate\": 1,\n  \"PolicyAgentList\": [\n    {\n      \"AgentCode\": \"{{agentCode}}\",\n      \"IsLeader\": \"Y\",\n      \"ShareRate\": 1,\n      \"SequenceNumber\": 1\n    }\n  ],\n  \"PolicyPaymentInfoList\": [\n    {\n      \"IsInstallment\": \"N\",\n      \"InstallmentType\": \"10\",\n      \"PayModeCode\": \"120\",\n      \"BillingType\": \"2\"\n    }\n  ],\n  \"PolicyNomineeList\": [\n    {\n      \"NomineeName\": \"Ramesh Sharma\",\n      \"NomineeRelationship\": \"F\",\n      \"NomineeAge\": 60,\n      \"SharePercentage\": 100\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Before this request set the variables: policyId, proposalNo, quotationNo, versionSeq (current VersionSeq: read it from the previous response or Load Proposal). Customer details come from Load Party + Unmask Entity after KYC. Float issuance: PayModeCode 120, BillingType 2. Expect ProposalStatus 6, then 3 after about 15 seconds. The agent needs available float."
+          }
+        },
+        {
+          "name": "4.10 Load Proposal / Policy",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}{{ep_proposal_load}}?policyId={{policyId}}",
+            "description": "Read PolicyNo, ProposalStatus 3 and the current VersionSeq. Copy policyNo into the variable policyNo."
+          }
+        },
+        {
+          "name": "4.11 Query Commission by PolicyNo",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}{{ep_commission_query_commission}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"Module\": \"SalesCommission\",\n  \"PageNo\": 1,\n  \"PageSize\": 10,\n  \"Conditions\": {\n    \"PolicyNo\": \"{{policyNo}}\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Expect CommissionStatus 2 (Waiting for Issue), 15%."
+          }
+        },
+        {
+          "name": "4.12 Document Type Tree (policy schedule)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}{{ep_attachment_get_tree_data}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"BusinessType\": \"002\",\n  \"BusinessId\": \"\",\n  \"BusinessNo\": \"{{proposalNo}}\",\n  \"ProductLine\": \"01\",\n  \"ProductCode\": \"{{insurerProductCode_P2W}}\",\n  \"CategoryList\": [],\n  \"UseAuthority\": \"false\",\n  \"NeedRootNode\": \"true\",\n  \"PageReadOnly\": \"false\",\n  \"NeedRecycle\": \"true\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "About 20 seconds after issue; the schedule is Path 01 of the ProposalNo (BusinessType 002)."
+          }
+        },
+        {
+          "name": "4.13 Query Files (policy)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}{{ep_attachment_query_file}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"BusinessType\": \"002\",\n  \"BusinessNo\": \"{{proposalNo}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Lists the files with AttachFileId."
+          }
+        },
+        {
+          "name": "4.14 Proposal Requote (optional, then Bind again)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}{{ep_agentPortal_proposalRequote}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"PolicyId\": \"{{policyId}}\",\n  \"ProposalNo\": \"{{proposalNo}}\",\n  \"QuotationNo\": \"{{quotationNo}}\",\n  \"VersionSeq\": \"{{versionSeq}}\",\n  \"ProductCode\": \"{{productCode_P2W}}\",\n  \"TechProductCode\": \"{{techProductCode_P2W}}\",\n  \"InsurerProductCode\": \"{{insurerProductCode_P2W}}\",\n  \"OrgCode\": \"{{orgCode}}\",\n  \"AgentCode\": \"{{agentCode}}\",\n  \"ChannelType\": \"{{channelType}}\",\n  \"EffectiveDate\": \"{{effectiveDate}}\",\n  \"ProposalDate\": \"{{proposalDate}}\",\n  \"PolicyCustomerList\": [\n    {\n      \"IsPolicyHolder\": \"Y\",\n      \"CustomerType\": \"IndiCustomer\",\n      \"CustomerNo\": \"{{customerNo}}\",\n      \"CustomerPartyId\": \"{{customerPartyId}}\",\n      \"IN_State\": \"26\",\n      \"CustomerName\": \"{{customerName}}\",\n      \"FirstName\": \"{{firstName}}\",\n      \"LastName\": \"{{lastName}}\",\n      \"Gender\": \"{{gender}}\",\n      \"GenderCode\": \"{{gender}}\",\n      \"DateOfBirth\": \"{{dateOfBirth}}\",\n      \"IdNo\": \"{{idNo}}\",\n      \"Email\": \"{{email}}\",\n      \"BusinessTel\": \"{{businessTel}}\",\n      \"AddressLine1\": \"{{addressLine1}}\",\n      \"AddressLine2\": \"{{addressLine2}}\",\n      \"AddressLine3\": \"{{addressLine3}}\",\n      \"IN_PinCode\": \"{{pinCode}}\",\n      \"IsPep\": \"N\",\n      \"IN_Occupation\": \"2\",\n      \"IN_SourceOfIncome\": \"2\",\n      \"AnnualIncome\": 1200000,\n      \"HighRiskCustomer\": \"N\",\n      \"IsVip\": \"N\",\n      \"NegativeListMatch\": \"N\",\n      \"MarketingConsent\": \"Y\",\n      \"DataSharingConsent\": \"Y\",\n      \"TermsAndConditions\": \"Y\",\n      \"DpdaConsent\": \"Y\"\n    }\n  ],\n  \"PolicyLobList\": [\n    {\n      \"PolicyRiskList\": [\n        {\n          \"TPTenure\": 1,\n          \"VehicleCategory\": \"{{vehicleCategory_P2W}}\",\n          \"CPATerm\": 1,\n          \"FuelType\": \"ELECTRIC\",\n          \"PolicyCoverageList\": [\n            {\n              \"ProductElementCode\": \"MOTORTP\",\n              \"PolicyBenefitList\": [\n                {\n                  \"ProductElementCode\": \"BASICTP\"\n                }\n              ]\n            },\n            {\n              \"ProductElementCode\": \"PACOD\",\n              \"SumInsured\": 1500000\n            }\n          ],\n          \"VehicleUsage\": \"PRIVATE\",\n          \"IsPUCCertificateValid\": \"Y\",\n          \"SeatingCapacity\": 2,\n          \"RegistrationNo\": \"{{vehicleReg_P2W}}\",\n          \"RTOCode\": \"MH12\",\n          \"VehicleMake\": \"201\",\n          \"VehicleModel\": \"201001\",\n          \"Variant\": \"201001001\",\n          \"EngineNo\": \"ENG-P2W-0001\",\n          \"ChassisNo\": \"CHS-P2W-0001\"\n        }\n      ]\n    }\n  ],\n  \"PremiumCurrencyCode\": \"INR\",\n  \"LocalCurrencyCode\": \"INR\",\n  \"BookCurrencyCode\": \"INR\",\n  \"PremiumLocalExchangeRate\": 1,\n  \"PremiumBookExchangeRate\": 1,\n  \"PolicyAgentList\": [\n    {\n      \"AgentCode\": \"{{agentCode}}\",\n      \"IsLeader\": \"Y\",\n      \"ShareRate\": 1,\n      \"SequenceNumber\": 1\n    }\n  ],\n  \"PolicyPaymentInfoList\": [\n    {\n      \"IsInstallment\": \"N\",\n      \"InstallmentType\": \"10\",\n      \"PayModeCode\": \"120\",\n      \"BillingType\": \"2\"\n    }\n  ],\n  \"PolicyNomineeList\": [\n    {\n      \"NomineeName\": \"Ramesh Sharma\",\n      \"NomineeRelationship\": \"F\",\n      \"NomineeAge\": 60,\n      \"SharePercentage\": 100\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Before this request set the variables: policyId, proposalNo, quotationNo, versionSeq (current VersionSeq: read it from the previous response or Load Proposal). Customer details come from Load Party + Unmask Entity after KYC. Only when the premium or data changed after bind; bind again afterwards."
+          }
+        }
+      ],
+      "description": "Motor Two Wheeler. Every request carries its full body; no script links the requests. Set the variables named in each request description by hand."
+    },
+    {
+      "name": "5 PCV",
+      "item": [
+        {
+          "name": "5.1 Quote Persist",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}{{ep_agentPortal_quotationPersist}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ProductCode\": \"{{productCode_PCV}}\",\n  \"TechProductCode\": \"{{techProductCode_PCV}}\",\n  \"InsurerProductCode\": \"{{insurerProductCode_PCV}}\",\n  \"OrgCode\": \"{{orgCode}}\",\n  \"AgentCode\": \"{{agentCode}}\",\n  \"ChannelType\": \"{{channelType}}\",\n  \"EffectiveDate\": \"{{effectiveDate}}\",\n  \"ProposalDate\": \"{{proposalDate}}\",\n  \"PolicyCustomerList\": [\n    {\n      \"IN_State\": \"26\"\n    }\n  ],\n  \"PolicyLobList\": [\n    {\n      \"PolicyRiskList\": [\n        {\n          \"TPTenure\": 1,\n          \"VehicleCategory\": \"{{vehicleCategory_PCV}}\",\n          \"CPATerm\": 1,\n          \"SeatingCapacity\": 7,\n          \"EngineCapacity\": 1461,\n          \"PolicyCoverageList\": [\n            {\n              \"ProductElementCode\": \"MOTORTP\",\n              \"PolicyBenefitList\": [\n                {\n                  \"ProductElementCode\": \"BASICTP\"\n                }\n              ]\n            },\n            {\n              \"ProductElementCode\": \"PACOD\",\n              \"SumInsured\": 1500000\n            }\n          ]\n        }\n      ]\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Only the fields a quote needs. Copy QuotationNo and PolicyId from the response into the variables quotationNo and policyId."
+          }
+        },
+        {
+          "name": "5.2 Quote Calculate",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}{{ep_agentPortal_quotationCalculate}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ProductCode\": \"{{productCode_PCV}}\",\n  \"TechProductCode\": \"{{techProductCode_PCV}}\",\n  \"InsurerProductCode\": \"{{insurerProductCode_PCV}}\",\n  \"OrgCode\": \"{{orgCode}}\",\n  \"AgentCode\": \"{{agentCode}}\",\n  \"ChannelType\": \"{{channelType}}\",\n  \"EffectiveDate\": \"{{effectiveDate}}\",\n  \"ProposalDate\": \"{{proposalDate}}\",\n  \"PolicyCustomerList\": [\n    {\n      \"IN_State\": \"26\"\n    }\n  ],\n  \"PolicyLobList\": [\n    {\n      \"PolicyRiskList\": [\n        {\n          \"TPTenure\": 1,\n          \"VehicleCategory\": \"{{vehicleCategory_PCV}}\",\n          \"CPATerm\": 1,\n          \"SeatingCapacity\": 7,\n          \"EngineCapacity\": 1461,\n          \"PolicyCoverageList\": [\n            {\n              \"ProductElementCode\": \"MOTORTP\",\n              \"PolicyBenefitList\": [\n                {\n                  \"ProductElementCode\": \"BASICTP\"\n                }\n              ]\n            },\n            {\n              \"ProductElementCode\": \"PACOD\",\n              \"SumInsured\": 1500000\n            }\n          ]\n        }\n      ]\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Same body as Quote Persist. Returns DuePremium. Does not need the quote to be saved."
+          }
+        },
+        {
+          "name": "5.3 Quote Print",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}{{ep_agentPortal_quotationPrint}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"QuotationNo\": \"{{quotationNo}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Returns a PDF."
+          }
+        },
+        {
+          "name": "5.4 Proposal Create",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}{{ep_agentPortal_proposalCreate}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"QuotationNo\": \"{{quotationNo}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Copy ProposalNo, PolicyId and VersionSeq from the response into proposalNo, policyId and versionSeq."
+          }
+        },
+        {
+          "name": "5.5 Proposal Save",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}{{ep_agentPortal_proposalSave}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"PolicyId\": \"{{policyId}}\",\n  \"ProposalNo\": \"{{proposalNo}}\",\n  \"QuotationNo\": \"{{quotationNo}}\",\n  \"VersionSeq\": \"{{versionSeq}}\",\n  \"ProductCode\": \"{{productCode_PCV}}\",\n  \"TechProductCode\": \"{{techProductCode_PCV}}\",\n  \"InsurerProductCode\": \"{{insurerProductCode_PCV}}\",\n  \"OrgCode\": \"{{orgCode}}\",\n  \"AgentCode\": \"{{agentCode}}\",\n  \"ChannelType\": \"{{channelType}}\",\n  \"EffectiveDate\": \"{{effectiveDate}}\",\n  \"ProposalDate\": \"{{proposalDate}}\",\n  \"PolicyCustomerList\": [\n    {\n      \"IsPolicyHolder\": \"Y\",\n      \"CustomerType\": \"IndiCustomer\",\n      \"CustomerNo\": \"{{customerNo}}\",\n      \"CustomerPartyId\": \"{{customerPartyId}}\",\n      \"IN_State\": \"26\",\n      \"CustomerName\": \"{{customerName}}\",\n      \"FirstName\": \"{{firstName}}\",\n      \"LastName\": \"{{lastName}}\",\n      \"Gender\": \"{{gender}}\",\n      \"GenderCode\": \"{{gender}}\",\n      \"DateOfBirth\": \"{{dateOfBirth}}\",\n      \"IdNo\": \"{{idNo}}\",\n      \"Email\": \"{{email}}\",\n      \"BusinessTel\": \"{{businessTel}}\",\n      \"AddressLine1\": \"{{addressLine1}}\",\n      \"AddressLine2\": \"{{addressLine2}}\",\n      \"AddressLine3\": \"{{addressLine3}}\",\n      \"IN_PinCode\": \"{{pinCode}}\",\n      \"IsPep\": \"N\",\n      \"IN_Occupation\": \"2\",\n      \"IN_SourceOfIncome\": \"2\",\n      \"AnnualIncome\": 1200000,\n      \"HighRiskCustomer\": \"N\",\n      \"IsVip\": \"N\",\n      \"NegativeListMatch\": \"N\",\n      \"MarketingConsent\": \"Y\",\n      \"DataSharingConsent\": \"Y\",\n      \"TermsAndConditions\": \"Y\",\n      \"DpdaConsent\": \"Y\"\n    }\n  ],\n  \"PolicyLobList\": [\n    {\n      \"PolicyRiskList\": [\n        {\n          \"TPTenure\": 1,\n          \"VehicleCategory\": \"{{vehicleCategory_PCV}}\",\n          \"CPATerm\": 1,\n          \"SeatingCapacity\": 7,\n          \"EngineCapacity\": 1461,\n          \"PolicyCoverageList\": [\n            {\n              \"ProductElementCode\": \"MOTORTP\",\n              \"PolicyBenefitList\": [\n                {\n                  \"ProductElementCode\": \"BASICTP\"\n                }\n              ]\n            },\n            {\n              \"ProductElementCode\": \"PACOD\",\n              \"SumInsured\": 1500000\n            }\n          ],\n          \"IsPUCCertificateValid\": \"Y\",\n          \"PermitType\": \"PUBLIC\",\n          \"IsPermitTypeValid\": \"Y\",\n          \"RegistrationNo\": \"{{vehicleReg_PCV}}\",\n          \"RTOCode\": \"MH04\",\n          \"VehicleMake\": \"401\",\n          \"VehicleModel\": \"401001\",\n          \"Variant\": \"401001001\",\n          \"EngineNo\": \"ENG-PCV-0001\",\n          \"ChassisNo\": \"CHS-PCV-0001\",\n          \"FuelType\": \"DIESEL\"\n        }\n      ]\n    }\n  ],\n  \"PremiumCurrencyCode\": \"INR\",\n  \"LocalCurrencyCode\": \"INR\",\n  \"BookCurrencyCode\": \"INR\",\n  \"PremiumLocalExchangeRate\": 1,\n  \"PremiumBookExchangeRate\": 1,\n  \"PolicyAgentList\": [\n    {\n      \"AgentCode\": \"{{agentCode}}\",\n      \"IsLeader\": \"Y\",\n      \"ShareRate\": 1,\n      \"SequenceNumber\": 1\n    }\n  ],\n  \"PolicyPaymentInfoList\": [\n    {\n      \"IsInstallment\": \"N\",\n      \"InstallmentType\": \"10\",\n      \"PayModeCode\": \"120\",\n      \"BillingType\": \"2\"\n    }\n  ],\n  \"PolicyNomineeList\": [\n    {\n      \"NomineeName\": \"Ramesh Sharma\",\n      \"NomineeRelationship\": \"F\",\n      \"NomineeAge\": 60,\n      \"SharePercentage\": 100\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Before this request set the variables: policyId, proposalNo, quotationNo, versionSeq (current VersionSeq: read it from the previous response or Load Proposal). Customer details come from Load Party + Unmask Entity after KYC. After KYC is done update the customer details (variables customerName ... pinCode) from the party master before this request. VersionSeq changes after every call."
+          }
+        },
+        {
+          "name": "5.6 Proposal Calculate",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}{{ep_agentPortal_proposalCalculate}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"PolicyId\": \"{{policyId}}\",\n  \"ProposalNo\": \"{{proposalNo}}\",\n  \"QuotationNo\": \"{{quotationNo}}\",\n  \"VersionSeq\": \"{{versionSeq}}\",\n  \"ProductCode\": \"{{productCode_PCV}}\",\n  \"TechProductCode\": \"{{techProductCode_PCV}}\",\n  \"InsurerProductCode\": \"{{insurerProductCode_PCV}}\",\n  \"OrgCode\": \"{{orgCode}}\",\n  \"AgentCode\": \"{{agentCode}}\",\n  \"ChannelType\": \"{{channelType}}\",\n  \"EffectiveDate\": \"{{effectiveDate}}\",\n  \"ProposalDate\": \"{{proposalDate}}\",\n  \"PolicyCustomerList\": [\n    {\n      \"IsPolicyHolder\": \"Y\",\n      \"CustomerType\": \"IndiCustomer\",\n      \"CustomerNo\": \"{{customerNo}}\",\n      \"CustomerPartyId\": \"{{customerPartyId}}\",\n      \"IN_State\": \"26\",\n      \"CustomerName\": \"{{customerName}}\",\n      \"FirstName\": \"{{firstName}}\",\n      \"LastName\": \"{{lastName}}\",\n      \"Gender\": \"{{gender}}\",\n      \"GenderCode\": \"{{gender}}\",\n      \"DateOfBirth\": \"{{dateOfBirth}}\",\n      \"IdNo\": \"{{idNo}}\",\n      \"Email\": \"{{email}}\",\n      \"BusinessTel\": \"{{businessTel}}\",\n      \"AddressLine1\": \"{{addressLine1}}\",\n      \"AddressLine2\": \"{{addressLine2}}\",\n      \"AddressLine3\": \"{{addressLine3}}\",\n      \"IN_PinCode\": \"{{pinCode}}\",\n      \"IsPep\": \"N\",\n      \"IN_Occupation\": \"2\",\n      \"IN_SourceOfIncome\": \"2\",\n      \"AnnualIncome\": 1200000,\n      \"HighRiskCustomer\": \"N\",\n      \"IsVip\": \"N\",\n      \"NegativeListMatch\": \"N\",\n      \"MarketingConsent\": \"Y\",\n      \"DataSharingConsent\": \"Y\",\n      \"TermsAndConditions\": \"Y\",\n      \"DpdaConsent\": \"Y\"\n    }\n  ],\n  \"PolicyLobList\": [\n    {\n      \"PolicyRiskList\": [\n        {\n          \"TPTenure\": 1,\n          \"VehicleCategory\": \"{{vehicleCategory_PCV}}\",\n          \"CPATerm\": 1,\n          \"SeatingCapacity\": 7,\n          \"EngineCapacity\": 1461,\n          \"PolicyCoverageList\": [\n            {\n              \"ProductElementCode\": \"MOTORTP\",\n              \"PolicyBenefitList\": [\n                {\n                  \"ProductElementCode\": \"BASICTP\"\n                }\n              ]\n            },\n            {\n              \"ProductElementCode\": \"PACOD\",\n              \"SumInsured\": 1500000\n            }\n          ],\n          \"IsPUCCertificateValid\": \"Y\",\n          \"PermitType\": \"PUBLIC\",\n          \"IsPermitTypeValid\": \"Y\",\n          \"RegistrationNo\": \"{{vehicleReg_PCV}}\",\n          \"RTOCode\": \"MH04\",\n          \"VehicleMake\": \"401\",\n          \"VehicleModel\": \"401001\",\n          \"Variant\": \"401001001\",\n          \"EngineNo\": \"ENG-PCV-0001\",\n          \"ChassisNo\": \"CHS-PCV-0001\",\n          \"FuelType\": \"DIESEL\"\n        }\n      ]\n    }\n  ],\n  \"PremiumCurrencyCode\": \"INR\",\n  \"LocalCurrencyCode\": \"INR\",\n  \"BookCurrencyCode\": \"INR\",\n  \"PremiumLocalExchangeRate\": 1,\n  \"PremiumBookExchangeRate\": 1,\n  \"PolicyAgentList\": [\n    {\n      \"AgentCode\": \"{{agentCode}}\",\n      \"IsLeader\": \"Y\",\n      \"ShareRate\": 1,\n      \"SequenceNumber\": 1\n    }\n  ],\n  \"PolicyPaymentInfoList\": [\n    {\n      \"IsInstallment\": \"N\",\n      \"InstallmentType\": \"10\",\n      \"PayModeCode\": \"120\",\n      \"BillingType\": \"2\"\n    }\n  ],\n  \"PolicyNomineeList\": [\n    {\n      \"NomineeName\": \"Ramesh Sharma\",\n      \"NomineeRelationship\": \"F\",\n      \"NomineeAge\": 60,\n      \"SharePercentage\": 100\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Before this request set the variables: policyId, proposalNo, quotationNo, versionSeq (current VersionSeq: read it from the previous response or Load Proposal). Customer details come from Load Party + Unmask Entity after KYC."
+          }
+        },
+        {
+          "name": "5.7 Proposal Validate",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}{{ep_agentPortal_proposalValidate}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"PolicyId\": \"{{policyId}}\",\n  \"ProposalNo\": \"{{proposalNo}}\",\n  \"QuotationNo\": \"{{quotationNo}}\",\n  \"VersionSeq\": \"{{versionSeq}}\",\n  \"ProductCode\": \"{{productCode_PCV}}\",\n  \"TechProductCode\": \"{{techProductCode_PCV}}\",\n  \"InsurerProductCode\": \"{{insurerProductCode_PCV}}\",\n  \"OrgCode\": \"{{orgCode}}\",\n  \"AgentCode\": \"{{agentCode}}\",\n  \"ChannelType\": \"{{channelType}}\",\n  \"EffectiveDate\": \"{{effectiveDate}}\",\n  \"ProposalDate\": \"{{proposalDate}}\",\n  \"PolicyCustomerList\": [\n    {\n      \"IsPolicyHolder\": \"Y\",\n      \"CustomerType\": \"IndiCustomer\",\n      \"CustomerNo\": \"{{customerNo}}\",\n      \"CustomerPartyId\": \"{{customerPartyId}}\",\n      \"IN_State\": \"26\",\n      \"CustomerName\": \"{{customerName}}\",\n      \"FirstName\": \"{{firstName}}\",\n      \"LastName\": \"{{lastName}}\",\n      \"Gender\": \"{{gender}}\",\n      \"GenderCode\": \"{{gender}}\",\n      \"DateOfBirth\": \"{{dateOfBirth}}\",\n      \"IdNo\": \"{{idNo}}\",\n      \"Email\": \"{{email}}\",\n      \"BusinessTel\": \"{{businessTel}}\",\n      \"AddressLine1\": \"{{addressLine1}}\",\n      \"AddressLine2\": \"{{addressLine2}}\",\n      \"AddressLine3\": \"{{addressLine3}}\",\n      \"IN_PinCode\": \"{{pinCode}}\",\n      \"IsPep\": \"N\",\n      \"IN_Occupation\": \"2\",\n      \"IN_SourceOfIncome\": \"2\",\n      \"AnnualIncome\": 1200000,\n      \"HighRiskCustomer\": \"N\",\n      \"IsVip\": \"N\",\n      \"NegativeListMatch\": \"N\",\n      \"MarketingConsent\": \"Y\",\n      \"DataSharingConsent\": \"Y\",\n      \"TermsAndConditions\": \"Y\",\n      \"DpdaConsent\": \"Y\"\n    }\n  ],\n  \"PolicyLobList\": [\n    {\n      \"PolicyRiskList\": [\n        {\n          \"TPTenure\": 1,\n          \"VehicleCategory\": \"{{vehicleCategory_PCV}}\",\n          \"CPATerm\": 1,\n          \"SeatingCapacity\": 7,\n          \"EngineCapacity\": 1461,\n          \"PolicyCoverageList\": [\n            {\n              \"ProductElementCode\": \"MOTORTP\",\n              \"PolicyBenefitList\": [\n                {\n                  \"ProductElementCode\": \"BASICTP\"\n                }\n              ]\n            },\n            {\n              \"ProductElementCode\": \"PACOD\",\n              \"SumInsured\": 1500000\n            }\n          ],\n          \"IsPUCCertificateValid\": \"Y\",\n          \"PermitType\": \"PUBLIC\",\n          \"IsPermitTypeValid\": \"Y\",\n          \"RegistrationNo\": \"{{vehicleReg_PCV}}\",\n          \"RTOCode\": \"MH04\",\n          \"VehicleMake\": \"401\",\n          \"VehicleModel\": \"401001\",\n          \"Variant\": \"401001001\",\n          \"EngineNo\": \"ENG-PCV-0001\",\n          \"ChassisNo\": \"CHS-PCV-0001\",\n          \"FuelType\": \"DIESEL\"\n        }\n      ]\n    }\n  ],\n  \"PremiumCurrencyCode\": \"INR\",\n  \"LocalCurrencyCode\": \"INR\",\n  \"BookCurrencyCode\": \"INR\",\n  \"PremiumLocalExchangeRate\": 1,\n  \"PremiumBookExchangeRate\": 1,\n  \"PolicyAgentList\": [\n    {\n      \"AgentCode\": \"{{agentCode}}\",\n      \"IsLeader\": \"Y\",\n      \"ShareRate\": 1,\n      \"SequenceNumber\": 1\n    }\n  ],\n  \"PolicyPaymentInfoList\": [\n    {\n      \"IsInstallment\": \"N\",\n      \"InstallmentType\": \"10\",\n      \"PayModeCode\": \"120\",\n      \"BillingType\": \"2\"\n    }\n  ],\n  \"PolicyNomineeList\": [\n    {\n      \"NomineeName\": \"Ramesh Sharma\",\n      \"NomineeRelationship\": \"F\",\n      \"NomineeAge\": 60,\n      \"SharePercentage\": 100\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Before this request set the variables: policyId, proposalNo, quotationNo, versionSeq (current VersionSeq: read it from the previous response or Load Proposal). Customer details come from Load Party + Unmask Entity after KYC. An empty object {} means no error."
+          }
+        },
+        {
+          "name": "5.8 Proposal Bind",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}{{ep_agentPortal_proposalBind}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"PolicyId\": \"{{policyId}}\",\n  \"ProposalNo\": \"{{proposalNo}}\",\n  \"QuotationNo\": \"{{quotationNo}}\",\n  \"VersionSeq\": \"{{versionSeq}}\",\n  \"ProductCode\": \"{{productCode_PCV}}\",\n  \"TechProductCode\": \"{{techProductCode_PCV}}\",\n  \"InsurerProductCode\": \"{{insurerProductCode_PCV}}\",\n  \"OrgCode\": \"{{orgCode}}\",\n  \"AgentCode\": \"{{agentCode}}\",\n  \"ChannelType\": \"{{channelType}}\",\n  \"EffectiveDate\": \"{{effectiveDate}}\",\n  \"ProposalDate\": \"{{proposalDate}}\",\n  \"PolicyCustomerList\": [\n    {\n      \"IsPolicyHolder\": \"Y\",\n      \"CustomerType\": \"IndiCustomer\",\n      \"CustomerNo\": \"{{customerNo}}\",\n      \"CustomerPartyId\": \"{{customerPartyId}}\",\n      \"IN_State\": \"26\",\n      \"CustomerName\": \"{{customerName}}\",\n      \"FirstName\": \"{{firstName}}\",\n      \"LastName\": \"{{lastName}}\",\n      \"Gender\": \"{{gender}}\",\n      \"GenderCode\": \"{{gender}}\",\n      \"DateOfBirth\": \"{{dateOfBirth}}\",\n      \"IdNo\": \"{{idNo}}\",\n      \"Email\": \"{{email}}\",\n      \"BusinessTel\": \"{{businessTel}}\",\n      \"AddressLine1\": \"{{addressLine1}}\",\n      \"AddressLine2\": \"{{addressLine2}}\",\n      \"AddressLine3\": \"{{addressLine3}}\",\n      \"IN_PinCode\": \"{{pinCode}}\",\n      \"IsPep\": \"N\",\n      \"IN_Occupation\": \"2\",\n      \"IN_SourceOfIncome\": \"2\",\n      \"AnnualIncome\": 1200000,\n      \"HighRiskCustomer\": \"N\",\n      \"IsVip\": \"N\",\n      \"NegativeListMatch\": \"N\",\n      \"MarketingConsent\": \"Y\",\n      \"DataSharingConsent\": \"Y\",\n      \"TermsAndConditions\": \"Y\",\n      \"DpdaConsent\": \"Y\"\n    }\n  ],\n  \"PolicyLobList\": [\n    {\n      \"PolicyRiskList\": [\n        {\n          \"TPTenure\": 1,\n          \"VehicleCategory\": \"{{vehicleCategory_PCV}}\",\n          \"CPATerm\": 1,\n          \"SeatingCapacity\": 7,\n          \"EngineCapacity\": 1461,\n          \"PolicyCoverageList\": [\n            {\n              \"ProductElementCode\": \"MOTORTP\",\n              \"PolicyBenefitList\": [\n                {\n                  \"ProductElementCode\": \"BASICTP\"\n                }\n              ]\n            },\n            {\n              \"ProductElementCode\": \"PACOD\",\n              \"SumInsured\": 1500000\n            }\n          ],\n          \"IsPUCCertificateValid\": \"Y\",\n          \"PermitType\": \"PUBLIC\",\n          \"IsPermitTypeValid\": \"Y\",\n          \"RegistrationNo\": \"{{vehicleReg_PCV}}\",\n          \"RTOCode\": \"MH04\",\n          \"VehicleMake\": \"401\",\n          \"VehicleModel\": \"401001\",\n          \"Variant\": \"401001001\",\n          \"EngineNo\": \"ENG-PCV-0001\",\n          \"ChassisNo\": \"CHS-PCV-0001\",\n          \"FuelType\": \"DIESEL\"\n        }\n      ]\n    }\n  ],\n  \"PremiumCurrencyCode\": \"INR\",\n  \"LocalCurrencyCode\": \"INR\",\n  \"BookCurrencyCode\": \"INR\",\n  \"PremiumLocalExchangeRate\": 1,\n  \"PremiumBookExchangeRate\": 1,\n  \"PolicyAgentList\": [\n    {\n      \"AgentCode\": \"{{agentCode}}\",\n      \"IsLeader\": \"Y\",\n      \"ShareRate\": 1,\n      \"SequenceNumber\": 1\n    }\n  ],\n  \"PolicyPaymentInfoList\": [\n    {\n      \"IsInstallment\": \"N\",\n      \"InstallmentType\": \"10\",\n      \"PayModeCode\": \"120\",\n      \"BillingType\": \"2\"\n    }\n  ],\n  \"PolicyNomineeList\": [\n    {\n      \"NomineeName\": \"Ramesh Sharma\",\n      \"NomineeRelationship\": \"F\",\n      \"NomineeAge\": 60,\n      \"SharePercentage\": 100\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Before this request set the variables: policyId, proposalNo, quotationNo, versionSeq (current VersionSeq: read it from the previous response or Load Proposal). Customer details come from Load Party + Unmask Entity after KYC. Customer details must be the party master values (KYC done), else the proposal is not bound (ProposalStatus stays 1, EA-PA-UW-B0024). Expect ProposalStatus 2."
+          }
+        },
+        {
+          "name": "5.9 Proposal Send Prepayment (float)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}{{ep_agentPortal_proposalSendPrepayment}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"PolicyId\": \"{{policyId}}\",\n  \"ProposalNo\": \"{{proposalNo}}\",\n  \"QuotationNo\": \"{{quotationNo}}\",\n  \"VersionSeq\": \"{{versionSeq}}\",\n  \"ProductCode\": \"{{productCode_PCV}}\",\n  \"TechProductCode\": \"{{techProductCode_PCV}}\",\n  \"InsurerProductCode\": \"{{insurerProductCode_PCV}}\",\n  \"OrgCode\": \"{{orgCode}}\",\n  \"AgentCode\": \"{{agentCode}}\",\n  \"ChannelType\": \"{{channelType}}\",\n  \"EffectiveDate\": \"{{effectiveDate}}\",\n  \"ProposalDate\": \"{{proposalDate}}\",\n  \"PolicyCustomerList\": [\n    {\n      \"IsPolicyHolder\": \"Y\",\n      \"CustomerType\": \"IndiCustomer\",\n      \"CustomerNo\": \"{{customerNo}}\",\n      \"CustomerPartyId\": \"{{customerPartyId}}\",\n      \"IN_State\": \"26\",\n      \"CustomerName\": \"{{customerName}}\",\n      \"FirstName\": \"{{firstName}}\",\n      \"LastName\": \"{{lastName}}\",\n      \"Gender\": \"{{gender}}\",\n      \"GenderCode\": \"{{gender}}\",\n      \"DateOfBirth\": \"{{dateOfBirth}}\",\n      \"IdNo\": \"{{idNo}}\",\n      \"Email\": \"{{email}}\",\n      \"BusinessTel\": \"{{businessTel}}\",\n      \"AddressLine1\": \"{{addressLine1}}\",\n      \"AddressLine2\": \"{{addressLine2}}\",\n      \"AddressLine3\": \"{{addressLine3}}\",\n      \"IN_PinCode\": \"{{pinCode}}\",\n      \"IsPep\": \"N\",\n      \"IN_Occupation\": \"2\",\n      \"IN_SourceOfIncome\": \"2\",\n      \"AnnualIncome\": 1200000,\n      \"HighRiskCustomer\": \"N\",\n      \"IsVip\": \"N\",\n      \"NegativeListMatch\": \"N\",\n      \"MarketingConsent\": \"Y\",\n      \"DataSharingConsent\": \"Y\",\n      \"TermsAndConditions\": \"Y\",\n      \"DpdaConsent\": \"Y\"\n    }\n  ],\n  \"PolicyLobList\": [\n    {\n      \"PolicyRiskList\": [\n        {\n          \"TPTenure\": 1,\n          \"VehicleCategory\": \"{{vehicleCategory_PCV}}\",\n          \"CPATerm\": 1,\n          \"SeatingCapacity\": 7,\n          \"EngineCapacity\": 1461,\n          \"PolicyCoverageList\": [\n            {\n              \"ProductElementCode\": \"MOTORTP\",\n              \"PolicyBenefitList\": [\n                {\n                  \"ProductElementCode\": \"BASICTP\"\n                }\n              ]\n            },\n            {\n              \"ProductElementCode\": \"PACOD\",\n              \"SumInsured\": 1500000\n            }\n          ],\n          \"IsPUCCertificateValid\": \"Y\",\n          \"PermitType\": \"PUBLIC\",\n          \"IsPermitTypeValid\": \"Y\",\n          \"RegistrationNo\": \"{{vehicleReg_PCV}}\",\n          \"RTOCode\": \"MH04\",\n          \"VehicleMake\": \"401\",\n          \"VehicleModel\": \"401001\",\n          \"Variant\": \"401001001\",\n          \"EngineNo\": \"ENG-PCV-0001\",\n          \"ChassisNo\": \"CHS-PCV-0001\",\n          \"FuelType\": \"DIESEL\"\n        }\n      ]\n    }\n  ],\n  \"PremiumCurrencyCode\": \"INR\",\n  \"LocalCurrencyCode\": \"INR\",\n  \"BookCurrencyCode\": \"INR\",\n  \"PremiumLocalExchangeRate\": 1,\n  \"PremiumBookExchangeRate\": 1,\n  \"PolicyAgentList\": [\n    {\n      \"AgentCode\": \"{{agentCode}}\",\n      \"IsLeader\": \"Y\",\n      \"ShareRate\": 1,\n      \"SequenceNumber\": 1\n    }\n  ],\n  \"PolicyPaymentInfoList\": [\n    {\n      \"IsInstallment\": \"N\",\n      \"InstallmentType\": \"10\",\n      \"PayModeCode\": \"120\",\n      \"BillingType\": \"2\"\n    }\n  ],\n  \"PolicyNomineeList\": [\n    {\n      \"NomineeName\": \"Ramesh Sharma\",\n      \"NomineeRelationship\": \"F\",\n      \"NomineeAge\": 60,\n      \"SharePercentage\": 100\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Before this request set the variables: policyId, proposalNo, quotationNo, versionSeq (current VersionSeq: read it from the previous response or Load Proposal). Customer details come from Load Party + Unmask Entity after KYC. Float issuance: PayModeCode 120, BillingType 2. Expect ProposalStatus 6, then 3 after about 15 seconds. The agent needs available float."
+          }
+        },
+        {
+          "name": "5.10 Load Proposal / Policy",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}{{ep_proposal_load}}?policyId={{policyId}}",
+            "description": "Read PolicyNo, ProposalStatus 3 and the current VersionSeq. Copy policyNo into the variable policyNo."
+          }
+        },
+        {
+          "name": "5.11 Query Commission by PolicyNo",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}{{ep_commission_query_commission}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"Module\": \"SalesCommission\",\n  \"PageNo\": 1,\n  \"PageSize\": 10,\n  \"Conditions\": {\n    \"PolicyNo\": \"{{policyNo}}\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Expect CommissionStatus 2 (Waiting for Issue), 15%."
+          }
+        },
+        {
+          "name": "5.12 Document Type Tree (policy schedule)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}{{ep_attachment_get_tree_data}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"BusinessType\": \"002\",\n  \"BusinessId\": \"\",\n  \"BusinessNo\": \"{{proposalNo}}\",\n  \"ProductLine\": \"01\",\n  \"ProductCode\": \"{{insurerProductCode_PCV}}\",\n  \"CategoryList\": [],\n  \"UseAuthority\": \"false\",\n  \"NeedRootNode\": \"true\",\n  \"PageReadOnly\": \"false\",\n  \"NeedRecycle\": \"true\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "About 20 seconds after issue; the schedule is Path 01 of the ProposalNo (BusinessType 002)."
+          }
+        },
+        {
+          "name": "5.13 Query Files (policy)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}{{ep_attachment_query_file}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"BusinessType\": \"002\",\n  \"BusinessNo\": \"{{proposalNo}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Lists the files with AttachFileId."
+          }
+        },
+        {
+          "name": "5.14 Proposal Requote (optional, then Bind again)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}{{ep_agentPortal_proposalRequote}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"PolicyId\": \"{{policyId}}\",\n  \"ProposalNo\": \"{{proposalNo}}\",\n  \"QuotationNo\": \"{{quotationNo}}\",\n  \"VersionSeq\": \"{{versionSeq}}\",\n  \"ProductCode\": \"{{productCode_PCV}}\",\n  \"TechProductCode\": \"{{techProductCode_PCV}}\",\n  \"InsurerProductCode\": \"{{insurerProductCode_PCV}}\",\n  \"OrgCode\": \"{{orgCode}}\",\n  \"AgentCode\": \"{{agentCode}}\",\n  \"ChannelType\": \"{{channelType}}\",\n  \"EffectiveDate\": \"{{effectiveDate}}\",\n  \"ProposalDate\": \"{{proposalDate}}\",\n  \"PolicyCustomerList\": [\n    {\n      \"IsPolicyHolder\": \"Y\",\n      \"CustomerType\": \"IndiCustomer\",\n      \"CustomerNo\": \"{{customerNo}}\",\n      \"CustomerPartyId\": \"{{customerPartyId}}\",\n      \"IN_State\": \"26\",\n      \"CustomerName\": \"{{customerName}}\",\n      \"FirstName\": \"{{firstName}}\",\n      \"LastName\": \"{{lastName}}\",\n      \"Gender\": \"{{gender}}\",\n      \"GenderCode\": \"{{gender}}\",\n      \"DateOfBirth\": \"{{dateOfBirth}}\",\n      \"IdNo\": \"{{idNo}}\",\n      \"Email\": \"{{email}}\",\n      \"BusinessTel\": \"{{businessTel}}\",\n      \"AddressLine1\": \"{{addressLine1}}\",\n      \"AddressLine2\": \"{{addressLine2}}\",\n      \"AddressLine3\": \"{{addressLine3}}\",\n      \"IN_PinCode\": \"{{pinCode}}\",\n      \"IsPep\": \"N\",\n      \"IN_Occupation\": \"2\",\n      \"IN_SourceOfIncome\": \"2\",\n      \"AnnualIncome\": 1200000,\n      \"HighRiskCustomer\": \"N\",\n      \"IsVip\": \"N\",\n      \"NegativeListMatch\": \"N\",\n      \"MarketingConsent\": \"Y\",\n      \"DataSharingConsent\": \"Y\",\n      \"TermsAndConditions\": \"Y\",\n      \"DpdaConsent\": \"Y\"\n    }\n  ],\n  \"PolicyLobList\": [\n    {\n      \"PolicyRiskList\": [\n        {\n          \"TPTenure\": 1,\n          \"VehicleCategory\": \"{{vehicleCategory_PCV}}\",\n          \"CPATerm\": 1,\n          \"SeatingCapacity\": 7,\n          \"EngineCapacity\": 1461,\n          \"PolicyCoverageList\": [\n            {\n              \"ProductElementCode\": \"MOTORTP\",\n              \"PolicyBenefitList\": [\n                {\n                  \"ProductElementCode\": \"BASICTP\"\n                }\n              ]\n            },\n            {\n              \"ProductElementCode\": \"PACOD\",\n              \"SumInsured\": 1500000\n            }\n          ],\n          \"IsPUCCertificateValid\": \"Y\",\n          \"PermitType\": \"PUBLIC\",\n          \"IsPermitTypeValid\": \"Y\",\n          \"RegistrationNo\": \"{{vehicleReg_PCV}}\",\n          \"RTOCode\": \"MH04\",\n          \"VehicleMake\": \"401\",\n          \"VehicleModel\": \"401001\",\n          \"Variant\": \"401001001\",\n          \"EngineNo\": \"ENG-PCV-0001\",\n          \"ChassisNo\": \"CHS-PCV-0001\",\n          \"FuelType\": \"DIESEL\"\n        }\n      ]\n    }\n  ],\n  \"PremiumCurrencyCode\": \"INR\",\n  \"LocalCurrencyCode\": \"INR\",\n  \"BookCurrencyCode\": \"INR\",\n  \"PremiumLocalExchangeRate\": 1,\n  \"PremiumBookExchangeRate\": 1,\n  \"PolicyAgentList\": [\n    {\n      \"AgentCode\": \"{{agentCode}}\",\n      \"IsLeader\": \"Y\",\n      \"ShareRate\": 1,\n      \"SequenceNumber\": 1\n    }\n  ],\n  \"PolicyPaymentInfoList\": [\n    {\n      \"IsInstallment\": \"N\",\n      \"InstallmentType\": \"10\",\n      \"PayModeCode\": \"120\",\n      \"BillingType\": \"2\"\n    }\n  ],\n  \"PolicyNomineeList\": [\n    {\n      \"NomineeName\": \"Ramesh Sharma\",\n      \"NomineeRelationship\": \"F\",\n      \"NomineeAge\": 60,\n      \"SharePercentage\": 100\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Before this request set the variables: policyId, proposalNo, quotationNo, versionSeq (current VersionSeq: read it from the previous response or Load Proposal). Customer details come from Load Party + Unmask Entity after KYC. Only when the premium or data changed after bind; bind again afterwards."
+          }
+        }
+      ],
+      "description": "Passenger Carrying Vehicle. Every request carries its full body; no script links the requests. Set the variables named in each request description by hand."
+    },
+    {
+      "name": "6 GCV",
+      "item": [
+        {
+          "name": "6.1 Quote Persist",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}{{ep_agentPortal_quotationPersist}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ProductCode\": \"{{productCode_GCV}}\",\n  \"TechProductCode\": \"{{techProductCode_GCV}}\",\n  \"InsurerProductCode\": \"{{insurerProductCode_GCV}}\",\n  \"OrgCode\": \"{{orgCode}}\",\n  \"AgentCode\": \"{{agentCode}}\",\n  \"ChannelType\": \"{{channelType}}\",\n  \"EffectiveDate\": \"{{effectiveDate}}\",\n  \"ProposalDate\": \"{{proposalDate}}\",\n  \"PolicyCustomerList\": [\n    {\n      \"IN_State\": \"26\"\n    }\n  ],\n  \"PolicyLobList\": [\n    {\n      \"PolicyRiskList\": [\n        {\n          \"TPTenure\": 1,\n          \"VehicleCategory\": \"{{vehicleCategory_GCV}}\",\n          \"CPATerm\": 1,\n          \"PolicyCoverageList\": [\n            {\n              \"ProductElementCode\": \"MOTORTP\",\n              \"PolicyBenefitList\": [\n                {\n                  \"ProductElementCode\": \"BASICTP\"\n                }\n              ]\n            },\n            {\n              \"ProductElementCode\": \"PACOD\",\n              \"SumInsured\": 1500000\n            }\n          ]\n        }\n      ]\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Only the fields a quote needs. Copy QuotationNo and PolicyId from the response into the variables quotationNo and policyId."
+          }
+        },
+        {
+          "name": "6.2 Quote Calculate",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}{{ep_agentPortal_quotationCalculate}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ProductCode\": \"{{productCode_GCV}}\",\n  \"TechProductCode\": \"{{techProductCode_GCV}}\",\n  \"InsurerProductCode\": \"{{insurerProductCode_GCV}}\",\n  \"OrgCode\": \"{{orgCode}}\",\n  \"AgentCode\": \"{{agentCode}}\",\n  \"ChannelType\": \"{{channelType}}\",\n  \"EffectiveDate\": \"{{effectiveDate}}\",\n  \"ProposalDate\": \"{{proposalDate}}\",\n  \"PolicyCustomerList\": [\n    {\n      \"IN_State\": \"26\"\n    }\n  ],\n  \"PolicyLobList\": [\n    {\n      \"PolicyRiskList\": [\n        {\n          \"TPTenure\": 1,\n          \"VehicleCategory\": \"{{vehicleCategory_GCV}}\",\n          \"CPATerm\": 1,\n          \"PolicyCoverageList\": [\n            {\n              \"ProductElementCode\": \"MOTORTP\",\n              \"PolicyBenefitList\": [\n                {\n                  \"ProductElementCode\": \"BASICTP\"\n                }\n              ]\n            },\n            {\n              \"ProductElementCode\": \"PACOD\",\n              \"SumInsured\": 1500000\n            }\n          ]\n        }\n      ]\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Same body as Quote Persist. Returns DuePremium. Does not need the quote to be saved."
+          }
+        },
+        {
+          "name": "6.3 Quote Print",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}{{ep_agentPortal_quotationPrint}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"QuotationNo\": \"{{quotationNo}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Returns a PDF."
+          }
+        },
+        {
+          "name": "6.4 Proposal Create",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}{{ep_agentPortal_proposalCreate}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"QuotationNo\": \"{{quotationNo}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Copy ProposalNo, PolicyId and VersionSeq from the response into proposalNo, policyId and versionSeq."
+          }
+        },
+        {
+          "name": "6.5 Proposal Save",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}{{ep_agentPortal_proposalSave}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"PolicyId\": \"{{policyId}}\",\n  \"ProposalNo\": \"{{proposalNo}}\",\n  \"QuotationNo\": \"{{quotationNo}}\",\n  \"VersionSeq\": \"{{versionSeq}}\",\n  \"ProductCode\": \"{{productCode_GCV}}\",\n  \"TechProductCode\": \"{{techProductCode_GCV}}\",\n  \"InsurerProductCode\": \"{{insurerProductCode_GCV}}\",\n  \"OrgCode\": \"{{orgCode}}\",\n  \"AgentCode\": \"{{agentCode}}\",\n  \"ChannelType\": \"{{channelType}}\",\n  \"EffectiveDate\": \"{{effectiveDate}}\",\n  \"ProposalDate\": \"{{proposalDate}}\",\n  \"PolicyCustomerList\": [\n    {\n      \"IsPolicyHolder\": \"Y\",\n      \"CustomerType\": \"IndiCustomer\",\n      \"CustomerNo\": \"{{customerNo}}\",\n      \"CustomerPartyId\": \"{{customerPartyId}}\",\n      \"IN_State\": \"26\",\n      \"CustomerName\": \"{{customerName}}\",\n      \"FirstName\": \"{{firstName}}\",\n      \"LastName\": \"{{lastName}}\",\n      \"Gender\": \"{{gender}}\",\n      \"GenderCode\": \"{{gender}}\",\n      \"DateOfBirth\": \"{{dateOfBirth}}\",\n      \"IdNo\": \"{{idNo}}\",\n      \"Email\": \"{{email}}\",\n      \"BusinessTel\": \"{{businessTel}}\",\n      \"AddressLine1\": \"{{addressLine1}}\",\n      \"AddressLine2\": \"{{addressLine2}}\",\n      \"AddressLine3\": \"{{addressLine3}}\",\n      \"IN_PinCode\": \"{{pinCode}}\",\n      \"IsPep\": \"N\",\n      \"IN_Occupation\": \"2\",\n      \"IN_SourceOfIncome\": \"2\",\n      \"AnnualIncome\": 1200000,\n      \"HighRiskCustomer\": \"N\",\n      \"IsVip\": \"N\",\n      \"NegativeListMatch\": \"N\",\n      \"MarketingConsent\": \"Y\",\n      \"DataSharingConsent\": \"Y\",\n      \"TermsAndConditions\": \"Y\",\n      \"DpdaConsent\": \"Y\"\n    }\n  ],\n  \"PolicyLobList\": [\n    {\n      \"PolicyRiskList\": [\n        {\n          \"TPTenure\": 1,\n          \"VehicleCategory\": \"{{vehicleCategory_GCV}}\",\n          \"CPATerm\": 1,\n          \"PolicyCoverageList\": [\n            {\n              \"ProductElementCode\": \"MOTORTP\",\n              \"PolicyBenefitList\": [\n                {\n                  \"ProductElementCode\": \"BASICTP\"\n                }\n              ]\n            },\n            {\n              \"ProductElementCode\": \"PACOD\",\n              \"SumInsured\": 1500000\n            }\n          ],\n          \"IsPUCCertificateValid\": \"Y\",\n          \"PermitType\": \"PRIVATE\",\n          \"CarryingCapacity\": 20,\n          \"GVW\": 30,\n          \"VehicleSubType\": \"ECART\",\n          \"SeatingCapacity\": 3,\n          \"RegistrationNo\": \"{{vehicleReg_GCV}}\",\n          \"RTOCode\": \"MH12\",\n          \"VehicleMake\": \"501\",\n          \"VehicleModel\": \"501001\",\n          \"Variant\": \"501001001\",\n          \"EngineNo\": \"ENG-GCV-0001\",\n          \"ChassisNo\": \"CHS-GCV-0001\",\n          \"FuelType\": \"DIESEL\"\n        }\n      ]\n    }\n  ],\n  \"PremiumCurrencyCode\": \"INR\",\n  \"LocalCurrencyCode\": \"INR\",\n  \"BookCurrencyCode\": \"INR\",\n  \"PremiumLocalExchangeRate\": 1,\n  \"PremiumBookExchangeRate\": 1,\n  \"PolicyAgentList\": [\n    {\n      \"AgentCode\": \"{{agentCode}}\",\n      \"IsLeader\": \"Y\",\n      \"ShareRate\": 1,\n      \"SequenceNumber\": 1\n    }\n  ],\n  \"PolicyPaymentInfoList\": [\n    {\n      \"IsInstallment\": \"N\",\n      \"InstallmentType\": \"10\",\n      \"PayModeCode\": \"120\",\n      \"BillingType\": \"2\"\n    }\n  ],\n  \"PolicyNomineeList\": [\n    {\n      \"NomineeName\": \"Ramesh Sharma\",\n      \"NomineeRelationship\": \"F\",\n      \"NomineeAge\": 60,\n      \"SharePercentage\": 100\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Before this request set the variables: policyId, proposalNo, quotationNo, versionSeq (current VersionSeq: read it from the previous response or Load Proposal). Customer details come from Load Party + Unmask Entity after KYC. After KYC is done update the customer details (variables customerName ... pinCode) from the party master before this request. VersionSeq changes after every call."
+          }
+        },
+        {
+          "name": "6.6 Proposal Calculate",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}{{ep_agentPortal_proposalCalculate}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"PolicyId\": \"{{policyId}}\",\n  \"ProposalNo\": \"{{proposalNo}}\",\n  \"QuotationNo\": \"{{quotationNo}}\",\n  \"VersionSeq\": \"{{versionSeq}}\",\n  \"ProductCode\": \"{{productCode_GCV}}\",\n  \"TechProductCode\": \"{{techProductCode_GCV}}\",\n  \"InsurerProductCode\": \"{{insurerProductCode_GCV}}\",\n  \"OrgCode\": \"{{orgCode}}\",\n  \"AgentCode\": \"{{agentCode}}\",\n  \"ChannelType\": \"{{channelType}}\",\n  \"EffectiveDate\": \"{{effectiveDate}}\",\n  \"ProposalDate\": \"{{proposalDate}}\",\n  \"PolicyCustomerList\": [\n    {\n      \"IsPolicyHolder\": \"Y\",\n      \"CustomerType\": \"IndiCustomer\",\n      \"CustomerNo\": \"{{customerNo}}\",\n      \"CustomerPartyId\": \"{{customerPartyId}}\",\n      \"IN_State\": \"26\",\n      \"CustomerName\": \"{{customerName}}\",\n      \"FirstName\": \"{{firstName}}\",\n      \"LastName\": \"{{lastName}}\",\n      \"Gender\": \"{{gender}}\",\n      \"GenderCode\": \"{{gender}}\",\n      \"DateOfBirth\": \"{{dateOfBirth}}\",\n      \"IdNo\": \"{{idNo}}\",\n      \"Email\": \"{{email}}\",\n      \"BusinessTel\": \"{{businessTel}}\",\n      \"AddressLine1\": \"{{addressLine1}}\",\n      \"AddressLine2\": \"{{addressLine2}}\",\n      \"AddressLine3\": \"{{addressLine3}}\",\n      \"IN_PinCode\": \"{{pinCode}}\",\n      \"IsPep\": \"N\",\n      \"IN_Occupation\": \"2\",\n      \"IN_SourceOfIncome\": \"2\",\n      \"AnnualIncome\": 1200000,\n      \"HighRiskCustomer\": \"N\",\n      \"IsVip\": \"N\",\n      \"NegativeListMatch\": \"N\",\n      \"MarketingConsent\": \"Y\",\n      \"DataSharingConsent\": \"Y\",\n      \"TermsAndConditions\": \"Y\",\n      \"DpdaConsent\": \"Y\"\n    }\n  ],\n  \"PolicyLobList\": [\n    {\n      \"PolicyRiskList\": [\n        {\n          \"TPTenure\": 1,\n          \"VehicleCategory\": \"{{vehicleCategory_GCV}}\",\n          \"CPATerm\": 1,\n          \"PolicyCoverageList\": [\n            {\n              \"ProductElementCode\": \"MOTORTP\",\n              \"PolicyBenefitList\": [\n                {\n                  \"ProductElementCode\": \"BASICTP\"\n                }\n              ]\n            },\n            {\n              \"ProductElementCode\": \"PACOD\",\n              \"SumInsured\": 1500000\n            }\n          ],\n          \"IsPUCCertificateValid\": \"Y\",\n          \"PermitType\": \"PRIVATE\",\n          \"CarryingCapacity\": 20,\n          \"GVW\": 30,\n          \"VehicleSubType\": \"ECART\",\n          \"SeatingCapacity\": 3,\n          \"RegistrationNo\": \"{{vehicleReg_GCV}}\",\n          \"RTOCode\": \"MH12\",\n          \"VehicleMake\": \"501\",\n          \"VehicleModel\": \"501001\",\n          \"Variant\": \"501001001\",\n          \"EngineNo\": \"ENG-GCV-0001\",\n          \"ChassisNo\": \"CHS-GCV-0001\",\n          \"FuelType\": \"DIESEL\"\n        }\n      ]\n    }\n  ],\n  \"PremiumCurrencyCode\": \"INR\",\n  \"LocalCurrencyCode\": \"INR\",\n  \"BookCurrencyCode\": \"INR\",\n  \"PremiumLocalExchangeRate\": 1,\n  \"PremiumBookExchangeRate\": 1,\n  \"PolicyAgentList\": [\n    {\n      \"AgentCode\": \"{{agentCode}}\",\n      \"IsLeader\": \"Y\",\n      \"ShareRate\": 1,\n      \"SequenceNumber\": 1\n    }\n  ],\n  \"PolicyPaymentInfoList\": [\n    {\n      \"IsInstallment\": \"N\",\n      \"InstallmentType\": \"10\",\n      \"PayModeCode\": \"120\",\n      \"BillingType\": \"2\"\n    }\n  ],\n  \"PolicyNomineeList\": [\n    {\n      \"NomineeName\": \"Ramesh Sharma\",\n      \"NomineeRelationship\": \"F\",\n      \"NomineeAge\": 60,\n      \"SharePercentage\": 100\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Before this request set the variables: policyId, proposalNo, quotationNo, versionSeq (current VersionSeq: read it from the previous response or Load Proposal). Customer details come from Load Party + Unmask Entity after KYC."
+          }
+        },
+        {
+          "name": "6.7 Proposal Validate",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}{{ep_agentPortal_proposalValidate}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"PolicyId\": \"{{policyId}}\",\n  \"ProposalNo\": \"{{proposalNo}}\",\n  \"QuotationNo\": \"{{quotationNo}}\",\n  \"VersionSeq\": \"{{versionSeq}}\",\n  \"ProductCode\": \"{{productCode_GCV}}\",\n  \"TechProductCode\": \"{{techProductCode_GCV}}\",\n  \"InsurerProductCode\": \"{{insurerProductCode_GCV}}\",\n  \"OrgCode\": \"{{orgCode}}\",\n  \"AgentCode\": \"{{agentCode}}\",\n  \"ChannelType\": \"{{channelType}}\",\n  \"EffectiveDate\": \"{{effectiveDate}}\",\n  \"ProposalDate\": \"{{proposalDate}}\",\n  \"PolicyCustomerList\": [\n    {\n      \"IsPolicyHolder\": \"Y\",\n      \"CustomerType\": \"IndiCustomer\",\n      \"CustomerNo\": \"{{customerNo}}\",\n      \"CustomerPartyId\": \"{{customerPartyId}}\",\n      \"IN_State\": \"26\",\n      \"CustomerName\": \"{{customerName}}\",\n      \"FirstName\": \"{{firstName}}\",\n      \"LastName\": \"{{lastName}}\",\n      \"Gender\": \"{{gender}}\",\n      \"GenderCode\": \"{{gender}}\",\n      \"DateOfBirth\": \"{{dateOfBirth}}\",\n      \"IdNo\": \"{{idNo}}\",\n      \"Email\": \"{{email}}\",\n      \"BusinessTel\": \"{{businessTel}}\",\n      \"AddressLine1\": \"{{addressLine1}}\",\n      \"AddressLine2\": \"{{addressLine2}}\",\n      \"AddressLine3\": \"{{addressLine3}}\",\n      \"IN_PinCode\": \"{{pinCode}}\",\n      \"IsPep\": \"N\",\n      \"IN_Occupation\": \"2\",\n      \"IN_SourceOfIncome\": \"2\",\n      \"AnnualIncome\": 1200000,\n      \"HighRiskCustomer\": \"N\",\n      \"IsVip\": \"N\",\n      \"NegativeListMatch\": \"N\",\n      \"MarketingConsent\": \"Y\",\n      \"DataSharingConsent\": \"Y\",\n      \"TermsAndConditions\": \"Y\",\n      \"DpdaConsent\": \"Y\"\n    }\n  ],\n  \"PolicyLobList\": [\n    {\n      \"PolicyRiskList\": [\n        {\n          \"TPTenure\": 1,\n          \"VehicleCategory\": \"{{vehicleCategory_GCV}}\",\n          \"CPATerm\": 1,\n          \"PolicyCoverageList\": [\n            {\n              \"ProductElementCode\": \"MOTORTP\",\n              \"PolicyBenefitList\": [\n                {\n                  \"ProductElementCode\": \"BASICTP\"\n                }\n              ]\n            },\n            {\n              \"ProductElementCode\": \"PACOD\",\n              \"SumInsured\": 1500000\n            }\n          ],\n          \"IsPUCCertificateValid\": \"Y\",\n          \"PermitType\": \"PRIVATE\",\n          \"CarryingCapacity\": 20,\n          \"GVW\": 30,\n          \"VehicleSubType\": \"ECART\",\n          \"SeatingCapacity\": 3,\n          \"RegistrationNo\": \"{{vehicleReg_GCV}}\",\n          \"RTOCode\": \"MH12\",\n          \"VehicleMake\": \"501\",\n          \"VehicleModel\": \"501001\",\n          \"Variant\": \"501001001\",\n          \"EngineNo\": \"ENG-GCV-0001\",\n          \"ChassisNo\": \"CHS-GCV-0001\",\n          \"FuelType\": \"DIESEL\"\n        }\n      ]\n    }\n  ],\n  \"PremiumCurrencyCode\": \"INR\",\n  \"LocalCurrencyCode\": \"INR\",\n  \"BookCurrencyCode\": \"INR\",\n  \"PremiumLocalExchangeRate\": 1,\n  \"PremiumBookExchangeRate\": 1,\n  \"PolicyAgentList\": [\n    {\n      \"AgentCode\": \"{{agentCode}}\",\n      \"IsLeader\": \"Y\",\n      \"ShareRate\": 1,\n      \"SequenceNumber\": 1\n    }\n  ],\n  \"PolicyPaymentInfoList\": [\n    {\n      \"IsInstallment\": \"N\",\n      \"InstallmentType\": \"10\",\n      \"PayModeCode\": \"120\",\n      \"BillingType\": \"2\"\n    }\n  ],\n  \"PolicyNomineeList\": [\n    {\n      \"NomineeName\": \"Ramesh Sharma\",\n      \"NomineeRelationship\": \"F\",\n      \"NomineeAge\": 60,\n      \"SharePercentage\": 100\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Before this request set the variables: policyId, proposalNo, quotationNo, versionSeq (current VersionSeq: read it from the previous response or Load Proposal). Customer details come from Load Party + Unmask Entity after KYC. An empty object {} means no error."
+          }
+        },
+        {
+          "name": "6.8 Proposal Bind",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}{{ep_agentPortal_proposalBind}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"PolicyId\": \"{{policyId}}\",\n  \"ProposalNo\": \"{{proposalNo}}\",\n  \"QuotationNo\": \"{{quotationNo}}\",\n  \"VersionSeq\": \"{{versionSeq}}\",\n  \"ProductCode\": \"{{productCode_GCV}}\",\n  \"TechProductCode\": \"{{techProductCode_GCV}}\",\n  \"InsurerProductCode\": \"{{insurerProductCode_GCV}}\",\n  \"OrgCode\": \"{{orgCode}}\",\n  \"AgentCode\": \"{{agentCode}}\",\n  \"ChannelType\": \"{{channelType}}\",\n  \"EffectiveDate\": \"{{effectiveDate}}\",\n  \"ProposalDate\": \"{{proposalDate}}\",\n  \"PolicyCustomerList\": [\n    {\n      \"IsPolicyHolder\": \"Y\",\n      \"CustomerType\": \"IndiCustomer\",\n      \"CustomerNo\": \"{{customerNo}}\",\n      \"CustomerPartyId\": \"{{customerPartyId}}\",\n      \"IN_State\": \"26\",\n      \"CustomerName\": \"{{customerName}}\",\n      \"FirstName\": \"{{firstName}}\",\n      \"LastName\": \"{{lastName}}\",\n      \"Gender\": \"{{gender}}\",\n      \"GenderCode\": \"{{gender}}\",\n      \"DateOfBirth\": \"{{dateOfBirth}}\",\n      \"IdNo\": \"{{idNo}}\",\n      \"Email\": \"{{email}}\",\n      \"BusinessTel\": \"{{businessTel}}\",\n      \"AddressLine1\": \"{{addressLine1}}\",\n      \"AddressLine2\": \"{{addressLine2}}\",\n      \"AddressLine3\": \"{{addressLine3}}\",\n      \"IN_PinCode\": \"{{pinCode}}\",\n      \"IsPep\": \"N\",\n      \"IN_Occupation\": \"2\",\n      \"IN_SourceOfIncome\": \"2\",\n      \"AnnualIncome\": 1200000,\n      \"HighRiskCustomer\": \"N\",\n      \"IsVip\": \"N\",\n      \"NegativeListMatch\": \"N\",\n      \"MarketingConsent\": \"Y\",\n      \"DataSharingConsent\": \"Y\",\n      \"TermsAndConditions\": \"Y\",\n      \"DpdaConsent\": \"Y\"\n    }\n  ],\n  \"PolicyLobList\": [\n    {\n      \"PolicyRiskList\": [\n        {\n          \"TPTenure\": 1,\n          \"VehicleCategory\": \"{{vehicleCategory_GCV}}\",\n          \"CPATerm\": 1,\n          \"PolicyCoverageList\": [\n            {\n              \"ProductElementCode\": \"MOTORTP\",\n              \"PolicyBenefitList\": [\n                {\n                  \"ProductElementCode\": \"BASICTP\"\n                }\n              ]\n            },\n            {\n              \"ProductElementCode\": \"PACOD\",\n              \"SumInsured\": 1500000\n            }\n          ],\n          \"IsPUCCertificateValid\": \"Y\",\n          \"PermitType\": \"PRIVATE\",\n          \"CarryingCapacity\": 20,\n          \"GVW\": 30,\n          \"VehicleSubType\": \"ECART\",\n          \"SeatingCapacity\": 3,\n          \"RegistrationNo\": \"{{vehicleReg_GCV}}\",\n          \"RTOCode\": \"MH12\",\n          \"VehicleMake\": \"501\",\n          \"VehicleModel\": \"501001\",\n          \"Variant\": \"501001001\",\n          \"EngineNo\": \"ENG-GCV-0001\",\n          \"ChassisNo\": \"CHS-GCV-0001\",\n          \"FuelType\": \"DIESEL\"\n        }\n      ]\n    }\n  ],\n  \"PremiumCurrencyCode\": \"INR\",\n  \"LocalCurrencyCode\": \"INR\",\n  \"BookCurrencyCode\": \"INR\",\n  \"PremiumLocalExchangeRate\": 1,\n  \"PremiumBookExchangeRate\": 1,\n  \"PolicyAgentList\": [\n    {\n      \"AgentCode\": \"{{agentCode}}\",\n      \"IsLeader\": \"Y\",\n      \"ShareRate\": 1,\n      \"SequenceNumber\": 1\n    }\n  ],\n  \"PolicyPaymentInfoList\": [\n    {\n      \"IsInstallment\": \"N\",\n      \"InstallmentType\": \"10\",\n      \"PayModeCode\": \"120\",\n      \"BillingType\": \"2\"\n    }\n  ],\n  \"PolicyNomineeList\": [\n    {\n      \"NomineeName\": \"Ramesh Sharma\",\n      \"NomineeRelationship\": \"F\",\n      \"NomineeAge\": 60,\n      \"SharePercentage\": 100\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Before this request set the variables: policyId, proposalNo, quotationNo, versionSeq (current VersionSeq: read it from the previous response or Load Proposal). Customer details come from Load Party + Unmask Entity after KYC. Customer details must be the party master values (KYC done), else the proposal is not bound (ProposalStatus stays 1, EA-PA-UW-B0024). Expect ProposalStatus 2."
+          }
+        },
+        {
+          "name": "6.9 Proposal Send Prepayment (float)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}{{ep_agentPortal_proposalSendPrepayment}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"PolicyId\": \"{{policyId}}\",\n  \"ProposalNo\": \"{{proposalNo}}\",\n  \"QuotationNo\": \"{{quotationNo}}\",\n  \"VersionSeq\": \"{{versionSeq}}\",\n  \"ProductCode\": \"{{productCode_GCV}}\",\n  \"TechProductCode\": \"{{techProductCode_GCV}}\",\n  \"InsurerProductCode\": \"{{insurerProductCode_GCV}}\",\n  \"OrgCode\": \"{{orgCode}}\",\n  \"AgentCode\": \"{{agentCode}}\",\n  \"ChannelType\": \"{{channelType}}\",\n  \"EffectiveDate\": \"{{effectiveDate}}\",\n  \"ProposalDate\": \"{{proposalDate}}\",\n  \"PolicyCustomerList\": [\n    {\n      \"IsPolicyHolder\": \"Y\",\n      \"CustomerType\": \"IndiCustomer\",\n      \"CustomerNo\": \"{{customerNo}}\",\n      \"CustomerPartyId\": \"{{customerPartyId}}\",\n      \"IN_State\": \"26\",\n      \"CustomerName\": \"{{customerName}}\",\n      \"FirstName\": \"{{firstName}}\",\n      \"LastName\": \"{{lastName}}\",\n      \"Gender\": \"{{gender}}\",\n      \"GenderCode\": \"{{gender}}\",\n      \"DateOfBirth\": \"{{dateOfBirth}}\",\n      \"IdNo\": \"{{idNo}}\",\n      \"Email\": \"{{email}}\",\n      \"BusinessTel\": \"{{businessTel}}\",\n      \"AddressLine1\": \"{{addressLine1}}\",\n      \"AddressLine2\": \"{{addressLine2}}\",\n      \"AddressLine3\": \"{{addressLine3}}\",\n      \"IN_PinCode\": \"{{pinCode}}\",\n      \"IsPep\": \"N\",\n      \"IN_Occupation\": \"2\",\n      \"IN_SourceOfIncome\": \"2\",\n      \"AnnualIncome\": 1200000,\n      \"HighRiskCustomer\": \"N\",\n      \"IsVip\": \"N\",\n      \"NegativeListMatch\": \"N\",\n      \"MarketingConsent\": \"Y\",\n      \"DataSharingConsent\": \"Y\",\n      \"TermsAndConditions\": \"Y\",\n      \"DpdaConsent\": \"Y\"\n    }\n  ],\n  \"PolicyLobList\": [\n    {\n      \"PolicyRiskList\": [\n        {\n          \"TPTenure\": 1,\n          \"VehicleCategory\": \"{{vehicleCategory_GCV}}\",\n          \"CPATerm\": 1,\n          \"PolicyCoverageList\": [\n            {\n              \"ProductElementCode\": \"MOTORTP\",\n              \"PolicyBenefitList\": [\n                {\n                  \"ProductElementCode\": \"BASICTP\"\n                }\n              ]\n            },\n            {\n              \"ProductElementCode\": \"PACOD\",\n              \"SumInsured\": 1500000\n            }\n          ],\n          \"IsPUCCertificateValid\": \"Y\",\n          \"PermitType\": \"PRIVATE\",\n          \"CarryingCapacity\": 20,\n          \"GVW\": 30,\n          \"VehicleSubType\": \"ECART\",\n          \"SeatingCapacity\": 3,\n          \"RegistrationNo\": \"{{vehicleReg_GCV}}\",\n          \"RTOCode\": \"MH12\",\n          \"VehicleMake\": \"501\",\n          \"VehicleModel\": \"501001\",\n          \"Variant\": \"501001001\",\n          \"EngineNo\": \"ENG-GCV-0001\",\n          \"ChassisNo\": \"CHS-GCV-0001\",\n          \"FuelType\": \"DIESEL\"\n        }\n      ]\n    }\n  ],\n  \"PremiumCurrencyCode\": \"INR\",\n  \"LocalCurrencyCode\": \"INR\",\n  \"BookCurrencyCode\": \"INR\",\n  \"PremiumLocalExchangeRate\": 1,\n  \"PremiumBookExchangeRate\": 1,\n  \"PolicyAgentList\": [\n    {\n      \"AgentCode\": \"{{agentCode}}\",\n      \"IsLeader\": \"Y\",\n      \"ShareRate\": 1,\n      \"SequenceNumber\": 1\n    }\n  ],\n  \"PolicyPaymentInfoList\": [\n    {\n      \"IsInstallment\": \"N\",\n      \"InstallmentType\": \"10\",\n      \"PayModeCode\": \"120\",\n      \"BillingType\": \"2\"\n    }\n  ],\n  \"PolicyNomineeList\": [\n    {\n      \"NomineeName\": \"Ramesh Sharma\",\n      \"NomineeRelationship\": \"F\",\n      \"NomineeAge\": 60,\n      \"SharePercentage\": 100\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Before this request set the variables: policyId, proposalNo, quotationNo, versionSeq (current VersionSeq: read it from the previous response or Load Proposal). Customer details come from Load Party + Unmask Entity after KYC. Float issuance: PayModeCode 120, BillingType 2. Expect ProposalStatus 6, then 3 after about 15 seconds. The agent needs available float."
+          }
+        },
+        {
+          "name": "6.10 Load Proposal / Policy",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}{{ep_proposal_load}}?policyId={{policyId}}",
+            "description": "Read PolicyNo, ProposalStatus 3 and the current VersionSeq. Copy policyNo into the variable policyNo."
+          }
+        },
+        {
+          "name": "6.11 Query Commission by PolicyNo",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}{{ep_commission_query_commission}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"Module\": \"SalesCommission\",\n  \"PageNo\": 1,\n  \"PageSize\": 10,\n  \"Conditions\": {\n    \"PolicyNo\": \"{{policyNo}}\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Expect CommissionStatus 2 (Waiting for Issue), 15%."
+          }
+        },
+        {
+          "name": "6.12 Document Type Tree (policy schedule)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}{{ep_attachment_get_tree_data}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"BusinessType\": \"002\",\n  \"BusinessId\": \"\",\n  \"BusinessNo\": \"{{proposalNo}}\",\n  \"ProductLine\": \"01\",\n  \"ProductCode\": \"{{insurerProductCode_GCV}}\",\n  \"CategoryList\": [],\n  \"UseAuthority\": \"false\",\n  \"NeedRootNode\": \"true\",\n  \"PageReadOnly\": \"false\",\n  \"NeedRecycle\": \"true\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "About 20 seconds after issue; the schedule is Path 01 of the ProposalNo (BusinessType 002)."
+          }
+        },
+        {
+          "name": "6.13 Query Files (policy)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}{{ep_attachment_query_file}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"BusinessType\": \"002\",\n  \"BusinessNo\": \"{{proposalNo}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Lists the files with AttachFileId."
+          }
+        },
+        {
+          "name": "6.14 Proposal Requote (optional, then Bind again)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}{{ep_agentPortal_proposalRequote}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"PolicyId\": \"{{policyId}}\",\n  \"ProposalNo\": \"{{proposalNo}}\",\n  \"QuotationNo\": \"{{quotationNo}}\",\n  \"VersionSeq\": \"{{versionSeq}}\",\n  \"ProductCode\": \"{{productCode_GCV}}\",\n  \"TechProductCode\": \"{{techProductCode_GCV}}\",\n  \"InsurerProductCode\": \"{{insurerProductCode_GCV}}\",\n  \"OrgCode\": \"{{orgCode}}\",\n  \"AgentCode\": \"{{agentCode}}\",\n  \"ChannelType\": \"{{channelType}}\",\n  \"EffectiveDate\": \"{{effectiveDate}}\",\n  \"ProposalDate\": \"{{proposalDate}}\",\n  \"PolicyCustomerList\": [\n    {\n      \"IsPolicyHolder\": \"Y\",\n      \"CustomerType\": \"IndiCustomer\",\n      \"CustomerNo\": \"{{customerNo}}\",\n      \"CustomerPartyId\": \"{{customerPartyId}}\",\n      \"IN_State\": \"26\",\n      \"CustomerName\": \"{{customerName}}\",\n      \"FirstName\": \"{{firstName}}\",\n      \"LastName\": \"{{lastName}}\",\n      \"Gender\": \"{{gender}}\",\n      \"GenderCode\": \"{{gender}}\",\n      \"DateOfBirth\": \"{{dateOfBirth}}\",\n      \"IdNo\": \"{{idNo}}\",\n      \"Email\": \"{{email}}\",\n      \"BusinessTel\": \"{{businessTel}}\",\n      \"AddressLine1\": \"{{addressLine1}}\",\n      \"AddressLine2\": \"{{addressLine2}}\",\n      \"AddressLine3\": \"{{addressLine3}}\",\n      \"IN_PinCode\": \"{{pinCode}}\",\n      \"IsPep\": \"N\",\n      \"IN_Occupation\": \"2\",\n      \"IN_SourceOfIncome\": \"2\",\n      \"AnnualIncome\": 1200000,\n      \"HighRiskCustomer\": \"N\",\n      \"IsVip\": \"N\",\n      \"NegativeListMatch\": \"N\",\n      \"MarketingConsent\": \"Y\",\n      \"DataSharingConsent\": \"Y\",\n      \"TermsAndConditions\": \"Y\",\n      \"DpdaConsent\": \"Y\"\n    }\n  ],\n  \"PolicyLobList\": [\n    {\n      \"PolicyRiskList\": [\n        {\n          \"TPTenure\": 1,\n          \"VehicleCategory\": \"{{vehicleCategory_GCV}}\",\n          \"CPATerm\": 1,\n          \"PolicyCoverageList\": [\n            {\n              \"ProductElementCode\": \"MOTORTP\",\n              \"PolicyBenefitList\": [\n                {\n                  \"ProductElementCode\": \"BASICTP\"\n                }\n              ]\n            },\n            {\n              \"ProductElementCode\": \"PACOD\",\n              \"SumInsured\": 1500000\n            }\n          ],\n          \"IsPUCCertificateValid\": \"Y\",\n          \"PermitType\": \"PRIVATE\",\n          \"CarryingCapacity\": 20,\n          \"GVW\": 30,\n          \"VehicleSubType\": \"ECART\",\n          \"SeatingCapacity\": 3,\n          \"RegistrationNo\": \"{{vehicleReg_GCV}}\",\n          \"RTOCode\": \"MH12\",\n          \"VehicleMake\": \"501\",\n          \"VehicleModel\": \"501001\",\n          \"Variant\": \"501001001\",\n          \"EngineNo\": \"ENG-GCV-0001\",\n          \"ChassisNo\": \"CHS-GCV-0001\",\n          \"FuelType\": \"DIESEL\"\n        }\n      ]\n    }\n  ],\n  \"PremiumCurrencyCode\": \"INR\",\n  \"LocalCurrencyCode\": \"INR\",\n  \"BookCurrencyCode\": \"INR\",\n  \"PremiumLocalExchangeRate\": 1,\n  \"PremiumBookExchangeRate\": 1,\n  \"PolicyAgentList\": [\n    {\n      \"AgentCode\": \"{{agentCode}}\",\n      \"IsLeader\": \"Y\",\n      \"ShareRate\": 1,\n      \"SequenceNumber\": 1\n    }\n  ],\n  \"PolicyPaymentInfoList\": [\n    {\n      \"IsInstallment\": \"N\",\n      \"InstallmentType\": \"10\",\n      \"PayModeCode\": \"120\",\n      \"BillingType\": \"2\"\n    }\n  ],\n  \"PolicyNomineeList\": [\n    {\n      \"NomineeName\": \"Ramesh Sharma\",\n      \"NomineeRelationship\": \"F\",\n      \"NomineeAge\": 60,\n      \"SharePercentage\": 100\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Before this request set the variables: policyId, proposalNo, quotationNo, versionSeq (current VersionSeq: read it from the previous response or Load Proposal). Customer details come from Load Party + Unmask Entity after KYC. Only when the premium or data changed after bind; bind again afterwards."
+          }
+        }
+      ],
+      "description": "Goods Carrying Vehicle. Every request carries its full body; no script links the requests. Set the variables named in each request description by hand."
+    },
+    {
+      "name": "7 Customer payment (payment link and callback)",
+      "item": [
+        {
+          "name": "7.1 Payment Link",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}{{ep_api_payment_links}}",
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"idType\": \"NEW_BUSINESS\",\n  \"idValue\": \"{{proposalNo}}\",\n  \"referenceInfo\": \"23344\",\n  \"installmentNo\": 1,\n  \"lobCode\": \"MOTOR\",\n  \"productCode\": \"{{productCode_P2W}}\",\n  \"premium\": {\n    \"amountMinor\": {{premiumMinor}},\n    \"currency\": \"INR\"\n  },\n  \"customer\": {\n    \"name\": \"{{customerName}}\",\n    \"customerId\": \"{{customerNo}}\",\n    \"mobile\": \"{{businessTel}}\",\n    \"email\": \"{{email}}\"\n  },\n  \"sourceModule\": \"AGENT_PORTAL\",\n  \"sourceSystem\": \"agent-portal-web\",\n  \"userAgentId\": \"{{agentCode}}\",\n  \"meta\": {\n    \"branch\": \"{{orgCode}}\",\n    \"campaign\": \"RENEW-EARLY\"\n  },\n  \"createdSource\": \"AGENT\",\n  \"createdBy\": \"{{agentCode}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Documented from the supplied sample. Sending it can message the customer: use test contact data. amountMinor = premium x 100."
+          }
+        },
+        {
+          "name": "7.2 Online Pay Callback",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}{{ep_Easybcp_OnlinePayCallback}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"PaymentResult\": \"SUCCESS\",\n  \"IdType\": \"NEW_BUSINESS\",\n  \"ReferenceId\": \"{{referenceId}}\",\n  \"idValue\": \"{{proposalNo}}\",\n  \"request\": {\n    \"idType\": \"NEW_BUSINESS\",\n    \"idValue\": \"{{proposalNo}}\",\n    \"premium\": {\n      \"amountMinor\": 447300,\n      \"currency\": \"INR\"\n    },\n    \"customer\": {\n      \"customerId\": \"{{customerNo}}\",\n      \"name\": \"{{customerName}}\"\n    },\n    \"meta\": {\n      \"branch\": \"{{orgCode}}\"\n    }\n  },\n  \"PaymentInfo\": {\n    \"PaymentDate\": \"{{paymentDate}}\",\n    \"Amount\": 4473\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Gateway result; creates the receipt and issues the policy."
+          }
+        }
+      ]
+    },
+    {
+      "name": "8 Queries and lookups",
+      "item": [
+        {
+          "name": "8.1 Proposal and Policy Query by agent",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}{{ep_proposal_query}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"Module\": \"Policy\",\n  \"PageNo\": 1,\n  \"PageSize\": 10,\n  \"Conditions\": {\n    \"AgentCode\": \"{{agentCode}}\"\n  },\n  \"FromRangeConditions\": {\n    \"ProposalDate\": \"{{proposalDate}}\"\n  },\n  \"ToRangeConditions\": {\n    \"ProposalDate\": \"{{proposalDate}}\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Range filters on this API are FromRangeConditions / ToRangeConditions. Maximum 1,000 per page and in total."
+          }
+        },
+        {
+          "name": "8.2 Quotation Query (submitted quotes)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}{{ep_quotation_query}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"AgentCode\": \"{{agentCode}}\",\n  \"IsSubmitted\": \"Y\",\n  \"PageNumber\": 1,\n  \"PageSize\": 10\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "IsSubmitted Y returns quotations already converted to proposals; without it only open quotations."
+          }
+        },
+        {
+          "name": "8.3 Query Commission by agent",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}{{ep_commission_query_commission}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"Module\": \"SalesCommission\",\n  \"PageNo\": 1,\n  \"PageSize\": 10,\n  \"Conditions\": {\n    \"ChannelCode\": \"{{agentCode}}\",\n    \"CommissionStatus\": \"2\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "8.4 Code Table Lookup (InstallmentType)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}{{ep_list_by_name}}?codeTableName=InstallmentType",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"CodeTableName\": \"InstallmentType\",\n  \"ConditionMap\": {},\n  \"Keyword\": \"\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "8.5 Product Schema",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}{{ep_prd_product_schema}}?productCode={{productCode_PCAR}}&versionDate={{effectiveDate}} 00:00:00"
+          }
+        }
+      ]
+    }
+  ],
+  "variable": []
+}
