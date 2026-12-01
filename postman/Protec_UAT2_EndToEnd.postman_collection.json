@@ -8493,6 +8493,489 @@
               "body": "{\"Model\":{\"PageNo\":1,\"PageSize\":10,\"Results\":[{\"EsDocs\":[{\"AccidentAddress\":\"MG Road, Pune\",\"AccidentDesc\":\"Rear-end collision at traffic light\",\"AccidentTime\":\"2026-11-27T09:30:00\",\"AgentCode\":\"IA000001\",\"CaseId\":6017864,\"CaseStatus\":\"01\",\"ClaimNo\":\"PC-1005-26-00000006\",\"ClaimantName\":\"\",\"ClmPolicyId\":6017867,\"CoInsuranceOrgCode\":\"\",\"CoRelatedPolicyNo\":\"\",\"ContactEmail\":\"ravi.teja@insuremo.com\",\"ContactName\":\"Ravi Teja Bhogavalli\",\"ContactPhone\":\"9876543210\",\"EcsPolicyHolderIdNo\":\"CZRPB1512Q\",\"EcsPolicyInsuredInfo\":\"\",\"EcsProductLineCode\":\"01\",\"EcsProductVersion\":\"1.0\",\"FnolNo\":\"PC-1005-26-00000006\",\"InsertTime\":\"2026-11-27T15:53:56\",\"InsuredName\":\"\",\"LossCause\":\"09\",\"NoticeTime\":\"2026-11-27T15:40:00\",\"PolicyEndDate\":\"2027-11-25T23:59:59\",\"PolicyFullOrgCode\":\"90000\",\"PolicyHolderName\":\"Ravi Teja Bhogavalli\",\"PolicyNo\":\"PP-1005-26-00000059-00\",\"PolicyOrgCode\":\"90000\",\"PolicyStartDate\":\"2026-11-26\",\"ProductCode\":\"1005\",\"RecordType\":\"1\",\"RequestAmount\":0,\"RiskId\":\"6044592\",\"SettlementAmount\":0,\"TotalIncurred\":0,\"VersionSeq\":2,\"entity_id\":6017864,\"entity_type\":\"ClaimCase\",\"id\":\"ClaimCase_6017864\",\"index_time\":\"2026-11-27T15:53:57\",\"index_timestamp\":1795794836713,\"owned_org_code\":\"90000\",\"tenant_code\":\"protecuat2\"},{\"AccidentAddress\":\"MG Road, Hyderabad\",\"AccidentDesc\":\"Rear-end collision\",\"AccidentTime\":\"2026-11-25T21:51:54\",\"AgentCode\":\"IA000001\",\"CaseId\":4758445,\"CaseStatus\":\"01\",\"ClaimNo\":\"PC-1005-26-00000005\",\"ClaimantName\":\"\",\"ClmPolicyId\":4758448,\"CoInsuranceOrgCode\":\"\",\"CoRelatedPolicyNo\":\"\",\"ContactName\":\"Ravi Teja Bhogavalli\",\"ContactPhone\":\"9876543210\",\"EcsPolicyHolderIdNo\":\"CZRPB1512Q\",\"EcsPolicyInsuredInfo\":\"\",\"EcsProductLineCode\":\"01\",\"EcsProductVersion\":\"1.0\",\"FnolNo\":\"PC-1005-26-00000005\",\"InsertTime\":\"2026-11-25T22:11:56\",\"InsuredName\":\"\",\"LossCause\":\"09\",\"NoticeTime\":\"2026-11-25T22:11:54\",\"PolicyEndDate\":\"2027-11-24T23:59:59\",\"PolicyFullOrgCode\":\"90000\",\"PolicyHolderName\":\"Ravi Teja Bhogavalli\",\"PolicyNo\":\"PP-1005-26-00000007-00\",\"PolicyOrgCode\":\"90000\",\"PolicyStartDate\":\"2026-11-25\",\"ProductCode\":\"1005\",\"RecordType\":\"1\",\"RequestAmount\":0,\"RiskId\":\"5319588\",\"SettlementAmount\":0,\"TotalIncurred\":0,\"VersionSeq\":2,\"entity_id\":4758445,\"entity_type\":\"ClaimCase\",\"id\":\"ClaimCase_4758445\",\"index_time\":\"2026-11-25T22:11:56\",\"index_timestamp\":1795644715982,\"owned_org_code\":\"90000\",\"tenant_code\":\"protecuat2\"},{\"AccidentAddress\":\"MG Road, Hyderabad\",\"AccidentDesc\":\"Rear-end collision\",\"AccidentTime\":\"2026-11-25T21:34:39\",\"AgentCode\":\"IA000001\",\"CaseId\":4758357,\"CaseStatus\":\"01\",\"ClaimNo\":\"PC-1005-26-00000004\",\"ClaimantName\":\"\",\"ClmPolicyId\":4758360,\"CoInsuranceOrgCode\":\"\",\"CoRelatedPolicyNo\":\"\",\"ContactName\":\"Ravi Teja Bhogavalli\",\"ContactPhone\":\"9876543210\",\"EcsPolicyHolderIdNo\":\"CZRPB1512Q\",\"EcsPolicyInsuredInfo\":\"\",\"EcsProductLineCode\":\"01\",\"EcsProductVersion\":\"1.0\",\"FnolNo\":\"PC-1005-26-00000004\",\"InsertTime\":\"2026-11-25T21:54:43\",\"InsuredName\":\"\",\"LossCause\":\"09\",\"NoticeTime\":\"2026-11-25T21:54:39\",\"PolicyEndDate\":\"2027-11-24T23:59:59\",\"PolicyFullOrgCode\":\"90000\",\"PolicyHolderName\":\"Ravi Teja Bhogavalli\",\"PolicyNo\":\"PP-1005-26-00000003-00\",\"PolicyOrgCode\":\"90000\",\"PolicyStartDate\":\"2026-11-25\",\"ProductCode\":\"1005\",\"RecordType\":\"1\",\"RequestAmount\":0,\"RiskId\":\"5313429\",\"SettlementAmount\":0,\"TotalIncurred\":0,\"VersionSeq\":2,\"entity_id\":4758357,\"entity_type\":\"ClaimCase\",\"id\":\"ClaimCase_4758357\",\"index_time\":\"2026-11-25T21:54:43\",\"index_timestamp\":1795643683405,\"owned_org_code\":\"90000\",\"tenant_code\":\"protecuat2\"},{\"AccidentAddress\":\"FC Road, Pune\",\"AccidentDesc\":\"Side swipe\",\"AccidentTime\":\"2026-11-25T20:06:09\",\"AgentCode\":\"IA000001\",\"CaseId\":4757695,\"CaseStatus\":\"01\",\"ClaimNo\":\"PC-1005-26-00000003\",\"ClaimantName\":\"\",\"ClmPolicyId\":4757698,\"CoInsuranceOrgCode\":\"\",\"CoRelatedPolicyNo\":\"\",\"ContactName\":\"Ravi Teja Bhogavalli\",\"ContactPhone\":\"9000000202\",\"EcsPolicyHolderIdNo\":\"CZRPB1512Q\",\"EcsPolicyInsuredInfo\":\"@@@_CZRPB1512Q@@@\",\"EcsProductLineCode\":\"01\",\"EcsProductVersion\":\"1.0\",\"FnolNo\":\"PC-1005-26-00000003\",\"InsertTime\":\"2026-11-25T20:07:11\",\"InsuredName\":\"Ravi Teja Bhogavalli\",\"LossCause\":\"09\",\"NoticeTime\":\"2026-11-25T20:07:09\",\"PolicyEndDate\":\"2027-11-24T23:59:59\",\"PolicyFullOrgCode\":\"90000\",\"PolicyHolderName\":\"Ravi Teja Bhogavalli\",\"PolicyNo\":\"PP-1005-26-00000001-00\",\"PolicyOrgCode\":\"90000\",\"PolicyStartDate\":\"2026-11-25\",\"ProductCode\":\"1005\",\"RecordType\":\"1\",\"RequestAmount\":0,\"RiskId\":\"5311910\",\"SettlementAmount\":0,\"TotalIncurred\":0,\"VersionSeq\":2,\"entity_id\":4757695,\"entity_type\":\"ClaimCase\",\"id\":\"ClaimCase_4757695\",\"index_time\":\"2026-11-25T20:07:11\",\"index_timestamp\":1795637231178,\"owned_org_code\":\"90000\",\"tenant_code\":\"protecuat2\"}]}],\"Total\":4},\"Status\":\"OK\"}"
             }
           ]
+        },
+        {
+          "name": "A43.6 Claims by FNOL number",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/ECS_claim_queryClaimByCondition",
+            "description": "FnolNo equals the claim number for FNOL-created claims. Only exact-match conditions filter; From/ToRangeConditions (date ranges) are ignored by this flow, so filter dates on the client.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"Module\": \"ClaimCase\",\n  \"PageNo\": 1,\n  \"PageSize\": 10,\n  \"QueryCondition\": {\n    \"Conditions\": {\n      \"FnolNo\": \"{{claimNo}}\"\n    }\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "Example - 200",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/ECS_claim_queryClaimByCondition",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"Module\": \"ClaimCase\",\n  \"PageNo\": 1,\n  \"PageSize\": 10,\n  \"QueryCondition\": {\n    \"Conditions\": {\n      \"FnolNo\": \"{{claimNo}}\"\n    }\n  }\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\"Model\":{\"PageNo\":1,\"PageSize\":10,\"Results\":[{\"EsDocs\":[{\"AccidentAddress\":\"MG Road, Pune\",\"AccidentDesc\":\"Rear-end collision at traffic light\",\"AccidentTime\":\"2026-11-27T09:30:00\",\"AgentCode\":\"IA000001\",\"CaseId\":6017864,\"CaseStatus\":\"01\",\"ClaimNo\":\"PC-1005-26-00000006\",\"ClaimantName\":\"\",\"ClmPolicyId\":6017867,\"CoInsuranceOrgCode\":\"\",\"CoRelatedPolicyNo\":\"\",\"ContactEmail\":\"ravi.teja@insuremo.com\",\"ContactName\":\"Ravi Teja Bhogavalli\",\"ContactPhone\":\"9876543210\",\"EcsPolicyHolderIdNo\":\"CZRPB1512Q\",\"EcsPolicyInsuredInfo\":\"\",\"EcsProductLineCode\":\"01\",\"EcsProductVersion\":\"1.0\",\"FnolNo\":\"PC-1005-26-00000006\",\"InsertTime\":\"2026-11-27T15:53:56\",\"InsuredName\":\"\",\"LossCause\":\"09\",\"NoticeTime\":\"2026-11-27T15:40:00\",\"PolicyEndDate\":\"2027-11-25T23:59:59\",\"PolicyFullOrgCode\":\"90000\",\"PolicyHolderName\":\"Ravi Teja Bhogavalli\",\"PolicyNo\":\"PP-1005-26-00000059-00\",\"PolicyOrgCode\":\"90000\",\"PolicyStartDate\":\"2026-11-26\",\"ProductCode\":\"1005\",\"RecordType\":\"1\",\"RequestAmount\":0,\"RiskId\":\"6044592\",\"SettlementAmount\":0,\"TotalIncurred\":0,\"VersionSeq\":2,\"entity_id\":6017864,\"entity_type\":\"ClaimCase\",\"id\":\"ClaimCase_6017864\",\"index_time\":\"2026-11-27T15:53:57\",\"index_timestamp\":1795794836713,\"owned_org_code\":\"90000\",\"tenant_code\":\"protecuat2\"}]}],\"Total\":1},\"Status\":\"OK\"}"
+            }
+          ]
+        },
+        {
+          "name": "A43.7 Claim by case id",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/ECS_claim_queryClaimByCondition",
+            "description": "CaseId is returned by FNOL and by the claim search. Only exact-match conditions filter; From/ToRangeConditions (date ranges) are ignored by this flow, so filter dates on the client.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"Module\": \"ClaimCase\",\n  \"PageNo\": 1,\n  \"PageSize\": 10,\n  \"QueryCondition\": {\n    \"Conditions\": {\n      \"CaseId\": \"{{claimCaseId}}\"\n    }\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "Example - 200",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/ECS_claim_queryClaimByCondition",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"Module\": \"ClaimCase\",\n  \"PageNo\": 1,\n  \"PageSize\": 10,\n  \"QueryCondition\": {\n    \"Conditions\": {\n      \"CaseId\": \"{{claimCaseId}}\"\n    }\n  }\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\"Model\":{\"PageNo\":1,\"PageSize\":10,\"Results\":[{\"EsDocs\":[{\"AccidentAddress\":\"MG Road, Pune\",\"AccidentDesc\":\"Rear-end collision at traffic light\",\"AccidentTime\":\"2026-11-27T09:30:00\",\"AgentCode\":\"IA000001\",\"CaseId\":6017864,\"CaseStatus\":\"01\",\"ClaimNo\":\"PC-1005-26-00000006\",\"ClaimantName\":\"\",\"ClmPolicyId\":6017867,\"CoInsuranceOrgCode\":\"\",\"CoRelatedPolicyNo\":\"\",\"ContactEmail\":\"ravi.teja@insuremo.com\",\"ContactName\":\"Ravi Teja Bhogavalli\",\"ContactPhone\":\"9876543210\",\"EcsPolicyHolderIdNo\":\"CZRPB1512Q\",\"EcsPolicyInsuredInfo\":\"\",\"EcsProductLineCode\":\"01\",\"EcsProductVersion\":\"1.0\",\"FnolNo\":\"PC-1005-26-00000006\",\"InsertTime\":\"2026-11-27T15:53:56\",\"InsuredName\":\"\",\"LossCause\":\"09\",\"NoticeTime\":\"2026-11-27T15:40:00\",\"PolicyEndDate\":\"2027-11-25T23:59:59\",\"PolicyFullOrgCode\":\"90000\",\"PolicyHolderName\":\"Ravi Teja Bhogavalli\",\"PolicyNo\":\"PP-1005-26-00000059-00\",\"PolicyOrgCode\":\"90000\",\"PolicyStartDate\":\"2026-11-26\",\"ProductCode\":\"1005\",\"RecordType\":\"1\",\"RequestAmount\":0,\"RiskId\":\"6044592\",\"SettlementAmount\":0,\"TotalIncurred\":0,\"VersionSeq\":2,\"entity_id\":6017864,\"entity_type\":\"ClaimCase\",\"id\":\"ClaimCase_6017864\",\"index_time\":\"2026-11-27T15:53:57\",\"index_timestamp\":1795794836713,\"owned_org_code\":\"90000\",\"tenant_code\":\"protecuat2\"}]}],\"Total\":1},\"Status\":\"OK\"}"
+            }
+          ]
+        },
+        {
+          "name": "A43.8 Claims by policy holder name",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/ECS_claim_queryClaimByCondition",
+            "description": "Only exact-match conditions filter; From/ToRangeConditions (date ranges) are ignored by this flow, so filter dates on the client.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"Module\": \"ClaimCase\",\n  \"PageNo\": 1,\n  \"PageSize\": 10,\n  \"QueryCondition\": {\n    \"Conditions\": {\n      \"PolicyHolderName\": \"{{customerName}}\"\n    }\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "Example - 200",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/ECS_claim_queryClaimByCondition",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"Module\": \"ClaimCase\",\n  \"PageNo\": 1,\n  \"PageSize\": 10,\n  \"QueryCondition\": {\n    \"Conditions\": {\n      \"PolicyHolderName\": \"{{customerName}}\"\n    }\n  }\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\"Model\":{\"PageNo\":1,\"PageSize\":10,\"Results\":[{\"EsDocs\":[{\"AccidentAddress\":\"MG Road, Pune\",\"AccidentDesc\":\"Rear-end collision at traffic light\",\"AccidentTime\":\"2026-11-27T09:30:00\",\"AgentCode\":\"IA000001\",\"CaseId\":8237009,\"CaseStatus\":\"01\",\"ClaimNo\":\"PC-1005-26-00000017\",\"ClaimantName\":\"\",\"ClmPolicyId\":8237012,\"CoInsuranceOrgCode\":\"\",\"CoRelatedPolicyNo\":\"\",\"ContactEmail\":\"ravi.teja@insuremo.com\",\"ContactName\":\"Ravi Teja Bhogavalli\",\"ContactPhone\":\"9876543210\",\"EcsPolicyHolderIdNo\":\"CZRPB1512Q\",\"EcsPolicyInsuredInfo\":\"\",\"EcsProductLineCode\":\"01\",\"EcsProductVersion\":\"1.0\",\"FnolNo\":\"PC-1005-26-00000017\",\"InsertTime\":\"2026-11-30T23:54:40\",\"InsuredName\":\"\",\"LossCause\":\"09\",\"NoticeTime\":\"2026-11-27T15:40:00\",\"PolicyEndDate\":\"2027-11-25T23:59:59\",\"PolicyFullOrgCode\":\"90000\",\"PolicyHolderName\":\"Ravi Teja Bhogavalli\",\"PolicyNo\":\"PP-1005-26-00000059-00\",\"PolicyOrgCode\":\"90000\",\"PolicyStartDate\":\"2026-11-26\",\"ProductCode\":\"1005\",\"RecordType\":\"1\",\"RequestAmount\":0,\"RiskId\":\"6044592\",\"SettlementAmount\":0,\"TotalIncurred\":0,\"VersionSeq\":2,\"entity_id\":8237009,\"entity_type\":\"ClaimCase\",\"id\":\"ClaimCase_8237009\",\"index_time\":\"2026-11-30T23:54:40\",\"index_timestamp\":1796082880385,\"owned_org_code\":\"90000\",\"tenant_code\":\"protecuat2\"},{\"AccidentAddress\":\"MG Road, Pune\",\"AccidentDesc\":\"Rear-end collision at traffic light\",\"AccidentTime\":\"2026-11-27T09:30:00\",\"AgentCode\":\"IA000001\",\"CaseId\":8236946,\"CaseStatus\":\"01\",\"ClaimNo\":\"PC-1005-26-00000016\",\"ClaimantName\":\"\",\"ClmPolicyId\":8236949,\"CoInsuranceOrgCode\":\"\",\"CoRelatedPolicyNo\":\"\",\"ContactEmail\":\"ravi.teja@insuremo.com\",\"ContactName\":\"Ravi Teja Bhogavalli\",\"ContactPhone\":\"9876543210\",\"EcsPolicyHolderIdNo\":\"CZRPB1512Q\",\"EcsPolicyInsuredInfo\":\"\",\"EcsProductLineCode\":\"01\",\"EcsProductVersion\":\"1.0\",\"FnolNo\":\"PC-1005-26-00000016\",\"InsertTime\":\"2026-11-30T23:40:47\",\"InsuredName\":\"\",\"LossCause\":\"09\",\"NoticeTime\":\"2026-11-27T15:40:00\",\"PolicyEndDate\":\"2027-11-25T23:59:59\",\"PolicyFullOrgCode\":\"90000\",\"PolicyHolderName\":\"Ravi Teja Bhogavalli\",\"PolicyNo\":\"PP-1005-26-00000059-00\",\"PolicyOrgCode\":\"90000\",\"PolicyStartDate\":\"2026-11-26\",\"ProductCode\":\"1005\",\"RecordType\":\"1\",\"RequestAmount\":0,\"RiskId\":\"6044592\",\"SettlementAmount\":0,\"TotalIncurred\":0,\"VersionSeq\":2,\"entity_id\":8236946,\"entity_type\":\"ClaimCase\",\"id\":\"ClaimCase_8236946\",\"index_time\":\"2026-11-30T23:40:47\",\"index_timestamp\":1796082046995,\"owned_org_code\":\"90000\",\"tenant_code\":\"protecuat2\"},{\"AccidentAddress\":\"MG Road, Pune\",\"AccidentDesc\":\"Rear-end collision at traffic light\",\"AccidentTime\":\"2026-11-27T09:30:00\",\"AgentCode\":\"IA000001\",\"CaseId\":8236907,\"CaseStatus\":\"01\",\"ClaimNo\":\"PC-1005-26-00000015\",\"ClaimantName\":\"\",\"ClmPolicyId\":8236910,\"CoInsuranceOrgCode\":\"\",\"CoRelatedPolicyNo\":\"\",\"ContactEmail\":\"ravi.teja@insuremo.com\",\"ContactName\":\"Ravi Teja Bhogavalli\",\"ContactPhone\":\"9876543210\",\"EcsPolicyHolderIdNo\":\"CZRPB1512Q\",\"EcsPolicyInsuredInfo\":\"\",\"EcsProductLineCode\":\"01\",\"EcsProductVersion\":\"1.0\",\"FnolNo\":\"PC-1005-26-00000015\",\"InsertTime\":\"2026-11-30T23:36:38\",\"InsuredName\":\"\",\"LossCause\":\"09\",\"NoticeTime\":\"2026-11-27T15:40:00\",\"PolicyEndDate\":\"2027-11-25T23:59:59\",\"PolicyFullOrgCode\":\"90000\",\"PolicyHolderName\":\"Ravi Teja Bhogavalli\",\"PolicyNo\":\"PP-1005-26-00000059-00\",\"PolicyOrgCode\":\"90000\",\"PolicyStartDate\":\"2026-11-26\",\"ProductCode\":\"1005\",\"RecordType\":\"1\",\"RequestAmount\":0,\"RiskId\":\"6044592\",\"SettlementAmount\":0,\"TotalIncurred\":0,\"VersionSeq\":2,\"entity_id\":8236907,\"entity_type\":\"ClaimCase\",\"id\":\"ClaimCase_8236907\",\"index_time\":\"2026-11-30T23:36:38\",\"index_timestamp\":1796081797883,\"owned_org_code\":\"90000\",\"tenant_code\":\"protecuat2\"},{\"AccidentAddress\":\"MG Road, Pune\",\"AccidentDesc\":\"Rear-end collision at traffic light\",\"AccidentTime\":\"2026-11-27T09:30:00\",\"AgentCode\":\"IA000001\",\"CaseId\":8235178,\"CaseStatus\":\"01\",\"ClaimNo\":\"PC-1005-26-00000014\",\"ClaimantName\":\"\",\"ClmPolicyId\":8235181,\"CoInsuranceOrgCode\":\"\",\"CoRelatedPolicyNo\":\"\",\"ContactEmail\":\"ravi.teja@insuremo.com\",\"ContactName\":\"Ravi Teja Bhogavalli\",\"ContactPhone\":\"9876543210\",\"EcsPolicyHolderIdNo\":\"CZRPB1512Q\",\"EcsPolicyInsuredInfo\":\"\",\"EcsProductLineCode\":\"01\",\"EcsProductVersion\":\"1.0\",\"FnolNo\":\"PC-1005-26-00000014\",\"InsertTime\":\"2026-11-30T17:42:49\",\"InsuredName\":\"\",\"LossCause\":\"09\",\"NoticeTime\":\"2026-11-27T15:40:00\",\"PolicyEndDate\":\"2027-11-25T23:59:59\",\"PolicyFullOrgCode\":\"90000\",\"PolicyHolderName\":\"Ravi Teja Bhogavalli\",\"PolicyNo\":\"PP-1005-26-00000059-00\",\"PolicyOrgCode\":\"90000\",\"PolicyStartDate\":\"2026-11-26\",\"ProductCode\":\"1005\",\"RecordType\":\"1\",\"RequestAmount\":0,\"RiskId\":\"6044592\",\"SettlementAmount\":0,\"TotalIncurred\":0,\"VersionSeq\":2,\"entity_id\":8235178,\"entity_type\":\"ClaimCase\",\"id\":\"ClaimCase_8235178\",\"index_time\":\"2026-11-30T17:42:49\",\"index_timestamp\":1796060569144,\"owned_org_code\":\"90000\",\"tenant_code\":\"protecuat2\"},{\"AccidentAddress\":\"MG Road, Pune\",\"AccidentDesc\":\"Rear-end collision at traffic light\",\"AccidentTime\":\"2026-11-27T09:30:00\",\"AgentCode\":\"IA000001\",\"CaseId\":8235158,\"CaseStatus\":\"01\",\"ClaimNo\":\"PC-1005-26-00000013\",\"ClaimantName\":\"\",\"ClmPolicyId\":8235161,\"CoInsuranceOrgCode\":\"\",\"CoRelatedPolicyNo\":\"\",\"ContactEmail\":\"ravi.teja@insuremo.com\",\"ContactName\":\"Ravi Teja Bhogavalli\",\"ContactPhone\":\"9876543210\",\"EcsPolicyHolderIdNo\":\"CZRPB1512Q\",\"EcsPolicyInsuredInfo\":\"\",\"EcsProductLineCode\":\"01\",\"EcsProductVersion\":\"1.0\",\"FnolNo\":\"PC-1005-26-00000013\",\"InsertTime\":\"2026-11-30T17:42:42\",\"InsuredName\":\"\",\"LossCause\":\"09\",\"NoticeTime\":\"2026-11-27T15:40:00\",\"PolicyEndDate\":\"2027-11-25T23:59:59\",\"PolicyFullOrgCode\":\"90000\",\"PolicyHolderName\":\"Ravi Teja Bhogavalli\",\"PolicyNo\":\"PP-1005-26-00000059-00\",\"PolicyOrgCode\":\"90000\",\"PolicyStartDate\":\"2026-11-26\",\"ProductCode\":\"1005\",\"RecordType\":\"1\",\"RequestAmount\":0,\"RiskId\":\"6044592\",\"SettlementAmount\":0,\"TotalIncurred\":0,\"VersionSeq\":2,\"entity_id\":8235158,\"entity_type\":\"ClaimCase\",\"id\":\"ClaimCase_8235158\",\"index_time\":\"2026-11-30T17:42:42\",\"index_timestamp\":1796060562496,\"owned_org_code\":\"90000\",\"tenant_code\":\"protecuat2\"},{\"AccidentAddress\":\"MG Road, Pune\",\"AccidentDesc\":\"Rear-end collision at traffic light\",\"AccidentTime\":\"2026-11-27T09:30:00\",\"AgentCode\":\"IA000001\",\"CaseId\":8235138,\"CaseStatus\":\"01\",\"ClaimNo\":\"PC-1005-26-00000012\",\"ClaimantName\":\"\",\"ClmPolicyId\":8235141,\"CoInsuranceOrgCode\":\"\",\"CoRelatedPolicyNo\":\"\",\"ContactEmail\":\"ravi.teja@insuremo.com\",\"ContactName\":\"Ravi Teja Bhogavalli\",\"ContactPhone\":\"9876543210\",\"EcsPolicyHolderIdNo\":\"CZRPB1512Q\",\"EcsPolicyInsuredInfo\":\"\",\"EcsProductLineCode\":\"01\",\"EcsProductVersion\":\"1.0\",\"FnolNo\":\"PC-1005-26-00000012\",\"InsertTime\":\"2026-11-30T17:42:29\",\"InsuredName\":\"\",\"LossCause\":\"09\",\"NoticeTime\":\"2026-11-27T15:40:00\",\"PolicyEndDate\":\"2027-11-25T23:59:59\",\"PolicyFullOrgCode\":\"90000\",\"PolicyHolderName\":\"Ravi Teja Bhogavalli\",\"PolicyNo\":\"PP-1005-26-00000059-00\",\"PolicyOrgCode\":\"90000\",\"PolicyStartDate\":\"2026-11-26\",\"ProductCode\":\"1005\",\"RecordType\":\"1\",\"RequestAmount\":0,\"RiskId\":\"6044592\",\"SettlementAmount\":0,\"TotalIncurred\":0,\"VersionSeq\":2,\"entity_id\":8235138,\"entity_type\":\"ClaimCase\",\"id\":\"ClaimCase_8235138\",\"index_time\":\"2026-11-30T17:42:30\",\"index_timestamp\":1796060549763,\"owned_org_code\":\"90000\",\"tenant_code\":\"protecuat2\"},{\"AccidentAddress\":\"MG Road, Pune\",\"AccidentDesc\":\"Rear-end collision at traffic light\",\"AccidentTime\":\"2026-11-27T09:30:00\",\"AgentCode\":\"IA000001\",\"CaseId\":6019658,\"CaseStatus\":\"01\",\"ClaimNo\":\"PC-1005-26-00000011\",\"ClaimantName\":\"\",\"ClmPolicyId\":6019661,\"CoInsuranceOrgCode\":\"\",\"CoRelatedPolicyNo\":\"\",\"ContactEmail\":\"ravi.teja@insuremo.com\",\"ContactName\":\"Ravi Teja Bhogavalli\",\"ContactPhone\":\"9876543210\",\"EcsPolicyHolderIdNo\":\"CZRPB1512Q\",\"EcsPolicyInsuredInfo\":\"\",\"EcsProductLineCode\":\"01\",\"EcsProductVersion\":\"1.0\",\"FnolNo\":\"PC-1005-26-00000011\",\"InsertTime\":\"2026-11-30T11:15:12\",\"InsuredName\":\"\",\"LossCause\":\"09\",\"NoticeTime\":\"2026-11-27T15:40:00\",\"PolicyEndDate\":\"2027-11-25T23:59:59\",\"PolicyFullOrgCode\":\"90000\",\"PolicyHolderName\":\"Ravi Teja Bhogavalli\",\"PolicyNo\":\"PP-1005-26-00000059-00\",\"PolicyOrgCode\":\"90000\",\"PolicyStartDate\":\"2026-11-26\",\"ProductCode\":\"1005\",\"RecordType\":\"1\",\"RequestAmount\":0,\"RiskId\":\"6044592\",\"SettlementAmount\":0,\"TotalIncurred\":0,\"VersionSeq\":2,\"entity_id\":6019658,\"entity_type\":\"ClaimCase\",\"id\":\"ClaimCase_6019658\",\"index_time\":\"2026-11-30T11:15:13\",\"index_timestamp\":1796037313054,\"owned_org_code\":\"90000\",\"tenant_code\":\"protecuat2\"},{\"AccidentAddress\":\"MG Road, Pune\",\"AccidentDesc\":\"Rear-end collision at traffic light\",\"AccidentTime\":\"2026-11-27T09:30:00\",\"AgentCode\":\"IA000001\",\"CaseId\":6019416,\"CaseStatus\":\"01\",\"ClaimNo\":\"PC-1005-26-00000010\",\"ClaimantName\":\"\",\"ClmPolicyId\":6019419,\"CoInsuranceOrgCode\":\"\",\"CoRelatedPolicyNo\":\"\",\"ContactEmail\":\"ravi.teja@insuremo.com\",\"ContactName\":\"Ravi Teja Bhogavalli\",\"ContactPhone\":\"9876543210\",\"EcsPolicyHolderIdNo\":\"CZRPB1512Q\",\"EcsPolicyInsuredInfo\":\"\",\"EcsProductLineCode\":\"01\",\"EcsProductVersion\":\"1.0\",\"FnolNo\":\"PC-1005-26-00000010\",\"InsertTime\":\"2026-11-28T19:34:45\",\"InsuredName\":\"\",\"LossCause\":\"09\",\"NoticeTime\":\"2026-11-27T15:40:00\",\"PolicyEndDate\":\"2027-11-25T23:59:59\",\"PolicyFullOrgCode\":\"90000\",\"PolicyHolderName\":\"Ravi Teja Bhogavalli\",\"PolicyNo\":\"PP-1005-26-00000059-00\",\"PolicyOrgCode\":\"90000\",\"PolicyStartDate\":\"2026-11-26\",\"ProductCode\":\"1005\",\"RecordType\":\"1\",\"RequestAmount\":0,\"RiskId\":\"6044592\",\"SettlementAmount\":0,\"TotalIncurred\":0,\"VersionSeq\":2,\"entity_id\":6019416,\"entity_type\":\"ClaimCase\",\"id\":\"ClaimCase_6019416\",\"index_time\":\"2026-11-28T19:34:45\",\"index_timestamp\":1795894485383,\"owned_org_code\":\"90000\",\"tenant_code\":\"protecuat2\"},{\"AccidentAddress\":\"MG Road, Pune\",\"AccidentDesc\":\"Rear-end collision at traffic light\",\"AccidentTime\":\"2026-11-27T09:30:00\",\"AgentCode\":\"IA000001\",\"CaseId\":6019228,\"CaseStatus\":\"01\",\"ClaimNo\":\"PC-1005-26-00000009\",\"ClaimantName\":\"\",\"ClmPolicyId\":6019231,\"CoInsuranceOrgCode\":\"\",\"CoRelatedPolicyNo\":\"\",\"ContactEmail\":\"ravi.teja@insuremo.com\",\"ContactName\":\"Ravi Teja Bhogavalli\",\"ContactPhone\":\"9876543210\",\"EcsPolicyHolderIdNo\":\"CZRPB1512Q\",\"EcsPolicyInsuredInfo\":\"\",\"EcsProductLineCode\":\"01\",\"EcsProductVersion\":\"1.0\",\"FnolNo\":\"PC-1005-26-00000009\",\"InsertTime\":\"2026-11-28T15:49:26\",\"InsuredName\":\"\",\"LossCause\":\"09\",\"NoticeTime\":\"2026-11-27T15:40:00\",\"PolicyEndDate\":\"2027-11-25T23:59:59\",\"PolicyFullOrgCode\":\"90000\",\"PolicyHolderName\":\"Ravi Teja Bhogavalli\",\"PolicyNo\":\"PP-1005-26-00000059-00\",\"PolicyOrgCode\":\"90000\",\"PolicyStartDate\":\"2026-11-26\",\"ProductCode\":\"1005\",\"RecordType\":\"1\",\"RequestAmount\":0,\"RiskId\":\"6044592\",\"SettlementAmount\":0,\"TotalIncurred\":0,\"VersionSeq\":2,\"entity_id\":6019228,\"entity_type\":\"ClaimCase\",\"id\":\"ClaimCase_6019228\",\"index_time\":\"2026-11-28T15:49:27\",\"index_timestamp\":1795880966669,\"owned_org_code\":\"90000\",\"tenant_code\":\"protecuat2\"},{\"AccidentAddress\":\"MG Road, Pune\",\"AccidentDesc\":\"Rear-end collision at traffic light\",\"AccidentTime\":\"2026-11-27T09:30:00\",\"AgentCode\":\"IA000001\",\"CaseId\":6019208,\"CaseStatus\":\"01\",\"ClaimNo\":\"PC-1005-26-00000008\",\"ClaimantName\":\"\",\"ClmPolicyId\":6019211,\"CoInsuranceOrgCode\":\"\",\"CoRelatedPolicyNo\":\"\",\"ContactEmail\":\"ravi.teja@insuremo.com\",\"ContactName\":\"Ravi Teja Bhogavalli\",\"ContactPhone\":\"9876543210\",\"EcsPolicyHolderIdNo\":\"CZRPB1512Q\",\"EcsPolicyInsuredInfo\":\"\",\"EcsProductLineCode\":\"01\",\"EcsProductVersion\":\"1.0\",\"FnolNo\":\"PC-1005-26-00000008\",\"InsertTime\":\"2026-11-28T12:43:47\",\"InsuredName\":\"\",\"LossCause\":\"09\",\"NoticeTime\":\"2026-11-27T15:40:00\",\"PolicyEndDate\":\"2027-11-25T23:59:59\",\"PolicyFullOrgCode\":\"90000\",\"PolicyHolderName\":\"Ravi Teja Bhogavalli\",\"PolicyNo\":\"PP-1005-26-00000059-00\",\"PolicyOrgCode\":\"90000\",\"PolicyStartDate\":\"2026-11-26\",\"ProductCode\":\"1005\",\"RecordType\":\"1\",\"RequestAmount\":0,\"RiskId\":\"6044592\",\"SettlementAmount\":0,\"TotalIncurred\":0,\"VersionSeq\":2,\"entity_id\":6019208,\"entity_type\":\"ClaimCase\",\"id\":\"ClaimCase_6019208\",\"index_time\":\"2026-11-28T12:43:47\",\"index_timestamp\":1795869827442,\"owned_org_code\":\"90000\",\"tenant_code\":\"protecuat2\"}]}],\"Total\":26},\"Status\":\"OK\"}"
+            }
+          ]
+        },
+        {
+          "name": "A43.9 Claims by contact phone",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/ECS_claim_queryClaimByCondition",
+            "description": "Only exact-match conditions filter; From/ToRangeConditions (date ranges) are ignored by this flow, so filter dates on the client.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"Module\": \"ClaimCase\",\n  \"PageNo\": 1,\n  \"PageSize\": 10,\n  \"QueryCondition\": {\n    \"Conditions\": {\n      \"ContactPhone\": \"9876543210\"\n    }\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "Example - 200",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/ECS_claim_queryClaimByCondition",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"Module\": \"ClaimCase\",\n  \"PageNo\": 1,\n  \"PageSize\": 10,\n  \"QueryCondition\": {\n    \"Conditions\": {\n      \"ContactPhone\": \"9876543210\"\n    }\n  }\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\"Model\":{\"PageNo\":1,\"PageSize\":10,\"Results\":[{\"EsDocs\":[{\"AccidentAddress\":\"MG Road, Pune\",\"AccidentDesc\":\"Rear-end collision at traffic light\",\"AccidentTime\":\"2026-11-27T09:30:00\",\"AgentCode\":\"IA000001\",\"CaseId\":8237009,\"CaseStatus\":\"01\",\"ClaimNo\":\"PC-1005-26-00000017\",\"ClaimantName\":\"\",\"ClmPolicyId\":8237012,\"CoInsuranceOrgCode\":\"\",\"CoRelatedPolicyNo\":\"\",\"ContactEmail\":\"ravi.teja@insuremo.com\",\"ContactName\":\"Ravi Teja Bhogavalli\",\"ContactPhone\":\"9876543210\",\"EcsPolicyHolderIdNo\":\"CZRPB1512Q\",\"EcsPolicyInsuredInfo\":\"\",\"EcsProductLineCode\":\"01\",\"EcsProductVersion\":\"1.0\",\"FnolNo\":\"PC-1005-26-00000017\",\"InsertTime\":\"2026-11-30T23:54:40\",\"InsuredName\":\"\",\"LossCause\":\"09\",\"NoticeTime\":\"2026-11-27T15:40:00\",\"PolicyEndDate\":\"2027-11-25T23:59:59\",\"PolicyFullOrgCode\":\"90000\",\"PolicyHolderName\":\"Ravi Teja Bhogavalli\",\"PolicyNo\":\"PP-1005-26-00000059-00\",\"PolicyOrgCode\":\"90000\",\"PolicyStartDate\":\"2026-11-26\",\"ProductCode\":\"1005\",\"RecordType\":\"1\",\"RequestAmount\":0,\"RiskId\":\"6044592\",\"SettlementAmount\":0,\"TotalIncurred\":0,\"VersionSeq\":2,\"entity_id\":8237009,\"entity_type\":\"ClaimCase\",\"id\":\"ClaimCase_8237009\",\"index_time\":\"2026-11-30T23:54:40\",\"index_timestamp\":1796082880385,\"owned_org_code\":\"90000\",\"tenant_code\":\"protecuat2\"},{\"AccidentAddress\":\"MG Road, Pune\",\"AccidentDesc\":\"Rear-end collision at traffic light\",\"AccidentTime\":\"2026-11-27T09:30:00\",\"AgentCode\":\"IA000001\",\"CaseId\":8236946,\"CaseStatus\":\"01\",\"ClaimNo\":\"PC-1005-26-00000016\",\"ClaimantName\":\"\",\"ClmPolicyId\":8236949,\"CoInsuranceOrgCode\":\"\",\"CoRelatedPolicyNo\":\"\",\"ContactEmail\":\"ravi.teja@insuremo.com\",\"ContactName\":\"Ravi Teja Bhogavalli\",\"ContactPhone\":\"9876543210\",\"EcsPolicyHolderIdNo\":\"CZRPB1512Q\",\"EcsPolicyInsuredInfo\":\"\",\"EcsProductLineCode\":\"01\",\"EcsProductVersion\":\"1.0\",\"FnolNo\":\"PC-1005-26-00000016\",\"InsertTime\":\"2026-11-30T23:40:47\",\"InsuredName\":\"\",\"LossCause\":\"09\",\"NoticeTime\":\"2026-11-27T15:40:00\",\"PolicyEndDate\":\"2027-11-25T23:59:59\",\"PolicyFullOrgCode\":\"90000\",\"PolicyHolderName\":\"Ravi Teja Bhogavalli\",\"PolicyNo\":\"PP-1005-26-00000059-00\",\"PolicyOrgCode\":\"90000\",\"PolicyStartDate\":\"2026-11-26\",\"ProductCode\":\"1005\",\"RecordType\":\"1\",\"RequestAmount\":0,\"RiskId\":\"6044592\",\"SettlementAmount\":0,\"TotalIncurred\":0,\"VersionSeq\":2,\"entity_id\":8236946,\"entity_type\":\"ClaimCase\",\"id\":\"ClaimCase_8236946\",\"index_time\":\"2026-11-30T23:40:47\",\"index_timestamp\":1796082046995,\"owned_org_code\":\"90000\",\"tenant_code\":\"protecuat2\"},{\"AccidentAddress\":\"MG Road, Pune\",\"AccidentDesc\":\"Rear-end collision at traffic light\",\"AccidentTime\":\"2026-11-27T09:30:00\",\"AgentCode\":\"IA000001\",\"CaseId\":8236907,\"CaseStatus\":\"01\",\"ClaimNo\":\"PC-1005-26-00000015\",\"ClaimantName\":\"\",\"ClmPolicyId\":8236910,\"CoInsuranceOrgCode\":\"\",\"CoRelatedPolicyNo\":\"\",\"ContactEmail\":\"ravi.teja@insuremo.com\",\"ContactName\":\"Ravi Teja Bhogavalli\",\"ContactPhone\":\"9876543210\",\"EcsPolicyHolderIdNo\":\"CZRPB1512Q\",\"EcsPolicyInsuredInfo\":\"\",\"EcsProductLineCode\":\"01\",\"EcsProductVersion\":\"1.0\",\"FnolNo\":\"PC-1005-26-00000015\",\"InsertTime\":\"2026-11-30T23:36:38\",\"InsuredName\":\"\",\"LossCause\":\"09\",\"NoticeTime\":\"2026-11-27T15:40:00\",\"PolicyEndDate\":\"2027-11-25T23:59:59\",\"PolicyFullOrgCode\":\"90000\",\"PolicyHolderName\":\"Ravi Teja Bhogavalli\",\"PolicyNo\":\"PP-1005-26-00000059-00\",\"PolicyOrgCode\":\"90000\",\"PolicyStartDate\":\"2026-11-26\",\"ProductCode\":\"1005\",\"RecordType\":\"1\",\"RequestAmount\":0,\"RiskId\":\"6044592\",\"SettlementAmount\":0,\"TotalIncurred\":0,\"VersionSeq\":2,\"entity_id\":8236907,\"entity_type\":\"ClaimCase\",\"id\":\"ClaimCase_8236907\",\"index_time\":\"2026-11-30T23:36:38\",\"index_timestamp\":1796081797883,\"owned_org_code\":\"90000\",\"tenant_code\":\"protecuat2\"},{\"AccidentAddress\":\"MG Road, Pune\",\"AccidentDesc\":\"Rear-end collision at traffic light\",\"AccidentTime\":\"2026-11-27T09:30:00\",\"AgentCode\":\"IA000001\",\"CaseId\":8235178,\"CaseStatus\":\"01\",\"ClaimNo\":\"PC-1005-26-00000014\",\"ClaimantName\":\"\",\"ClmPolicyId\":8235181,\"CoInsuranceOrgCode\":\"\",\"CoRelatedPolicyNo\":\"\",\"ContactEmail\":\"ravi.teja@insuremo.com\",\"ContactName\":\"Ravi Teja Bhogavalli\",\"ContactPhone\":\"9876543210\",\"EcsPolicyHolderIdNo\":\"CZRPB1512Q\",\"EcsPolicyInsuredInfo\":\"\",\"EcsProductLineCode\":\"01\",\"EcsProductVersion\":\"1.0\",\"FnolNo\":\"PC-1005-26-00000014\",\"InsertTime\":\"2026-11-30T17:42:49\",\"InsuredName\":\"\",\"LossCause\":\"09\",\"NoticeTime\":\"2026-11-27T15:40:00\",\"PolicyEndDate\":\"2027-11-25T23:59:59\",\"PolicyFullOrgCode\":\"90000\",\"PolicyHolderName\":\"Ravi Teja Bhogavalli\",\"PolicyNo\":\"PP-1005-26-00000059-00\",\"PolicyOrgCode\":\"90000\",\"PolicyStartDate\":\"2026-11-26\",\"ProductCode\":\"1005\",\"RecordType\":\"1\",\"RequestAmount\":0,\"RiskId\":\"6044592\",\"SettlementAmount\":0,\"TotalIncurred\":0,\"VersionSeq\":2,\"entity_id\":8235178,\"entity_type\":\"ClaimCase\",\"id\":\"ClaimCase_8235178\",\"index_time\":\"2026-11-30T17:42:49\",\"index_timestamp\":1796060569144,\"owned_org_code\":\"90000\",\"tenant_code\":\"protecuat2\"},{\"AccidentAddress\":\"MG Road, Pune\",\"AccidentDesc\":\"Rear-end collision at traffic light\",\"AccidentTime\":\"2026-11-27T09:30:00\",\"AgentCode\":\"IA000001\",\"CaseId\":8235158,\"CaseStatus\":\"01\",\"ClaimNo\":\"PC-1005-26-00000013\",\"ClaimantName\":\"\",\"ClmPolicyId\":8235161,\"CoInsuranceOrgCode\":\"\",\"CoRelatedPolicyNo\":\"\",\"ContactEmail\":\"ravi.teja@insuremo.com\",\"ContactName\":\"Ravi Teja Bhogavalli\",\"ContactPhone\":\"9876543210\",\"EcsPolicyHolderIdNo\":\"CZRPB1512Q\",\"EcsPolicyInsuredInfo\":\"\",\"EcsProductLineCode\":\"01\",\"EcsProductVersion\":\"1.0\",\"FnolNo\":\"PC-1005-26-00000013\",\"InsertTime\":\"2026-11-30T17:42:42\",\"InsuredName\":\"\",\"LossCause\":\"09\",\"NoticeTime\":\"2026-11-27T15:40:00\",\"PolicyEndDate\":\"2027-11-25T23:59:59\",\"PolicyFullOrgCode\":\"90000\",\"PolicyHolderName\":\"Ravi Teja Bhogavalli\",\"PolicyNo\":\"PP-1005-26-00000059-00\",\"PolicyOrgCode\":\"90000\",\"PolicyStartDate\":\"2026-11-26\",\"ProductCode\":\"1005\",\"RecordType\":\"1\",\"RequestAmount\":0,\"RiskId\":\"6044592\",\"SettlementAmount\":0,\"TotalIncurred\":0,\"VersionSeq\":2,\"entity_id\":8235158,\"entity_type\":\"ClaimCase\",\"id\":\"ClaimCase_8235158\",\"index_time\":\"2026-11-30T17:42:42\",\"index_timestamp\":1796060562496,\"owned_org_code\":\"90000\",\"tenant_code\":\"protecuat2\"},{\"AccidentAddress\":\"MG Road, Pune\",\"AccidentDesc\":\"Rear-end collision at traffic light\",\"AccidentTime\":\"2026-11-27T09:30:00\",\"AgentCode\":\"IA000001\",\"CaseId\":8235138,\"CaseStatus\":\"01\",\"ClaimNo\":\"PC-1005-26-00000012\",\"ClaimantName\":\"\",\"ClmPolicyId\":8235141,\"CoInsuranceOrgCode\":\"\",\"CoRelatedPolicyNo\":\"\",\"ContactEmail\":\"ravi.teja@insuremo.com\",\"ContactName\":\"Ravi Teja Bhogavalli\",\"ContactPhone\":\"9876543210\",\"EcsPolicyHolderIdNo\":\"CZRPB1512Q\",\"EcsPolicyInsuredInfo\":\"\",\"EcsProductLineCode\":\"01\",\"EcsProductVersion\":\"1.0\",\"FnolNo\":\"PC-1005-26-00000012\",\"InsertTime\":\"2026-11-30T17:42:29\",\"InsuredName\":\"\",\"LossCause\":\"09\",\"NoticeTime\":\"2026-11-27T15:40:00\",\"PolicyEndDate\":\"2027-11-25T23:59:59\",\"PolicyFullOrgCode\":\"90000\",\"PolicyHolderName\":\"Ravi Teja Bhogavalli\",\"PolicyNo\":\"PP-1005-26-00000059-00\",\"PolicyOrgCode\":\"90000\",\"PolicyStartDate\":\"2026-11-26\",\"ProductCode\":\"1005\",\"RecordType\":\"1\",\"RequestAmount\":0,\"RiskId\":\"6044592\",\"SettlementAmount\":0,\"TotalIncurred\":0,\"VersionSeq\":2,\"entity_id\":8235138,\"entity_type\":\"ClaimCase\",\"id\":\"ClaimCase_8235138\",\"index_time\":\"2026-11-30T17:42:30\",\"index_timestamp\":1796060549763,\"owned_org_code\":\"90000\",\"tenant_code\":\"protecuat2\"},{\"AccidentAddress\":\"MG Road, Pune\",\"AccidentDesc\":\"Rear-end collision at traffic light\",\"AccidentTime\":\"2026-11-27T09:30:00\",\"AgentCode\":\"IA000001\",\"CaseId\":6019658,\"CaseStatus\":\"01\",\"ClaimNo\":\"PC-1005-26-00000011\",\"ClaimantName\":\"\",\"ClmPolicyId\":6019661,\"CoInsuranceOrgCode\":\"\",\"CoRelatedPolicyNo\":\"\",\"ContactEmail\":\"ravi.teja@insuremo.com\",\"ContactName\":\"Ravi Teja Bhogavalli\",\"ContactPhone\":\"9876543210\",\"EcsPolicyHolderIdNo\":\"CZRPB1512Q\",\"EcsPolicyInsuredInfo\":\"\",\"EcsProductLineCode\":\"01\",\"EcsProductVersion\":\"1.0\",\"FnolNo\":\"PC-1005-26-00000011\",\"InsertTime\":\"2026-11-30T11:15:12\",\"InsuredName\":\"\",\"LossCause\":\"09\",\"NoticeTime\":\"2026-11-27T15:40:00\",\"PolicyEndDate\":\"2027-11-25T23:59:59\",\"PolicyFullOrgCode\":\"90000\",\"PolicyHolderName\":\"Ravi Teja Bhogavalli\",\"PolicyNo\":\"PP-1005-26-00000059-00\",\"PolicyOrgCode\":\"90000\",\"PolicyStartDate\":\"2026-11-26\",\"ProductCode\":\"1005\",\"RecordType\":\"1\",\"RequestAmount\":0,\"RiskId\":\"6044592\",\"SettlementAmount\":0,\"TotalIncurred\":0,\"VersionSeq\":2,\"entity_id\":6019658,\"entity_type\":\"ClaimCase\",\"id\":\"ClaimCase_6019658\",\"index_time\":\"2026-11-30T11:15:13\",\"index_timestamp\":1796037313054,\"owned_org_code\":\"90000\",\"tenant_code\":\"protecuat2\"},{\"AccidentAddress\":\"MG Road, Pune\",\"AccidentDesc\":\"Rear-end collision at traffic light\",\"AccidentTime\":\"2026-11-27T09:30:00\",\"AgentCode\":\"IA000001\",\"CaseId\":6019416,\"CaseStatus\":\"01\",\"ClaimNo\":\"PC-1005-26-00000010\",\"ClaimantName\":\"\",\"ClmPolicyId\":6019419,\"CoInsuranceOrgCode\":\"\",\"CoRelatedPolicyNo\":\"\",\"ContactEmail\":\"ravi.teja@insuremo.com\",\"ContactName\":\"Ravi Teja Bhogavalli\",\"ContactPhone\":\"9876543210\",\"EcsPolicyHolderIdNo\":\"CZRPB1512Q\",\"EcsPolicyInsuredInfo\":\"\",\"EcsProductLineCode\":\"01\",\"EcsProductVersion\":\"1.0\",\"FnolNo\":\"PC-1005-26-00000010\",\"InsertTime\":\"2026-11-28T19:34:45\",\"InsuredName\":\"\",\"LossCause\":\"09\",\"NoticeTime\":\"2026-11-27T15:40:00\",\"PolicyEndDate\":\"2027-11-25T23:59:59\",\"PolicyFullOrgCode\":\"90000\",\"PolicyHolderName\":\"Ravi Teja Bhogavalli\",\"PolicyNo\":\"PP-1005-26-00000059-00\",\"PolicyOrgCode\":\"90000\",\"PolicyStartDate\":\"2026-11-26\",\"ProductCode\":\"1005\",\"RecordType\":\"1\",\"RequestAmount\":0,\"RiskId\":\"6044592\",\"SettlementAmount\":0,\"TotalIncurred\":0,\"VersionSeq\":2,\"entity_id\":6019416,\"entity_type\":\"ClaimCase\",\"id\":\"ClaimCase_6019416\",\"index_time\":\"2026-11-28T19:34:45\",\"index_timestamp\":1795894485383,\"owned_org_code\":\"90000\",\"tenant_code\":\"protecuat2\"},{\"AccidentAddress\":\"MG Road, Pune\",\"AccidentDesc\":\"Rear-end collision at traffic light\",\"AccidentTime\":\"2026-11-27T09:30:00\",\"AgentCode\":\"IA000001\",\"CaseId\":6019228,\"CaseStatus\":\"01\",\"ClaimNo\":\"PC-1005-26-00000009\",\"ClaimantName\":\"\",\"ClmPolicyId\":6019231,\"CoInsuranceOrgCode\":\"\",\"CoRelatedPolicyNo\":\"\",\"ContactEmail\":\"ravi.teja@insuremo.com\",\"ContactName\":\"Ravi Teja Bhogavalli\",\"ContactPhone\":\"9876543210\",\"EcsPolicyHolderIdNo\":\"CZRPB1512Q\",\"EcsPolicyInsuredInfo\":\"\",\"EcsProductLineCode\":\"01\",\"EcsProductVersion\":\"1.0\",\"FnolNo\":\"PC-1005-26-00000009\",\"InsertTime\":\"2026-11-28T15:49:26\",\"InsuredName\":\"\",\"LossCause\":\"09\",\"NoticeTime\":\"2026-11-27T15:40:00\",\"PolicyEndDate\":\"2027-11-25T23:59:59\",\"PolicyFullOrgCode\":\"90000\",\"PolicyHolderName\":\"Ravi Teja Bhogavalli\",\"PolicyNo\":\"PP-1005-26-00000059-00\",\"PolicyOrgCode\":\"90000\",\"PolicyStartDate\":\"2026-11-26\",\"ProductCode\":\"1005\",\"RecordType\":\"1\",\"RequestAmount\":0,\"RiskId\":\"6044592\",\"SettlementAmount\":0,\"TotalIncurred\":0,\"VersionSeq\":2,\"entity_id\":6019228,\"entity_type\":\"ClaimCase\",\"id\":\"ClaimCase_6019228\",\"index_time\":\"2026-11-28T15:49:27\",\"index_timestamp\":1795880966669,\"owned_org_code\":\"90000\",\"tenant_code\":\"protecuat2\"},{\"AccidentAddress\":\"MG Road, Pune\",\"AccidentDesc\":\"Rear-end collision at traffic light\",\"AccidentTime\":\"2026-11-27T09:30:00\",\"AgentCode\":\"IA000001\",\"CaseId\":6019208,\"CaseStatus\":\"01\",\"ClaimNo\":\"PC-1005-26-00000008\",\"ClaimantName\":\"\",\"ClmPolicyId\":6019211,\"CoInsuranceOrgCode\":\"\",\"CoRelatedPolicyNo\":\"\",\"ContactEmail\":\"ravi.teja@insuremo.com\",\"ContactName\":\"Ravi Teja Bhogavalli\",\"ContactPhone\":\"9876543210\",\"EcsPolicyHolderIdNo\":\"CZRPB1512Q\",\"EcsPolicyInsuredInfo\":\"\",\"EcsProductLineCode\":\"01\",\"EcsProductVersion\":\"1.0\",\"FnolNo\":\"PC-1005-26-00000008\",\"InsertTime\":\"2026-11-28T12:43:47\",\"InsuredName\":\"\",\"LossCause\":\"09\",\"NoticeTime\":\"2026-11-27T15:40:00\",\"PolicyEndDate\":\"2027-11-25T23:59:59\",\"PolicyFullOrgCode\":\"90000\",\"PolicyHolderName\":\"Ravi Teja Bhogavalli\",\"PolicyNo\":\"PP-1005-26-00000059-00\",\"PolicyOrgCode\":\"90000\",\"PolicyStartDate\":\"2026-11-26\",\"ProductCode\":\"1005\",\"RecordType\":\"1\",\"RequestAmount\":0,\"RiskId\":\"6044592\",\"SettlementAmount\":0,\"TotalIncurred\":0,\"VersionSeq\":2,\"entity_id\":6019208,\"entity_type\":\"ClaimCase\",\"id\":\"ClaimCase_6019208\",\"index_time\":\"2026-11-28T12:43:47\",\"index_timestamp\":1795869827442,\"owned_org_code\":\"90000\",\"tenant_code\":\"protecuat2\"}]}],\"Total\":22},\"Status\":\"OK\"}"
+            }
+          ]
+        },
+        {
+          "name": "A43.10 Claims by contact email",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/ECS_claim_queryClaimByCondition",
+            "description": "Only exact-match conditions filter; From/ToRangeConditions (date ranges) are ignored by this flow, so filter dates on the client.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"Module\": \"ClaimCase\",\n  \"PageNo\": 1,\n  \"PageSize\": 10,\n  \"QueryCondition\": {\n    \"Conditions\": {\n      \"ContactEmail\": \"ravi.teja@insuremo.com\"\n    }\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "Example - 200",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/ECS_claim_queryClaimByCondition",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"Module\": \"ClaimCase\",\n  \"PageNo\": 1,\n  \"PageSize\": 10,\n  \"QueryCondition\": {\n    \"Conditions\": {\n      \"ContactEmail\": \"ravi.teja@insuremo.com\"\n    }\n  }\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\"Model\":{\"PageNo\":1,\"PageSize\":10,\"Results\":[{\"EsDocs\":[{\"AccidentAddress\":\"MG Road, Pune\",\"AccidentDesc\":\"Rear-end collision at traffic light\",\"AccidentTime\":\"2026-11-27T09:30:00\",\"AgentCode\":\"IA000001\",\"CaseId\":8237009,\"CaseStatus\":\"01\",\"ClaimNo\":\"PC-1005-26-00000017\",\"ClaimantName\":\"\",\"ClmPolicyId\":8237012,\"CoInsuranceOrgCode\":\"\",\"CoRelatedPolicyNo\":\"\",\"ContactEmail\":\"ravi.teja@insuremo.com\",\"ContactName\":\"Ravi Teja Bhogavalli\",\"ContactPhone\":\"9876543210\",\"EcsPolicyHolderIdNo\":\"CZRPB1512Q\",\"EcsPolicyInsuredInfo\":\"\",\"EcsProductLineCode\":\"01\",\"EcsProductVersion\":\"1.0\",\"FnolNo\":\"PC-1005-26-00000017\",\"InsertTime\":\"2026-11-30T23:54:40\",\"InsuredName\":\"\",\"LossCause\":\"09\",\"NoticeTime\":\"2026-11-27T15:40:00\",\"PolicyEndDate\":\"2027-11-25T23:59:59\",\"PolicyFullOrgCode\":\"90000\",\"PolicyHolderName\":\"Ravi Teja Bhogavalli\",\"PolicyNo\":\"PP-1005-26-00000059-00\",\"PolicyOrgCode\":\"90000\",\"PolicyStartDate\":\"2026-11-26\",\"ProductCode\":\"1005\",\"RecordType\":\"1\",\"RequestAmount\":0,\"RiskId\":\"6044592\",\"SettlementAmount\":0,\"TotalIncurred\":0,\"VersionSeq\":2,\"entity_id\":8237009,\"entity_type\":\"ClaimCase\",\"id\":\"ClaimCase_8237009\",\"index_time\":\"2026-11-30T23:54:40\",\"index_timestamp\":1796082880385,\"owned_org_code\":\"90000\",\"tenant_code\":\"protecuat2\"},{\"AccidentAddress\":\"MG Road, Pune\",\"AccidentDesc\":\"Rear-end collision at traffic light\",\"AccidentTime\":\"2026-11-27T09:30:00\",\"AgentCode\":\"IA000001\",\"CaseId\":8236946,\"CaseStatus\":\"01\",\"ClaimNo\":\"PC-1005-26-00000016\",\"ClaimantName\":\"\",\"ClmPolicyId\":8236949,\"CoInsuranceOrgCode\":\"\",\"CoRelatedPolicyNo\":\"\",\"ContactEmail\":\"ravi.teja@insuremo.com\",\"ContactName\":\"Ravi Teja Bhogavalli\",\"ContactPhone\":\"9876543210\",\"EcsPolicyHolderIdNo\":\"CZRPB1512Q\",\"EcsPolicyInsuredInfo\":\"\",\"EcsProductLineCode\":\"01\",\"EcsProductVersion\":\"1.0\",\"FnolNo\":\"PC-1005-26-00000016\",\"InsertTime\":\"2026-11-30T23:40:47\",\"InsuredName\":\"\",\"LossCause\":\"09\",\"NoticeTime\":\"2026-11-27T15:40:00\",\"PolicyEndDate\":\"2027-11-25T23:59:59\",\"PolicyFullOrgCode\":\"90000\",\"PolicyHolderName\":\"Ravi Teja Bhogavalli\",\"PolicyNo\":\"PP-1005-26-00000059-00\",\"PolicyOrgCode\":\"90000\",\"PolicyStartDate\":\"2026-11-26\",\"ProductCode\":\"1005\",\"RecordType\":\"1\",\"RequestAmount\":0,\"RiskId\":\"6044592\",\"SettlementAmount\":0,\"TotalIncurred\":0,\"VersionSeq\":2,\"entity_id\":8236946,\"entity_type\":\"ClaimCase\",\"id\":\"ClaimCase_8236946\",\"index_time\":\"2026-11-30T23:40:47\",\"index_timestamp\":1796082046995,\"owned_org_code\":\"90000\",\"tenant_code\":\"protecuat2\"},{\"AccidentAddress\":\"MG Road, Pune\",\"AccidentDesc\":\"Rear-end collision at traffic light\",\"AccidentTime\":\"2026-11-27T09:30:00\",\"AgentCode\":\"IA000001\",\"CaseId\":8236907,\"CaseStatus\":\"01\",\"ClaimNo\":\"PC-1005-26-00000015\",\"ClaimantName\":\"\",\"ClmPolicyId\":8236910,\"CoInsuranceOrgCode\":\"\",\"CoRelatedPolicyNo\":\"\",\"ContactEmail\":\"ravi.teja@insuremo.com\",\"ContactName\":\"Ravi Teja Bhogavalli\",\"ContactPhone\":\"9876543210\",\"EcsPolicyHolderIdNo\":\"CZRPB1512Q\",\"EcsPolicyInsuredInfo\":\"\",\"EcsProductLineCode\":\"01\",\"EcsProductVersion\":\"1.0\",\"FnolNo\":\"PC-1005-26-00000015\",\"InsertTime\":\"2026-11-30T23:36:38\",\"InsuredName\":\"\",\"LossCause\":\"09\",\"NoticeTime\":\"2026-11-27T15:40:00\",\"PolicyEndDate\":\"2027-11-25T23:59:59\",\"PolicyFullOrgCode\":\"90000\",\"PolicyHolderName\":\"Ravi Teja Bhogavalli\",\"PolicyNo\":\"PP-1005-26-00000059-00\",\"PolicyOrgCode\":\"90000\",\"PolicyStartDate\":\"2026-11-26\",\"ProductCode\":\"1005\",\"RecordType\":\"1\",\"RequestAmount\":0,\"RiskId\":\"6044592\",\"SettlementAmount\":0,\"TotalIncurred\":0,\"VersionSeq\":2,\"entity_id\":8236907,\"entity_type\":\"ClaimCase\",\"id\":\"ClaimCase_8236907\",\"index_time\":\"2026-11-30T23:36:38\",\"index_timestamp\":1796081797883,\"owned_org_code\":\"90000\",\"tenant_code\":\"protecuat2\"},{\"AccidentAddress\":\"MG Road, Pune\",\"AccidentDesc\":\"Rear-end collision at traffic light\",\"AccidentTime\":\"2026-11-27T09:30:00\",\"AgentCode\":\"IA000001\",\"CaseId\":8235178,\"CaseStatus\":\"01\",\"ClaimNo\":\"PC-1005-26-00000014\",\"ClaimantName\":\"\",\"ClmPolicyId\":8235181,\"CoInsuranceOrgCode\":\"\",\"CoRelatedPolicyNo\":\"\",\"ContactEmail\":\"ravi.teja@insuremo.com\",\"ContactName\":\"Ravi Teja Bhogavalli\",\"ContactPhone\":\"9876543210\",\"EcsPolicyHolderIdNo\":\"CZRPB1512Q\",\"EcsPolicyInsuredInfo\":\"\",\"EcsProductLineCode\":\"01\",\"EcsProductVersion\":\"1.0\",\"FnolNo\":\"PC-1005-26-00000014\",\"InsertTime\":\"2026-11-30T17:42:49\",\"InsuredName\":\"\",\"LossCause\":\"09\",\"NoticeTime\":\"2026-11-27T15:40:00\",\"PolicyEndDate\":\"2027-11-25T23:59:59\",\"PolicyFullOrgCode\":\"90000\",\"PolicyHolderName\":\"Ravi Teja Bhogavalli\",\"PolicyNo\":\"PP-1005-26-00000059-00\",\"PolicyOrgCode\":\"90000\",\"PolicyStartDate\":\"2026-11-26\",\"ProductCode\":\"1005\",\"RecordType\":\"1\",\"RequestAmount\":0,\"RiskId\":\"6044592\",\"SettlementAmount\":0,\"TotalIncurred\":0,\"VersionSeq\":2,\"entity_id\":8235178,\"entity_type\":\"ClaimCase\",\"id\":\"ClaimCase_8235178\",\"index_time\":\"2026-11-30T17:42:49\",\"index_timestamp\":1796060569144,\"owned_org_code\":\"90000\",\"tenant_code\":\"protecuat2\"},{\"AccidentAddress\":\"MG Road, Pune\",\"AccidentDesc\":\"Rear-end collision at traffic light\",\"AccidentTime\":\"2026-11-27T09:30:00\",\"AgentCode\":\"IA000001\",\"CaseId\":8235158,\"CaseStatus\":\"01\",\"ClaimNo\":\"PC-1005-26-00000013\",\"ClaimantName\":\"\",\"ClmPolicyId\":8235161,\"CoInsuranceOrgCode\":\"\",\"CoRelatedPolicyNo\":\"\",\"ContactEmail\":\"ravi.teja@insuremo.com\",\"ContactName\":\"Ravi Teja Bhogavalli\",\"ContactPhone\":\"9876543210\",\"EcsPolicyHolderIdNo\":\"CZRPB1512Q\",\"EcsPolicyInsuredInfo\":\"\",\"EcsProductLineCode\":\"01\",\"EcsProductVersion\":\"1.0\",\"FnolNo\":\"PC-1005-26-00000013\",\"InsertTime\":\"2026-11-30T17:42:42\",\"InsuredName\":\"\",\"LossCause\":\"09\",\"NoticeTime\":\"2026-11-27T15:40:00\",\"PolicyEndDate\":\"2027-11-25T23:59:59\",\"PolicyFullOrgCode\":\"90000\",\"PolicyHolderName\":\"Ravi Teja Bhogavalli\",\"PolicyNo\":\"PP-1005-26-00000059-00\",\"PolicyOrgCode\":\"90000\",\"PolicyStartDate\":\"2026-11-26\",\"ProductCode\":\"1005\",\"RecordType\":\"1\",\"RequestAmount\":0,\"RiskId\":\"6044592\",\"SettlementAmount\":0,\"TotalIncurred\":0,\"VersionSeq\":2,\"entity_id\":8235158,\"entity_type\":\"ClaimCase\",\"id\":\"ClaimCase_8235158\",\"index_time\":\"2026-11-30T17:42:42\",\"index_timestamp\":1796060562496,\"owned_org_code\":\"90000\",\"tenant_code\":\"protecuat2\"},{\"AccidentAddress\":\"MG Road, Pune\",\"AccidentDesc\":\"Rear-end collision at traffic light\",\"AccidentTime\":\"2026-11-27T09:30:00\",\"AgentCode\":\"IA000001\",\"CaseId\":8235138,\"CaseStatus\":\"01\",\"ClaimNo\":\"PC-1005-26-00000012\",\"ClaimantName\":\"\",\"ClmPolicyId\":8235141,\"CoInsuranceOrgCode\":\"\",\"CoRelatedPolicyNo\":\"\",\"ContactEmail\":\"ravi.teja@insuremo.com\",\"ContactName\":\"Ravi Teja Bhogavalli\",\"ContactPhone\":\"9876543210\",\"EcsPolicyHolderIdNo\":\"CZRPB1512Q\",\"EcsPolicyInsuredInfo\":\"\",\"EcsProductLineCode\":\"01\",\"EcsProductVersion\":\"1.0\",\"FnolNo\":\"PC-1005-26-00000012\",\"InsertTime\":\"2026-11-30T17:42:29\",\"InsuredName\":\"\",\"LossCause\":\"09\",\"NoticeTime\":\"2026-11-27T15:40:00\",\"PolicyEndDate\":\"2027-11-25T23:59:59\",\"PolicyFullOrgCode\":\"90000\",\"PolicyHolderName\":\"Ravi Teja Bhogavalli\",\"PolicyNo\":\"PP-1005-26-00000059-00\",\"PolicyOrgCode\":\"90000\",\"PolicyStartDate\":\"2026-11-26\",\"ProductCode\":\"1005\",\"RecordType\":\"1\",\"RequestAmount\":0,\"RiskId\":\"6044592\",\"SettlementAmount\":0,\"TotalIncurred\":0,\"VersionSeq\":2,\"entity_id\":8235138,\"entity_type\":\"ClaimCase\",\"id\":\"ClaimCase_8235138\",\"index_time\":\"2026-11-30T17:42:30\",\"index_timestamp\":1796060549763,\"owned_org_code\":\"90000\",\"tenant_code\":\"protecuat2\"},{\"AccidentAddress\":\"MG Road, Pune\",\"AccidentDesc\":\"Rear-end collision at traffic light\",\"AccidentTime\":\"2026-11-27T09:30:00\",\"AgentCode\":\"IA000001\",\"CaseId\":6019658,\"CaseStatus\":\"01\",\"ClaimNo\":\"PC-1005-26-00000011\",\"ClaimantName\":\"\",\"ClmPolicyId\":6019661,\"CoInsuranceOrgCode\":\"\",\"CoRelatedPolicyNo\":\"\",\"ContactEmail\":\"ravi.teja@insuremo.com\",\"ContactName\":\"Ravi Teja Bhogavalli\",\"ContactPhone\":\"9876543210\",\"EcsPolicyHolderIdNo\":\"CZRPB1512Q\",\"EcsPolicyInsuredInfo\":\"\",\"EcsProductLineCode\":\"01\",\"EcsProductVersion\":\"1.0\",\"FnolNo\":\"PC-1005-26-00000011\",\"InsertTime\":\"2026-11-30T11:15:12\",\"InsuredName\":\"\",\"LossCause\":\"09\",\"NoticeTime\":\"2026-11-27T15:40:00\",\"PolicyEndDate\":\"2027-11-25T23:59:59\",\"PolicyFullOrgCode\":\"90000\",\"PolicyHolderName\":\"Ravi Teja Bhogavalli\",\"PolicyNo\":\"PP-1005-26-00000059-00\",\"PolicyOrgCode\":\"90000\",\"PolicyStartDate\":\"2026-11-26\",\"ProductCode\":\"1005\",\"RecordType\":\"1\",\"RequestAmount\":0,\"RiskId\":\"6044592\",\"SettlementAmount\":0,\"TotalIncurred\":0,\"VersionSeq\":2,\"entity_id\":6019658,\"entity_type\":\"ClaimCase\",\"id\":\"ClaimCase_6019658\",\"index_time\":\"2026-11-30T11:15:13\",\"index_timestamp\":1796037313054,\"owned_org_code\":\"90000\",\"tenant_code\":\"protecuat2\"},{\"AccidentAddress\":\"MG Road, Pune\",\"AccidentDesc\":\"Rear-end collision at traffic light\",\"AccidentTime\":\"2026-11-27T09:30:00\",\"AgentCode\":\"IA000001\",\"CaseId\":6019416,\"CaseStatus\":\"01\",\"ClaimNo\":\"PC-1005-26-00000010\",\"ClaimantName\":\"\",\"ClmPolicyId\":6019419,\"CoInsuranceOrgCode\":\"\",\"CoRelatedPolicyNo\":\"\",\"ContactEmail\":\"ravi.teja@insuremo.com\",\"ContactName\":\"Ravi Teja Bhogavalli\",\"ContactPhone\":\"9876543210\",\"EcsPolicyHolderIdNo\":\"CZRPB1512Q\",\"EcsPolicyInsuredInfo\":\"\",\"EcsProductLineCode\":\"01\",\"EcsProductVersion\":\"1.0\",\"FnolNo\":\"PC-1005-26-00000010\",\"InsertTime\":\"2026-11-28T19:34:45\",\"InsuredName\":\"\",\"LossCause\":\"09\",\"NoticeTime\":\"2026-11-27T15:40:00\",\"PolicyEndDate\":\"2027-11-25T23:59:59\",\"PolicyFullOrgCode\":\"90000\",\"PolicyHolderName\":\"Ravi Teja Bhogavalli\",\"PolicyNo\":\"PP-1005-26-00000059-00\",\"PolicyOrgCode\":\"90000\",\"PolicyStartDate\":\"2026-11-26\",\"ProductCode\":\"1005\",\"RecordType\":\"1\",\"RequestAmount\":0,\"RiskId\":\"6044592\",\"SettlementAmount\":0,\"TotalIncurred\":0,\"VersionSeq\":2,\"entity_id\":6019416,\"entity_type\":\"ClaimCase\",\"id\":\"ClaimCase_6019416\",\"index_time\":\"2026-11-28T19:34:45\",\"index_timestamp\":1795894485383,\"owned_org_code\":\"90000\",\"tenant_code\":\"protecuat2\"},{\"AccidentAddress\":\"MG Road, Pune\",\"AccidentDesc\":\"Rear-end collision at traffic light\",\"AccidentTime\":\"2026-11-27T09:30:00\",\"AgentCode\":\"IA000001\",\"CaseId\":6019228,\"CaseStatus\":\"01\",\"ClaimNo\":\"PC-1005-26-00000009\",\"ClaimantName\":\"\",\"ClmPolicyId\":6019231,\"CoInsuranceOrgCode\":\"\",\"CoRelatedPolicyNo\":\"\",\"ContactEmail\":\"ravi.teja@insuremo.com\",\"ContactName\":\"Ravi Teja Bhogavalli\",\"ContactPhone\":\"9876543210\",\"EcsPolicyHolderIdNo\":\"CZRPB1512Q\",\"EcsPolicyInsuredInfo\":\"\",\"EcsProductLineCode\":\"01\",\"EcsProductVersion\":\"1.0\",\"FnolNo\":\"PC-1005-26-00000009\",\"InsertTime\":\"2026-11-28T15:49:26\",\"InsuredName\":\"\",\"LossCause\":\"09\",\"NoticeTime\":\"2026-11-27T15:40:00\",\"PolicyEndDate\":\"2027-11-25T23:59:59\",\"PolicyFullOrgCode\":\"90000\",\"PolicyHolderName\":\"Ravi Teja Bhogavalli\",\"PolicyNo\":\"PP-1005-26-00000059-00\",\"PolicyOrgCode\":\"90000\",\"PolicyStartDate\":\"2026-11-26\",\"ProductCode\":\"1005\",\"RecordType\":\"1\",\"RequestAmount\":0,\"RiskId\":\"6044592\",\"SettlementAmount\":0,\"TotalIncurred\":0,\"VersionSeq\":2,\"entity_id\":6019228,\"entity_type\":\"ClaimCase\",\"id\":\"ClaimCase_6019228\",\"index_time\":\"2026-11-28T15:49:27\",\"index_timestamp\":1795880966669,\"owned_org_code\":\"90000\",\"tenant_code\":\"protecuat2\"},{\"AccidentAddress\":\"MG Road, Pune\",\"AccidentDesc\":\"Rear-end collision at traffic light\",\"AccidentTime\":\"2026-11-27T09:30:00\",\"AgentCode\":\"IA000001\",\"CaseId\":6019208,\"CaseStatus\":\"01\",\"ClaimNo\":\"PC-1005-26-00000008\",\"ClaimantName\":\"\",\"ClmPolicyId\":6019211,\"CoInsuranceOrgCode\":\"\",\"CoRelatedPolicyNo\":\"\",\"ContactEmail\":\"ravi.teja@insuremo.com\",\"ContactName\":\"Ravi Teja Bhogavalli\",\"ContactPhone\":\"9876543210\",\"EcsPolicyHolderIdNo\":\"CZRPB1512Q\",\"EcsPolicyInsuredInfo\":\"\",\"EcsProductLineCode\":\"01\",\"EcsProductVersion\":\"1.0\",\"FnolNo\":\"PC-1005-26-00000008\",\"InsertTime\":\"2026-11-28T12:43:47\",\"InsuredName\":\"\",\"LossCause\":\"09\",\"NoticeTime\":\"2026-11-27T15:40:00\",\"PolicyEndDate\":\"2027-11-25T23:59:59\",\"PolicyFullOrgCode\":\"90000\",\"PolicyHolderName\":\"Ravi Teja Bhogavalli\",\"PolicyNo\":\"PP-1005-26-00000059-00\",\"PolicyOrgCode\":\"90000\",\"PolicyStartDate\":\"2026-11-26\",\"ProductCode\":\"1005\",\"RecordType\":\"1\",\"RequestAmount\":0,\"RiskId\":\"6044592\",\"SettlementAmount\":0,\"TotalIncurred\":0,\"VersionSeq\":2,\"entity_id\":6019208,\"entity_type\":\"ClaimCase\",\"id\":\"ClaimCase_6019208\",\"index_time\":\"2026-11-28T12:43:47\",\"index_timestamp\":1795869827442,\"owned_org_code\":\"90000\",\"tenant_code\":\"protecuat2\"}]}],\"Total\":14},\"Status\":\"OK\"}"
+            }
+          ]
+        },
+        {
+          "name": "A43.11 Claims of agent for one product (P2W 1106)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/ECS_claim_queryClaimByCondition",
+            "description": "Only exact-match conditions filter; From/ToRangeConditions (date ranges) are ignored by this flow, so filter dates on the client.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"Module\": \"ClaimCase\",\n  \"PageNo\": 1,\n  \"PageSize\": 10,\n  \"QueryCondition\": {\n    \"Conditions\": {\n      \"AgentCode\": \"{{agentCode}}\",\n      \"ProductCode\": \"1106\"\n    }\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "Example - 200",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/ECS_claim_queryClaimByCondition",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"Module\": \"ClaimCase\",\n  \"PageNo\": 1,\n  \"PageSize\": 10,\n  \"QueryCondition\": {\n    \"Conditions\": {\n      \"AgentCode\": \"{{agentCode}}\",\n      \"ProductCode\": \"1106\"\n    }\n  }\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\"Model\":{\"PageNo\":1,\"PageSize\":10,\"Results\":[{\"EsDocs\":[{\"AccidentAddress\":\"MG Road, Hyderabad\",\"AccidentDesc\":\"Rear-end collision\",\"AccidentTime\":\"2026-11-25T21:51:54\",\"AgentCode\":\"IA000001\",\"CaseId\":4758468,\"CaseStatus\":\"01\",\"ClaimNo\":\"PC-1106-26-00000002\",\"ClaimantName\":\"\",\"ClmPolicyId\":4758471,\"CoInsuranceOrgCode\":\"\",\"CoRelatedPolicyNo\":\"\",\"ContactName\":\"Ravi Teja Bhogavalli\",\"ContactPhone\":\"9876543210\",\"EcsPolicyHolderIdNo\":\"CZRPB1512Q\",\"EcsPolicyInsuredInfo\":\"\",\"EcsProductLineCode\":\"01\",\"EcsProductVersion\":\"1.0\",\"FnolNo\":\"PC-1106-26-00000002\",\"InsertTime\":\"2026-11-25T22:12:03\",\"InsuredName\":\"\",\"LossCause\":\"09\",\"NoticeTime\":\"2026-11-25T22:11:54\",\"PolicyEndDate\":\"2027-11-24T23:59:59\",\"PolicyFullOrgCode\":\"90000\",\"PolicyHolderName\":\"Ravi Teja Bhogavalli\",\"PolicyNo\":\"PP-1106-26-00000002-00\",\"PolicyOrgCode\":\"90000\",\"PolicyStartDate\":\"2026-11-25\",\"ProductCode\":\"1106\",\"RecordType\":\"1\",\"RequestAmount\":0,\"RiskId\":\"5319747\",\"SettlementAmount\":0,\"TotalIncurred\":0,\"VersionSeq\":2,\"entity_id\":4758468,\"entity_type\":\"ClaimCase\",\"id\":\"ClaimCase_4758468\",\"index_time\":\"2026-11-25T22:12:04\",\"index_timestamp\":1795644723840,\"owned_org_code\":\"90000\",\"tenant_code\":\"protecuat2\"},{\"AccidentAddress\":\"MG Road, Hyderabad\",\"AccidentDesc\":\"Rear-end collision\",\"AccidentTime\":\"2026-11-25T21:34:39\",\"AgentCode\":\"IA000001\",\"CaseId\":4758380,\"CaseStatus\":\"01\",\"ClaimNo\":\"PC-1106-26-00000001\",\"ClaimantName\":\"\",\"ClmPolicyId\":4758383,\"CoInsuranceOrgCode\":\"\",\"CoRelatedPolicyNo\":\"\",\"ContactName\":\"Ravi Teja Bhogavalli\",\"ContactPhone\":\"9876543210\",\"EcsPolicyHolderIdNo\":\"CZRPB1512Q\",\"EcsPolicyInsuredInfo\":\"\",\"EcsProductLineCode\":\"01\",\"EcsProductVersion\":\"1.0\",\"FnolNo\":\"PC-1106-26-00000001\",\"InsertTime\":\"2026-11-25T21:54:52\",\"InsuredName\":\"\",\"LossCause\":\"09\",\"NoticeTime\":\"2026-11-25T21:54:39\",\"PolicyEndDate\":\"2027-11-24T23:59:59\",\"PolicyFullOrgCode\":\"90000\",\"PolicyHolderName\":\"Ravi Teja Bhogavalli\",\"PolicyNo\":\"PP-1106-26-00000001-00\",\"PolicyOrgCode\":\"90000\",\"PolicyStartDate\":\"2026-11-25\",\"ProductCode\":\"1106\",\"RecordType\":\"1\",\"RequestAmount\":0,\"RiskId\":\"5313483\",\"SettlementAmount\":0,\"TotalIncurred\":0,\"VersionSeq\":2,\"entity_id\":4758380,\"entity_type\":\"ClaimCase\",\"id\":\"ClaimCase_4758380\",\"index_time\":\"2026-11-25T21:54:53\",\"index_timestamp\":1795643692526,\"owned_org_code\":\"90000\",\"tenant_code\":\"protecuat2\"}]}],\"Total\":2},\"Status\":\"OK\"}"
+            }
+          ]
+        },
+        {
+          "name": "A43.12 Claims of agent, page 2 (page size 10)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/ECS_claim_queryClaimByCondition",
+            "description": "Paging: PageNo and PageSize apply. Only exact-match conditions filter; From/ToRangeConditions (date ranges) are ignored by this flow, so filter dates on the client.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"Module\": \"ClaimCase\",\n  \"PageNo\": 2,\n  \"PageSize\": 10,\n  \"QueryCondition\": {\n    \"Conditions\": {\n      \"AgentCode\": \"{{agentCode}}\"\n    }\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "Example - 200",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/ECS_claim_queryClaimByCondition",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"Module\": \"ClaimCase\",\n  \"PageNo\": 2,\n  \"PageSize\": 10,\n  \"QueryCondition\": {\n    \"Conditions\": {\n      \"AgentCode\": \"{{agentCode}}\"\n    }\n  }\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\"Model\":{\"PageNo\":2,\"PageSize\":10,\"Results\":[{\"EsDocs\":[{\"AccidentAddress\":\"MG Road, Pune\",\"AccidentDesc\":\"Rear-end collision at traffic light\",\"AccidentTime\":\"2026-11-27T09:30:00\",\"AgentCode\":\"IA000001\",\"CaseId\":6019166,\"CaseStatus\":\"01\",\"ClaimNo\":\"PC-1005-26-00000007\",\"ClaimantName\":\"\",\"ClmPolicyId\":6019169,\"CoInsuranceOrgCode\":\"\",\"CoRelatedPolicyNo\":\"\",\"ContactEmail\":\"ravi.teja@insuremo.com\",\"ContactName\":\"Ravi Teja Bhogavalli\",\"ContactPhone\":\"9876543210\",\"EcsPolicyHolderIdNo\":\"CZRPB1512Q\",\"EcsPolicyInsuredInfo\":\"\",\"EcsProductLineCode\":\"01\",\"EcsProductVersion\":\"1.0\",\"FnolNo\":\"PC-1005-26-00000007\",\"InsertTime\":\"2026-11-28T00:28:39\",\"InsuredName\":\"\",\"LossCause\":\"09\",\"NoticeTime\":\"2026-11-27T15:40:00\",\"PolicyEndDate\":\"2027-11-25T23:59:59\",\"PolicyFullOrgCode\":\"90000\",\"PolicyHolderName\":\"Ravi Teja Bhogavalli\",\"PolicyNo\":\"PP-1005-26-00000059-00\",\"PolicyOrgCode\":\"90000\",\"PolicyStartDate\":\"2026-11-26\",\"ProductCode\":\"1005\",\"RecordType\":\"1\",\"RequestAmount\":0,\"RiskId\":\"6044592\",\"SettlementAmount\":0,\"TotalIncurred\":0,\"VersionSeq\":2,\"entity_id\":6019166,\"entity_type\":\"ClaimCase\",\"id\":\"ClaimCase_6019166\",\"index_time\":\"2026-11-28T00:28:40\",\"index_timestamp\":1795825719906,\"owned_org_code\":\"90000\",\"tenant_code\":\"protecuat2\"},{\"AccidentAddress\":\"MG Road, Pune\",\"AccidentDesc\":\"Rear-end collision at traffic light\",\"AccidentTime\":\"2026-11-27T09:30:00\",\"AgentCode\":\"IA000001\",\"CaseId\":6017905,\"CaseStatus\":\"01\",\"ClaimNo\":\"PC-1204-26-00000004\",\"ClaimantName\":\"\",\"ClmPolicyId\":6017908,\"CoInsuranceOrgCode\":\"\",\"CoRelatedPolicyNo\":\"\",\"ContactEmail\":\"ravi.teja@insuremo.com\",\"ContactName\":\"Ravi Teja Bhogavalli\",\"ContactPhone\":\"9876543210\",\"EcsPolicyHolderIdNo\":\"CZRPB1512Q\",\"EcsPolicyInsuredInfo\":\"\",\"EcsProductLineCode\":\"01\",\"EcsProductVersion\":\"1.0\",\"FnolNo\":\"PC-1204-26-00000004\",\"InsertTime\":\"2026-11-27T15:54:01\",\"InsuredName\":\"\",\"LossCause\":\"09\",\"NoticeTime\":\"2026-11-27T15:40:00\",\"PolicyEndDate\":\"2027-11-25T23:59:59\",\"PolicyFullOrgCode\":\"90000\",\"PolicyHolderName\":\"Ravi Teja Bhogavalli\",\"PolicyNo\":\"PP-1204-26-00000014-00\",\"PolicyOrgCode\":\"90000\",\"PolicyStartDate\":\"2026-11-26\",\"ProductCode\":\"1204\",\"RecordType\":\"1\",\"RequestAmount\":0,\"RiskId\":\"6044798\",\"SettlementAmount\":0,\"TotalIncurred\":0,\"VersionSeq\":2,\"entity_id\":6017905,\"entity_type\":\"ClaimCase\",\"id\":\"ClaimCase_6017905\",\"index_time\":\"2026-11-27T15:54:01\",\"index_timestamp\":1795794841324,\"owned_org_code\":\"90000\",\"tenant_code\":\"protecuat2\"},{\"AccidentAddress\":\"MG Road, Pune\",\"AccidentDesc\":\"Rear-end collision at traffic light\",\"AccidentTime\":\"2026-11-27T09:30:00\",\"AgentCode\":\"IA000001\",\"CaseId\":6017884,\"CaseStatus\":\"01\",\"ClaimNo\":\"PC-1202-26-00000003\",\"ClaimantName\":\"\",\"ClmPolicyId\":6017887,\"CoInsuranceOrgCode\":\"\",\"CoRelatedPolicyNo\":\"\",\"ContactEmail\":\"ravi.teja@insuremo.com\",\"ContactName\":\"Ravi Teja Bhogavalli\",\"ContactPhone\":\"9876543210\",\"EcsPolicyHolderIdNo\":\"CZRPB1512Q\",\"EcsPolicyInsuredInfo\":\"\",\"EcsProductLineCode\":\"01\",\"EcsProductVersion\":\"1.0\",\"FnolNo\":\"PC-1202-26-00000003\",\"InsertTime\":\"2026-11-27T15:53:59\",\"InsuredName\":\"\",\"LossCause\":\"09\",\"NoticeTime\":\"2026-11-27T15:40:00\",\"PolicyEndDate\":\"2027-11-25T23:59:59\",\"PolicyFullOrgCode\":\"90000\",\"PolicyHolderName\":\"Ravi Teja Bhogavalli\",\"PolicyNo\":\"PP-1202-26-00000015-00\",\"PolicyOrgCode\":\"90000\",\"PolicyStartDate\":\"2026-11-26\",\"ProductCode\":\"1202\",\"RecordType\":\"1\",\"RequestAmount\":0,\"RiskId\":\"6044749\",\"SettlementAmount\":0,\"TotalIncurred\":0,\"VersionSeq\":2,\"entity_id\":6017884,\"entity_type\":\"ClaimCase\",\"id\":\"ClaimCase_6017884\",\"index_time\":\"2026-11-27T15:54:00\",\"index_timestamp\":1795794839642,\"owned_org_code\":\"90000\",\"tenant_code\":\"protecuat2\"},{\"AccidentAddress\":\"MG Road, Pune\",\"AccidentDesc\":\"Rear-end collision at traffic light\",\"AccidentTime\":\"2026-11-27T09:30:00\",\"AgentCode\":\"IA000001\",\"CaseId\":6017864,\"CaseStatus\":\"01\",\"ClaimNo\":\"PC-1005-26-00000006\",\"ClaimantName\":\"\",\"ClmPolicyId\":6017867,\"CoInsuranceOrgCode\":\"\",\"CoRelatedPolicyNo\":\"\",\"ContactEmail\":\"ravi.teja@insuremo.com\",\"ContactName\":\"Ravi Teja Bhogavalli\",\"ContactPhone\":\"9876543210\",\"EcsPolicyHolderIdNo\":\"CZRPB1512Q\",\"EcsPolicyInsuredInfo\":\"\",\"EcsProductLineCode\":\"01\",\"EcsProductVersion\":\"1.0\",\"FnolNo\":\"PC-1005-26-00000006\",\"InsertTime\":\"2026-11-27T15:53:56\",\"InsuredName\":\"\",\"LossCause\":\"09\",\"NoticeTime\":\"2026-11-27T15:40:00\",\"PolicyEndDate\":\"2027-11-25T23:59:59\",\"PolicyFullOrgCode\":\"90000\",\"PolicyHolderName\":\"Ravi Teja Bhogavalli\",\"PolicyNo\":\"PP-1005-26-00000059-00\",\"PolicyOrgCode\":\"90000\",\"PolicyStartDate\":\"2026-11-26\",\"ProductCode\":\"1005\",\"RecordType\":\"1\",\"RequestAmount\":0,\"RiskId\":\"6044592\",\"SettlementAmount\":0,\"TotalIncurred\":0,\"VersionSeq\":2,\"entity_id\":6017864,\"entity_type\":\"ClaimCase\",\"id\":\"ClaimCase_6017864\",\"index_time\":\"2026-11-27T15:53:57\",\"index_timestamp\":1795794836713,\"owned_org_code\":\"90000\",\"tenant_code\":\"protecuat2\"},{\"AccidentAddress\":\"MG Road, Hyderabad\",\"AccidentDesc\":\"Rear-end collision\",\"AccidentTime\":\"2026-11-25T21:51:54\",\"AgentCode\":\"IA000001\",\"CaseId\":4758512,\"CaseStatus\":\"01\",\"ClaimNo\":\"PC-1204-26-00000002\",\"ClaimantName\":\"\",\"ClmPolicyId\":4758515,\"CoInsuranceOrgCode\":\"\",\"CoRelatedPolicyNo\":\"\",\"ContactName\":\"Ravi Teja Bhogavalli\",\"ContactPhone\":\"9876543210\",\"EcsPolicyHolderIdNo\":\"CZRPB1512Q\",\"EcsPolicyInsuredInfo\":\"\",\"EcsProductLineCode\":\"01\",\"EcsProductVersion\":\"1.0\",\"FnolNo\":\"PC-1204-26-00000002\",\"InsertTime\":\"2026-11-25T22:12:19\",\"InsuredName\":\"\",\"LossCause\":\"09\",\"NoticeTime\":\"2026-11-25T22:11:54\",\"PolicyEndDate\":\"2027-11-24T23:59:59\",\"PolicyFullOrgCode\":\"90000\",\"PolicyHolderName\":\"Ravi Teja Bhogavalli\",\"PolicyNo\":\"PP-1204-26-00000002-00\",\"PolicyOrgCode\":\"90000\",\"PolicyStartDate\":\"2026-11-25\",\"ProductCode\":\"1204\",\"RecordType\":\"1\",\"RequestAmount\":0,\"RiskId\":\"5319974\",\"SettlementAmount\":0,\"TotalIncurred\":0,\"VersionSeq\":2,\"entity_id\":4758512,\"entity_type\":\"ClaimCase\",\"id\":\"ClaimCase_4758512\",\"index_time\":\"2026-11-25T22:12:19\",\"index_timestamp\":1795644739118,\"owned_org_code\":\"90000\",\"tenant_code\":\"protecuat2\"},{\"AccidentAddress\":\"MG Road, Hyderabad\",\"AccidentDesc\":\"Rear-end collision\",\"AccidentTime\":\"2026-11-25T21:51:54\",\"AgentCode\":\"IA000001\",\"CaseId\":4758491,\"CaseStatus\":\"01\",\"ClaimNo\":\"PC-1202-26-00000002\",\"ClaimantName\":\"\",\"ClmPolicyId\":4758494,\"CoInsuranceOrgCode\":\"\",\"CoRelatedPolicyNo\":\"\",\"ContactName\":\"Ravi Teja Bhogavalli\",\"ContactPhone\":\"9876543210\",\"EcsPolicyHolderIdNo\":\"CZRPB1512Q\",\"EcsPolicyInsuredInfo\":\"\",\"EcsProductLineCode\":\"01\",\"EcsProductVersion\":\"1.0\",\"FnolNo\":\"PC-1202-26-00000002\",\"InsertTime\":\"2026-11-25T22:12:11\",\"InsuredName\":\"\",\"LossCause\":\"09\",\"NoticeTime\":\"2026-11-25T22:11:54\",\"PolicyEndDate\":\"2027-11-24T23:59:59\",\"PolicyFullOrgCode\":\"90000\",\"PolicyHolderName\":\"Ravi Teja Bhogavalli\",\"PolicyNo\":\"PP-1202-26-00000002-00\",\"PolicyOrgCode\":\"90000\",\"PolicyStartDate\":\"2026-11-25\",\"ProductCode\":\"1202\",\"RecordType\":\"1\",\"RequestAmount\":0,\"RiskId\":\"5400593\",\"SettlementAmount\":0,\"TotalIncurred\":0,\"VersionSeq\":2,\"entity_id\":4758491,\"entity_type\":\"ClaimCase\",\"id\":\"ClaimCase_4758491\",\"index_time\":\"2026-11-25T22:12:11\",\"index_timestamp\":1795644731471,\"owned_org_code\":\"90000\",\"tenant_code\":\"protecuat2\"},{\"AccidentAddress\":\"MG Road, Hyderabad\",\"AccidentDesc\":\"Rear-end collision\",\"AccidentTime\":\"2026-11-25T21:51:54\",\"AgentCode\":\"IA000001\",\"CaseId\":4758468,\"CaseStatus\":\"01\",\"ClaimNo\":\"PC-1106-26-00000002\",\"ClaimantName\":\"\",\"ClmPolicyId\":4758471,\"CoInsuranceOrgCode\":\"\",\"CoRelatedPolicyNo\":\"\",\"ContactName\":\"Ravi Teja Bhogavalli\",\"ContactPhone\":\"9876543210\",\"EcsPolicyHolderIdNo\":\"CZRPB1512Q\",\"EcsPolicyInsuredInfo\":\"\",\"EcsProductLineCode\":\"01\",\"EcsProductVersion\":\"1.0\",\"FnolNo\":\"PC-1106-26-00000002\",\"InsertTime\":\"2026-11-25T22:12:03\",\"InsuredName\":\"\",\"LossCause\":\"09\",\"NoticeTime\":\"2026-11-25T22:11:54\",\"PolicyEndDate\":\"2027-11-24T23:59:59\",\"PolicyFullOrgCode\":\"90000\",\"PolicyHolderName\":\"Ravi Teja Bhogavalli\",\"PolicyNo\":\"PP-1106-26-00000002-00\",\"PolicyOrgCode\":\"90000\",\"PolicyStartDate\":\"2026-11-25\",\"ProductCode\":\"1106\",\"RecordType\":\"1\",\"RequestAmount\":0,\"RiskId\":\"5319747\",\"SettlementAmount\":0,\"TotalIncurred\":0,\"VersionSeq\":2,\"entity_id\":4758468,\"entity_type\":\"ClaimCase\",\"id\":\"ClaimCase_4758468\",\"index_time\":\"2026-11-25T22:12:04\",\"index_timestamp\":1795644723840,\"owned_org_code\":\"90000\",\"tenant_code\":\"protecuat2\"},{\"AccidentAddress\":\"MG Road, Hyderabad\",\"AccidentDesc\":\"Rear-end collision\",\"AccidentTime\":\"2026-11-25T21:51:54\",\"AgentCode\":\"IA000001\",\"CaseId\":4758445,\"CaseStatus\":\"01\",\"ClaimNo\":\"PC-1005-26-00000005\",\"ClaimantName\":\"\",\"ClmPolicyId\":4758448,\"CoInsuranceOrgCode\":\"\",\"CoRelatedPolicyNo\":\"\",\"ContactName\":\"Ravi Teja Bhogavalli\",\"ContactPhone\":\"9876543210\",\"EcsPolicyHolderIdNo\":\"CZRPB1512Q\",\"EcsPolicyInsuredInfo\":\"\",\"EcsProductLineCode\":\"01\",\"EcsProductVersion\":\"1.0\",\"FnolNo\":\"PC-1005-26-00000005\",\"InsertTime\":\"2026-11-25T22:11:56\",\"InsuredName\":\"\",\"LossCause\":\"09\",\"NoticeTime\":\"2026-11-25T22:11:54\",\"PolicyEndDate\":\"2027-11-24T23:59:59\",\"PolicyFullOrgCode\":\"90000\",\"PolicyHolderName\":\"Ravi Teja Bhogavalli\",\"PolicyNo\":\"PP-1005-26-00000007-00\",\"PolicyOrgCode\":\"90000\",\"PolicyStartDate\":\"2026-11-25\",\"ProductCode\":\"1005\",\"RecordType\":\"1\",\"RequestAmount\":0,\"RiskId\":\"5319588\",\"SettlementAmount\":0,\"TotalIncurred\":0,\"VersionSeq\":2,\"entity_id\":4758445,\"entity_type\":\"ClaimCase\",\"id\":\"ClaimCase_4758445\",\"index_time\":\"2026-11-25T22:11:56\",\"index_timestamp\":1795644715982,\"owned_org_code\":\"90000\",\"tenant_code\":\"protecuat2\"},{\"AccidentAddress\":\"MG Road, Hyderabad\",\"AccidentDesc\":\"Rear-end collision\",\"AccidentTime\":\"2026-11-25T21:34:39\",\"AgentCode\":\"IA000001\",\"CaseId\":4758424,\"CaseStatus\":\"01\",\"ClaimNo\":\"PC-1204-26-00000001\",\"ClaimantName\":\"\",\"ClmPolicyId\":4758427,\"CoInsuranceOrgCode\":\"\",\"CoRelatedPolicyNo\":\"\",\"ContactName\":\"Ravi Teja Bhogavalli\",\"ContactPhone\":\"9876543210\",\"EcsPolicyHolderIdNo\":\"CZRPB1512Q\",\"EcsPolicyInsuredInfo\":\"\",\"EcsProductLineCode\":\"01\",\"EcsProductVersion\":\"1.0\",\"FnolNo\":\"PC-1204-26-00000001\",\"InsertTime\":\"2026-11-25T21:55:10\",\"InsuredName\":\"\",\"LossCause\":\"09\",\"NoticeTime\":\"2026-11-25T21:54:39\",\"PolicyEndDate\":\"2027-11-24T23:59:59\",\"PolicyFullOrgCode\":\"90000\",\"PolicyHolderName\":\"Ravi Teja Bhogavalli\",\"PolicyNo\":\"PP-1204-26-00000001-00\",\"PolicyOrgCode\":\"90000\",\"PolicyStartDate\":\"2026-11-25\",\"ProductCode\":\"1204\",\"RecordType\":\"1\",\"RequestAmount\":0,\"RiskId\":\"5313589\",\"SettlementAmount\":0,\"TotalIncurred\":0,\"VersionSeq\":2,\"entity_id\":4758424,\"entity_type\":\"ClaimCase\",\"id\":\"ClaimCase_4758424\",\"index_time\":\"2026-11-25T21:55:11\",\"index_timestamp\":1795643710506,\"owned_org_code\":\"90000\",\"tenant_code\":\"protecuat2\"},{\"AccidentAddress\":\"MG Road, Hyderabad\",\"AccidentDesc\":\"Rear-end collision\",\"AccidentTime\":\"2026-11-25T21:34:39\",\"AgentCode\":\"IA000001\",\"CaseId\":4758403,\"CaseStatus\":\"01\",\"ClaimNo\":\"PC-1202-26-00000001\",\"ClaimantName\":\"\",\"ClmPolicyId\":4758406,\"CoInsuranceOrgCode\":\"\",\"CoRelatedPolicyNo\":\"\",\"ContactName\":\"Ravi Teja Bhogavalli\",\"ContactPhone\":\"9876543210\",\"EcsPolicyHolderIdNo\":\"CZRPB1512Q\",\"EcsPolicyInsuredInfo\":\"\",\"EcsProductLineCode\":\"01\",\"EcsProductVersion\":\"1.0\",\"FnolNo\":\"PC-1202-26-00000001\",\"InsertTime\":\"2026-11-25T21:55:01\",\"InsuredName\":\"\",\"LossCause\":\"09\",\"NoticeTime\":\"2026-11-25T21:54:39\",\"PolicyEndDate\":\"2027-11-24T23:59:59\",\"PolicyFullOrgCode\":\"90000\",\"PolicyHolderName\":\"Ravi Teja Bhogavalli\",\"PolicyNo\":\"PP-1202-26-00000001-00\",\"PolicyOrgCode\":\"90000\",\"PolicyStartDate\":\"2026-11-25\",\"ProductCode\":\"1202\",\"RecordType\":\"1\",\"RequestAmount\":0,\"RiskId\":\"5313539\",\"SettlementAmount\":0,\"TotalIncurred\":0,\"VersionSeq\":2,\"entity_id\":4758403,\"entity_type\":\"ClaimCase\",\"id\":\"ClaimCase_4758403\",\"index_time\":\"2026-11-25T21:55:02\",\"index_timestamp\":1795643701545,\"owned_org_code\":\"90000\",\"tenant_code\":\"protecuat2\"}]}],\"Total\":23},\"Status\":\"OK\"}"
+            }
+          ]
         }
       ]
     },
