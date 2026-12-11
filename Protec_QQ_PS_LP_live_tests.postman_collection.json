@@ -1,6 +1,6 @@
 {
   "info": {
-    "_postman_id": "05c8b365-27b4-4058-9279-c86e02301981",
+    "_postman_id": "2520e011-cc3e-41b9-a7ff-8fb9a2e2f01c",
     "name": "Protec partner QQ, Policy Status, Load Policy - live tests (trimmed version)",
     "description": "Live tests on InsureMO Codev (tenant proteccodev) run on 11-12-2026.\n\nEach request has two saved examples:\n- 'Expected (trimmed version)': what the API must return after the trim is implemented. The tests check this.\n- 'Codev response (live 11-12-2026)': what Codev returned on the test day.\n\nSet access_token (bearer) before running. Quick Quote requests pass IN_State. Test data is fixed (EffectiveDate 2026-12-15); move the dates forward if Codev rejects a past date.",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
@@ -1702,7 +1702,7 @@
                 "loadPolicy"
               ]
             },
-            "description": "Load by PolicyNo (issued long-term PCAR).\n\nLive today: ProposalStatus \"3\" (code); PolicyPaymentInfoList is null on this kit policy."
+            "description": "Load by PolicyNo (issued long-term PCAR).\n\nLive today: ProposalStatus \"3\" (code); payment row returned untrimmed (with _CodeDesc fields, no IsInstallment)."
           },
           "response": [
             {
@@ -1738,7 +1738,7 @@
                     "loadPolicy"
                   ]
                 },
-                "description": "Load by PolicyNo (issued long-term PCAR).\n\nLive today: ProposalStatus \"3\" (code); PolicyPaymentInfoList is null on this kit policy."
+                "description": "Load by PolicyNo (issued long-term PCAR).\n\nLive today: ProposalStatus \"3\" (code); payment row returned untrimmed (with _CodeDesc fields, no IsInstallment)."
               },
               "status": "OK",
               "code": 200,
@@ -1784,7 +1784,7 @@
                     "loadPolicy"
                   ]
                 },
-                "description": "Load by PolicyNo (issued long-term PCAR).\n\nLive today: ProposalStatus \"3\" (code); PolicyPaymentInfoList is null on this kit policy."
+                "description": "Load by PolicyNo (issued long-term PCAR).\n\nLive today: ProposalStatus \"3\" (code); payment row returned untrimmed (with _CodeDesc fields, no IsInstallment)."
               },
               "status": "OK",
               "code": 200,
