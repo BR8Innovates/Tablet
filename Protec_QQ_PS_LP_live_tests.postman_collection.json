@@ -1,8 +1,8 @@
 {
   "info": {
-    "_postman_id": "7db85736-9682-4095-8f75-7e1d49beb24e",
-    "name": "Protec partner QQ, Policy Status, Load Policy - live tests (trimmed version)",
-    "description": "Live tests on InsureMO Codev (tenant proteccodev) run on 11-12-2026.\n\nEach request has one saved example, 'Codev response (live 11-12-2026)': what Codev returned on the test day. The tests check the trimmed version.\n\nSet access_token (bearer) before running. Quick Quote requests pass IN_State. Test data is fixed (EffectiveDate 2026-12-15); move the dates forward if Codev rejects a past date.",
+    "_postman_id": "882d288b-a8f3-4b8a-ab1d-62d135ac118b",
+    "name": "Protec partner APIs - live tests (QQ, Policy Status, Load Policy, KYC, Policy Download)",
+    "description": "Live tests of Quick Quote, Policy Status, Load Policy, KYC Status, KYC Redirection and Policy Download on InsureMO Codev (tenant proteccodev) run on 11-12-2026.\n\nEach request has one saved example, 'Codev response (live 11-12-2026)': what Codev returned on the test day. The tests check the trimmed version.\n\nSet access_token (bearer) before running. Quick Quote requests pass IN_State. Test data is fixed (EffectiveDate 2026-12-15); move the dates forward if Codev rejects a past date.",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "auth": {
@@ -1443,6 +1443,3319 @@
                 }
               ],
               "body": "{\n  \"code\": \"LP-NF-001\",\n  \"message\": \"No proposal or policy found for the given number.\",\n  \"status\": 404,\n  \"traceId\": \"9a41a623e1d16d90e3c989cd4642e83e\"\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "KYC Status",
+      "description": "Find the customer party by PAN, date of birth and name. Trimmed: KycStatus (Pending/Verified/Failed), PartyStatus (Valid/Invalid) and PartyType as display values; IdNumber, phone and e-mail masked.",
+      "item": [
+        {
+          "name": "KS01 Kit customer (match)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', ()=>pm.response.to.have.status(200));",
+                  "const b=pm.response.json();",
+                  "const deep=(o,p)=>{let r=[];if(Array.isArray(o))o.forEach(v=>r=r.concat(deep(v,p+'[]')));else if(o&&typeof o==='object')Object.keys(o).forEach(k=>{if(/_CodeDesc$|^TempData$/.test(k))r.push(p+k);r=r.concat(deep(o[k],p+k+'.'));});return r;};",
+                  "pm.test('KycStatus is a display value (Pending/Verified/Failed)', ()=>pm.expect(['Pending','Verified','Failed']).to.include(b.KycStatus));",
+                  "pm.test('PartyStatus is Valid/Invalid', ()=>pm.expect(['Valid','Invalid']).to.include(b.PartyStatus));",
+                  "pm.test('PartyType is a display value', ()=>pm.expect(b.PartyType).to.be.a('string').and.not.match(/^\\d+$/));",
+                  "pm.test('IdNumber masked', ()=>pm.expect(b.IdNumber).to.match(/\\*/));",
+                  "pm.test('No _CodeDesc or TempData fields', ()=>pm.expect(deep(b,'')).to.eql([]));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"PAN\": \"PROTE8248E\",\n  \"DateOfBirth\": \"1988-02-29\",\n  \"Name\": \"Protec ERY EndToEnd\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/{{tenant}}/api-orchestration/v1/flow/partner/kycStatus",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "{{tenant}}",
+                "api-orchestration",
+                "v1",
+                "flow",
+                "partner",
+                "kycStatus"
+              ]
+            },
+            "description": "Live: KycStatus, PartyStatus and PartyType come back as codes with _CodeDesc fields, and TempData (encrypted mask values) is returned."
+          },
+          "response": [
+            {
+              "name": "Codev response (live 11-12-2026)",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"PAN\": \"PROTE8248E\",\n  \"DateOfBirth\": \"1988-02-29\",\n  \"Name\": \"Protec ERY EndToEnd\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/{{tenant}}/api-orchestration/v1/flow/partner/kycStatus",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "{{tenant}}",
+                    "api-orchestration",
+                    "v1",
+                    "flow",
+                    "partner",
+                    "kycStatus"
+                  ]
+                },
+                "description": "Live: KycStatus, PartyStatus and PartyType come back as codes with _CodeDesc fields, and TempData (encrypted mask values) is returned."
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"DateOfBirth\": \"1988-02-29\",\n  \"FirstName\": \"Protec\",\n  \"Gender\": \"M\",\n  \"HighRiskCustomer\": \"N\",\n  \"IdNumber\": \"PROTE****E\",\n  \"IsOrgParty\": \"N\",\n  \"IsPep\": \"N\",\n  \"KycStatus\": \"3\",\n  \"KycStatus_CodeDesc\": \"Failed\",\n  \"LastName\": \"EndToEnd\",\n  \"PartyAddressList\": [\n    {\n      \"AddressLine1\": \"1111\",\n      \"AddressType\": \"1\",\n      \"Country\": \"7\",\n      \"IN_Area\": \"36663\",\n      \"IN_Area_CodeDesc\": \"Bangarampeta\",\n      \"IN_City\": \"275\",\n      \"IN_City_CodeDesc\": \"Addatigala\",\n      \"IN_District\": \"29\",\n      \"IN_PinCode\": \"535591\",\n      \"IN_State\": \"35\",\n      \"IN_State_CodeDesc\": \"Andaman and Nicobar Islands\",\n      \"IsPrimaryAddress\": \"Y\"\n    }\n  ],\n  \"PartyCode\": \"CUS26000041\",\n  \"PartyContactList\": [\n    {\n      \"BusinessTel\": \"949****9644\",\n      \"Email\": \"r*******a@insuremo.com\",\n      \"IsPrimaryContact\": \"Y\",\n      \"TempData\": {\n        \"Mask-BusinessTel\": \"Ny+WcOgLUxJQGzv+O6LnLQ==\",\n        \"MaskAfter-BusinessTel\": \"949****9644\",\n        \"Mask-Email\": \"v91Z2vRVckwfoLhfchVuGd2tWX5c6x/QtrNu5rQ2FYM=\",\n        \"MaskAfter-Email\": \"r*******a@insuremo.com\"\n      }\n    }\n  ],\n  \"PartyName\": \"Protec ERY EndToEnd\",\n  \"PartyStatus\": \"1\",\n  \"PartyStatus_CodeDesc\": \"Valid\",\n  \"PartyType\": \"1\",\n  \"PartyType_CodeDesc\": \"Individual\",\n  \"TempData\": {\n    \"Mask-IdNumber\": \"1irjiyqSPKXCWCUJUAhKbA==\",\n    \"MaskAfter-IdNumber\": \"PROTE****E\"\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "KS02 Name in different case",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', ()=>pm.response.to.have.status(200));",
+                  "const b=pm.response.json();",
+                  "const deep=(o,p)=>{let r=[];if(Array.isArray(o))o.forEach(v=>r=r.concat(deep(v,p+'[]')));else if(o&&typeof o==='object')Object.keys(o).forEach(k=>{if(/_CodeDesc$|^TempData$/.test(k))r.push(p+k);r=r.concat(deep(o[k],p+k+'.'));});return r;};",
+                  "pm.test('KycStatus is a display value (Pending/Verified/Failed)', ()=>pm.expect(['Pending','Verified','Failed']).to.include(b.KycStatus));",
+                  "pm.test('PartyStatus is Valid/Invalid', ()=>pm.expect(['Valid','Invalid']).to.include(b.PartyStatus));",
+                  "pm.test('PartyType is a display value', ()=>pm.expect(b.PartyType).to.be.a('string').and.not.match(/^\\d+$/));",
+                  "pm.test('IdNumber masked', ()=>pm.expect(b.IdNumber).to.match(/\\*/));",
+                  "pm.test('No _CodeDesc or TempData fields', ()=>pm.expect(deep(b,'')).to.eql([]));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"PAN\": \"PROTE8248E\",\n  \"DateOfBirth\": \"1988-02-29\",\n  \"Name\": \"protec ery endtoend\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/{{tenant}}/api-orchestration/v1/flow/partner/kycStatus",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "{{tenant}}",
+                "api-orchestration",
+                "v1",
+                "flow",
+                "partner",
+                "kycStatus"
+              ]
+            },
+            "description": "Name matching ignores case."
+          },
+          "response": [
+            {
+              "name": "Codev response (live 11-12-2026)",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"PAN\": \"PROTE8248E\",\n  \"DateOfBirth\": \"1988-02-29\",\n  \"Name\": \"protec ery endtoend\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/{{tenant}}/api-orchestration/v1/flow/partner/kycStatus",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "{{tenant}}",
+                    "api-orchestration",
+                    "v1",
+                    "flow",
+                    "partner",
+                    "kycStatus"
+                  ]
+                },
+                "description": "Name matching ignores case."
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"DateOfBirth\": \"1988-02-29\",\n  \"FirstName\": \"Protec\",\n  \"Gender\": \"M\",\n  \"HighRiskCustomer\": \"N\",\n  \"IdNumber\": \"PROTE****E\",\n  \"IsOrgParty\": \"N\",\n  \"IsPep\": \"N\",\n  \"KycStatus\": \"3\",\n  \"KycStatus_CodeDesc\": \"Failed\",\n  \"LastName\": \"EndToEnd\",\n  \"PartyAddressList\": [\n    {\n      \"AddressLine1\": \"1111\",\n      \"AddressType\": \"1\",\n      \"Country\": \"7\",\n      \"IN_Area\": \"36663\",\n      \"IN_Area_CodeDesc\": \"Bangarampeta\",\n      \"IN_City\": \"275\",\n      \"IN_City_CodeDesc\": \"Addatigala\",\n      \"IN_District\": \"29\",\n      \"IN_PinCode\": \"535591\",\n      \"IN_State\": \"35\",\n      \"IN_State_CodeDesc\": \"Andaman and Nicobar Islands\",\n      \"IsPrimaryAddress\": \"Y\"\n    }\n  ],\n  \"PartyCode\": \"CUS26000041\",\n  \"PartyContactList\": [\n    {\n      \"BusinessTel\": \"949****9644\",\n      \"Email\": \"r*******a@insuremo.com\",\n      \"IsPrimaryContact\": \"Y\",\n      \"TempData\": {\n        \"Mask-BusinessTel\": \"Ny+WcOgLUxJQGzv+O6LnLQ==\",\n        \"MaskAfter-BusinessTel\": \"949****9644\",\n        \"Mask-Email\": \"v91Z2vRVckwfoLhfchVuGd2tWX5c6x/QtrNu5rQ2FYM=\",\n        \"MaskAfter-Email\": \"r*******a@insuremo.com\"\n      }\n    }\n  ],\n  \"PartyName\": \"Protec ERY EndToEnd\",\n  \"PartyStatus\": \"1\",\n  \"PartyStatus_CodeDesc\": \"Valid\",\n  \"PartyType\": \"1\",\n  \"PartyType_CodeDesc\": \"Individual\",\n  \"TempData\": {\n    \"Mask-IdNumber\": \"1irjiyqSPKXCWCUJUAhKbA==\",\n    \"MaskAfter-IdNumber\": \"PROTE****E\"\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "KS03 Wrong name",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const b=pm.response.json();",
+                  "pm.test('HTTP 404 (same as body status)', ()=>pm.response.to.have.status(404));",
+                  "pm.test('Error code KS-NF-001', ()=>pm.expect(b.code).to.eql('KS-NF-001'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"PAN\": \"PROTE8248E\",\n  \"DateOfBirth\": \"1988-02-29\",\n  \"Name\": \"Protec Someone\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/{{tenant}}/api-orchestration/v1/flow/partner/kycStatus",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "{{tenant}}",
+                "api-orchestration",
+                "v1",
+                "flow",
+                "partner",
+                "kycStatus"
+              ]
+            },
+            "description": ""
+          },
+          "response": [
+            {
+              "name": "Codev response (live 11-12-2026)",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"PAN\": \"PROTE8248E\",\n  \"DateOfBirth\": \"1988-02-29\",\n  \"Name\": \"Protec Someone\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/{{tenant}}/api-orchestration/v1/flow/partner/kycStatus",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "{{tenant}}",
+                    "api-orchestration",
+                    "v1",
+                    "flow",
+                    "partner",
+                    "kycStatus"
+                  ]
+                },
+                "description": ""
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"code\": \"KS-NF-001\",\n  \"message\": \"No party matches the PAN, date of birth and name.\",\n  \"status\": 404,\n  \"traceId\": \"f7b1102fccff395ce9fdf09ca7d6f717\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "KS04 Wrong date of birth",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const b=pm.response.json();",
+                  "pm.test('HTTP 404 (same as body status)', ()=>pm.response.to.have.status(404));",
+                  "pm.test('Error code KS-NF-001', ()=>pm.expect(b.code).to.eql('KS-NF-001'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"PAN\": \"PROTE8248E\",\n  \"DateOfBirth\": \"1988-03-01\",\n  \"Name\": \"Protec ERY EndToEnd\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/{{tenant}}/api-orchestration/v1/flow/partner/kycStatus",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "{{tenant}}",
+                "api-orchestration",
+                "v1",
+                "flow",
+                "partner",
+                "kycStatus"
+              ]
+            },
+            "description": ""
+          },
+          "response": [
+            {
+              "name": "Codev response (live 11-12-2026)",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"PAN\": \"PROTE8248E\",\n  \"DateOfBirth\": \"1988-03-01\",\n  \"Name\": \"Protec ERY EndToEnd\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/{{tenant}}/api-orchestration/v1/flow/partner/kycStatus",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "{{tenant}}",
+                    "api-orchestration",
+                    "v1",
+                    "flow",
+                    "partner",
+                    "kycStatus"
+                  ]
+                },
+                "description": ""
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"code\": \"KS-NF-001\",\n  \"message\": \"No party matches the PAN, date of birth and name.\",\n  \"status\": 404,\n  \"traceId\": \"6ee431eed9a2fbd541898fe99ef92a1a\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "KS05 Unknown PAN",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const b=pm.response.json();",
+                  "pm.test('HTTP 404 (same as body status)', ()=>pm.response.to.have.status(404));",
+                  "pm.test('Error code KS-NF-001', ()=>pm.expect(b.code).to.eql('KS-NF-001'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"PAN\": \"ZZZZZ9999Z\",\n  \"DateOfBirth\": \"1988-02-29\",\n  \"Name\": \"Protec ERY EndToEnd\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/{{tenant}}/api-orchestration/v1/flow/partner/kycStatus",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "{{tenant}}",
+                "api-orchestration",
+                "v1",
+                "flow",
+                "partner",
+                "kycStatus"
+              ]
+            },
+            "description": ""
+          },
+          "response": [
+            {
+              "name": "Codev response (live 11-12-2026)",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"PAN\": \"ZZZZZ9999Z\",\n  \"DateOfBirth\": \"1988-02-29\",\n  \"Name\": \"Protec ERY EndToEnd\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/{{tenant}}/api-orchestration/v1/flow/partner/kycStatus",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "{{tenant}}",
+                    "api-orchestration",
+                    "v1",
+                    "flow",
+                    "partner",
+                    "kycStatus"
+                  ]
+                },
+                "description": ""
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"code\": \"KS-NF-001\",\n  \"message\": \"No party matches the PAN, date of birth and name.\",\n  \"status\": 404,\n  \"traceId\": \"0ded4a48e324a133d625068b0289a61c\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "KS06 PAN missing",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const b=pm.response.json();",
+                  "pm.test('HTTP 400 (same as body status)', ()=>pm.response.to.have.status(400));",
+                  "pm.test('Error code KS-VAL-001', ()=>pm.expect(b.code).to.eql('KS-VAL-001'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"DateOfBirth\": \"1988-02-29\",\n  \"Name\": \"Protec ERY EndToEnd\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/{{tenant}}/api-orchestration/v1/flow/partner/kycStatus",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "{{tenant}}",
+                "api-orchestration",
+                "v1",
+                "flow",
+                "partner",
+                "kycStatus"
+              ]
+            },
+            "description": ""
+          },
+          "response": [
+            {
+              "name": "Codev response (live 11-12-2026)",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"DateOfBirth\": \"1988-02-29\",\n  \"Name\": \"Protec ERY EndToEnd\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/{{tenant}}/api-orchestration/v1/flow/partner/kycStatus",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "{{tenant}}",
+                    "api-orchestration",
+                    "v1",
+                    "flow",
+                    "partner",
+                    "kycStatus"
+                  ]
+                },
+                "description": ""
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"code\": \"KS-VAL-001\",\n  \"message\": \"PAN, DateOfBirth or Name is missing.\",\n  \"status\": 400,\n  \"traceId\": \"9e08f0be935757bbb421b1f74a135b90\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "KS07 Name missing",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const b=pm.response.json();",
+                  "pm.test('HTTP 400 (same as body status)', ()=>pm.response.to.have.status(400));",
+                  "pm.test('Error code KS-VAL-001', ()=>pm.expect(b.code).to.eql('KS-VAL-001'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"PAN\": \"PROTE8248E\",\n  \"DateOfBirth\": \"1988-02-29\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/{{tenant}}/api-orchestration/v1/flow/partner/kycStatus",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "{{tenant}}",
+                "api-orchestration",
+                "v1",
+                "flow",
+                "partner",
+                "kycStatus"
+              ]
+            },
+            "description": ""
+          },
+          "response": [
+            {
+              "name": "Codev response (live 11-12-2026)",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"PAN\": \"PROTE8248E\",\n  \"DateOfBirth\": \"1988-02-29\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/{{tenant}}/api-orchestration/v1/flow/partner/kycStatus",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "{{tenant}}",
+                    "api-orchestration",
+                    "v1",
+                    "flow",
+                    "partner",
+                    "kycStatus"
+                  ]
+                },
+                "description": ""
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"code\": \"KS-VAL-001\",\n  \"message\": \"PAN, DateOfBirth or Name is missing.\",\n  \"status\": 400,\n  \"traceId\": \"bc10b229641f79cfacced49b8e0e20e5\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "KS08 Date of birth missing",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const b=pm.response.json();",
+                  "pm.test('HTTP 400 (same as body status)', ()=>pm.response.to.have.status(400));",
+                  "pm.test('Error code KS-VAL-001', ()=>pm.expect(b.code).to.eql('KS-VAL-001'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"PAN\": \"PROTE8248E\",\n  \"Name\": \"Protec ERY EndToEnd\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/{{tenant}}/api-orchestration/v1/flow/partner/kycStatus",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "{{tenant}}",
+                "api-orchestration",
+                "v1",
+                "flow",
+                "partner",
+                "kycStatus"
+              ]
+            },
+            "description": ""
+          },
+          "response": [
+            {
+              "name": "Codev response (live 11-12-2026)",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"PAN\": \"PROTE8248E\",\n  \"Name\": \"Protec ERY EndToEnd\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/{{tenant}}/api-orchestration/v1/flow/partner/kycStatus",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "{{tenant}}",
+                    "api-orchestration",
+                    "v1",
+                    "flow",
+                    "partner",
+                    "kycStatus"
+                  ]
+                },
+                "description": ""
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"code\": \"KS-VAL-001\",\n  \"message\": \"PAN, DateOfBirth or Name is missing.\",\n  \"status\": 400,\n  \"traceId\": \"5207d444e79790a4aebd7475a78b0dc8\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "KS09 Empty body",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const b=pm.response.json();",
+                  "pm.test('HTTP 400 (same as body status)', ()=>pm.response.to.have.status(400));",
+                  "pm.test('Error code KS-VAL-001', ()=>pm.expect(b.code).to.eql('KS-VAL-001'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/{{tenant}}/api-orchestration/v1/flow/partner/kycStatus",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "{{tenant}}",
+                "api-orchestration",
+                "v1",
+                "flow",
+                "partner",
+                "kycStatus"
+              ]
+            },
+            "description": ""
+          },
+          "response": [
+            {
+              "name": "Codev response (live 11-12-2026)",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/{{tenant}}/api-orchestration/v1/flow/partner/kycStatus",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "{{tenant}}",
+                    "api-orchestration",
+                    "v1",
+                    "flow",
+                    "partner",
+                    "kycStatus"
+                  ]
+                },
+                "description": ""
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"code\": \"KS-VAL-001\",\n  \"message\": \"PAN, DateOfBirth or Name is missing.\",\n  \"status\": 400,\n  \"traceId\": \"edade8822566c507f923edc969fba099\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "KS10 PAN wrong format",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const b=pm.response.json();",
+                  "pm.test('HTTP 400 (same as body status)', ()=>pm.response.to.have.status(400));",
+                  "pm.test('Error code KS-VAL-002', ()=>pm.expect(b.code).to.eql('KS-VAL-002'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"PAN\": \"PROTE824\",\n  \"DateOfBirth\": \"1988-02-29\",\n  \"Name\": \"Protec ERY EndToEnd\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/{{tenant}}/api-orchestration/v1/flow/partner/kycStatus",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "{{tenant}}",
+                "api-orchestration",
+                "v1",
+                "flow",
+                "partner",
+                "kycStatus"
+              ]
+            },
+            "description": ""
+          },
+          "response": [
+            {
+              "name": "Codev response (live 11-12-2026)",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"PAN\": \"PROTE824\",\n  \"DateOfBirth\": \"1988-02-29\",\n  \"Name\": \"Protec ERY EndToEnd\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/{{tenant}}/api-orchestration/v1/flow/partner/kycStatus",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "{{tenant}}",
+                    "api-orchestration",
+                    "v1",
+                    "flow",
+                    "partner",
+                    "kycStatus"
+                  ]
+                },
+                "description": ""
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"code\": \"KS-VAL-002\",\n  \"message\": \"PAN is not in the format AAAAA9999A.\",\n  \"status\": 400,\n  \"traceId\": \"4a2cbd2061c51634981d77ea57c47d47\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "KS11 Date of birth in the future",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const b=pm.response.json();",
+                  "pm.test('HTTP 400 (same as body status)', ()=>pm.response.to.have.status(400));",
+                  "pm.test('Error code KS-VAL-002', ()=>pm.expect(b.code).to.eql('KS-VAL-002'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"PAN\": \"PROTE8248E\",\n  \"DateOfBirth\": \"2030-01-01\",\n  \"Name\": \"Protec ERY EndToEnd\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/{{tenant}}/api-orchestration/v1/flow/partner/kycStatus",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "{{tenant}}",
+                "api-orchestration",
+                "v1",
+                "flow",
+                "partner",
+                "kycStatus"
+              ]
+            },
+            "description": ""
+          },
+          "response": [
+            {
+              "name": "Codev response (live 11-12-2026)",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"PAN\": \"PROTE8248E\",\n  \"DateOfBirth\": \"2030-01-01\",\n  \"Name\": \"Protec ERY EndToEnd\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/{{tenant}}/api-orchestration/v1/flow/partner/kycStatus",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "{{tenant}}",
+                    "api-orchestration",
+                    "v1",
+                    "flow",
+                    "partner",
+                    "kycStatus"
+                  ]
+                },
+                "description": ""
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"code\": \"KS-VAL-002\",\n  \"message\": \"DateOfBirth is not a valid past date in the format yyyy-MM-dd.\",\n  \"status\": 400,\n  \"traceId\": \"f3a29d0dae1dfc64de1f657a920df46c\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "KS12 Date of birth wrong format",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const b=pm.response.json();",
+                  "pm.test('HTTP 400 (same as body status)', ()=>pm.response.to.have.status(400));",
+                  "pm.test('Error code KS-VAL-002', ()=>pm.expect(b.code).to.eql('KS-VAL-002'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"PAN\": \"PROTE8248E\",\n  \"DateOfBirth\": \"29-02-1988\",\n  \"Name\": \"Protec ERY EndToEnd\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/{{tenant}}/api-orchestration/v1/flow/partner/kycStatus",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "{{tenant}}",
+                "api-orchestration",
+                "v1",
+                "flow",
+                "partner",
+                "kycStatus"
+              ]
+            },
+            "description": ""
+          },
+          "response": [
+            {
+              "name": "Codev response (live 11-12-2026)",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"PAN\": \"PROTE8248E\",\n  \"DateOfBirth\": \"29-02-1988\",\n  \"Name\": \"Protec ERY EndToEnd\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/{{tenant}}/api-orchestration/v1/flow/partner/kycStatus",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "{{tenant}}",
+                    "api-orchestration",
+                    "v1",
+                    "flow",
+                    "partner",
+                    "kycStatus"
+                  ]
+                },
+                "description": ""
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"code\": \"KS-VAL-002\",\n  \"message\": \"DateOfBirth is not a valid past date in the format yyyy-MM-dd.\",\n  \"status\": 400,\n  \"traceId\": \"2e7f43fd3a1570a55db6d05729eaefb1\"\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "KYC Redirection (KycInitiate)",
+      "description": "Starts KYC with the vendor (HyperVerge) and returns startKycUrl. Existing customer: sourceType PTY, partyIndicator E, partyCode. New customer: sourceType AP, partyIndicator N, proposalNo. Test customers are kit/placeholder data.",
+      "item": [
+        {
+          "name": "KR01 Existing customer (party code)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', ()=>pm.response.to.have.status(200));",
+                  "const b=pm.response.json();",
+                  "pm.test('startKycUrl returned', ()=>pm.expect(b.result.startKycUrl).to.match(/^https:\\/\\//));",
+                  "pm.test('transactionId returned', ()=>pm.expect(b.transactionId).to.be.a('string'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"sourceType\": \"PTY\",\n  \"partyIndicator\": \"E\",\n  \"partyType\": \"IND\",\n  \"partyCode\": \"CUS26000041\",\n  \"partyName\": \"Protec ERY EndToEnd\",\n  \"panNumber\": \"PROTE8248E\",\n  \"returnUrl\": \"https://partner.example/kyc-return\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/{{tenant}}/api-orchestration/v1/flow/KycInitiate",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "{{tenant}}",
+                "api-orchestration",
+                "v1",
+                "flow",
+                "KycInitiate"
+              ]
+            },
+            "description": ""
+          },
+          "response": [
+            {
+              "name": "Codev response (live 11-12-2026)",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"sourceType\": \"PTY\",\n  \"partyIndicator\": \"E\",\n  \"partyType\": \"IND\",\n  \"partyCode\": \"CUS26000041\",\n  \"partyName\": \"Protec ERY EndToEnd\",\n  \"panNumber\": \"PROTE8248E\",\n  \"returnUrl\": \"https://partner.example/kyc-return\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/{{tenant}}/api-orchestration/v1/flow/KycInitiate",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "{{tenant}}",
+                    "api-orchestration",
+                    "v1",
+                    "flow",
+                    "KycInitiate"
+                  ]
+                },
+                "description": ""
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"requestId\": \"1797000051078-4cd81d65-3ed2-4ee1-bded-b65b4b49f56f\",\n  \"result\": {\n    \"startKycUrl\": \"https://link-kyc.idv.hyperverge.co/?identifier=5ce26fab-8bed-4eaf-a723-44b47f402d1e_EPTY_CUS26000041_20261211\"\n  },\n  \"status\": \"success\",\n  \"statusCode\": 200,\n  \"transactionId\": \"EPTY_CUS26000041_20261211\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "KR02 Existing party before proposal",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', ()=>pm.response.to.have.status(200));",
+                  "const b=pm.response.json();",
+                  "pm.test('startKycUrl returned', ()=>pm.expect(b.result.startKycUrl).to.match(/^https:\\/\\//));",
+                  "pm.test('transactionId returned', ()=>pm.expect(b.transactionId).to.be.a('string'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"sourceType\": \"PTY\",\n  \"partyIndicator\": \"E\",\n  \"partyType\": \"IND\",\n  \"partyCode\": \"PI-26-00017431\",\n  \"partyName\": \"AITest NUVAYV\",\n  \"panNumber\": \"HQQFR2288U\",\n  \"returnUrl\": \"https://partner.example/kyc-return\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/{{tenant}}/api-orchestration/v1/flow/KycInitiate",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "{{tenant}}",
+                "api-orchestration",
+                "v1",
+                "flow",
+                "KycInitiate"
+              ]
+            },
+            "description": ""
+          },
+          "response": [
+            {
+              "name": "Codev response (live 11-12-2026)",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"sourceType\": \"PTY\",\n  \"partyIndicator\": \"E\",\n  \"partyType\": \"IND\",\n  \"partyCode\": \"PI-26-00017431\",\n  \"partyName\": \"AITest NUVAYV\",\n  \"panNumber\": \"HQQFR2288U\",\n  \"returnUrl\": \"https://partner.example/kyc-return\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/{{tenant}}/api-orchestration/v1/flow/KycInitiate",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "{{tenant}}",
+                    "api-orchestration",
+                    "v1",
+                    "flow",
+                    "KycInitiate"
+                  ]
+                },
+                "description": ""
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"requestId\": \"1797000052031-5ceb3da8-bb7e-4000-b9ac-fd236b9bdd25\",\n  \"result\": {\n    \"startKycUrl\": \"https://link-kyc.idv.hyperverge.co/?identifier=e4cf2525-c918-495e-84ac-b3532b7d19d3_EPTY_PI-26-00017431_20261211\"\n  },\n  \"status\": \"success\",\n  \"statusCode\": 200,\n  \"transactionId\": \"EPTY_PI-26-00017431_20261211\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "KR03 New customer on a proposal",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', ()=>pm.response.to.have.status(200));",
+                  "const b=pm.response.json();",
+                  "pm.test('startKycUrl returned', ()=>pm.expect(b.result.startKycUrl).to.match(/^https:\\/\\//));",
+                  "pm.test('transactionId returned', ()=>pm.expect(b.transactionId).to.be.a('string'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"sourceType\": \"AP\",\n  \"partyIndicator\": \"N\",\n  \"partyType\": \"IND\",\n  \"proposalNo\": \"PQ-1202-26-00031888\",\n  \"partyName\": \"Test Customer\",\n  \"panNumber\": \"ABCDE1234F\",\n  \"returnUrl\": \"https://partner.example/kyc-return\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/{{tenant}}/api-orchestration/v1/flow/KycInitiate",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "{{tenant}}",
+                "api-orchestration",
+                "v1",
+                "flow",
+                "KycInitiate"
+              ]
+            },
+            "description": ""
+          },
+          "response": [
+            {
+              "name": "Codev response (live 11-12-2026)",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"sourceType\": \"AP\",\n  \"partyIndicator\": \"N\",\n  \"partyType\": \"IND\",\n  \"proposalNo\": \"PQ-1202-26-00031888\",\n  \"partyName\": \"Test Customer\",\n  \"panNumber\": \"ABCDE1234F\",\n  \"returnUrl\": \"https://partner.example/kyc-return\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/{{tenant}}/api-orchestration/v1/flow/KycInitiate",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "{{tenant}}",
+                    "api-orchestration",
+                    "v1",
+                    "flow",
+                    "KycInitiate"
+                  ]
+                },
+                "description": ""
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"requestId\": \"1797000053020-4dcbcca0-ad0b-475a-abc2-7823ee2f8600\",\n  \"result\": {\n    \"startKycUrl\": \"https://link-kyc.idv.hyperverge.co/?identifier=4b736c3b-190d-48c2-a17b-63d8ce5cf703_NAP_PQ-1202-26-00031888_20261211\"\n  },\n  \"status\": \"success\",\n  \"statusCode\": 200,\n  \"transactionId\": \"NAP_PQ-1202-26-00031888_20261211\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "KR04 New customer without proposal",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 422', ()=>pm.response.to.have.status(422));",
+                  "const b=pm.response.json();",
+                  "pm.test('EA-INT-Validation-B0001', ()=>pm.expect(b.code).to.eql('EA-INT-Validation-B0001'));",
+                  "pm.test('Message: proposalNo is mandatory', ()=>pm.expect(b.message).to.eql('proposalNo is mandatory'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"sourceType\": \"AP\",\n  \"partyIndicator\": \"N\",\n  \"partyType\": \"IND\",\n  \"partyName\": \"Test Customer\",\n  \"panNumber\": \"ABCDE1234F\",\n  \"returnUrl\": \"https://partner.example/kyc-return\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/{{tenant}}/api-orchestration/v1/flow/KycInitiate",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "{{tenant}}",
+                "api-orchestration",
+                "v1",
+                "flow",
+                "KycInitiate"
+              ]
+            },
+            "description": ""
+          },
+          "response": [
+            {
+              "name": "Codev response (live 11-12-2026)",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"sourceType\": \"AP\",\n  \"partyIndicator\": \"N\",\n  \"partyType\": \"IND\",\n  \"partyName\": \"Test Customer\",\n  \"panNumber\": \"ABCDE1234F\",\n  \"returnUrl\": \"https://partner.example/kyc-return\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/{{tenant}}/api-orchestration/v1/flow/KycInitiate",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "{{tenant}}",
+                    "api-orchestration",
+                    "v1",
+                    "flow",
+                    "KycInitiate"
+                  ]
+                },
+                "description": ""
+              },
+              "status": "Unprocessable Entity",
+              "code": 422,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"timestamp\": \"2026-12-11T20:10:54\",\n  \"timestampServer\": \"2026-12-11T14:40:54\",\n  \"path\": \"/v1/flow/KycInitiate\",\n  \"traceId\": \"9fc0c9bf698e1c23748938297b4b0e3f\",\n  \"env\": \"in_codev\",\n  \"tenant\": \"proteccodev\",\n  \"status\": 422,\n  \"code\": \"EA-INT-Validation-B0001\",\n  \"exception\": \"com.insuremo.icomposer.exception.BusinessException\",\n  \"message\": \"proposalNo is mandatory\",\n  \"error\": \"Unprocessable Entity\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "KR05 Unknown party code",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Rejected with 4xx', ()=>pm.expect(pm.response.code).to.be.within(400,499));",
+                  "pm.test('No KYC link created', ()=>{let b={};try{b=pm.response.json()}catch(e){};pm.expect(!(b.result&&b.result.startKycUrl)).to.be.true;});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"sourceType\": \"PTY\",\n  \"partyIndicator\": \"E\",\n  \"partyType\": \"IND\",\n  \"partyCode\": \"CUS99999999\",\n  \"partyName\": \"Test Customer\",\n  \"panNumber\": \"ABCDE1234F\",\n  \"returnUrl\": \"https://partner.example/kyc-return\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/{{tenant}}/api-orchestration/v1/flow/KycInitiate",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "{{tenant}}",
+                "api-orchestration",
+                "v1",
+                "flow",
+                "KycInitiate"
+              ]
+            },
+            "description": "Unknown partyCode. Live: a KYC link is still created. Expected: rejected."
+          },
+          "response": [
+            {
+              "name": "Codev response (live 11-12-2026)",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"sourceType\": \"PTY\",\n  \"partyIndicator\": \"E\",\n  \"partyType\": \"IND\",\n  \"partyCode\": \"CUS99999999\",\n  \"partyName\": \"Test Customer\",\n  \"panNumber\": \"ABCDE1234F\",\n  \"returnUrl\": \"https://partner.example/kyc-return\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/{{tenant}}/api-orchestration/v1/flow/KycInitiate",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "{{tenant}}",
+                    "api-orchestration",
+                    "v1",
+                    "flow",
+                    "KycInitiate"
+                  ]
+                },
+                "description": "Unknown partyCode. Live: a KYC link is still created. Expected: rejected."
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"requestId\": \"1797000054903-6b16b46b-09fb-456c-af2c-a6627020f4b8\",\n  \"result\": {\n    \"startKycUrl\": \"https://link-kyc.idv.hyperverge.co/?identifier=192db28f-dc6e-4d89-b052-6a01f90264ab_EPTY_CUS99999999_20261211\"\n  },\n  \"status\": \"success\",\n  \"statusCode\": 200,\n  \"transactionId\": \"EPTY_CUS99999999_20261211\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "KR06 Unknown proposal",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Rejected with 4xx', ()=>pm.expect(pm.response.code).to.be.within(400,499));",
+                  "pm.test('No KYC link created', ()=>{let b={};try{b=pm.response.json()}catch(e){};pm.expect(!(b.result&&b.result.startKycUrl)).to.be.true;});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"sourceType\": \"AP\",\n  \"partyIndicator\": \"N\",\n  \"partyType\": \"IND\",\n  \"proposalNo\": \"PQ-1005-26-99999999\",\n  \"partyName\": \"Test Customer\",\n  \"panNumber\": \"ABCDE1234F\",\n  \"returnUrl\": \"https://partner.example/kyc-return\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/{{tenant}}/api-orchestration/v1/flow/KycInitiate",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "{{tenant}}",
+                "api-orchestration",
+                "v1",
+                "flow",
+                "KycInitiate"
+              ]
+            },
+            "description": "Unknown proposalNo. Live: a KYC link is still created. Expected: rejected."
+          },
+          "response": [
+            {
+              "name": "Codev response (live 11-12-2026)",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"sourceType\": \"AP\",\n  \"partyIndicator\": \"N\",\n  \"partyType\": \"IND\",\n  \"proposalNo\": \"PQ-1005-26-99999999\",\n  \"partyName\": \"Test Customer\",\n  \"panNumber\": \"ABCDE1234F\",\n  \"returnUrl\": \"https://partner.example/kyc-return\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/{{tenant}}/api-orchestration/v1/flow/KycInitiate",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "{{tenant}}",
+                    "api-orchestration",
+                    "v1",
+                    "flow",
+                    "KycInitiate"
+                  ]
+                },
+                "description": "Unknown proposalNo. Live: a KYC link is still created. Expected: rejected."
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"requestId\": \"1797000055780-b5103fca-61b8-4760-bd32-7bd3c75bd229\",\n  \"result\": {\n    \"startKycUrl\": \"https://link-kyc.idv.hyperverge.co/?identifier=cbf4b735-13b5-4c9d-a408-59684d929b54_NAP_PQ-1005-26-99999999_20261211\"\n  },\n  \"status\": \"success\",\n  \"statusCode\": 200,\n  \"transactionId\": \"NAP_PQ-1005-26-99999999_20261211\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "KR07 PAN missing",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Rejected with 4xx', ()=>pm.expect(pm.response.code).to.be.within(400,499));",
+                  "pm.test('No KYC link created', ()=>{let b={};try{b=pm.response.json()}catch(e){};pm.expect(!(b.result&&b.result.startKycUrl)).to.be.true;});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"sourceType\": \"PTY\",\n  \"partyIndicator\": \"E\",\n  \"partyType\": \"IND\",\n  \"partyCode\": \"CUS26000041\",\n  \"partyName\": \"Protec ERY EndToEnd\",\n  \"returnUrl\": \"https://partner.example/kyc-return\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/{{tenant}}/api-orchestration/v1/flow/KycInitiate",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "{{tenant}}",
+                "api-orchestration",
+                "v1",
+                "flow",
+                "KycInitiate"
+              ]
+            },
+            "description": "panNumber missing. Live: a KYC link is still created. Expected: rejected."
+          },
+          "response": [
+            {
+              "name": "Codev response (live 11-12-2026)",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"sourceType\": \"PTY\",\n  \"partyIndicator\": \"E\",\n  \"partyType\": \"IND\",\n  \"partyCode\": \"CUS26000041\",\n  \"partyName\": \"Protec ERY EndToEnd\",\n  \"returnUrl\": \"https://partner.example/kyc-return\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/{{tenant}}/api-orchestration/v1/flow/KycInitiate",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "{{tenant}}",
+                    "api-orchestration",
+                    "v1",
+                    "flow",
+                    "KycInitiate"
+                  ]
+                },
+                "description": "panNumber missing. Live: a KYC link is still created. Expected: rejected."
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"requestId\": \"1797000056651-8cd33a89-3a0b-447e-ac9a-712de6f3032b\",\n  \"result\": {\n    \"startKycUrl\": \"https://link-kyc.idv.hyperverge.co/?identifier=99a4717b-f1f8-40b3-8c11-2fba96cec6d0_EPTY_CUS26000041_20261211\"\n  },\n  \"status\": \"success\",\n  \"statusCode\": 200,\n  \"transactionId\": \"EPTY_CUS26000041_20261211\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "KR08 returnUrl missing",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Rejected with 4xx', ()=>pm.expect(pm.response.code).to.be.within(400,499));",
+                  "pm.test('No KYC link created', ()=>{let b={};try{b=pm.response.json()}catch(e){};pm.expect(!(b.result&&b.result.startKycUrl)).to.be.true;});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"sourceType\": \"PTY\",\n  \"partyIndicator\": \"E\",\n  \"partyType\": \"IND\",\n  \"partyCode\": \"CUS26000041\",\n  \"partyName\": \"Protec ERY EndToEnd\",\n  \"panNumber\": \"PROTE8248E\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/{{tenant}}/api-orchestration/v1/flow/KycInitiate",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "{{tenant}}",
+                "api-orchestration",
+                "v1",
+                "flow",
+                "KycInitiate"
+              ]
+            },
+            "description": "returnUrl missing. Live: a KYC link is still created. Expected: rejected (no way back to the partner)."
+          },
+          "response": [
+            {
+              "name": "Codev response (live 11-12-2026)",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"sourceType\": \"PTY\",\n  \"partyIndicator\": \"E\",\n  \"partyType\": \"IND\",\n  \"partyCode\": \"CUS26000041\",\n  \"partyName\": \"Protec ERY EndToEnd\",\n  \"panNumber\": \"PROTE8248E\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/{{tenant}}/api-orchestration/v1/flow/KycInitiate",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "{{tenant}}",
+                    "api-orchestration",
+                    "v1",
+                    "flow",
+                    "KycInitiate"
+                  ]
+                },
+                "description": "returnUrl missing. Live: a KYC link is still created. Expected: rejected (no way back to the partner)."
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"requestId\": \"1797000057547-63fbe2a5-4b1e-45d7-8d32-ff4eca551109\",\n  \"result\": {\n    \"startKycUrl\": \"https://link-kyc.idv.hyperverge.co/?identifier=eb85f07c-1511-44db-ba7c-f43de1998734_EPTY_CUS26000041_20261211\"\n  },\n  \"status\": \"success\",\n  \"statusCode\": 200,\n  \"transactionId\": \"EPTY_CUS26000041_20261211\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "KR09 Empty body",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 422', ()=>pm.response.to.have.status(422));",
+                  "const b=pm.response.json();",
+                  "pm.test('EA-INT-Validation-B0001', ()=>pm.expect(b.code).to.eql('EA-INT-Validation-B0001'));",
+                  "pm.test('Message: sourceType is mandatory', ()=>pm.expect(b.message).to.eql('sourceType is mandatory'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/{{tenant}}/api-orchestration/v1/flow/KycInitiate",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "{{tenant}}",
+                "api-orchestration",
+                "v1",
+                "flow",
+                "KycInitiate"
+              ]
+            },
+            "description": ""
+          },
+          "response": [
+            {
+              "name": "Codev response (live 11-12-2026)",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/{{tenant}}/api-orchestration/v1/flow/KycInitiate",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "{{tenant}}",
+                    "api-orchestration",
+                    "v1",
+                    "flow",
+                    "KycInitiate"
+                  ]
+                },
+                "description": ""
+              },
+              "status": "Unprocessable Entity",
+              "code": 422,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"timestamp\": \"2026-12-11T20:10:58\",\n  \"timestampServer\": \"2026-12-11T14:40:58\",\n  \"path\": \"/v1/flow/KycInitiate\",\n  \"traceId\": \"83d5cb8aa54ce1f2066665e9d8e68087\",\n  \"env\": \"in_codev\",\n  \"tenant\": \"proteccodev\",\n  \"status\": 422,\n  \"code\": \"EA-INT-Validation-B0001\",\n  \"exception\": \"com.insuremo.icomposer.exception.BusinessException\",\n  \"message\": \"sourceType is mandatory\",\n  \"error\": \"Unprocessable Entity\"\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Policy Download (policyDocument)",
+      "description": "Returns the policy schedule PDF for an issued proposal or policy. Format BASE64 or LINK; DocumentType 01 = policy schedule. Saved examples shorten ContentBase64.",
+      "item": [
+        {
+          "name": "PD01 Issued PCAR proposal",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', ()=>pm.response.to.have.status(200));",
+                  "const b=pm.response.json();",
+                  "pm.test('PDF returned', ()=>{pm.expect(b.ContentType).to.eql('application/pdf');pm.expect(b.ContentBase64.slice(0,8)).to.eql('JVBERi0x');});",
+                  "pm.test('PolicyNo returned', ()=>pm.expect(b.PolicyNo).to.match(/^PP-/));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ProposalNo\": \"PQ-1005-26-00044957\",\n  \"AgentCode\": \"PTY00000000000030\",\n  \"DocumentType\": \"01\",\n  \"Format\": \"BASE64\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/{{tenant}}/api-orchestration/v1/flow/partner/policyDocument",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "{{tenant}}",
+                "api-orchestration",
+                "v1",
+                "flow",
+                "partner",
+                "policyDocument"
+              ]
+            },
+            "description": ""
+          },
+          "response": [
+            {
+              "name": "Codev response (live 11-12-2026)",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"ProposalNo\": \"PQ-1005-26-00044957\",\n  \"AgentCode\": \"PTY00000000000030\",\n  \"DocumentType\": \"01\",\n  \"Format\": \"BASE64\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/{{tenant}}/api-orchestration/v1/flow/partner/policyDocument",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "{{tenant}}",
+                    "api-orchestration",
+                    "v1",
+                    "flow",
+                    "partner",
+                    "policyDocument"
+                  ]
+                },
+                "description": ""
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"ContentBase64\": \"JVBERi0xLjQKJdPr6eEKMSAwIG9iago8PC9UaXRsZSAoUG9saWN5IFBhY2sg... (shortened for the collection; live value 1096720 characters)\",\n  \"ContentType\": \"application/pdf\",\n  \"FileExt\": \".pdf\",\n  \"FileSize\": 822538,\n  \"OrgFileName\": \"PP-1005-26-00021019-00_20261210012553.pdf\",\n  \"Path\": \"01\",\n  \"PolicyNo\": \"PP-1005-26-00021019-00\",\n  \"ProposalNo\": \"PQ-1005-26-00044957\",\n  \"UploadDate\": \"2026-12-10T01:25:53\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "PD02 Issued proposal (kit)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', ()=>pm.response.to.have.status(200));",
+                  "const b=pm.response.json();",
+                  "pm.test('PDF returned', ()=>{pm.expect(b.ContentType).to.eql('application/pdf');pm.expect(b.ContentBase64.slice(0,8)).to.eql('JVBERi0x');});",
+                  "pm.test('PolicyNo returned', ()=>pm.expect(b.PolicyNo).to.match(/^PP-/));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ProposalNo\": \"PQ-1005-26-00028392\",\n  \"AgentCode\": \"PTY00000000000030\",\n  \"DocumentType\": \"01\",\n  \"Format\": \"BASE64\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/{{tenant}}/api-orchestration/v1/flow/partner/policyDocument",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "{{tenant}}",
+                "api-orchestration",
+                "v1",
+                "flow",
+                "partner",
+                "policyDocument"
+              ]
+            },
+            "description": ""
+          },
+          "response": [
+            {
+              "name": "Codev response (live 11-12-2026)",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"ProposalNo\": \"PQ-1005-26-00028392\",\n  \"AgentCode\": \"PTY00000000000030\",\n  \"DocumentType\": \"01\",\n  \"Format\": \"BASE64\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/{{tenant}}/api-orchestration/v1/flow/partner/policyDocument",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "{{tenant}}",
+                    "api-orchestration",
+                    "v1",
+                    "flow",
+                    "partner",
+                    "policyDocument"
+                  ]
+                },
+                "description": ""
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"ContentBase64\": \"JVBERi0xLjQKJdPr6eEKMSAwIG9iago8PC9UaXRsZSAoUG9saWN5IFBhY2sp... (shortened for the collection; live value 706644 characters)\",\n  \"ContentType\": \"application/pdf\",\n  \"FileExt\": \".pdf\",\n  \"FileSize\": 529981,\n  \"OrgFileName\": \"PP-1005-26-00009015-00_20261123165446.pdf\",\n  \"Path\": \"01\",\n  \"PolicyNo\": \"PP-1005-26-00009015-00\",\n  \"ProposalNo\": \"PQ-1005-26-00028392\",\n  \"UploadDate\": \"2026-11-23T16:54:47\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "PD03 By PolicyNo",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', ()=>pm.response.to.have.status(200));",
+                  "const b=pm.response.json();",
+                  "pm.test('PDF returned', ()=>{pm.expect(b.ContentType).to.eql('application/pdf');pm.expect(b.ContentBase64.slice(0,8)).to.eql('JVBERi0x');});",
+                  "pm.test('PolicyNo returned', ()=>pm.expect(b.PolicyNo).to.match(/^PP-/));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"PolicyNo\": \"PP-1005-26-00021019-00\",\n  \"AgentCode\": \"PTY00000000000030\",\n  \"DocumentType\": \"01\",\n  \"Format\": \"BASE64\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/{{tenant}}/api-orchestration/v1/flow/partner/policyDocument",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "{{tenant}}",
+                "api-orchestration",
+                "v1",
+                "flow",
+                "partner",
+                "policyDocument"
+              ]
+            },
+            "description": ""
+          },
+          "response": [
+            {
+              "name": "Codev response (live 11-12-2026)",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"PolicyNo\": \"PP-1005-26-00021019-00\",\n  \"AgentCode\": \"PTY00000000000030\",\n  \"DocumentType\": \"01\",\n  \"Format\": \"BASE64\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/{{tenant}}/api-orchestration/v1/flow/partner/policyDocument",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "{{tenant}}",
+                    "api-orchestration",
+                    "v1",
+                    "flow",
+                    "partner",
+                    "policyDocument"
+                  ]
+                },
+                "description": ""
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"ContentBase64\": \"JVBERi0xLjQKJdPr6eEKMSAwIG9iago8PC9UaXRsZSAoUG9saWN5IFBhY2sg... (shortened for the collection; live value 1096720 characters)\",\n  \"ContentType\": \"application/pdf\",\n  \"FileExt\": \".pdf\",\n  \"FileSize\": 822538,\n  \"OrgFileName\": \"PP-1005-26-00021019-00_20261210012553.pdf\",\n  \"Path\": \"01\",\n  \"PolicyNo\": \"PP-1005-26-00021019-00\",\n  \"ProposalNo\": \"PQ-1005-26-00044957\",\n  \"UploadDate\": \"2026-12-10T01:25:53\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "PD04 Proposal not issued (Entry)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const b=pm.response.json();",
+                  "pm.test('HTTP 404 (same as body status)', ()=>pm.response.to.have.status(404));",
+                  "pm.test('Error code PD-DOC-001', ()=>pm.expect(b.code).to.eql('PD-DOC-001'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ProposalNo\": \"PQ-1202-26-00031888\",\n  \"AgentCode\": \"PTY00000000000006\",\n  \"DocumentType\": \"01\",\n  \"Format\": \"BASE64\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/{{tenant}}/api-orchestration/v1/flow/partner/policyDocument",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "{{tenant}}",
+                "api-orchestration",
+                "v1",
+                "flow",
+                "partner",
+                "policyDocument"
+              ]
+            },
+            "description": ""
+          },
+          "response": [
+            {
+              "name": "Codev response (live 11-12-2026)",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"ProposalNo\": \"PQ-1202-26-00031888\",\n  \"AgentCode\": \"PTY00000000000006\",\n  \"DocumentType\": \"01\",\n  \"Format\": \"BASE64\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/{{tenant}}/api-orchestration/v1/flow/partner/policyDocument",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "{{tenant}}",
+                    "api-orchestration",
+                    "v1",
+                    "flow",
+                    "partner",
+                    "policyDocument"
+                  ]
+                },
+                "description": ""
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"code\": \"PD-DOC-001\",\n  \"message\": \"The policy schedule is available only after the policy is issued.\",\n  \"status\": 404,\n  \"traceId\": \"b05ec64caa321e704a215f629da37e36\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "PD05 Unknown proposal",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const b=pm.response.json();",
+                  "pm.test('HTTP 404 (same as body status)', ()=>pm.response.to.have.status(404));",
+                  "pm.test('Error code PD-NF-001', ()=>pm.expect(b.code).to.eql('PD-NF-001'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ProposalNo\": \"PQ-1005-26-99999999\",\n  \"AgentCode\": \"PTY00000000000030\",\n  \"DocumentType\": \"01\",\n  \"Format\": \"BASE64\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/{{tenant}}/api-orchestration/v1/flow/partner/policyDocument",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "{{tenant}}",
+                "api-orchestration",
+                "v1",
+                "flow",
+                "partner",
+                "policyDocument"
+              ]
+            },
+            "description": ""
+          },
+          "response": [
+            {
+              "name": "Codev response (live 11-12-2026)",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"ProposalNo\": \"PQ-1005-26-99999999\",\n  \"AgentCode\": \"PTY00000000000030\",\n  \"DocumentType\": \"01\",\n  \"Format\": \"BASE64\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/{{tenant}}/api-orchestration/v1/flow/partner/policyDocument",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "{{tenant}}",
+                    "api-orchestration",
+                    "v1",
+                    "flow",
+                    "partner",
+                    "policyDocument"
+                  ]
+                },
+                "description": ""
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"code\": \"PD-NF-001\",\n  \"message\": \"No proposal or policy found for the given number.\",\n  \"status\": 404,\n  \"traceId\": \"aec772867ef725adf732597cc960081c\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "PD06 Other agent's proposal",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const b=pm.response.json();",
+                  "pm.test('HTTP 404 (same as body status)', ()=>pm.response.to.have.status(404));",
+                  "pm.test('Error code PD-NF-001', ()=>pm.expect(b.code).to.eql('PD-NF-001'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ProposalNo\": \"PQ-1005-26-00044957\",\n  \"AgentCode\": \"PTY00000000000006\",\n  \"DocumentType\": \"01\",\n  \"Format\": \"BASE64\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/{{tenant}}/api-orchestration/v1/flow/partner/policyDocument",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "{{tenant}}",
+                "api-orchestration",
+                "v1",
+                "flow",
+                "partner",
+                "policyDocument"
+              ]
+            },
+            "description": "Another agent's proposal: PD-NF-001, so one agent cannot download another agent's policy."
+          },
+          "response": [
+            {
+              "name": "Codev response (live 11-12-2026)",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"ProposalNo\": \"PQ-1005-26-00044957\",\n  \"AgentCode\": \"PTY00000000000006\",\n  \"DocumentType\": \"01\",\n  \"Format\": \"BASE64\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/{{tenant}}/api-orchestration/v1/flow/partner/policyDocument",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "{{tenant}}",
+                    "api-orchestration",
+                    "v1",
+                    "flow",
+                    "partner",
+                    "policyDocument"
+                  ]
+                },
+                "description": "Another agent's proposal: PD-NF-001, so one agent cannot download another agent's policy."
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"code\": \"PD-NF-001\",\n  \"message\": \"No proposal or policy found for the given number.\",\n  \"status\": 404,\n  \"traceId\": \"cc5a7349ed9ffe262a385d0d9d7d1434\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "PD07 ProposalNo missing",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const b=pm.response.json();",
+                  "pm.test('HTTP 400 (same as body status)', ()=>pm.response.to.have.status(400));",
+                  "pm.test('Error code PD-VAL-001', ()=>pm.expect(b.code).to.eql('PD-VAL-001'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"AgentCode\": \"PTY00000000000030\",\n  \"DocumentType\": \"01\",\n  \"Format\": \"BASE64\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/{{tenant}}/api-orchestration/v1/flow/partner/policyDocument",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "{{tenant}}",
+                "api-orchestration",
+                "v1",
+                "flow",
+                "partner",
+                "policyDocument"
+              ]
+            },
+            "description": ""
+          },
+          "response": [
+            {
+              "name": "Codev response (live 11-12-2026)",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"AgentCode\": \"PTY00000000000030\",\n  \"DocumentType\": \"01\",\n  \"Format\": \"BASE64\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/{{tenant}}/api-orchestration/v1/flow/partner/policyDocument",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "{{tenant}}",
+                    "api-orchestration",
+                    "v1",
+                    "flow",
+                    "partner",
+                    "policyDocument"
+                  ]
+                },
+                "description": ""
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"code\": \"PD-VAL-001\",\n  \"message\": \"Either ProposalNo or PolicyNo must be sent.\",\n  \"status\": 400,\n  \"traceId\": \"ba3675a2328a6afd4a3bebb3223d3dbf\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "PD08 Format URL",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const b=pm.response.json();",
+                  "pm.test('HTTP 400 (same as body status)', ()=>pm.response.to.have.status(400));",
+                  "pm.test('Error code PD-VAL-002', ()=>pm.expect(b.code).to.eql('PD-VAL-002'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ProposalNo\": \"PQ-1005-26-00044957\",\n  \"AgentCode\": \"PTY00000000000030\",\n  \"DocumentType\": \"01\",\n  \"Format\": \"URL\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/{{tenant}}/api-orchestration/v1/flow/partner/policyDocument",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "{{tenant}}",
+                "api-orchestration",
+                "v1",
+                "flow",
+                "partner",
+                "policyDocument"
+              ]
+            },
+            "description": ""
+          },
+          "response": [
+            {
+              "name": "Codev response (live 11-12-2026)",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"ProposalNo\": \"PQ-1005-26-00044957\",\n  \"AgentCode\": \"PTY00000000000030\",\n  \"DocumentType\": \"01\",\n  \"Format\": \"URL\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/{{tenant}}/api-orchestration/v1/flow/partner/policyDocument",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "{{tenant}}",
+                    "api-orchestration",
+                    "v1",
+                    "flow",
+                    "partner",
+                    "policyDocument"
+                  ]
+                },
+                "description": ""
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"code\": \"PD-VAL-002\",\n  \"message\": \"Format 'URL' is not allowed. Allowed: LINK, BASE64.\",\n  \"status\": 400,\n  \"traceId\": \"bd8ce5bb32f8e429734e1eb24947c000\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "PD09 Format missing",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Not a server error', ()=>pm.expect(pm.response.code).to.be.below(500));",
+                  "const b=pm.response.json();",
+                  "pm.test('Format defaults or is reported missing, not a 502', ()=>pm.expect(b.status||200).to.not.eql(502));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ProposalNo\": \"PQ-1005-26-00044957\",\n  \"AgentCode\": \"PTY00000000000030\",\n  \"DocumentType\": \"01\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/{{tenant}}/api-orchestration/v1/flow/partner/policyDocument",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "{{tenant}}",
+                "api-orchestration",
+                "v1",
+                "flow",
+                "partner",
+                "policyDocument"
+              ]
+            },
+            "description": "Format missing. Live: PD-SYS-001 (body status 502) - the default appears to be LINK, which fails."
+          },
+          "response": [
+            {
+              "name": "Codev response (live 11-12-2026)",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"ProposalNo\": \"PQ-1005-26-00044957\",\n  \"AgentCode\": \"PTY00000000000030\",\n  \"DocumentType\": \"01\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/{{tenant}}/api-orchestration/v1/flow/partner/policyDocument",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "{{tenant}}",
+                    "api-orchestration",
+                    "v1",
+                    "flow",
+                    "partner",
+                    "policyDocument"
+                  ]
+                },
+                "description": "Format missing. Live: PD-SYS-001 (body status 502) - the default appears to be LINK, which fails."
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"code\": \"PD-SYS-001\",\n  \"message\": \"The download link could not be created.\",\n  \"status\": 502,\n  \"traceId\": \"6dc29628ebea533f91c24faf6465f56d\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "PD10 DocumentType invalid",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const b=pm.response.json();",
+                  "pm.test('HTTP 400 (same as body status)', ()=>pm.response.to.have.status(400));",
+                  "pm.test('Error code PD-VAL-002', ()=>pm.expect(b.code).to.eql('PD-VAL-002'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ProposalNo\": \"PQ-1005-26-00044957\",\n  \"AgentCode\": \"PTY00000000000030\",\n  \"DocumentType\": \"99\",\n  \"Format\": \"BASE64\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/{{tenant}}/api-orchestration/v1/flow/partner/policyDocument",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "{{tenant}}",
+                "api-orchestration",
+                "v1",
+                "flow",
+                "partner",
+                "policyDocument"
+              ]
+            },
+            "description": ""
+          },
+          "response": [
+            {
+              "name": "Codev response (live 11-12-2026)",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"ProposalNo\": \"PQ-1005-26-00044957\",\n  \"AgentCode\": \"PTY00000000000030\",\n  \"DocumentType\": \"99\",\n  \"Format\": \"BASE64\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/{{tenant}}/api-orchestration/v1/flow/partner/policyDocument",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "{{tenant}}",
+                    "api-orchestration",
+                    "v1",
+                    "flow",
+                    "partner",
+                    "policyDocument"
+                  ]
+                },
+                "description": ""
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"code\": \"PD-VAL-002\",\n  \"message\": \"DocumentType '99' is not allowed. Allowed: 01.\",\n  \"status\": 400,\n  \"traceId\": \"0078221af8661933542569be6532d3b7\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "PD11 Format LINK",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', ()=>pm.response.to.have.status(200));",
+                  "const b=pm.response.json();",
+                  "pm.test('Download link returned (LINK is an allowed Format)', ()=>pm.expect(JSON.stringify(b)).to.match(/https?:\\/\\//));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ProposalNo\": \"PQ-1005-26-00044957\",\n  \"AgentCode\": \"PTY00000000000030\",\n  \"DocumentType\": \"01\",\n  \"Format\": \"LINK\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/{{tenant}}/api-orchestration/v1/flow/partner/policyDocument",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "{{tenant}}",
+                "api-orchestration",
+                "v1",
+                "flow",
+                "partner",
+                "policyDocument"
+              ]
+            },
+            "description": "Format LINK (listed as allowed). Live: PD-SYS-001 \"The download link could not be created.\" (body status 502)."
+          },
+          "response": [
+            {
+              "name": "Codev response (live 11-12-2026)",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"ProposalNo\": \"PQ-1005-26-00044957\",\n  \"AgentCode\": \"PTY00000000000030\",\n  \"DocumentType\": \"01\",\n  \"Format\": \"LINK\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/{{tenant}}/api-orchestration/v1/flow/partner/policyDocument",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "{{tenant}}",
+                    "api-orchestration",
+                    "v1",
+                    "flow",
+                    "partner",
+                    "policyDocument"
+                  ]
+                },
+                "description": "Format LINK (listed as allowed). Live: PD-SYS-001 \"The download link could not be created.\" (body status 502)."
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"code\": \"PD-SYS-001\",\n  \"message\": \"The download link could not be created.\",\n  \"status\": 502,\n  \"traceId\": \"08b52a9c20f20294866d6a08733c7f85\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "PD12 DocumentType missing",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', ()=>pm.response.to.have.status(200));",
+                  "const b=pm.response.json();",
+                  "pm.test('PDF returned', ()=>{pm.expect(b.ContentType).to.eql('application/pdf');pm.expect(b.ContentBase64.slice(0,8)).to.eql('JVBERi0x');});",
+                  "pm.test('PolicyNo returned', ()=>pm.expect(b.PolicyNo).to.match(/^PP-/));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ProposalNo\": \"PQ-1005-26-00044957\",\n  \"AgentCode\": \"PTY00000000000030\",\n  \"Format\": \"BASE64\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/{{tenant}}/api-orchestration/v1/flow/partner/policyDocument",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "{{tenant}}",
+                "api-orchestration",
+                "v1",
+                "flow",
+                "partner",
+                "policyDocument"
+              ]
+            },
+            "description": "DocumentType missing: defaults to 01 (policy schedule)."
+          },
+          "response": [
+            {
+              "name": "Codev response (live 11-12-2026)",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"ProposalNo\": \"PQ-1005-26-00044957\",\n  \"AgentCode\": \"PTY00000000000030\",\n  \"Format\": \"BASE64\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/{{tenant}}/api-orchestration/v1/flow/partner/policyDocument",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "{{tenant}}",
+                    "api-orchestration",
+                    "v1",
+                    "flow",
+                    "partner",
+                    "policyDocument"
+                  ]
+                },
+                "description": "DocumentType missing: defaults to 01 (policy schedule)."
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"ContentBase64\": \"JVBERi0xLjQKJdPr6eEKMSAwIG9iago8PC9UaXRsZSAoUG9saWN5IFBhY2sg... (shortened for the collection; live value 1096720 characters)\",\n  \"ContentType\": \"application/pdf\",\n  \"FileExt\": \".pdf\",\n  \"FileSize\": 822538,\n  \"OrgFileName\": \"PP-1005-26-00021019-00_20261210012553.pdf\",\n  \"Path\": \"01\",\n  \"PolicyNo\": \"PP-1005-26-00021019-00\",\n  \"ProposalNo\": \"PQ-1005-26-00044957\",\n  \"UploadDate\": \"2026-12-10T01:25:53\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "PD13 AgentCode missing",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const b=pm.response.json();",
+                  "pm.test('HTTP 400 (same as body status)', ()=>pm.response.to.have.status(400));",
+                  "pm.test('Error code PD-VAL-001', ()=>pm.expect(b.code).to.eql('PD-VAL-001'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ProposalNo\": \"PQ-1005-26-00044957\",\n  \"DocumentType\": \"01\",\n  \"Format\": \"BASE64\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/{{tenant}}/api-orchestration/v1/flow/partner/policyDocument",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "{{tenant}}",
+                "api-orchestration",
+                "v1",
+                "flow",
+                "partner",
+                "policyDocument"
+              ]
+            },
+            "description": ""
+          },
+          "response": [
+            {
+              "name": "Codev response (live 11-12-2026)",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"ProposalNo\": \"PQ-1005-26-00044957\",\n  \"DocumentType\": \"01\",\n  \"Format\": \"BASE64\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/{{tenant}}/api-orchestration/v1/flow/partner/policyDocument",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "{{tenant}}",
+                    "api-orchestration",
+                    "v1",
+                    "flow",
+                    "partner",
+                    "policyDocument"
+                  ]
+                },
+                "description": ""
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"code\": \"PD-VAL-001\",\n  \"message\": \"AgentCode is mandatory.\",\n  \"status\": 400,\n  \"traceId\": \"c8e221874d7714b0145c34d1071b25b9\"\n}"
             }
           ]
         }
