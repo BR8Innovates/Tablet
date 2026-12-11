@@ -1,0 +1,2096 @@
+{
+  "info": {
+    "_postman_id": "05c8b365-27b4-4058-9279-c86e02301981",
+    "name": "Protec partner QQ, Policy Status, Load Policy - live tests (trimmed version)",
+    "description": "Live tests on InsureMO Codev (tenant proteccodev) run on 11-12-2026.\n\nEach request has two saved examples:\n- 'Expected (trimmed version)': what the API must return after the trim is implemented. The tests check this.\n- 'Codev response (live 11-12-2026)': what Codev returned on the test day.\n\nSet access_token (bearer) before running. Quick Quote requests pass IN_State. Test data is fixed (EffectiveDate 2026-12-15); move the dates forward if Codev rejects a past date.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{access_token}}",
+        "type": "string"
+      }
+    ]
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "https://codev-in-gw.insuremo.com"
+    },
+    {
+      "key": "tenant",
+      "value": "proteccodev"
+    },
+    {
+      "key": "access_token",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "Quick Quote (IN_State passed)",
+      "description": "Each request passes IN_State (state code from the pincode: 534447 -> 37, 502107 -> 36). Without it Codev returns 422 EA-PA-Validation-B6064 (GST needs the customer's state).",
+      "item": [
+        {
+          "name": "QQ01 New Business PCV",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', ()=>pm.response.to.have.status(200));",
+                  "const b=pm.response.json();",
+                  "const allowed=[\"AgentCode\", \"BeforeVatPremium\", \"BusinessFrom\", \"CGST\", \"ChannelType\", \"DuePremium\", \"EffectiveDate\", \"ExpiryDate\", \"IGST\", \"IN_StateOfficeCode\", \"InsurerProductCode\", \"IsPremiumCalcSuccess\", \"OrgCode\", \"PremiumCurrencyCode\", \"PremiumLocalExchangeRate\", \"ProductCode\", \"SGST\", \"StampDuty\", \"PrePolicyInfoList\", \"PolicyCustomerList\", \"PolicyLobList\"];",
+                  "pm.test('Trimmed: only allowed top-level fields', ()=>pm.expect(Object.keys(b).filter(k=>!allowed.includes(k))).to.eql([]));",
+                  "pm.test('ExpiryDate returned', ()=>pm.expect(b.ExpiryDate).to.be.a('string'));",
+                  "pm.test('IN_State echoed back', ()=>pm.expect(b.PolicyCustomerList[0].IN_State).to.be.a('string').and.not.empty);",
+                  "pm.test('DuePremium = 20768 (vehicle fields taken from Variant)', ()=>pm.expect(b.DuePremium).to.eql(20768));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ProductCode\": \"PCV\",\n  \"InsurerProductCode\": \"1202\",\n  \"ChannelType\": \"AP\",\n  \"BusinessFrom\": \"NewBusiness\",\n  \"AgentCode\": \"PTY00000000000030\",\n  \"OrgCode\": \"11000\",\n  \"ProposalDate\": \"2026-12-15\",\n  \"EffectiveDate\": \"2026-12-15\",\n  \"PolicyCustomerList\": [\n    {\n      \"CustomerType\": \"IndiCustomer\",\n      \"IsPolicyHolder\": \"Y\",\n      \"IN_PinCode\": \"534447\",\n      \"IN_State\": \"37\"\n    }\n  ],\n  \"PolicyLobList\": [\n    {\n      \"MotorPolicyType\": \"TP\",\n      \"TypeOfCoverOpted\": \"Annual\",\n      \"PolicyRiskList\": [\n        {\n          \"Variant\": \"3296001001\",\n          \"VehicleCategory\": \"41\",\n          \"IsNewVehicle\": \"N\",\n          \"TPTenure\": 1,\n          \"CPATerm\": 1,\n          \"CPAOwnerDriverCover\": \"Y\",\n          \"TPStartDate\": \"2026-12-15\",\n          \"TPEndDate\": \"2027-12-14T23:59:59\",\n          \"CPAStartDate\": \"2026-12-15\",\n          \"CPAEndDate\": \"2027-12-14T23:59:59\",\n          \"PolicyCoverageList\": [\n            {\n              \"ProductElementCode\": \"MOTORTP\",\n              \"PolicyBenefitList\": [\n                {\n                  \"ProductElementCode\": \"BASICTP\"\n                },\n                {\n                  \"ProductElementCode\": \"IMT20\",\n                  \"TPPDLimit\": 750000\n                }\n              ]\n            },\n            {\n              \"ProductElementCode\": \"PACOD\",\n              \"SumInsured\": 1500000\n            }\n          ],\n          \"MultipleClaimsInLast5Years\": \"N\",\n          \"ConsecutiveClaimCountInPast2Years\": \"N\"\n        }\n      ]\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/{{tenant}}/api-orchestration/v1/flow/partner/quickQuote",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "{{tenant}}",
+                "api-orchestration",
+                "v1",
+                "flow",
+                "partner",
+                "quickQuote"
+              ]
+            },
+            "description": "PCV 1202 new business, Variant only, IN_State 37 (Andhra Pradesh) passed.\n\nLive today: 200, DuePremium 7570 - the vehicle fields are not taken from the Variant. Expected 20768 (price when the variant's vehicle fields are used). Missing: ExpiryDate."
+          },
+          "response": [
+            {
+              "name": "Expected (trimmed version)",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"ProductCode\": \"PCV\",\n  \"InsurerProductCode\": \"1202\",\n  \"ChannelType\": \"AP\",\n  \"BusinessFrom\": \"NewBusiness\",\n  \"AgentCode\": \"PTY00000000000030\",\n  \"OrgCode\": \"11000\",\n  \"ProposalDate\": \"2026-12-15\",\n  \"EffectiveDate\": \"2026-12-15\",\n  \"PolicyCustomerList\": [\n    {\n      \"CustomerType\": \"IndiCustomer\",\n      \"IsPolicyHolder\": \"Y\",\n      \"IN_PinCode\": \"534447\",\n      \"IN_State\": \"37\"\n    }\n  ],\n  \"PolicyLobList\": [\n    {\n      \"MotorPolicyType\": \"TP\",\n      \"TypeOfCoverOpted\": \"Annual\",\n      \"PolicyRiskList\": [\n        {\n          \"Variant\": \"3296001001\",\n          \"VehicleCategory\": \"41\",\n          \"IsNewVehicle\": \"N\",\n          \"TPTenure\": 1,\n          \"CPATerm\": 1,\n          \"CPAOwnerDriverCover\": \"Y\",\n          \"TPStartDate\": \"2026-12-15\",\n          \"TPEndDate\": \"2027-12-14T23:59:59\",\n          \"CPAStartDate\": \"2026-12-15\",\n          \"CPAEndDate\": \"2027-12-14T23:59:59\",\n          \"PolicyCoverageList\": [\n            {\n              \"ProductElementCode\": \"MOTORTP\",\n              \"PolicyBenefitList\": [\n                {\n                  \"ProductElementCode\": \"BASICTP\"\n                },\n                {\n                  \"ProductElementCode\": \"IMT20\",\n                  \"TPPDLimit\": 750000\n                }\n              ]\n            },\n            {\n              \"ProductElementCode\": \"PACOD\",\n              \"SumInsured\": 1500000\n            }\n          ],\n          \"MultipleClaimsInLast5Years\": \"N\",\n          \"ConsecutiveClaimCountInPast2Years\": \"N\"\n        }\n      ]\n    }\n  ]\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/{{tenant}}/api-orchestration/v1/flow/partner/quickQuote",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "{{tenant}}",
+                    "api-orchestration",
+                    "v1",
+                    "flow",
+                    "partner",
+                    "quickQuote"
+                  ]
+                },
+                "description": "PCV 1202 new business, Variant only, IN_State 37 (Andhra Pradesh) passed.\n\nLive today: 200, DuePremium 7570 - the vehicle fields are not taken from the Variant. Expected 20768 (price when the variant's vehicle fields are used). Missing: ExpiryDate."
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"AgentCode\": \"PTY00000000000030\",\n  \"BeforeVatPremium\": 17600,\n  \"BusinessFrom\": \"NewBusiness\",\n  \"CGST\": 0,\n  \"ChannelType\": \"AP\",\n  \"DuePremium\": 20768,\n  \"EffectiveDate\": \"2026-12-15\",\n  \"ExpiryDate\": \"2027-12-14T23:59:59\",\n  \"IGST\": 3168,\n  \"IN_StateOfficeCode\": \"07\",\n  \"InsurerProductCode\": \"1202\",\n  \"IsPremiumCalcSuccess\": \"Y\",\n  \"OrgCode\": \"11000\",\n  \"PolicyCustomerList\": [\n    {\n      \"IN_PinCode\": \"534447\",\n      \"IN_State\": \"ANDHRA PRADESH\"\n    }\n  ],\n  \"PolicyLobList\": [\n    {\n      \"MotorPolicyType\": \"TP\",\n      \"TypeOfCoverOpted\": \"Annual\",\n      \"PolicyRiskList\": [\n        {\n          \"CPAEndDate\": \"2027-12-14T23:59:59\",\n          \"CPAOwnerDriverCover\": \"Y\",\n          \"CPAStartDate\": \"2026-12-15\",\n          \"CPATerm\": 1,\n          \"ConsecutiveClaimCountInPast2Years\": \"N\",\n          \"EngineCapacity\": 2179,\n          \"FuelType\": \"DIESEL\",\n          \"IsNewVehicle\": \"N\",\n          \"MultipleClaimsInLast5Years\": \"N\",\n          \"PolicyCoverageList\": [\n            {\n              \"BeforeVatPremium\": 17225,\n              \"CoverageName\": \"Liability to Third Parties\",\n              \"DuePremium\": 20326,\n              \"ProductElementCode\": \"MOTORTP\",\n              \"SumInsured\": 9999999999,\n              \"PolicyBenefitList\": [\n                {\n                  \"BeforeVatPremium\": 17225,\n                  \"CoverageName\": \"Third Party Bodily Injury\",\n                  \"ProductElementCode\": \"BASICTP\",\n                  \"SumInsured\": 9999999999\n                },\n                {\n                  \"BeforeVatPremium\": 0,\n                  \"CoverageName\": \"Third Party Property Damage\",\n                  \"ProductElementCode\": \"IMT20\",\n                  \"SumInsured\": 750000,\n                  \"TPPDLimit\": 750000\n                }\n              ]\n            },\n            {\n              \"BeforeVatPremium\": 375,\n              \"CoverageName\": \"Personal Accident Cover for Owner Driver\",\n              \"DuePremium\": 442,\n              \"ProductElementCode\": \"PACOD\",\n              \"SumInsured\": 1500000\n            }\n          ],\n          \"SeatingCapacity\": 7,\n          \"TPEndDate\": \"2027-12-14T23:59:59\",\n          \"TPStartDate\": \"2026-12-15\",\n          \"TPTenure\": 1,\n          \"Variant\": \"3296001001\",\n          \"VehicleBodyType\": \"SUV\",\n          \"VehicleCategory\": \"41\",\n          \"VehicleMake\": \"3296\",\n          \"VehicleModel\": \"3296001\"\n        }\n      ]\n    }\n  ],\n  \"ProductCode\": \"PCV\",\n  \"SGST\": 0,\n  \"StampDuty\": 0.5\n}"
+            },
+            {
+              "name": "Codev response (live 11-12-2026)",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"ProductCode\": \"PCV\",\n  \"InsurerProductCode\": \"1202\",\n  \"ChannelType\": \"AP\",\n  \"BusinessFrom\": \"NewBusiness\",\n  \"AgentCode\": \"PTY00000000000030\",\n  \"OrgCode\": \"11000\",\n  \"ProposalDate\": \"2026-12-15\",\n  \"EffectiveDate\": \"2026-12-15\",\n  \"PolicyCustomerList\": [\n    {\n      \"CustomerType\": \"IndiCustomer\",\n      \"IsPolicyHolder\": \"Y\",\n      \"IN_PinCode\": \"534447\",\n      \"IN_State\": \"37\"\n    }\n  ],\n  \"PolicyLobList\": [\n    {\n      \"MotorPolicyType\": \"TP\",\n      \"TypeOfCoverOpted\": \"Annual\",\n      \"PolicyRiskList\": [\n        {\n          \"Variant\": \"3296001001\",\n          \"VehicleCategory\": \"41\",\n          \"IsNewVehicle\": \"N\",\n          \"TPTenure\": 1,\n          \"CPATerm\": 1,\n          \"CPAOwnerDriverCover\": \"Y\",\n          \"TPStartDate\": \"2026-12-15\",\n          \"TPEndDate\": \"2027-12-14T23:59:59\",\n          \"CPAStartDate\": \"2026-12-15\",\n          \"CPAEndDate\": \"2027-12-14T23:59:59\",\n          \"PolicyCoverageList\": [\n            {\n              \"ProductElementCode\": \"MOTORTP\",\n              \"PolicyBenefitList\": [\n                {\n                  \"ProductElementCode\": \"BASICTP\"\n                },\n                {\n                  \"ProductElementCode\": \"IMT20\",\n                  \"TPPDLimit\": 750000\n                }\n              ]\n            },\n            {\n              \"ProductElementCode\": \"PACOD\",\n              \"SumInsured\": 1500000\n            }\n          ],\n          \"MultipleClaimsInLast5Years\": \"N\",\n          \"ConsecutiveClaimCountInPast2Years\": \"N\"\n        }\n      ]\n    }\n  ]\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/{{tenant}}/api-orchestration/v1/flow/partner/quickQuote",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "{{tenant}}",
+                    "api-orchestration",
+                    "v1",
+                    "flow",
+                    "partner",
+                    "quickQuote"
+                  ]
+                },
+                "description": "PCV 1202 new business, Variant only, IN_State 37 (Andhra Pradesh) passed.\n\nLive today: 200, DuePremium 7570 - the vehicle fields are not taken from the Variant. Expected 20768 (price when the variant's vehicle fields are used). Missing: ExpiryDate."
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"AgentCode\": \"PTY00000000000030\",\n  \"BeforeVatPremium\": 6415,\n  \"BusinessFrom\": \"NewBusiness\",\n  \"CGST\": 0,\n  \"ChannelType\": \"AP\",\n  \"DuePremium\": 7570,\n  \"EffectiveDate\": \"2026-12-15\",\n  \"IGST\": 1155,\n  \"IN_StateOfficeCode\": \"07\",\n  \"InsurerProductCode\": \"1202\",\n  \"IsPremiumCalcSuccess\": \"Y\",\n  \"OrgCode\": \"11000\",\n  \"PolicyCustomerList\": [\n    {\n      \"IN_PinCode\": \"534447\",\n      \"IN_State\": \"ANDHRA PRADESH\"\n    }\n  ],\n  \"PolicyLobList\": [\n    {\n      \"MotorPolicyType\": \"TP\",\n      \"PolicyRiskList\": [\n        {\n          \"CPAEndDate\": \"2027-12-14T23:59:59\",\n          \"CPAOwnerDriverCover\": \"Y\",\n          \"CPAStartDate\": \"2026-12-15\",\n          \"CPATerm\": 1,\n          \"ConsecutiveClaimCountInPast2Years\": \"N\",\n          \"IsNewVehicle\": \"N\",\n          \"MultipleClaimsInLast5Years\": \"N\",\n          \"PolicyCoverageList\": [\n            {\n              \"BeforeVatPremium\": 6040,\n              \"CoverageName\": \"Liability to Third Parties\",\n              \"DuePremium\": 7127,\n              \"PolicyBenefitList\": [\n                {\n                  \"BeforeVatPremium\": 6040,\n                  \"CoverageName\": \"Third Party Bodily Injury\",\n                  \"ProductElementCode\": \"BASICTP\",\n                  \"SumInsured\": 9999999999\n                },\n                {\n                  \"BeforeVatPremium\": 0,\n                  \"CoverageName\": \"Third Party Property Damage\",\n                  \"ProductElementCode\": \"IMT20\",\n                  \"SumInsured\": 750000,\n                  \"TPPDLimit\": 750000\n                }\n              ],\n              \"ProductElementCode\": \"MOTORTP\",\n              \"SumInsured\": 9999999999\n            },\n            {\n              \"BeforeVatPremium\": 375,\n              \"CoverageName\": \"Personal Accident Cover for Owner Driver\",\n              \"DuePremium\": 443,\n              \"ProductElementCode\": \"PACOD\",\n              \"SumInsured\": 1500000\n            }\n          ],\n          \"TPEndDate\": \"2027-12-14T23:59:59\",\n          \"TPStartDate\": \"2026-12-15\",\n          \"TPTenure\": 1,\n          \"Variant\": \"3296001001\",\n          \"VehicleCategory\": \"41\"\n        }\n      ],\n      \"TypeOfCoverOpted\": \"Annual\"\n    }\n  ],\n  \"ProductCode\": \"PCV\",\n  \"SGST\": 0,\n  \"StampDuty\": 0.5\n}"
+            }
+          ]
+        },
+        {
+          "name": "QQ02 Rollover PCV",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', ()=>pm.response.to.have.status(200));",
+                  "const b=pm.response.json();",
+                  "const allowed=[\"AgentCode\", \"BeforeVatPremium\", \"BusinessFrom\", \"CGST\", \"ChannelType\", \"DuePremium\", \"EffectiveDate\", \"ExpiryDate\", \"IGST\", \"IN_StateOfficeCode\", \"InsurerProductCode\", \"IsPremiumCalcSuccess\", \"OrgCode\", \"PremiumCurrencyCode\", \"PremiumLocalExchangeRate\", \"ProductCode\", \"SGST\", \"StampDuty\", \"PrePolicyInfoList\", \"PolicyCustomerList\", \"PolicyLobList\"];",
+                  "pm.test('Trimmed: only allowed top-level fields', ()=>pm.expect(Object.keys(b).filter(k=>!allowed.includes(k))).to.eql([]));",
+                  "pm.test('ExpiryDate returned', ()=>pm.expect(b.ExpiryDate).to.be.a('string'));",
+                  "pm.test('IN_State echoed back', ()=>pm.expect(b.PolicyCustomerList[0].IN_State).to.be.a('string').and.not.empty);",
+                  "pm.test('DuePremium = 20768 (vehicle fields taken from Variant)', ()=>pm.expect(b.DuePremium).to.eql(20768));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ProductCode\": \"PCV\",\n  \"InsurerProductCode\": \"1202\",\n  \"ChannelType\": \"AP\",\n  \"BusinessFrom\": \"Rollover\",\n  \"AgentCode\": \"PTY00000000000030\",\n  \"OrgCode\": \"11000\",\n  \"ProposalDate\": \"2026-12-15\",\n  \"EffectiveDate\": \"2026-12-15\",\n  \"PolicyCustomerList\": [\n    {\n      \"CustomerType\": \"IndiCustomer\",\n      \"IsPolicyHolder\": \"Y\",\n      \"IN_PinCode\": \"534447\",\n      \"IN_State\": \"37\"\n    }\n  ],\n  \"PolicyLobList\": [\n    {\n      \"MotorPolicyType\": \"TP\",\n      \"TypeOfCoverOpted\": \"Annual\",\n      \"PolicyRiskList\": [\n        {\n          \"Variant\": \"3296001001\",\n          \"VehicleCategory\": \"41\",\n          \"IsNewVehicle\": \"N\",\n          \"TPTenure\": 1,\n          \"CPATerm\": 1,\n          \"CPAOwnerDriverCover\": \"Y\",\n          \"TPStartDate\": \"2026-12-15\",\n          \"TPEndDate\": \"2027-12-14T23:59:59\",\n          \"CPAStartDate\": \"2026-12-15\",\n          \"CPAEndDate\": \"2027-12-14T23:59:59\",\n          \"PolicyCoverageList\": [\n            {\n              \"ProductElementCode\": \"MOTORTP\",\n              \"PolicyBenefitList\": [\n                {\n                  \"ProductElementCode\": \"BASICTP\"\n                },\n                {\n                  \"ProductElementCode\": \"IMT20\",\n                  \"TPPDLimit\": 750000\n                }\n              ]\n            },\n            {\n              \"ProductElementCode\": \"PACOD\",\n              \"SumInsured\": 1500000\n            }\n          ],\n          \"MultipleClaimsInLast5Years\": \"N\",\n          \"ConsecutiveClaimCountInPast2Years\": \"N\"\n        }\n      ]\n    }\n  ],\n  \"PrePolicyInfoList\": [\n    {\n      \"PreInsurerName\": \"ACKO General Insurance\",\n      \"IN_Insurer\": \"ACKO\",\n      \"PrePolNo\": \"PREV/2025/000123\",\n      \"PrePolEffDate\": \"2025-12-15T00:00:00\",\n      \"PrePolExpDate\": \"2026-12-14T23:59:59\",\n      \"MotorPolicyType\": \"TP\",\n      \"TPEffectiveDate\": \"2025-12-15T00:00:00\",\n      \"TPExpiryDate\": \"2026-12-14T23:59:59\"\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/{{tenant}}/api-orchestration/v1/flow/partner/quickQuote",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "{{tenant}}",
+                "api-orchestration",
+                "v1",
+                "flow",
+                "partner",
+                "quickQuote"
+              ]
+            },
+            "description": "PCV 1202 rollover (previous TP policy), IN_State 37 passed.\n\nLive today: 200, DuePremium 7570 (vehicle fields not taken from the Variant). Expected 20768. Missing: ExpiryDate."
+          },
+          "response": [
+            {
+              "name": "Expected (trimmed version)",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"ProductCode\": \"PCV\",\n  \"InsurerProductCode\": \"1202\",\n  \"ChannelType\": \"AP\",\n  \"BusinessFrom\": \"Rollover\",\n  \"AgentCode\": \"PTY00000000000030\",\n  \"OrgCode\": \"11000\",\n  \"ProposalDate\": \"2026-12-15\",\n  \"EffectiveDate\": \"2026-12-15\",\n  \"PolicyCustomerList\": [\n    {\n      \"CustomerType\": \"IndiCustomer\",\n      \"IsPolicyHolder\": \"Y\",\n      \"IN_PinCode\": \"534447\",\n      \"IN_State\": \"37\"\n    }\n  ],\n  \"PolicyLobList\": [\n    {\n      \"MotorPolicyType\": \"TP\",\n      \"TypeOfCoverOpted\": \"Annual\",\n      \"PolicyRiskList\": [\n        {\n          \"Variant\": \"3296001001\",\n          \"VehicleCategory\": \"41\",\n          \"IsNewVehicle\": \"N\",\n          \"TPTenure\": 1,\n          \"CPATerm\": 1,\n          \"CPAOwnerDriverCover\": \"Y\",\n          \"TPStartDate\": \"2026-12-15\",\n          \"TPEndDate\": \"2027-12-14T23:59:59\",\n          \"CPAStartDate\": \"2026-12-15\",\n          \"CPAEndDate\": \"2027-12-14T23:59:59\",\n          \"PolicyCoverageList\": [\n            {\n              \"ProductElementCode\": \"MOTORTP\",\n              \"PolicyBenefitList\": [\n                {\n                  \"ProductElementCode\": \"BASICTP\"\n                },\n                {\n                  \"ProductElementCode\": \"IMT20\",\n                  \"TPPDLimit\": 750000\n                }\n              ]\n            },\n            {\n              \"ProductElementCode\": \"PACOD\",\n              \"SumInsured\": 1500000\n            }\n          ],\n          \"MultipleClaimsInLast5Years\": \"N\",\n          \"ConsecutiveClaimCountInPast2Years\": \"N\"\n        }\n      ]\n    }\n  ],\n  \"PrePolicyInfoList\": [\n    {\n      \"PreInsurerName\": \"ACKO General Insurance\",\n      \"IN_Insurer\": \"ACKO\",\n      \"PrePolNo\": \"PREV/2025/000123\",\n      \"PrePolEffDate\": \"2025-12-15T00:00:00\",\n      \"PrePolExpDate\": \"2026-12-14T23:59:59\",\n      \"MotorPolicyType\": \"TP\",\n      \"TPEffectiveDate\": \"2025-12-15T00:00:00\",\n      \"TPExpiryDate\": \"2026-12-14T23:59:59\"\n    }\n  ]\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/{{tenant}}/api-orchestration/v1/flow/partner/quickQuote",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "{{tenant}}",
+                    "api-orchestration",
+                    "v1",
+                    "flow",
+                    "partner",
+                    "quickQuote"
+                  ]
+                },
+                "description": "PCV 1202 rollover (previous TP policy), IN_State 37 passed.\n\nLive today: 200, DuePremium 7570 (vehicle fields not taken from the Variant). Expected 20768. Missing: ExpiryDate."
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"AgentCode\": \"PTY00000000000030\",\n  \"BeforeVatPremium\": 17600,\n  \"BusinessFrom\": \"Rollover\",\n  \"CGST\": 0,\n  \"ChannelType\": \"AP\",\n  \"DuePremium\": 20768,\n  \"EffectiveDate\": \"2026-12-15\",\n  \"ExpiryDate\": \"2027-12-14T23:59:59\",\n  \"IGST\": 3168,\n  \"IN_StateOfficeCode\": \"07\",\n  \"InsurerProductCode\": \"1202\",\n  \"IsPremiumCalcSuccess\": \"Y\",\n  \"OrgCode\": \"11000\",\n  \"PolicyCustomerList\": [\n    {\n      \"IN_PinCode\": \"534447\",\n      \"IN_State\": \"ANDHRA PRADESH\"\n    }\n  ],\n  \"PolicyLobList\": [\n    {\n      \"MotorPolicyType\": \"TP\",\n      \"TypeOfCoverOpted\": \"Annual\",\n      \"PolicyRiskList\": [\n        {\n          \"CPAEndDate\": \"2027-12-14T23:59:59\",\n          \"CPAOwnerDriverCover\": \"Y\",\n          \"CPAStartDate\": \"2026-12-15\",\n          \"CPATerm\": 1,\n          \"ConsecutiveClaimCountInPast2Years\": \"N\",\n          \"EngineCapacity\": 2179,\n          \"FuelType\": \"DIESEL\",\n          \"IsNewVehicle\": \"N\",\n          \"MultipleClaimsInLast5Years\": \"N\",\n          \"PolicyCoverageList\": [\n            {\n              \"BeforeVatPremium\": 17225,\n              \"CoverageName\": \"Liability to Third Parties\",\n              \"DuePremium\": 20326,\n              \"ProductElementCode\": \"MOTORTP\",\n              \"SumInsured\": 9999999999,\n              \"PolicyBenefitList\": [\n                {\n                  \"BeforeVatPremium\": 17225,\n                  \"CoverageName\": \"Third Party Bodily Injury\",\n                  \"ProductElementCode\": \"BASICTP\",\n                  \"SumInsured\": 9999999999\n                },\n                {\n                  \"BeforeVatPremium\": 0,\n                  \"CoverageName\": \"Third Party Property Damage\",\n                  \"ProductElementCode\": \"IMT20\",\n                  \"SumInsured\": 750000,\n                  \"TPPDLimit\": 750000\n                }\n              ]\n            },\n            {\n              \"BeforeVatPremium\": 375,\n              \"CoverageName\": \"Personal Accident Cover for Owner Driver\",\n              \"DuePremium\": 442,\n              \"ProductElementCode\": \"PACOD\",\n              \"SumInsured\": 1500000\n            }\n          ],\n          \"SeatingCapacity\": 7,\n          \"TPEndDate\": \"2027-12-14T23:59:59\",\n          \"TPStartDate\": \"2026-12-15\",\n          \"TPTenure\": 1,\n          \"Variant\": \"3296001001\",\n          \"VehicleBodyType\": \"SUV\",\n          \"VehicleCategory\": \"41\",\n          \"VehicleMake\": \"3296\",\n          \"VehicleModel\": \"3296001\"\n        }\n      ]\n    }\n  ],\n  \"PrePolicyInfoList\": [\n    {\n      \"IN_Insurer\": \"ACKO\",\n      \"MotorPolicyType\": \"TP\",\n      \"PrePolEffDate\": \"2025-12-15\",\n      \"PrePolExpDate\": \"2026-12-14T23:59:59\",\n      \"PrePolNo\": \"PREV/2025/000123\",\n      \"PreInsurerName\": \"ACKO General Insurance\",\n      \"TPEffectiveDate\": \"2025-12-15\",\n      \"TPExpiryDate\": \"2026-12-14T23:59:59\"\n    }\n  ],\n  \"ProductCode\": \"PCV\",\n  \"SGST\": 0,\n  \"StampDuty\": 0.5\n}"
+            },
+            {
+              "name": "Codev response (live 11-12-2026)",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"ProductCode\": \"PCV\",\n  \"InsurerProductCode\": \"1202\",\n  \"ChannelType\": \"AP\",\n  \"BusinessFrom\": \"Rollover\",\n  \"AgentCode\": \"PTY00000000000030\",\n  \"OrgCode\": \"11000\",\n  \"ProposalDate\": \"2026-12-15\",\n  \"EffectiveDate\": \"2026-12-15\",\n  \"PolicyCustomerList\": [\n    {\n      \"CustomerType\": \"IndiCustomer\",\n      \"IsPolicyHolder\": \"Y\",\n      \"IN_PinCode\": \"534447\",\n      \"IN_State\": \"37\"\n    }\n  ],\n  \"PolicyLobList\": [\n    {\n      \"MotorPolicyType\": \"TP\",\n      \"TypeOfCoverOpted\": \"Annual\",\n      \"PolicyRiskList\": [\n        {\n          \"Variant\": \"3296001001\",\n          \"VehicleCategory\": \"41\",\n          \"IsNewVehicle\": \"N\",\n          \"TPTenure\": 1,\n          \"CPATerm\": 1,\n          \"CPAOwnerDriverCover\": \"Y\",\n          \"TPStartDate\": \"2026-12-15\",\n          \"TPEndDate\": \"2027-12-14T23:59:59\",\n          \"CPAStartDate\": \"2026-12-15\",\n          \"CPAEndDate\": \"2027-12-14T23:59:59\",\n          \"PolicyCoverageList\": [\n            {\n              \"ProductElementCode\": \"MOTORTP\",\n              \"PolicyBenefitList\": [\n                {\n                  \"ProductElementCode\": \"BASICTP\"\n                },\n                {\n                  \"ProductElementCode\": \"IMT20\",\n                  \"TPPDLimit\": 750000\n                }\n              ]\n            },\n            {\n              \"ProductElementCode\": \"PACOD\",\n              \"SumInsured\": 1500000\n            }\n          ],\n          \"MultipleClaimsInLast5Years\": \"N\",\n          \"ConsecutiveClaimCountInPast2Years\": \"N\"\n        }\n      ]\n    }\n  ],\n  \"PrePolicyInfoList\": [\n    {\n      \"PreInsurerName\": \"ACKO General Insurance\",\n      \"IN_Insurer\": \"ACKO\",\n      \"PrePolNo\": \"PREV/2025/000123\",\n      \"PrePolEffDate\": \"2025-12-15T00:00:00\",\n      \"PrePolExpDate\": \"2026-12-14T23:59:59\",\n      \"MotorPolicyType\": \"TP\",\n      \"TPEffectiveDate\": \"2025-12-15T00:00:00\",\n      \"TPExpiryDate\": \"2026-12-14T23:59:59\"\n    }\n  ]\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/{{tenant}}/api-orchestration/v1/flow/partner/quickQuote",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "{{tenant}}",
+                    "api-orchestration",
+                    "v1",
+                    "flow",
+                    "partner",
+                    "quickQuote"
+                  ]
+                },
+                "description": "PCV 1202 rollover (previous TP policy), IN_State 37 passed.\n\nLive today: 200, DuePremium 7570 (vehicle fields not taken from the Variant). Expected 20768. Missing: ExpiryDate."
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"AgentCode\": \"PTY00000000000030\",\n  \"BeforeVatPremium\": 6415,\n  \"BusinessFrom\": \"Rollover\",\n  \"CGST\": 0,\n  \"ChannelType\": \"AP\",\n  \"DuePremium\": 7570,\n  \"EffectiveDate\": \"2026-12-15\",\n  \"IGST\": 1155,\n  \"IN_StateOfficeCode\": \"07\",\n  \"InsurerProductCode\": \"1202\",\n  \"IsPremiumCalcSuccess\": \"Y\",\n  \"OrgCode\": \"11000\",\n  \"PolicyCustomerList\": [\n    {\n      \"IN_PinCode\": \"534447\",\n      \"IN_State\": \"ANDHRA PRADESH\"\n    }\n  ],\n  \"PolicyLobList\": [\n    {\n      \"MotorPolicyType\": \"TP\",\n      \"PolicyRiskList\": [\n        {\n          \"CPAEndDate\": \"2027-12-14T23:59:59\",\n          \"CPAOwnerDriverCover\": \"Y\",\n          \"CPAStartDate\": \"2026-12-15\",\n          \"CPATerm\": 1,\n          \"ConsecutiveClaimCountInPast2Years\": \"N\",\n          \"IsNewVehicle\": \"N\",\n          \"MultipleClaimsInLast5Years\": \"N\",\n          \"PolicyCoverageList\": [\n            {\n              \"BeforeVatPremium\": 6040,\n              \"CoverageName\": \"Liability to Third Parties\",\n              \"DuePremium\": 7127,\n              \"PolicyBenefitList\": [\n                {\n                  \"BeforeVatPremium\": 6040,\n                  \"CoverageName\": \"Third Party Bodily Injury\",\n                  \"ProductElementCode\": \"BASICTP\",\n                  \"SumInsured\": 9999999999\n                },\n                {\n                  \"BeforeVatPremium\": 0,\n                  \"CoverageName\": \"Third Party Property Damage\",\n                  \"ProductElementCode\": \"IMT20\",\n                  \"SumInsured\": 750000,\n                  \"TPPDLimit\": 750000\n                }\n              ],\n              \"ProductElementCode\": \"MOTORTP\",\n              \"SumInsured\": 9999999999\n            },\n            {\n              \"BeforeVatPremium\": 375,\n              \"CoverageName\": \"Personal Accident Cover for Owner Driver\",\n              \"DuePremium\": 443,\n              \"ProductElementCode\": \"PACOD\",\n              \"SumInsured\": 1500000\n            }\n          ],\n          \"TPEndDate\": \"2027-12-14T23:59:59\",\n          \"TPStartDate\": \"2026-12-15\",\n          \"TPTenure\": 1,\n          \"Variant\": \"3296001001\",\n          \"VehicleCategory\": \"41\"\n        }\n      ],\n      \"TypeOfCoverOpted\": \"Annual\"\n    }\n  ],\n  \"PrePolicyInfoList\": [\n    {\n      \"IN_Insurer\": \"ACKO\",\n      \"MotorPolicyType\": \"TP\",\n      \"PreInsurerName\": \"ACKO General Insurance\",\n      \"PrePolEffDate\": \"2025-12-15\",\n      \"PrePolExpDate\": \"2026-12-14T23:59:59\",\n      \"PrePolNo\": \"PREV/2025/000123\",\n      \"TPEffectiveDate\": \"2025-12-15\",\n      \"TPExpiryDate\": \"2026-12-14T23:59:59\"\n    }\n  ],\n  \"ProductCode\": \"PCV\",\n  \"SGST\": 0,\n  \"StampDuty\": 0.5\n}"
+            }
+          ]
+        },
+        {
+          "name": "QQ03 Long Term PCAR 3y",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', ()=>pm.response.to.have.status(200));",
+                  "const b=pm.response.json();",
+                  "const allowed=[\"AgentCode\", \"BeforeVatPremium\", \"BusinessFrom\", \"CGST\", \"ChannelType\", \"DuePremium\", \"EffectiveDate\", \"ExpiryDate\", \"IGST\", \"IN_StateOfficeCode\", \"InsurerProductCode\", \"IsPremiumCalcSuccess\", \"OrgCode\", \"PremiumCurrencyCode\", \"PremiumLocalExchangeRate\", \"ProductCode\", \"SGST\", \"StampDuty\", \"PrePolicyInfoList\", \"PolicyCustomerList\", \"PolicyLobList\"];",
+                  "pm.test('Trimmed: only allowed top-level fields', ()=>pm.expect(Object.keys(b).filter(k=>!allowed.includes(k))).to.eql([]));",
+                  "pm.test('ExpiryDate returned', ()=>pm.expect(b.ExpiryDate).to.be.a('string'));",
+                  "pm.test('IN_State echoed back', ()=>pm.expect(b.PolicyCustomerList[0].IN_State).to.be.a('string').and.not.empty);",
+                  "pm.test('DuePremium = 9022 (vehicle fields taken from Variant)', ()=>pm.expect(b.DuePremium).to.eql(9022));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ProductCode\": \"PCAR\",\n  \"InsurerProductCode\": \"1005\",\n  \"ChannelType\": \"AP\",\n  \"BusinessFrom\": \"NewBusiness\",\n  \"AgentCode\": \"PTY00000000000030\",\n  \"OrgCode\": \"11000\",\n  \"ProposalDate\": \"2026-12-15\",\n  \"EffectiveDate\": \"2026-12-15\",\n  \"PolicyCustomerList\": [\n    {\n      \"CustomerType\": \"IndiCustomer\",\n      \"IsPolicyHolder\": \"Y\",\n      \"IN_PinCode\": \"502107\",\n      \"IN_State\": \"36\"\n    }\n  ],\n  \"PolicyLobList\": [\n    {\n      \"MotorPolicyType\": \"TP\",\n      \"TypeOfCoverOpted\": \"LongTerm\",\n      \"PolicyRiskList\": [\n        {\n          \"Variant\": \"1020001001\",\n          \"VehicleMake\": \"1020\",\n          \"VehicleModel\": \"1020001\",\n          \"VehicleCategory\": \"11\",\n          \"FuelType\": \"PETROL\",\n          \"VehicleBodyType\": \"HATCHBACK\",\n          \"EngineCapacity\": 999,\n          \"SeatingCapacity\": 5,\n          \"IsNewVehicle\": \"N\",\n          \"TPTenure\": 3,\n          \"CPATerm\": 3,\n          \"CPAOwnerDriverCover\": \"Y\",\n          \"TPStartDate\": \"2026-12-15\",\n          \"TPEndDate\": \"2029-12-14T23:59:59\",\n          \"CPAStartDate\": \"2026-12-15\",\n          \"CPAEndDate\": \"2029-12-14T23:59:59\",\n          \"PolicyCoverageList\": [\n            {\n              \"ProductElementCode\": \"MOTORTP\",\n              \"PolicyBenefitList\": [\n                {\n                  \"ProductElementCode\": \"BASICTP\"\n                },\n                {\n                  \"ProductElementCode\": \"IMT20\",\n                  \"TPPDLimit\": 750000\n                }\n              ]\n            },\n            {\n              \"ProductElementCode\": \"PACOD\",\n              \"SumInsured\": 1500000\n            }\n          ],\n          \"MultipleClaimsInLast5Years\": \"N\",\n          \"ConsecutiveClaimCountInPast2Years\": \"N\"\n        }\n      ]\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/{{tenant}}/api-orchestration/v1/flow/partner/quickQuote",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "{{tenant}}",
+                "api-orchestration",
+                "v1",
+                "flow",
+                "partner",
+                "quickQuote"
+              ]
+            },
+            "description": "PCAR 1005 long term, TPTenure 3, CPATerm 3, IN_State 36 (Telangana).\n\nLive today matches (9022) except ExpiryDate is missing."
+          },
+          "response": [
+            {
+              "name": "Expected (trimmed version)",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"ProductCode\": \"PCAR\",\n  \"InsurerProductCode\": \"1005\",\n  \"ChannelType\": \"AP\",\n  \"BusinessFrom\": \"NewBusiness\",\n  \"AgentCode\": \"PTY00000000000030\",\n  \"OrgCode\": \"11000\",\n  \"ProposalDate\": \"2026-12-15\",\n  \"EffectiveDate\": \"2026-12-15\",\n  \"PolicyCustomerList\": [\n    {\n      \"CustomerType\": \"IndiCustomer\",\n      \"IsPolicyHolder\": \"Y\",\n      \"IN_PinCode\": \"502107\",\n      \"IN_State\": \"36\"\n    }\n  ],\n  \"PolicyLobList\": [\n    {\n      \"MotorPolicyType\": \"TP\",\n      \"TypeOfCoverOpted\": \"LongTerm\",\n      \"PolicyRiskList\": [\n        {\n          \"Variant\": \"1020001001\",\n          \"VehicleMake\": \"1020\",\n          \"VehicleModel\": \"1020001\",\n          \"VehicleCategory\": \"11\",\n          \"FuelType\": \"PETROL\",\n          \"VehicleBodyType\": \"HATCHBACK\",\n          \"EngineCapacity\": 999,\n          \"SeatingCapacity\": 5,\n          \"IsNewVehicle\": \"N\",\n          \"TPTenure\": 3,\n          \"CPATerm\": 3,\n          \"CPAOwnerDriverCover\": \"Y\",\n          \"TPStartDate\": \"2026-12-15\",\n          \"TPEndDate\": \"2029-12-14T23:59:59\",\n          \"CPAStartDate\": \"2026-12-15\",\n          \"CPAEndDate\": \"2029-12-14T23:59:59\",\n          \"PolicyCoverageList\": [\n            {\n              \"ProductElementCode\": \"MOTORTP\",\n              \"PolicyBenefitList\": [\n                {\n                  \"ProductElementCode\": \"BASICTP\"\n                },\n                {\n                  \"ProductElementCode\": \"IMT20\",\n                  \"TPPDLimit\": 750000\n                }\n              ]\n            },\n            {\n              \"ProductElementCode\": \"PACOD\",\n              \"SumInsured\": 1500000\n            }\n          ],\n          \"MultipleClaimsInLast5Years\": \"N\",\n          \"ConsecutiveClaimCountInPast2Years\": \"N\"\n        }\n      ]\n    }\n  ]\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/{{tenant}}/api-orchestration/v1/flow/partner/quickQuote",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "{{tenant}}",
+                    "api-orchestration",
+                    "v1",
+                    "flow",
+                    "partner",
+                    "quickQuote"
+                  ]
+                },
+                "description": "PCAR 1005 long term, TPTenure 3, CPATerm 3, IN_State 36 (Telangana).\n\nLive today matches (9022) except ExpiryDate is missing."
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"AgentCode\": \"PTY00000000000030\",\n  \"BeforeVatPremium\": 7646,\n  \"BusinessFrom\": \"NewBusiness\",\n  \"CGST\": 0,\n  \"ChannelType\": \"AP\",\n  \"DuePremium\": 9022,\n  \"EffectiveDate\": \"2026-12-15\",\n  \"ExpiryDate\": \"2029-12-14T23:59:59\",\n  \"IGST\": 1376,\n  \"IN_StateOfficeCode\": \"07\",\n  \"InsurerProductCode\": \"1005\",\n  \"IsPremiumCalcSuccess\": \"Y\",\n  \"OrgCode\": \"11000\",\n  \"PolicyCustomerList\": [\n    {\n      \"IN_PinCode\": \"502107\",\n      \"IN_State\": \"TELANGANA\"\n    }\n  ],\n  \"PolicyLobList\": [\n    {\n      \"MotorPolicyType\": \"TP\",\n      \"TypeOfCoverOpted\": \"LongTerm\",\n      \"PolicyRiskList\": [\n        {\n          \"CPAEndDate\": \"2029-12-14T23:59:59\",\n          \"CPAOwnerDriverCover\": \"Y\",\n          \"CPAStartDate\": \"2026-12-15\",\n          \"CPATerm\": 3,\n          \"ConsecutiveClaimCountInPast2Years\": \"N\",\n          \"EngineCapacity\": 999,\n          \"FuelType\": \"PETROL\",\n          \"IsNewVehicle\": \"N\",\n          \"MultipleClaimsInLast5Years\": \"N\",\n          \"PolicyCoverageList\": [\n            {\n              \"BeforeVatPremium\": 6521,\n              \"CoverageName\": \"Liability to Third Parties\",\n              \"DuePremium\": 7695,\n              \"ProductElementCode\": \"MOTORTP\",\n              \"SumInsured\": 9999999999,\n              \"PolicyBenefitList\": [\n                {\n                  \"BeforeVatPremium\": 6521,\n                  \"CoverageName\": \"Third Party Bodily Injury\",\n                  \"ProductElementCode\": \"BASICTP\",\n                  \"SumInsured\": 9999999999\n                },\n                {\n                  \"BeforeVatPremium\": 0,\n                  \"CoverageName\": \"Third Party Property Damage\",\n                  \"ProductElementCode\": \"IMT20\",\n                  \"SumInsured\": 750000,\n                  \"TPPDLimit\": 750000\n                }\n              ]\n            },\n            {\n              \"BeforeVatPremium\": 1125,\n              \"CoverageName\": \"Personal Accident Cover for Owner Driver\",\n              \"DuePremium\": 1327,\n              \"ProductElementCode\": \"PACOD\",\n              \"SumInsured\": 1500000\n            }\n          ],\n          \"SeatingCapacity\": 5,\n          \"TPEndDate\": \"2029-12-14T23:59:59\",\n          \"TPStartDate\": \"2026-12-15\",\n          \"TPTenure\": 3,\n          \"Variant\": \"1020001001\",\n          \"VehicleBodyType\": \"HATCHBACK\",\n          \"VehicleCategory\": \"11\",\n          \"VehicleMake\": \"1020\",\n          \"VehicleModel\": \"1020001\"\n        }\n      ]\n    }\n  ],\n  \"ProductCode\": \"PCAR\",\n  \"SGST\": 0,\n  \"StampDuty\": 0.5\n}"
+            },
+            {
+              "name": "Codev response (live 11-12-2026)",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"ProductCode\": \"PCAR\",\n  \"InsurerProductCode\": \"1005\",\n  \"ChannelType\": \"AP\",\n  \"BusinessFrom\": \"NewBusiness\",\n  \"AgentCode\": \"PTY00000000000030\",\n  \"OrgCode\": \"11000\",\n  \"ProposalDate\": \"2026-12-15\",\n  \"EffectiveDate\": \"2026-12-15\",\n  \"PolicyCustomerList\": [\n    {\n      \"CustomerType\": \"IndiCustomer\",\n      \"IsPolicyHolder\": \"Y\",\n      \"IN_PinCode\": \"502107\",\n      \"IN_State\": \"36\"\n    }\n  ],\n  \"PolicyLobList\": [\n    {\n      \"MotorPolicyType\": \"TP\",\n      \"TypeOfCoverOpted\": \"LongTerm\",\n      \"PolicyRiskList\": [\n        {\n          \"Variant\": \"1020001001\",\n          \"VehicleMake\": \"1020\",\n          \"VehicleModel\": \"1020001\",\n          \"VehicleCategory\": \"11\",\n          \"FuelType\": \"PETROL\",\n          \"VehicleBodyType\": \"HATCHBACK\",\n          \"EngineCapacity\": 999,\n          \"SeatingCapacity\": 5,\n          \"IsNewVehicle\": \"N\",\n          \"TPTenure\": 3,\n          \"CPATerm\": 3,\n          \"CPAOwnerDriverCover\": \"Y\",\n          \"TPStartDate\": \"2026-12-15\",\n          \"TPEndDate\": \"2029-12-14T23:59:59\",\n          \"CPAStartDate\": \"2026-12-15\",\n          \"CPAEndDate\": \"2029-12-14T23:59:59\",\n          \"PolicyCoverageList\": [\n            {\n              \"ProductElementCode\": \"MOTORTP\",\n              \"PolicyBenefitList\": [\n                {\n                  \"ProductElementCode\": \"BASICTP\"\n                },\n                {\n                  \"ProductElementCode\": \"IMT20\",\n                  \"TPPDLimit\": 750000\n                }\n              ]\n            },\n            {\n              \"ProductElementCode\": \"PACOD\",\n              \"SumInsured\": 1500000\n            }\n          ],\n          \"MultipleClaimsInLast5Years\": \"N\",\n          \"ConsecutiveClaimCountInPast2Years\": \"N\"\n        }\n      ]\n    }\n  ]\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/{{tenant}}/api-orchestration/v1/flow/partner/quickQuote",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "{{tenant}}",
+                    "api-orchestration",
+                    "v1",
+                    "flow",
+                    "partner",
+                    "quickQuote"
+                  ]
+                },
+                "description": "PCAR 1005 long term, TPTenure 3, CPATerm 3, IN_State 36 (Telangana).\n\nLive today matches (9022) except ExpiryDate is missing."
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"AgentCode\": \"PTY00000000000030\",\n  \"BeforeVatPremium\": 7646,\n  \"BusinessFrom\": \"NewBusiness\",\n  \"CGST\": 0,\n  \"ChannelType\": \"AP\",\n  \"DuePremium\": 9022,\n  \"EffectiveDate\": \"2026-12-15\",\n  \"IGST\": 1376,\n  \"IN_StateOfficeCode\": \"07\",\n  \"InsurerProductCode\": \"1005\",\n  \"IsPremiumCalcSuccess\": \"Y\",\n  \"OrgCode\": \"11000\",\n  \"PolicyCustomerList\": [\n    {\n      \"IN_PinCode\": \"502107\",\n      \"IN_State\": \"TELANGANA\"\n    }\n  ],\n  \"PolicyLobList\": [\n    {\n      \"MotorPolicyType\": \"TP\",\n      \"PolicyRiskList\": [\n        {\n          \"CPAEndDate\": \"2029-12-14T23:59:59\",\n          \"CPAOwnerDriverCover\": \"Y\",\n          \"CPAStartDate\": \"2026-12-15\",\n          \"CPATerm\": 3,\n          \"ConsecutiveClaimCountInPast2Years\": \"N\",\n          \"EngineCapacity\": 999,\n          \"FuelType\": \"PETROL\",\n          \"IsNewVehicle\": \"N\",\n          \"MultipleClaimsInLast5Years\": \"N\",\n          \"PolicyCoverageList\": [\n            {\n              \"BeforeVatPremium\": 6521,\n              \"CoverageName\": \"Liability to Third Parties\",\n              \"DuePremium\": 7695,\n              \"PolicyBenefitList\": [\n                {\n                  \"BeforeVatPremium\": 6521,\n                  \"CoverageName\": \"Third Party Bodily Injury\",\n                  \"ProductElementCode\": \"BASICTP\",\n                  \"SumInsured\": 9999999999\n                },\n                {\n                  \"BeforeVatPremium\": 0,\n                  \"CoverageName\": \"Third Party Property Damage\",\n                  \"ProductElementCode\": \"IMT20\",\n                  \"SumInsured\": 750000,\n                  \"TPPDLimit\": 750000\n                }\n              ],\n              \"ProductElementCode\": \"MOTORTP\",\n              \"SumInsured\": 9999999999\n            },\n            {\n              \"BeforeVatPremium\": 1125,\n              \"CoverageName\": \"Personal Accident Cover for Owner Driver\",\n              \"DuePremium\": 1327,\n              \"ProductElementCode\": \"PACOD\",\n              \"SumInsured\": 1500000\n            }\n          ],\n          \"SeatingCapacity\": 5,\n          \"TPEndDate\": \"2029-12-14T23:59:59\",\n          \"TPStartDate\": \"2026-12-15\",\n          \"TPTenure\": 3,\n          \"Variant\": \"1020001001\",\n          \"VehicleBodyType\": \"HATCHBACK\",\n          \"VehicleCategory\": \"11\",\n          \"VehicleMake\": \"1020\",\n          \"VehicleModel\": \"1020001\"\n        }\n      ],\n      \"TypeOfCoverOpted\": \"LongTerm\"\n    }\n  ],\n  \"ProductCode\": \"PCAR\",\n  \"SGST\": 0,\n  \"StampDuty\": 0.5\n}"
+            }
+          ]
+        },
+        {
+          "name": "QQ04 PCAR RTO MH12 (no rule)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', ()=>pm.response.to.have.status(200));",
+                  "const b=pm.response.json();",
+                  "const allowed=[\"AgentCode\", \"BeforeVatPremium\", \"BusinessFrom\", \"CGST\", \"ChannelType\", \"DuePremium\", \"EffectiveDate\", \"ExpiryDate\", \"IGST\", \"IN_StateOfficeCode\", \"InsurerProductCode\", \"IsPremiumCalcSuccess\", \"OrgCode\", \"PremiumCurrencyCode\", \"PremiumLocalExchangeRate\", \"ProductCode\", \"SGST\", \"StampDuty\", \"PrePolicyInfoList\", \"PolicyCustomerList\", \"PolicyLobList\"];",
+                  "pm.test('Trimmed: only allowed top-level fields', ()=>pm.expect(Object.keys(b).filter(k=>!allowed.includes(k))).to.eql([]));",
+                  "pm.test('ExpiryDate returned', ()=>pm.expect(b.ExpiryDate).to.be.a('string'));",
+                  "pm.test('IN_State echoed back', ()=>pm.expect(b.PolicyCustomerList[0].IN_State).to.be.a('string').and.not.empty);",
+                  "pm.test('DuePremium = 9022 (vehicle fields taken from Variant)', ()=>pm.expect(b.DuePremium).to.eql(9022));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ProductCode\": \"PCAR\",\n  \"InsurerProductCode\": \"1005\",\n  \"ChannelType\": \"AP\",\n  \"BusinessFrom\": \"NewBusiness\",\n  \"AgentCode\": \"PTY00000000000030\",\n  \"OrgCode\": \"11000\",\n  \"ProposalDate\": \"2026-12-15\",\n  \"EffectiveDate\": \"2026-12-15\",\n  \"PolicyCustomerList\": [\n    {\n      \"CustomerType\": \"IndiCustomer\",\n      \"IsPolicyHolder\": \"Y\",\n      \"IN_PinCode\": \"502107\",\n      \"IN_State\": \"36\"\n    }\n  ],\n  \"PolicyLobList\": [\n    {\n      \"MotorPolicyType\": \"TP\",\n      \"TypeOfCoverOpted\": \"LongTerm\",\n      \"PolicyRiskList\": [\n        {\n          \"Variant\": \"1020001001\",\n          \"VehicleMake\": \"1020\",\n          \"VehicleModel\": \"1020001\",\n          \"VehicleCategory\": \"11\",\n          \"FuelType\": \"PETROL\",\n          \"VehicleBodyType\": \"HATCHBACK\",\n          \"EngineCapacity\": 999,\n          \"SeatingCapacity\": 5,\n          \"IsNewVehicle\": \"N\",\n          \"TPTenure\": 3,\n          \"CPATerm\": 3,\n          \"CPAOwnerDriverCover\": \"Y\",\n          \"TPStartDate\": \"2026-12-15\",\n          \"TPEndDate\": \"2029-12-14T23:59:59\",\n          \"CPAStartDate\": \"2026-12-15\",\n          \"CPAEndDate\": \"2029-12-14T23:59:59\",\n          \"PolicyCoverageList\": [\n            {\n              \"ProductElementCode\": \"MOTORTP\",\n              \"PolicyBenefitList\": [\n                {\n                  \"ProductElementCode\": \"BASICTP\"\n                },\n                {\n                  \"ProductElementCode\": \"IMT20\",\n                  \"TPPDLimit\": 750000\n                }\n              ]\n            },\n            {\n              \"ProductElementCode\": \"PACOD\",\n              \"SumInsured\": 1500000\n            }\n          ],\n          \"MultipleClaimsInLast5Years\": \"N\",\n          \"ConsecutiveClaimCountInPast2Years\": \"N\",\n          \"RTOCode\": \"MH12\"\n        }\n      ]\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/{{tenant}}/api-orchestration/v1/flow/partner/quickQuote",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "{{tenant}}",
+                "api-orchestration",
+                "v1",
+                "flow",
+                "partner",
+                "quickQuote"
+              ]
+            },
+            "description": "PCAR, RTOCode MH12 - no decline rule for its cluster.\n\nLive today matches (9022) except ExpiryDate is missing."
+          },
+          "response": [
+            {
+              "name": "Expected (trimmed version)",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"ProductCode\": \"PCAR\",\n  \"InsurerProductCode\": \"1005\",\n  \"ChannelType\": \"AP\",\n  \"BusinessFrom\": \"NewBusiness\",\n  \"AgentCode\": \"PTY00000000000030\",\n  \"OrgCode\": \"11000\",\n  \"ProposalDate\": \"2026-12-15\",\n  \"EffectiveDate\": \"2026-12-15\",\n  \"PolicyCustomerList\": [\n    {\n      \"CustomerType\": \"IndiCustomer\",\n      \"IsPolicyHolder\": \"Y\",\n      \"IN_PinCode\": \"502107\",\n      \"IN_State\": \"36\"\n    }\n  ],\n  \"PolicyLobList\": [\n    {\n      \"MotorPolicyType\": \"TP\",\n      \"TypeOfCoverOpted\": \"LongTerm\",\n      \"PolicyRiskList\": [\n        {\n          \"Variant\": \"1020001001\",\n          \"VehicleMake\": \"1020\",\n          \"VehicleModel\": \"1020001\",\n          \"VehicleCategory\": \"11\",\n          \"FuelType\": \"PETROL\",\n          \"VehicleBodyType\": \"HATCHBACK\",\n          \"EngineCapacity\": 999,\n          \"SeatingCapacity\": 5,\n          \"IsNewVehicle\": \"N\",\n          \"TPTenure\": 3,\n          \"CPATerm\": 3,\n          \"CPAOwnerDriverCover\": \"Y\",\n          \"TPStartDate\": \"2026-12-15\",\n          \"TPEndDate\": \"2029-12-14T23:59:59\",\n          \"CPAStartDate\": \"2026-12-15\",\n          \"CPAEndDate\": \"2029-12-14T23:59:59\",\n          \"PolicyCoverageList\": [\n            {\n              \"ProductElementCode\": \"MOTORTP\",\n              \"PolicyBenefitList\": [\n                {\n                  \"ProductElementCode\": \"BASICTP\"\n                },\n                {\n                  \"ProductElementCode\": \"IMT20\",\n                  \"TPPDLimit\": 750000\n                }\n              ]\n            },\n            {\n              \"ProductElementCode\": \"PACOD\",\n              \"SumInsured\": 1500000\n            }\n          ],\n          \"MultipleClaimsInLast5Years\": \"N\",\n          \"ConsecutiveClaimCountInPast2Years\": \"N\",\n          \"RTOCode\": \"MH12\"\n        }\n      ]\n    }\n  ]\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/{{tenant}}/api-orchestration/v1/flow/partner/quickQuote",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "{{tenant}}",
+                    "api-orchestration",
+                    "v1",
+                    "flow",
+                    "partner",
+                    "quickQuote"
+                  ]
+                },
+                "description": "PCAR, RTOCode MH12 - no decline rule for its cluster.\n\nLive today matches (9022) except ExpiryDate is missing."
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"AgentCode\": \"PTY00000000000030\",\n  \"BeforeVatPremium\": 7646,\n  \"BusinessFrom\": \"NewBusiness\",\n  \"CGST\": 0,\n  \"ChannelType\": \"AP\",\n  \"DuePremium\": 9022,\n  \"EffectiveDate\": \"2026-12-15\",\n  \"ExpiryDate\": \"2029-12-14T23:59:59\",\n  \"IGST\": 1376,\n  \"IN_StateOfficeCode\": \"07\",\n  \"InsurerProductCode\": \"1005\",\n  \"IsPremiumCalcSuccess\": \"Y\",\n  \"OrgCode\": \"11000\",\n  \"PolicyCustomerList\": [\n    {\n      \"IN_PinCode\": \"502107\",\n      \"IN_State\": \"TELANGANA\"\n    }\n  ],\n  \"PolicyLobList\": [\n    {\n      \"MotorPolicyType\": \"TP\",\n      \"TypeOfCoverOpted\": \"LongTerm\",\n      \"PolicyRiskList\": [\n        {\n          \"CPAEndDate\": \"2029-12-14T23:59:59\",\n          \"CPAOwnerDriverCover\": \"Y\",\n          \"CPAStartDate\": \"2026-12-15\",\n          \"CPATerm\": 3,\n          \"ConsecutiveClaimCountInPast2Years\": \"N\",\n          \"EngineCapacity\": 999,\n          \"FuelType\": \"PETROL\",\n          \"IsNewVehicle\": \"N\",\n          \"MultipleClaimsInLast5Years\": \"N\",\n          \"PolicyCoverageList\": [\n            {\n              \"BeforeVatPremium\": 6521,\n              \"CoverageName\": \"Liability to Third Parties\",\n              \"DuePremium\": 7695,\n              \"ProductElementCode\": \"MOTORTP\",\n              \"SumInsured\": 9999999999,\n              \"PolicyBenefitList\": [\n                {\n                  \"BeforeVatPremium\": 6521,\n                  \"CoverageName\": \"Third Party Bodily Injury\",\n                  \"ProductElementCode\": \"BASICTP\",\n                  \"SumInsured\": 9999999999\n                },\n                {\n                  \"BeforeVatPremium\": 0,\n                  \"CoverageName\": \"Third Party Property Damage\",\n                  \"ProductElementCode\": \"IMT20\",\n                  \"SumInsured\": 750000,\n                  \"TPPDLimit\": 750000\n                }\n              ]\n            },\n            {\n              \"BeforeVatPremium\": 1125,\n              \"CoverageName\": \"Personal Accident Cover for Owner Driver\",\n              \"DuePremium\": 1327,\n              \"ProductElementCode\": \"PACOD\",\n              \"SumInsured\": 1500000\n            }\n          ],\n          \"SeatingCapacity\": 5,\n          \"TPEndDate\": \"2029-12-14T23:59:59\",\n          \"TPStartDate\": \"2026-12-15\",\n          \"TPTenure\": 3,\n          \"Variant\": \"1020001001\",\n          \"VehicleBodyType\": \"HATCHBACK\",\n          \"VehicleCategory\": \"11\",\n          \"VehicleMake\": \"1020\",\n          \"VehicleModel\": \"1020001\"\n        }\n      ]\n    }\n  ],\n  \"ProductCode\": \"PCAR\",\n  \"SGST\": 0,\n  \"StampDuty\": 0.5\n}"
+            },
+            {
+              "name": "Codev response (live 11-12-2026)",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"ProductCode\": \"PCAR\",\n  \"InsurerProductCode\": \"1005\",\n  \"ChannelType\": \"AP\",\n  \"BusinessFrom\": \"NewBusiness\",\n  \"AgentCode\": \"PTY00000000000030\",\n  \"OrgCode\": \"11000\",\n  \"ProposalDate\": \"2026-12-15\",\n  \"EffectiveDate\": \"2026-12-15\",\n  \"PolicyCustomerList\": [\n    {\n      \"CustomerType\": \"IndiCustomer\",\n      \"IsPolicyHolder\": \"Y\",\n      \"IN_PinCode\": \"502107\",\n      \"IN_State\": \"36\"\n    }\n  ],\n  \"PolicyLobList\": [\n    {\n      \"MotorPolicyType\": \"TP\",\n      \"TypeOfCoverOpted\": \"LongTerm\",\n      \"PolicyRiskList\": [\n        {\n          \"Variant\": \"1020001001\",\n          \"VehicleMake\": \"1020\",\n          \"VehicleModel\": \"1020001\",\n          \"VehicleCategory\": \"11\",\n          \"FuelType\": \"PETROL\",\n          \"VehicleBodyType\": \"HATCHBACK\",\n          \"EngineCapacity\": 999,\n          \"SeatingCapacity\": 5,\n          \"IsNewVehicle\": \"N\",\n          \"TPTenure\": 3,\n          \"CPATerm\": 3,\n          \"CPAOwnerDriverCover\": \"Y\",\n          \"TPStartDate\": \"2026-12-15\",\n          \"TPEndDate\": \"2029-12-14T23:59:59\",\n          \"CPAStartDate\": \"2026-12-15\",\n          \"CPAEndDate\": \"2029-12-14T23:59:59\",\n          \"PolicyCoverageList\": [\n            {\n              \"ProductElementCode\": \"MOTORTP\",\n              \"PolicyBenefitList\": [\n                {\n                  \"ProductElementCode\": \"BASICTP\"\n                },\n                {\n                  \"ProductElementCode\": \"IMT20\",\n                  \"TPPDLimit\": 750000\n                }\n              ]\n            },\n            {\n              \"ProductElementCode\": \"PACOD\",\n              \"SumInsured\": 1500000\n            }\n          ],\n          \"MultipleClaimsInLast5Years\": \"N\",\n          \"ConsecutiveClaimCountInPast2Years\": \"N\",\n          \"RTOCode\": \"MH12\"\n        }\n      ]\n    }\n  ]\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/{{tenant}}/api-orchestration/v1/flow/partner/quickQuote",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "{{tenant}}",
+                    "api-orchestration",
+                    "v1",
+                    "flow",
+                    "partner",
+                    "quickQuote"
+                  ]
+                },
+                "description": "PCAR, RTOCode MH12 - no decline rule for its cluster.\n\nLive today matches (9022) except ExpiryDate is missing."
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"AgentCode\": \"PTY00000000000030\",\n  \"BeforeVatPremium\": 7646,\n  \"BusinessFrom\": \"NewBusiness\",\n  \"CGST\": 0,\n  \"ChannelType\": \"AP\",\n  \"DuePremium\": 9022,\n  \"EffectiveDate\": \"2026-12-15\",\n  \"IGST\": 1376,\n  \"IN_StateOfficeCode\": \"07\",\n  \"InsurerProductCode\": \"1005\",\n  \"IsPremiumCalcSuccess\": \"Y\",\n  \"OrgCode\": \"11000\",\n  \"PolicyCustomerList\": [\n    {\n      \"IN_PinCode\": \"502107\",\n      \"IN_State\": \"TELANGANA\"\n    }\n  ],\n  \"PolicyLobList\": [\n    {\n      \"MotorPolicyType\": \"TP\",\n      \"PolicyRiskList\": [\n        {\n          \"CPAEndDate\": \"2029-12-14T23:59:59\",\n          \"CPAOwnerDriverCover\": \"Y\",\n          \"CPAStartDate\": \"2026-12-15\",\n          \"CPATerm\": 3,\n          \"ConsecutiveClaimCountInPast2Years\": \"N\",\n          \"EngineCapacity\": 999,\n          \"FuelType\": \"PETROL\",\n          \"IsNewVehicle\": \"N\",\n          \"MultipleClaimsInLast5Years\": \"N\",\n          \"PolicyCoverageList\": [\n            {\n              \"BeforeVatPremium\": 6521,\n              \"CoverageName\": \"Liability to Third Parties\",\n              \"DuePremium\": 7695,\n              \"PolicyBenefitList\": [\n                {\n                  \"BeforeVatPremium\": 6521,\n                  \"CoverageName\": \"Third Party Bodily Injury\",\n                  \"ProductElementCode\": \"BASICTP\",\n                  \"SumInsured\": 9999999999\n                },\n                {\n                  \"BeforeVatPremium\": 0,\n                  \"CoverageName\": \"Third Party Property Damage\",\n                  \"ProductElementCode\": \"IMT20\",\n                  \"SumInsured\": 750000,\n                  \"TPPDLimit\": 750000\n                }\n              ],\n              \"ProductElementCode\": \"MOTORTP\",\n              \"SumInsured\": 9999999999\n            },\n            {\n              \"BeforeVatPremium\": 1125,\n              \"CoverageName\": \"Personal Accident Cover for Owner Driver\",\n              \"DuePremium\": 1327,\n              \"ProductElementCode\": \"PACOD\",\n              \"SumInsured\": 1500000\n            }\n          ],\n          \"SeatingCapacity\": 5,\n          \"TPEndDate\": \"2029-12-14T23:59:59\",\n          \"TPStartDate\": \"2026-12-15\",\n          \"TPTenure\": 3,\n          \"Variant\": \"1020001001\",\n          \"VehicleBodyType\": \"HATCHBACK\",\n          \"VehicleCategory\": \"11\",\n          \"VehicleMake\": \"1020\",\n          \"VehicleModel\": \"1020001\"\n        }\n      ],\n      \"TypeOfCoverOpted\": \"LongTerm\"\n    }\n  ],\n  \"ProductCode\": \"PCAR\",\n  \"SGST\": 0,\n  \"StampDuty\": 0.5\n}"
+            }
+          ]
+        },
+        {
+          "name": "QQ05 PCAR RTO TS07 (ERR134 expected)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const b=pm.response.json();",
+                  "pm.test('Rejected with rule envelope MO-PLATFORM-Rule-B4000', ()=>pm.expect(b.Code).to.eql('MO-PLATFORM-Rule-B4000'));",
+                  "pm.test('Message ERR134 (EA-PA-Validation-B0026)', ()=>{const m=(b.Messages||[])[0]||{};pm.expect(m.Code).to.eql('EA-PA-Validation-B0026');pm.expect(m.Message).to.match(/^ERR134:/);});",
+                  "pm.test('No premium returned', ()=>pm.expect(b).to.not.have.property('DuePremium'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ProductCode\": \"PCAR\",\n  \"InsurerProductCode\": \"1005\",\n  \"ChannelType\": \"AP\",\n  \"BusinessFrom\": \"NewBusiness\",\n  \"AgentCode\": \"PTY00000000000030\",\n  \"OrgCode\": \"11000\",\n  \"ProposalDate\": \"2026-12-15\",\n  \"EffectiveDate\": \"2026-12-15\",\n  \"PolicyCustomerList\": [\n    {\n      \"CustomerType\": \"IndiCustomer\",\n      \"IsPolicyHolder\": \"Y\",\n      \"IN_PinCode\": \"502107\",\n      \"IN_State\": \"36\"\n    }\n  ],\n  \"PolicyLobList\": [\n    {\n      \"MotorPolicyType\": \"TP\",\n      \"TypeOfCoverOpted\": \"LongTerm\",\n      \"PolicyRiskList\": [\n        {\n          \"Variant\": \"1020001001\",\n          \"VehicleMake\": \"1020\",\n          \"VehicleModel\": \"1020001\",\n          \"VehicleCategory\": \"11\",\n          \"FuelType\": \"PETROL\",\n          \"VehicleBodyType\": \"HATCHBACK\",\n          \"EngineCapacity\": 999,\n          \"SeatingCapacity\": 5,\n          \"IsNewVehicle\": \"N\",\n          \"TPTenure\": 3,\n          \"CPATerm\": 3,\n          \"CPAOwnerDriverCover\": \"Y\",\n          \"TPStartDate\": \"2026-12-15\",\n          \"TPEndDate\": \"2029-12-14T23:59:59\",\n          \"CPAStartDate\": \"2026-12-15\",\n          \"CPAEndDate\": \"2029-12-14T23:59:59\",\n          \"PolicyCoverageList\": [\n            {\n              \"ProductElementCode\": \"MOTORTP\",\n              \"PolicyBenefitList\": [\n                {\n                  \"ProductElementCode\": \"BASICTP\"\n                },\n                {\n                  \"ProductElementCode\": \"IMT20\",\n                  \"TPPDLimit\": 750000\n                }\n              ]\n            },\n            {\n              \"ProductElementCode\": \"PACOD\",\n              \"SumInsured\": 1500000\n            }\n          ],\n          \"MultipleClaimsInLast5Years\": \"N\",\n          \"ConsecutiveClaimCountInPast2Years\": \"N\",\n          \"RTOCode\": \"TS07\"\n        }\n      ]\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/{{tenant}}/api-orchestration/v1/flow/partner/quickQuote",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "{{tenant}}",
+                "api-orchestration",
+                "v1",
+                "flow",
+                "partner",
+                "quickQuote"
+              ]
+            },
+            "description": "PCAR, RTOCode TS07 - its RTO cluster is declined for every vehicle (VehicleInfoValidationMatrix, ERR134).\n\nLive today: 200 with a premium. The RTO/MMV decline is not applied at Quick Quote."
+          },
+          "response": [
+            {
+              "name": "Expected (trimmed version)",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"ProductCode\": \"PCAR\",\n  \"InsurerProductCode\": \"1005\",\n  \"ChannelType\": \"AP\",\n  \"BusinessFrom\": \"NewBusiness\",\n  \"AgentCode\": \"PTY00000000000030\",\n  \"OrgCode\": \"11000\",\n  \"ProposalDate\": \"2026-12-15\",\n  \"EffectiveDate\": \"2026-12-15\",\n  \"PolicyCustomerList\": [\n    {\n      \"CustomerType\": \"IndiCustomer\",\n      \"IsPolicyHolder\": \"Y\",\n      \"IN_PinCode\": \"502107\",\n      \"IN_State\": \"36\"\n    }\n  ],\n  \"PolicyLobList\": [\n    {\n      \"MotorPolicyType\": \"TP\",\n      \"TypeOfCoverOpted\": \"LongTerm\",\n      \"PolicyRiskList\": [\n        {\n          \"Variant\": \"1020001001\",\n          \"VehicleMake\": \"1020\",\n          \"VehicleModel\": \"1020001\",\n          \"VehicleCategory\": \"11\",\n          \"FuelType\": \"PETROL\",\n          \"VehicleBodyType\": \"HATCHBACK\",\n          \"EngineCapacity\": 999,\n          \"SeatingCapacity\": 5,\n          \"IsNewVehicle\": \"N\",\n          \"TPTenure\": 3,\n          \"CPATerm\": 3,\n          \"CPAOwnerDriverCover\": \"Y\",\n          \"TPStartDate\": \"2026-12-15\",\n          \"TPEndDate\": \"2029-12-14T23:59:59\",\n          \"CPAStartDate\": \"2026-12-15\",\n          \"CPAEndDate\": \"2029-12-14T23:59:59\",\n          \"PolicyCoverageList\": [\n            {\n              \"ProductElementCode\": \"MOTORTP\",\n              \"PolicyBenefitList\": [\n                {\n                  \"ProductElementCode\": \"BASICTP\"\n                },\n                {\n                  \"ProductElementCode\": \"IMT20\",\n                  \"TPPDLimit\": 750000\n                }\n              ]\n            },\n            {\n              \"ProductElementCode\": \"PACOD\",\n              \"SumInsured\": 1500000\n            }\n          ],\n          \"MultipleClaimsInLast5Years\": \"N\",\n          \"ConsecutiveClaimCountInPast2Years\": \"N\",\n          \"RTOCode\": \"TS07\"\n        }\n      ]\n    }\n  ]\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/{{tenant}}/api-orchestration/v1/flow/partner/quickQuote",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "{{tenant}}",
+                    "api-orchestration",
+                    "v1",
+                    "flow",
+                    "partner",
+                    "quickQuote"
+                  ]
+                },
+                "description": "PCAR, RTOCode TS07 - its RTO cluster is declined for every vehicle (VehicleInfoValidationMatrix, ERR134).\n\nLive today: 200 with a premium. The RTO/MMV decline is not applied at Quick Quote."
+              },
+              "status": "Unprocessable Entity",
+              "code": 422,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"Code\": \"MO-PLATFORM-Rule-B4000\",\n  \"Messages\": [\n    {\n      \"Code\": \"EA-PA-Validation-B0026\",\n      \"Message\": \"ERR134: Due to technical glitch, unable to issue policy issuance\"\n    }\n  ]\n}"
+            },
+            {
+              "name": "Codev response (live 11-12-2026)",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"ProductCode\": \"PCAR\",\n  \"InsurerProductCode\": \"1005\",\n  \"ChannelType\": \"AP\",\n  \"BusinessFrom\": \"NewBusiness\",\n  \"AgentCode\": \"PTY00000000000030\",\n  \"OrgCode\": \"11000\",\n  \"ProposalDate\": \"2026-12-15\",\n  \"EffectiveDate\": \"2026-12-15\",\n  \"PolicyCustomerList\": [\n    {\n      \"CustomerType\": \"IndiCustomer\",\n      \"IsPolicyHolder\": \"Y\",\n      \"IN_PinCode\": \"502107\",\n      \"IN_State\": \"36\"\n    }\n  ],\n  \"PolicyLobList\": [\n    {\n      \"MotorPolicyType\": \"TP\",\n      \"TypeOfCoverOpted\": \"LongTerm\",\n      \"PolicyRiskList\": [\n        {\n          \"Variant\": \"1020001001\",\n          \"VehicleMake\": \"1020\",\n          \"VehicleModel\": \"1020001\",\n          \"VehicleCategory\": \"11\",\n          \"FuelType\": \"PETROL\",\n          \"VehicleBodyType\": \"HATCHBACK\",\n          \"EngineCapacity\": 999,\n          \"SeatingCapacity\": 5,\n          \"IsNewVehicle\": \"N\",\n          \"TPTenure\": 3,\n          \"CPATerm\": 3,\n          \"CPAOwnerDriverCover\": \"Y\",\n          \"TPStartDate\": \"2026-12-15\",\n          \"TPEndDate\": \"2029-12-14T23:59:59\",\n          \"CPAStartDate\": \"2026-12-15\",\n          \"CPAEndDate\": \"2029-12-14T23:59:59\",\n          \"PolicyCoverageList\": [\n            {\n              \"ProductElementCode\": \"MOTORTP\",\n              \"PolicyBenefitList\": [\n                {\n                  \"ProductElementCode\": \"BASICTP\"\n                },\n                {\n                  \"ProductElementCode\": \"IMT20\",\n                  \"TPPDLimit\": 750000\n                }\n              ]\n            },\n            {\n              \"ProductElementCode\": \"PACOD\",\n              \"SumInsured\": 1500000\n            }\n          ],\n          \"MultipleClaimsInLast5Years\": \"N\",\n          \"ConsecutiveClaimCountInPast2Years\": \"N\",\n          \"RTOCode\": \"TS07\"\n        }\n      ]\n    }\n  ]\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/{{tenant}}/api-orchestration/v1/flow/partner/quickQuote",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "{{tenant}}",
+                    "api-orchestration",
+                    "v1",
+                    "flow",
+                    "partner",
+                    "quickQuote"
+                  ]
+                },
+                "description": "PCAR, RTOCode TS07 - its RTO cluster is declined for every vehicle (VehicleInfoValidationMatrix, ERR134).\n\nLive today: 200 with a premium. The RTO/MMV decline is not applied at Quick Quote."
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"AgentCode\": \"PTY00000000000030\",\n  \"BeforeVatPremium\": 7646,\n  \"BusinessFrom\": \"NewBusiness\",\n  \"CGST\": 0,\n  \"ChannelType\": \"AP\",\n  \"DuePremium\": 9022,\n  \"EffectiveDate\": \"2026-12-15\",\n  \"IGST\": 1376,\n  \"IN_StateOfficeCode\": \"07\",\n  \"InsurerProductCode\": \"1005\",\n  \"IsPremiumCalcSuccess\": \"Y\",\n  \"OrgCode\": \"11000\",\n  \"PolicyCustomerList\": [\n    {\n      \"IN_PinCode\": \"502107\",\n      \"IN_State\": \"TELANGANA\"\n    }\n  ],\n  \"PolicyLobList\": [\n    {\n      \"MotorPolicyType\": \"TP\",\n      \"PolicyRiskList\": [\n        {\n          \"CPAEndDate\": \"2029-12-14T23:59:59\",\n          \"CPAOwnerDriverCover\": \"Y\",\n          \"CPAStartDate\": \"2026-12-15\",\n          \"CPATerm\": 3,\n          \"ConsecutiveClaimCountInPast2Years\": \"N\",\n          \"EngineCapacity\": 999,\n          \"FuelType\": \"PETROL\",\n          \"IsNewVehicle\": \"N\",\n          \"MultipleClaimsInLast5Years\": \"N\",\n          \"PolicyCoverageList\": [\n            {\n              \"BeforeVatPremium\": 6521,\n              \"CoverageName\": \"Liability to Third Parties\",\n              \"DuePremium\": 7695,\n              \"PolicyBenefitList\": [\n                {\n                  \"BeforeVatPremium\": 6521,\n                  \"CoverageName\": \"Third Party Bodily Injury\",\n                  \"ProductElementCode\": \"BASICTP\",\n                  \"SumInsured\": 9999999999\n                },\n                {\n                  \"BeforeVatPremium\": 0,\n                  \"CoverageName\": \"Third Party Property Damage\",\n                  \"ProductElementCode\": \"IMT20\",\n                  \"SumInsured\": 750000,\n                  \"TPPDLimit\": 750000\n                }\n              ],\n              \"ProductElementCode\": \"MOTORTP\",\n              \"SumInsured\": 9999999999\n            },\n            {\n              \"BeforeVatPremium\": 1125,\n              \"CoverageName\": \"Personal Accident Cover for Owner Driver\",\n              \"DuePremium\": 1327,\n              \"ProductElementCode\": \"PACOD\",\n              \"SumInsured\": 1500000\n            }\n          ],\n          \"SeatingCapacity\": 5,\n          \"TPEndDate\": \"2029-12-14T23:59:59\",\n          \"TPStartDate\": \"2026-12-15\",\n          \"TPTenure\": 3,\n          \"Variant\": \"1020001001\",\n          \"VehicleBodyType\": \"HATCHBACK\",\n          \"VehicleCategory\": \"11\",\n          \"VehicleMake\": \"1020\",\n          \"VehicleModel\": \"1020001\"\n        }\n      ],\n      \"TypeOfCoverOpted\": \"LongTerm\"\n    }\n  ],\n  \"ProductCode\": \"PCAR\",\n  \"SGST\": 0,\n  \"StampDuty\": 0.5\n}"
+            }
+          ]
+        },
+        {
+          "name": "QQ06 PCAR DL10 CNG (ERR71 expected)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const b=pm.response.json();",
+                  "pm.test('Rejected with rule envelope MO-PLATFORM-Rule-B4000', ()=>pm.expect(b.Code).to.eql('MO-PLATFORM-Rule-B4000'));",
+                  "pm.test('Message ERR71 (EA-PA-Validation-B0026)', ()=>{const m=(b.Messages||[])[0]||{};pm.expect(m.Code).to.eql('EA-PA-Validation-B0026');pm.expect(m.Message).to.match(/^ERR71:/);});",
+                  "pm.test('No premium returned', ()=>pm.expect(b).to.not.have.property('DuePremium'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ProductCode\": \"PCAR\",\n  \"InsurerProductCode\": \"1005\",\n  \"ChannelType\": \"AP\",\n  \"BusinessFrom\": \"NewBusiness\",\n  \"AgentCode\": \"PTY00000000000030\",\n  \"OrgCode\": \"11000\",\n  \"ProposalDate\": \"2026-12-15\",\n  \"EffectiveDate\": \"2026-12-15\",\n  \"PolicyCustomerList\": [\n    {\n      \"CustomerType\": \"IndiCustomer\",\n      \"IsPolicyHolder\": \"Y\",\n      \"IN_PinCode\": \"502107\",\n      \"IN_State\": \"36\"\n    }\n  ],\n  \"PolicyLobList\": [\n    {\n      \"MotorPolicyType\": \"TP\",\n      \"TypeOfCoverOpted\": \"LongTerm\",\n      \"PolicyRiskList\": [\n        {\n          \"Variant\": \"1008004008\",\n          \"VehicleCategory\": \"11\",\n          \"IsNewVehicle\": \"N\",\n          \"TPTenure\": 3,\n          \"CPATerm\": 3,\n          \"CPAOwnerDriverCover\": \"Y\",\n          \"TPStartDate\": \"2026-12-15\",\n          \"TPEndDate\": \"2029-12-14T23:59:59\",\n          \"CPAStartDate\": \"2026-12-15\",\n          \"CPAEndDate\": \"2029-12-14T23:59:59\",\n          \"PolicyCoverageList\": [\n            {\n              \"ProductElementCode\": \"MOTORTP\",\n              \"PolicyBenefitList\": [\n                {\n                  \"ProductElementCode\": \"BASICTP\"\n                },\n                {\n                  \"ProductElementCode\": \"IMT20\",\n                  \"TPPDLimit\": 750000\n                }\n              ]\n            },\n            {\n              \"ProductElementCode\": \"PACOD\",\n              \"SumInsured\": 1500000\n            }\n          ],\n          \"MultipleClaimsInLast5Years\": \"N\",\n          \"ConsecutiveClaimCountInPast2Years\": \"N\",\n          \"RTOCode\": \"DL10\"\n        }\n      ]\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/{{tenant}}/api-orchestration/v1/flow/partner/quickQuote",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "{{tenant}}",
+                "api-orchestration",
+                "v1",
+                "flow",
+                "partner",
+                "quickQuote"
+              ]
+            },
+            "description": "PCAR, RTOCode DL10, Variant 1008004008 (CNG) - declined for RTO cluster + CNG (ERR71).\n\nLive today: 200 with 9022 (vehicle fields not taken from the Variant, decline not applied)."
+          },
+          "response": [
+            {
+              "name": "Expected (trimmed version)",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"ProductCode\": \"PCAR\",\n  \"InsurerProductCode\": \"1005\",\n  \"ChannelType\": \"AP\",\n  \"BusinessFrom\": \"NewBusiness\",\n  \"AgentCode\": \"PTY00000000000030\",\n  \"OrgCode\": \"11000\",\n  \"ProposalDate\": \"2026-12-15\",\n  \"EffectiveDate\": \"2026-12-15\",\n  \"PolicyCustomerList\": [\n    {\n      \"CustomerType\": \"IndiCustomer\",\n      \"IsPolicyHolder\": \"Y\",\n      \"IN_PinCode\": \"502107\",\n      \"IN_State\": \"36\"\n    }\n  ],\n  \"PolicyLobList\": [\n    {\n      \"MotorPolicyType\": \"TP\",\n      \"TypeOfCoverOpted\": \"LongTerm\",\n      \"PolicyRiskList\": [\n        {\n          \"Variant\": \"1008004008\",\n          \"VehicleCategory\": \"11\",\n          \"IsNewVehicle\": \"N\",\n          \"TPTenure\": 3,\n          \"CPATerm\": 3,\n          \"CPAOwnerDriverCover\": \"Y\",\n          \"TPStartDate\": \"2026-12-15\",\n          \"TPEndDate\": \"2029-12-14T23:59:59\",\n          \"CPAStartDate\": \"2026-12-15\",\n          \"CPAEndDate\": \"2029-12-14T23:59:59\",\n          \"PolicyCoverageList\": [\n            {\n              \"ProductElementCode\": \"MOTORTP\",\n              \"PolicyBenefitList\": [\n                {\n                  \"ProductElementCode\": \"BASICTP\"\n                },\n                {\n                  \"ProductElementCode\": \"IMT20\",\n                  \"TPPDLimit\": 750000\n                }\n              ]\n            },\n            {\n              \"ProductElementCode\": \"PACOD\",\n              \"SumInsured\": 1500000\n            }\n          ],\n          \"MultipleClaimsInLast5Years\": \"N\",\n          \"ConsecutiveClaimCountInPast2Years\": \"N\",\n          \"RTOCode\": \"DL10\"\n        }\n      ]\n    }\n  ]\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/{{tenant}}/api-orchestration/v1/flow/partner/quickQuote",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "{{tenant}}",
+                    "api-orchestration",
+                    "v1",
+                    "flow",
+                    "partner",
+                    "quickQuote"
+                  ]
+                },
+                "description": "PCAR, RTOCode DL10, Variant 1008004008 (CNG) - declined for RTO cluster + CNG (ERR71).\n\nLive today: 200 with 9022 (vehicle fields not taken from the Variant, decline not applied)."
+              },
+              "status": "Unprocessable Entity",
+              "code": 422,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"Code\": \"MO-PLATFORM-Rule-B4000\",\n  \"Messages\": [\n    {\n      \"Code\": \"EA-PA-Validation-B0026\",\n      \"Message\": \"ERR71: Due to technical glitch, unable to issue policy issuance\"\n    }\n  ]\n}"
+            },
+            {
+              "name": "Codev response (live 11-12-2026)",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"ProductCode\": \"PCAR\",\n  \"InsurerProductCode\": \"1005\",\n  \"ChannelType\": \"AP\",\n  \"BusinessFrom\": \"NewBusiness\",\n  \"AgentCode\": \"PTY00000000000030\",\n  \"OrgCode\": \"11000\",\n  \"ProposalDate\": \"2026-12-15\",\n  \"EffectiveDate\": \"2026-12-15\",\n  \"PolicyCustomerList\": [\n    {\n      \"CustomerType\": \"IndiCustomer\",\n      \"IsPolicyHolder\": \"Y\",\n      \"IN_PinCode\": \"502107\",\n      \"IN_State\": \"36\"\n    }\n  ],\n  \"PolicyLobList\": [\n    {\n      \"MotorPolicyType\": \"TP\",\n      \"TypeOfCoverOpted\": \"LongTerm\",\n      \"PolicyRiskList\": [\n        {\n          \"Variant\": \"1008004008\",\n          \"VehicleCategory\": \"11\",\n          \"IsNewVehicle\": \"N\",\n          \"TPTenure\": 3,\n          \"CPATerm\": 3,\n          \"CPAOwnerDriverCover\": \"Y\",\n          \"TPStartDate\": \"2026-12-15\",\n          \"TPEndDate\": \"2029-12-14T23:59:59\",\n          \"CPAStartDate\": \"2026-12-15\",\n          \"CPAEndDate\": \"2029-12-14T23:59:59\",\n          \"PolicyCoverageList\": [\n            {\n              \"ProductElementCode\": \"MOTORTP\",\n              \"PolicyBenefitList\": [\n                {\n                  \"ProductElementCode\": \"BASICTP\"\n                },\n                {\n                  \"ProductElementCode\": \"IMT20\",\n                  \"TPPDLimit\": 750000\n                }\n              ]\n            },\n            {\n              \"ProductElementCode\": \"PACOD\",\n              \"SumInsured\": 1500000\n            }\n          ],\n          \"MultipleClaimsInLast5Years\": \"N\",\n          \"ConsecutiveClaimCountInPast2Years\": \"N\",\n          \"RTOCode\": \"DL10\"\n        }\n      ]\n    }\n  ]\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/{{tenant}}/api-orchestration/v1/flow/partner/quickQuote",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "{{tenant}}",
+                    "api-orchestration",
+                    "v1",
+                    "flow",
+                    "partner",
+                    "quickQuote"
+                  ]
+                },
+                "description": "PCAR, RTOCode DL10, Variant 1008004008 (CNG) - declined for RTO cluster + CNG (ERR71).\n\nLive today: 200 with 9022 (vehicle fields not taken from the Variant, decline not applied)."
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"AgentCode\": \"PTY00000000000030\",\n  \"BeforeVatPremium\": 7646,\n  \"BusinessFrom\": \"NewBusiness\",\n  \"CGST\": 0,\n  \"ChannelType\": \"AP\",\n  \"DuePremium\": 9022,\n  \"EffectiveDate\": \"2026-12-15\",\n  \"IGST\": 1376,\n  \"IN_StateOfficeCode\": \"07\",\n  \"InsurerProductCode\": \"1005\",\n  \"IsPremiumCalcSuccess\": \"Y\",\n  \"OrgCode\": \"11000\",\n  \"PolicyCustomerList\": [\n    {\n      \"IN_PinCode\": \"502107\",\n      \"IN_State\": \"TELANGANA\"\n    }\n  ],\n  \"PolicyLobList\": [\n    {\n      \"MotorPolicyType\": \"TP\",\n      \"PolicyRiskList\": [\n        {\n          \"CPAEndDate\": \"2029-12-14T23:59:59\",\n          \"CPAOwnerDriverCover\": \"Y\",\n          \"CPAStartDate\": \"2026-12-15\",\n          \"CPATerm\": 3,\n          \"ConsecutiveClaimCountInPast2Years\": \"N\",\n          \"IsNewVehicle\": \"N\",\n          \"MultipleClaimsInLast5Years\": \"N\",\n          \"PolicyCoverageList\": [\n            {\n              \"BeforeVatPremium\": 6521,\n              \"CoverageName\": \"Liability to Third Parties\",\n              \"DuePremium\": 7695,\n              \"PolicyBenefitList\": [\n                {\n                  \"BeforeVatPremium\": 6521,\n                  \"CoverageName\": \"Third Party Bodily Injury\",\n                  \"ProductElementCode\": \"BASICTP\",\n                  \"SumInsured\": 9999999999\n                },\n                {\n                  \"BeforeVatPremium\": 0,\n                  \"CoverageName\": \"Third Party Property Damage\",\n                  \"ProductElementCode\": \"IMT20\",\n                  \"SumInsured\": 750000,\n                  \"TPPDLimit\": 750000\n                }\n              ],\n              \"ProductElementCode\": \"MOTORTP\",\n              \"SumInsured\": 9999999999\n            },\n            {\n              \"BeforeVatPremium\": 1125,\n              \"CoverageName\": \"Personal Accident Cover for Owner Driver\",\n              \"DuePremium\": 1327,\n              \"ProductElementCode\": \"PACOD\",\n              \"SumInsured\": 1500000\n            }\n          ],\n          \"TPEndDate\": \"2029-12-14T23:59:59\",\n          \"TPStartDate\": \"2026-12-15\",\n          \"TPTenure\": 3,\n          \"Variant\": \"1008004008\",\n          \"VehicleCategory\": \"11\"\n        }\n      ],\n      \"TypeOfCoverOpted\": \"LongTerm\"\n    }\n  ],\n  \"ProductCode\": \"PCAR\",\n  \"SGST\": 0,\n  \"StampDuty\": 0.5\n}"
+            }
+          ]
+        },
+        {
+          "name": "QQ07 PCAR TR01 DIESEL 1248cc (ERR42 expected)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const b=pm.response.json();",
+                  "pm.test('Rejected with rule envelope MO-PLATFORM-Rule-B4000', ()=>pm.expect(b.Code).to.eql('MO-PLATFORM-Rule-B4000'));",
+                  "pm.test('Message ERR42 (EA-PA-Validation-B0026)', ()=>{const m=(b.Messages||[])[0]||{};pm.expect(m.Code).to.eql('EA-PA-Validation-B0026');pm.expect(m.Message).to.match(/^ERR42:/);});",
+                  "pm.test('No premium returned', ()=>pm.expect(b).to.not.have.property('DuePremium'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ProductCode\": \"PCAR\",\n  \"InsurerProductCode\": \"1005\",\n  \"ChannelType\": \"AP\",\n  \"BusinessFrom\": \"NewBusiness\",\n  \"AgentCode\": \"PTY00000000000030\",\n  \"OrgCode\": \"11000\",\n  \"ProposalDate\": \"2026-12-15\",\n  \"EffectiveDate\": \"2026-12-15\",\n  \"PolicyCustomerList\": [\n    {\n      \"CustomerType\": \"IndiCustomer\",\n      \"IsPolicyHolder\": \"Y\",\n      \"IN_PinCode\": \"502107\",\n      \"IN_State\": \"36\"\n    }\n  ],\n  \"PolicyLobList\": [\n    {\n      \"MotorPolicyType\": \"TP\",\n      \"TypeOfCoverOpted\": \"LongTerm\",\n      \"PolicyRiskList\": [\n        {\n          \"Variant\": \"1008012005\",\n          \"VehicleCategory\": \"11\",\n          \"IsNewVehicle\": \"N\",\n          \"TPTenure\": 3,\n          \"CPATerm\": 3,\n          \"CPAOwnerDriverCover\": \"Y\",\n          \"TPStartDate\": \"2026-12-15\",\n          \"TPEndDate\": \"2029-12-14T23:59:59\",\n          \"CPAStartDate\": \"2026-12-15\",\n          \"CPAEndDate\": \"2029-12-14T23:59:59\",\n          \"PolicyCoverageList\": [\n            {\n              \"ProductElementCode\": \"MOTORTP\",\n              \"PolicyBenefitList\": [\n                {\n                  \"ProductElementCode\": \"BASICTP\"\n                },\n                {\n                  \"ProductElementCode\": \"IMT20\",\n                  \"TPPDLimit\": 750000\n                }\n              ]\n            },\n            {\n              \"ProductElementCode\": \"PACOD\",\n              \"SumInsured\": 1500000\n            }\n          ],\n          \"MultipleClaimsInLast5Years\": \"N\",\n          \"ConsecutiveClaimCountInPast2Years\": \"N\",\n          \"RTOCode\": \"TR01\"\n        }\n      ]\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/{{tenant}}/api-orchestration/v1/flow/partner/quickQuote",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "{{tenant}}",
+                "api-orchestration",
+                "v1",
+                "flow",
+                "partner",
+                "quickQuote"
+              ]
+            },
+            "description": "PCAR, RTOCode TR01, Variant 1008012005 (DIESEL 1248 cc) - declined for RTO cluster + fuel + CC band (ERR42).\n\nLive today: 200 with 9022 (vehicle fields not taken from the Variant, decline not applied)."
+          },
+          "response": [
+            {
+              "name": "Expected (trimmed version)",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"ProductCode\": \"PCAR\",\n  \"InsurerProductCode\": \"1005\",\n  \"ChannelType\": \"AP\",\n  \"BusinessFrom\": \"NewBusiness\",\n  \"AgentCode\": \"PTY00000000000030\",\n  \"OrgCode\": \"11000\",\n  \"ProposalDate\": \"2026-12-15\",\n  \"EffectiveDate\": \"2026-12-15\",\n  \"PolicyCustomerList\": [\n    {\n      \"CustomerType\": \"IndiCustomer\",\n      \"IsPolicyHolder\": \"Y\",\n      \"IN_PinCode\": \"502107\",\n      \"IN_State\": \"36\"\n    }\n  ],\n  \"PolicyLobList\": [\n    {\n      \"MotorPolicyType\": \"TP\",\n      \"TypeOfCoverOpted\": \"LongTerm\",\n      \"PolicyRiskList\": [\n        {\n          \"Variant\": \"1008012005\",\n          \"VehicleCategory\": \"11\",\n          \"IsNewVehicle\": \"N\",\n          \"TPTenure\": 3,\n          \"CPATerm\": 3,\n          \"CPAOwnerDriverCover\": \"Y\",\n          \"TPStartDate\": \"2026-12-15\",\n          \"TPEndDate\": \"2029-12-14T23:59:59\",\n          \"CPAStartDate\": \"2026-12-15\",\n          \"CPAEndDate\": \"2029-12-14T23:59:59\",\n          \"PolicyCoverageList\": [\n            {\n              \"ProductElementCode\": \"MOTORTP\",\n              \"PolicyBenefitList\": [\n                {\n                  \"ProductElementCode\": \"BASICTP\"\n                },\n                {\n                  \"ProductElementCode\": \"IMT20\",\n                  \"TPPDLimit\": 750000\n                }\n              ]\n            },\n            {\n              \"ProductElementCode\": \"PACOD\",\n              \"SumInsured\": 1500000\n            }\n          ],\n          \"MultipleClaimsInLast5Years\": \"N\",\n          \"ConsecutiveClaimCountInPast2Years\": \"N\",\n          \"RTOCode\": \"TR01\"\n        }\n      ]\n    }\n  ]\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/{{tenant}}/api-orchestration/v1/flow/partner/quickQuote",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "{{tenant}}",
+                    "api-orchestration",
+                    "v1",
+                    "flow",
+                    "partner",
+                    "quickQuote"
+                  ]
+                },
+                "description": "PCAR, RTOCode TR01, Variant 1008012005 (DIESEL 1248 cc) - declined for RTO cluster + fuel + CC band (ERR42).\n\nLive today: 200 with 9022 (vehicle fields not taken from the Variant, decline not applied)."
+              },
+              "status": "Unprocessable Entity",
+              "code": 422,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"Code\": \"MO-PLATFORM-Rule-B4000\",\n  \"Messages\": [\n    {\n      \"Code\": \"EA-PA-Validation-B0026\",\n      \"Message\": \"ERR42: Due to technical glitch, unable to issue policy issuance\"\n    }\n  ]\n}"
+            },
+            {
+              "name": "Codev response (live 11-12-2026)",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"ProductCode\": \"PCAR\",\n  \"InsurerProductCode\": \"1005\",\n  \"ChannelType\": \"AP\",\n  \"BusinessFrom\": \"NewBusiness\",\n  \"AgentCode\": \"PTY00000000000030\",\n  \"OrgCode\": \"11000\",\n  \"ProposalDate\": \"2026-12-15\",\n  \"EffectiveDate\": \"2026-12-15\",\n  \"PolicyCustomerList\": [\n    {\n      \"CustomerType\": \"IndiCustomer\",\n      \"IsPolicyHolder\": \"Y\",\n      \"IN_PinCode\": \"502107\",\n      \"IN_State\": \"36\"\n    }\n  ],\n  \"PolicyLobList\": [\n    {\n      \"MotorPolicyType\": \"TP\",\n      \"TypeOfCoverOpted\": \"LongTerm\",\n      \"PolicyRiskList\": [\n        {\n          \"Variant\": \"1008012005\",\n          \"VehicleCategory\": \"11\",\n          \"IsNewVehicle\": \"N\",\n          \"TPTenure\": 3,\n          \"CPATerm\": 3,\n          \"CPAOwnerDriverCover\": \"Y\",\n          \"TPStartDate\": \"2026-12-15\",\n          \"TPEndDate\": \"2029-12-14T23:59:59\",\n          \"CPAStartDate\": \"2026-12-15\",\n          \"CPAEndDate\": \"2029-12-14T23:59:59\",\n          \"PolicyCoverageList\": [\n            {\n              \"ProductElementCode\": \"MOTORTP\",\n              \"PolicyBenefitList\": [\n                {\n                  \"ProductElementCode\": \"BASICTP\"\n                },\n                {\n                  \"ProductElementCode\": \"IMT20\",\n                  \"TPPDLimit\": 750000\n                }\n              ]\n            },\n            {\n              \"ProductElementCode\": \"PACOD\",\n              \"SumInsured\": 1500000\n            }\n          ],\n          \"MultipleClaimsInLast5Years\": \"N\",\n          \"ConsecutiveClaimCountInPast2Years\": \"N\",\n          \"RTOCode\": \"TR01\"\n        }\n      ]\n    }\n  ]\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/{{tenant}}/api-orchestration/v1/flow/partner/quickQuote",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "{{tenant}}",
+                    "api-orchestration",
+                    "v1",
+                    "flow",
+                    "partner",
+                    "quickQuote"
+                  ]
+                },
+                "description": "PCAR, RTOCode TR01, Variant 1008012005 (DIESEL 1248 cc) - declined for RTO cluster + fuel + CC band (ERR42).\n\nLive today: 200 with 9022 (vehicle fields not taken from the Variant, decline not applied)."
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"AgentCode\": \"PTY00000000000030\",\n  \"BeforeVatPremium\": 7646,\n  \"BusinessFrom\": \"NewBusiness\",\n  \"CGST\": 0,\n  \"ChannelType\": \"AP\",\n  \"DuePremium\": 9022,\n  \"EffectiveDate\": \"2026-12-15\",\n  \"IGST\": 1376,\n  \"IN_StateOfficeCode\": \"07\",\n  \"InsurerProductCode\": \"1005\",\n  \"IsPremiumCalcSuccess\": \"Y\",\n  \"OrgCode\": \"11000\",\n  \"PolicyCustomerList\": [\n    {\n      \"IN_PinCode\": \"502107\",\n      \"IN_State\": \"TELANGANA\"\n    }\n  ],\n  \"PolicyLobList\": [\n    {\n      \"MotorPolicyType\": \"TP\",\n      \"PolicyRiskList\": [\n        {\n          \"CPAEndDate\": \"2029-12-14T23:59:59\",\n          \"CPAOwnerDriverCover\": \"Y\",\n          \"CPAStartDate\": \"2026-12-15\",\n          \"CPATerm\": 3,\n          \"ConsecutiveClaimCountInPast2Years\": \"N\",\n          \"IsNewVehicle\": \"N\",\n          \"MultipleClaimsInLast5Years\": \"N\",\n          \"PolicyCoverageList\": [\n            {\n              \"BeforeVatPremium\": 6521,\n              \"CoverageName\": \"Liability to Third Parties\",\n              \"DuePremium\": 7695,\n              \"PolicyBenefitList\": [\n                {\n                  \"BeforeVatPremium\": 6521,\n                  \"CoverageName\": \"Third Party Bodily Injury\",\n                  \"ProductElementCode\": \"BASICTP\",\n                  \"SumInsured\": 9999999999\n                },\n                {\n                  \"BeforeVatPremium\": 0,\n                  \"CoverageName\": \"Third Party Property Damage\",\n                  \"ProductElementCode\": \"IMT20\",\n                  \"SumInsured\": 750000,\n                  \"TPPDLimit\": 750000\n                }\n              ],\n              \"ProductElementCode\": \"MOTORTP\",\n              \"SumInsured\": 9999999999\n            },\n            {\n              \"BeforeVatPremium\": 1125,\n              \"CoverageName\": \"Personal Accident Cover for Owner Driver\",\n              \"DuePremium\": 1327,\n              \"ProductElementCode\": \"PACOD\",\n              \"SumInsured\": 1500000\n            }\n          ],\n          \"TPEndDate\": \"2029-12-14T23:59:59\",\n          \"TPStartDate\": \"2026-12-15\",\n          \"TPTenure\": 3,\n          \"Variant\": \"1008012005\",\n          \"VehicleCategory\": \"11\"\n        }\n      ],\n      \"TypeOfCoverOpted\": \"LongTerm\"\n    }\n  ],\n  \"ProductCode\": \"PCAR\",\n  \"SGST\": 0,\n  \"StampDuty\": 0.5\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Policy Status",
+      "description": "Trimmed: AgentCode, OrgCode, PolicyCustomerList[CustomerName], PolicyNo (once issued), ProductCode, ProposalDate, ProposalNo, ProposalStatus (display value).",
+      "item": [
+        {
+          "name": "PS01 Issued policy (kit)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', ()=>pm.response.to.have.status(200));",
+                  "const b=pm.response.json();",
+                  "const deep=(o,p)=>{let r=[];if(Array.isArray(o))o.forEach((v,i)=>r=r.concat(deep(v,p+'[]')));else if(o&&typeof o==='object')Object.keys(o).forEach(k=>{if(/_CodeDesc$/.test(k))r.push(p+k);r=r.concat(deep(o[k],p+k+'.'));});return r;};",
+                  "const allowed=[\"AgentCode\", \"OrgCode\", \"PolicyCustomerList\", \"PolicyNo\", \"ProductCode\", \"ProposalDate\", \"ProposalNo\", \"ProposalStatus\"];",
+                  "pm.test('Trimmed: only allowed fields', ()=>pm.expect(Object.keys(b).filter(k=>!allowed.includes(k))).to.eql([]));",
+                  "pm.test('No _CodeDesc fields', ()=>pm.expect(deep(b,'')).to.eql([]));",
+                  "pm.test('PolicyCustomerList has CustomerName only', ()=>(b.PolicyCustomerList||[]).forEach(c=>pm.expect(Object.keys(c)).to.eql(['CustomerName'])));",
+                  "pm.test('ProposalStatus is a display value', ()=>pm.expect(b.ProposalStatus).to.be.a('string').and.not.match(/^-?\\d+$/));",
+                  "pm.test('PolicyNo returned once issued', ()=>pm.expect(b.PolicyNo).to.be.a('string'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ProposalNo\": \"PQ-1005-26-00044957\",\n  \"AgentCode\": \"PTY00000000000030\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/{{tenant}}/api-orchestration/v1/flow/partner/policyStatus",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "{{tenant}}",
+                "api-orchestration",
+                "v1",
+                "flow",
+                "partner",
+                "policyStatus"
+              ]
+            },
+            "description": "Issued proposal.\n\nLive today: ProposalStatus \"3\" (code), extra OrgCode_CodeDesc, PolicyCustomerList IN_State / IN_State_CodeDesc, PolicyStatus, PolicyStatus_CodeDesc, ProposalStatus_CodeDesc."
+          },
+          "response": [
+            {
+              "name": "Expected (trimmed version)",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"ProposalNo\": \"PQ-1005-26-00044957\",\n  \"AgentCode\": \"PTY00000000000030\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/{{tenant}}/api-orchestration/v1/flow/partner/policyStatus",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "{{tenant}}",
+                    "api-orchestration",
+                    "v1",
+                    "flow",
+                    "partner",
+                    "policyStatus"
+                  ]
+                },
+                "description": "Issued proposal.\n\nLive today: ProposalStatus \"3\" (code), extra OrgCode_CodeDesc, PolicyCustomerList IN_State / IN_State_CodeDesc, PolicyStatus, PolicyStatus_CodeDesc, ProposalStatus_CodeDesc."
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"AgentCode\": \"PTY00000000000030\",\n  \"OrgCode\": \"90000\",\n  \"PolicyCustomerList\": [\n    {\n      \"CustomerName\": \"AITest NUVAYV\"\n    }\n  ],\n  \"PolicyNo\": \"PP-1005-26-00021019-00\",\n  \"ProductCode\": \"PCAR\",\n  \"ProposalDate\": \"2026-12-09\",\n  \"ProposalNo\": \"PQ-1005-26-00044957\",\n  \"ProposalStatus\": \"Issued\"\n}"
+            },
+            {
+              "name": "Codev response (live 11-12-2026)",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"ProposalNo\": \"PQ-1005-26-00044957\",\n  \"AgentCode\": \"PTY00000000000030\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/{{tenant}}/api-orchestration/v1/flow/partner/policyStatus",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "{{tenant}}",
+                    "api-orchestration",
+                    "v1",
+                    "flow",
+                    "partner",
+                    "policyStatus"
+                  ]
+                },
+                "description": "Issued proposal.\n\nLive today: ProposalStatus \"3\" (code), extra OrgCode_CodeDesc, PolicyCustomerList IN_State / IN_State_CodeDesc, PolicyStatus, PolicyStatus_CodeDesc, ProposalStatus_CodeDesc."
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"AgentCode\": \"PTY00000000000030\",\n  \"OrgCode\": \"90000\",\n  \"OrgCode_CodeDesc\": \"Mumbai\",\n  \"PolicyCustomerList\": [\n    {\n      \"CustomerName\": \"AITest NUVAYV\",\n      \"IN_State\": \"36\",\n      \"IN_State_CodeDesc\": \"Telangana\"\n    }\n  ],\n  \"PolicyNo\": \"PP-1005-26-00021019-00\",\n  \"PolicyStatus\": 2,\n  \"PolicyStatus_CodeDesc\": \"Effective\",\n  \"ProductCode\": \"PCAR\",\n  \"ProposalDate\": \"2026-12-09\",\n  \"ProposalNo\": \"PQ-1005-26-00044957\",\n  \"ProposalStatus\": \"3\",\n  \"ProposalStatus_CodeDesc\": \"Issued\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "PS02 Proposal in Entry",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', ()=>pm.response.to.have.status(200));",
+                  "const b=pm.response.json();",
+                  "const deep=(o,p)=>{let r=[];if(Array.isArray(o))o.forEach((v,i)=>r=r.concat(deep(v,p+'[]')));else if(o&&typeof o==='object')Object.keys(o).forEach(k=>{if(/_CodeDesc$/.test(k))r.push(p+k);r=r.concat(deep(o[k],p+k+'.'));});return r;};",
+                  "const allowed=[\"AgentCode\", \"OrgCode\", \"PolicyCustomerList\", \"PolicyNo\", \"ProductCode\", \"ProposalDate\", \"ProposalNo\", \"ProposalStatus\"];",
+                  "pm.test('Trimmed: only allowed fields', ()=>pm.expect(Object.keys(b).filter(k=>!allowed.includes(k))).to.eql([]));",
+                  "pm.test('No _CodeDesc fields', ()=>pm.expect(deep(b,'')).to.eql([]));",
+                  "pm.test('PolicyCustomerList has CustomerName only', ()=>(b.PolicyCustomerList||[]).forEach(c=>pm.expect(Object.keys(c)).to.eql(['CustomerName'])));",
+                  "pm.test('ProposalStatus is a display value', ()=>pm.expect(b.ProposalStatus).to.be.a('string').and.not.match(/^-?\\d+$/));",
+                  "pm.test('No PolicyNo before issue', ()=>pm.expect(b.PolicyNo==null).to.be.true);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ProposalNo\": \"PQ-1202-26-00031888\",\n  \"AgentCode\": \"PTY00000000000006\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/{{tenant}}/api-orchestration/v1/flow/partner/policyStatus",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "{{tenant}}",
+                "api-orchestration",
+                "v1",
+                "flow",
+                "partner",
+                "policyStatus"
+              ]
+            },
+            "description": "Proposal in Entry.\n\nLive today: ProposalStatus \"1\" (code) and the same extra fields as PS01."
+          },
+          "response": [
+            {
+              "name": "Expected (trimmed version)",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"ProposalNo\": \"PQ-1202-26-00031888\",\n  \"AgentCode\": \"PTY00000000000006\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/{{tenant}}/api-orchestration/v1/flow/partner/policyStatus",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "{{tenant}}",
+                    "api-orchestration",
+                    "v1",
+                    "flow",
+                    "partner",
+                    "policyStatus"
+                  ]
+                },
+                "description": "Proposal in Entry.\n\nLive today: ProposalStatus \"1\" (code) and the same extra fields as PS01."
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"AgentCode\": \"PTY00000000000006\",\n  \"OrgCode\": \"90000\",\n  \"PolicyCustomerList\": [\n    {\n      \"CustomerName\": \"Ravi Teja Bhogavalli\"\n    }\n  ],\n  \"ProductCode\": \"PCV\",\n  \"ProposalDate\": \"2026-12-11\",\n  \"ProposalNo\": \"PQ-1202-26-00031888\",\n  \"ProposalStatus\": \"Entry\"\n}"
+            },
+            {
+              "name": "Codev response (live 11-12-2026)",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"ProposalNo\": \"PQ-1202-26-00031888\",\n  \"AgentCode\": \"PTY00000000000006\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/{{tenant}}/api-orchestration/v1/flow/partner/policyStatus",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "{{tenant}}",
+                    "api-orchestration",
+                    "v1",
+                    "flow",
+                    "partner",
+                    "policyStatus"
+                  ]
+                },
+                "description": "Proposal in Entry.\n\nLive today: ProposalStatus \"1\" (code) and the same extra fields as PS01."
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"AgentCode\": \"PTY00000000000006\",\n  \"OrgCode\": \"90000\",\n  \"OrgCode_CodeDesc\": \"Mumbai\",\n  \"PolicyCustomerList\": [\n    {\n      \"CustomerName\": \"Ravi Teja Bhogavalli\",\n      \"IN_State\": \"36\",\n      \"IN_State_CodeDesc\": \"Telangana\"\n    }\n  ],\n  \"PolicyStatus\": 1,\n  \"PolicyStatus_CodeDesc\": \"Not Effective\",\n  \"ProductCode\": \"PCV\",\n  \"ProposalDate\": \"2026-12-11\",\n  \"ProposalNo\": \"PQ-1202-26-00031888\",\n  \"ProposalStatus\": \"1\",\n  \"ProposalStatus_CodeDesc\": \"Quote\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "PS03 Unknown proposal",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const b=pm.response.json();",
+                  "pm.test('HTTP 404 (same as body status)', ()=>pm.response.to.have.status(404));",
+                  "pm.test('Error code PS-NF-001', ()=>pm.expect(b.code).to.eql('PS-NF-001'));",
+                  "pm.test('Body status 404', ()=>pm.expect(b.status).to.eql(404));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ProposalNo\": \"PQ-1005-26-99999999\",\n  \"AgentCode\": \"PTY00000000000030\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/{{tenant}}/api-orchestration/v1/flow/partner/policyStatus",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "{{tenant}}",
+                "api-orchestration",
+                "v1",
+                "flow",
+                "partner",
+                "policyStatus"
+              ]
+            },
+            "description": "Unknown ProposalNo.\n\nLive today: HTTP 200 with body status 404 (PS-NF-001). Expected: HTTP 404."
+          },
+          "response": [
+            {
+              "name": "Expected (trimmed version)",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"ProposalNo\": \"PQ-1005-26-99999999\",\n  \"AgentCode\": \"PTY00000000000030\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/{{tenant}}/api-orchestration/v1/flow/partner/policyStatus",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "{{tenant}}",
+                    "api-orchestration",
+                    "v1",
+                    "flow",
+                    "partner",
+                    "policyStatus"
+                  ]
+                },
+                "description": "Unknown ProposalNo.\n\nLive today: HTTP 200 with body status 404 (PS-NF-001). Expected: HTTP 404."
+              },
+              "status": "Not Found",
+              "code": 404,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"code\": \"PS-NF-001\",\n  \"message\": \"No proposal found for the given number.\",\n  \"status\": 404\n}"
+            },
+            {
+              "name": "Codev response (live 11-12-2026)",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"ProposalNo\": \"PQ-1005-26-99999999\",\n  \"AgentCode\": \"PTY00000000000030\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/{{tenant}}/api-orchestration/v1/flow/partner/policyStatus",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "{{tenant}}",
+                    "api-orchestration",
+                    "v1",
+                    "flow",
+                    "partner",
+                    "policyStatus"
+                  ]
+                },
+                "description": "Unknown ProposalNo.\n\nLive today: HTTP 200 with body status 404 (PS-NF-001). Expected: HTTP 404."
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"code\": \"PS-NF-001\",\n  \"message\": \"No proposal found for the given number.\",\n  \"status\": 404,\n  \"traceId\": \"81768339705dc66ff66e7c9b03c2aad3\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "PS04 Empty ProposalNo",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const b=pm.response.json();",
+                  "pm.test('HTTP 400 (same as body status)', ()=>pm.response.to.have.status(400));",
+                  "pm.test('Error code PS-VAL-001', ()=>pm.expect(b.code).to.eql('PS-VAL-001'));",
+                  "pm.test('Body status 400', ()=>pm.expect(b.status).to.eql(400));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ProposalNo\": \"\",\n  \"AgentCode\": \"PTY00000000000030\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/{{tenant}}/api-orchestration/v1/flow/partner/policyStatus",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "{{tenant}}",
+                "api-orchestration",
+                "v1",
+                "flow",
+                "partner",
+                "policyStatus"
+              ]
+            },
+            "description": "Empty ProposalNo.\n\nLive today: HTTP 200 with body status 400 (PS-VAL-001). Expected: HTTP 400."
+          },
+          "response": [
+            {
+              "name": "Expected (trimmed version)",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"ProposalNo\": \"\",\n  \"AgentCode\": \"PTY00000000000030\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/{{tenant}}/api-orchestration/v1/flow/partner/policyStatus",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "{{tenant}}",
+                    "api-orchestration",
+                    "v1",
+                    "flow",
+                    "partner",
+                    "policyStatus"
+                  ]
+                },
+                "description": "Empty ProposalNo.\n\nLive today: HTTP 200 with body status 400 (PS-VAL-001). Expected: HTTP 400."
+              },
+              "status": "Bad Request",
+              "code": 400,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"code\": \"PS-VAL-001\",\n  \"message\": \"ProposalNo is mandatory\",\n  \"status\": 400\n}"
+            },
+            {
+              "name": "Codev response (live 11-12-2026)",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"ProposalNo\": \"\",\n  \"AgentCode\": \"PTY00000000000030\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/{{tenant}}/api-orchestration/v1/flow/partner/policyStatus",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "{{tenant}}",
+                    "api-orchestration",
+                    "v1",
+                    "flow",
+                    "partner",
+                    "policyStatus"
+                  ]
+                },
+                "description": "Empty ProposalNo.\n\nLive today: HTTP 200 with body status 400 (PS-VAL-001). Expected: HTTP 400."
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"code\": \"PS-VAL-001\",\n  \"message\": \"ProposalNo is mandatory\",\n  \"status\": 400,\n  \"traceId\": \"017ac8914b100ed45b53c8e8e067e003\"\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Load Policy",
+      "description": "Trimmed: Create Proposal trim plus PolicyNo, IssueDate and PolicyPaymentInfoList [PayModeCode, BillingType, InstallmentType, IsInstallment, InstallmentPeriodCount].",
+      "item": [
+        {
+          "name": "LP01 By PolicyNo (issued, kit)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', ()=>pm.response.to.have.status(200));",
+                  "const b=pm.response.json();",
+                  "const deep=(o,p)=>{let r=[];if(Array.isArray(o))o.forEach((v,i)=>r=r.concat(deep(v,p+'[]')));else if(o&&typeof o==='object')Object.keys(o).forEach(k=>{if(/_CodeDesc$/.test(k))r.push(p+k);r=r.concat(deep(o[k],p+k+'.'));});return r;};",
+                  "pm.test('No _CodeDesc fields', ()=>pm.expect(deep(b,'')).to.eql([]));",
+                  "pm.test('No PolicyStatus fields', ()=>{pm.expect(b).to.not.have.property('PolicyStatus');pm.expect(b).to.not.have.property('PolicyStatus_CodeDesc');});",
+                  "pm.test('ProposalStatus is a display value', ()=>pm.expect(b.ProposalStatus).to.be.a('string').and.not.match(/^-?\\d+$/));",
+                  "pm.test('PolicyPaymentInfoList absent or trimmed', ()=>(b.PolicyPaymentInfoList||[]).forEach(x=>pm.expect(Object.keys(x).sort()).to.eql(['BillingType','InstallmentPeriodCount','InstallmentType','IsInstallment','PayModeCode'])));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"PolicyNo\": \"PP-1005-26-00021019-00\",\n  \"AgentCode\": \"PTY00000000000030\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/{{tenant}}/api-orchestration/v1/flow/partner/loadPolicy",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "{{tenant}}",
+                "api-orchestration",
+                "v1",
+                "flow",
+                "partner",
+                "loadPolicy"
+              ]
+            },
+            "description": "Load by PolicyNo (issued long-term PCAR).\n\nLive today: ProposalStatus \"3\" (code); PolicyPaymentInfoList is null on this kit policy."
+          },
+          "response": [
+            {
+              "name": "Expected (trimmed version)",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"PolicyNo\": \"PP-1005-26-00021019-00\",\n  \"AgentCode\": \"PTY00000000000030\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/{{tenant}}/api-orchestration/v1/flow/partner/loadPolicy",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "{{tenant}}",
+                    "api-orchestration",
+                    "v1",
+                    "flow",
+                    "partner",
+                    "loadPolicy"
+                  ]
+                },
+                "description": "Load by PolicyNo (issued long-term PCAR).\n\nLive today: ProposalStatus \"3\" (code); PolicyPaymentInfoList is null on this kit policy."
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"AgentCode\": \"PTY00000000000030\",\n  \"BeforeVatPremium\": 7646,\n  \"BusinessFrom\": \"NewBusiness\",\n  \"CGST\": 0,\n  \"ChannelType\": \"AP\",\n  \"DuePremium\": 9022,\n  \"EffectiveDate\": \"2026-12-10\",\n  \"ExpiryDate\": \"2029-12-09T23:59:59\",\n  \"IGST\": 1376,\n  \"IN_StateOfficeCode\": \"27\",\n  \"InsurerProductCode\": \"1005\",\n  \"IsPremiumCalcSuccess\": \"Y\",\n  \"IssueDate\": \"2026-12-10\",\n  \"OrgCode\": \"90000\",\n  \"PolicyCustomerList\": [\n    {\n      \"CustomerName\": \"AITest NUVAYV\",\n      \"IN_PinCode\": \"502102\",\n      \"IN_State\": \"36\"\n    }\n  ],\n  \"PolicyLobList\": [\n    {\n      \"MotorPolicyType\": \"TP\",\n      \"TypeOfCoverOpted\": \"LongTerm\",\n      \"PolicyRiskList\": [\n        {\n          \"CPAEndDate\": \"2029-12-09T23:59:59\",\n          \"CPAOwnerDriverCover\": \"Y\",\n          \"CPAStartDate\": \"2026-12-10\",\n          \"CPATerm\": 3,\n          \"ChassisNo\": \"MA3EWDE1S00123456\",\n          \"ConsecutiveClaimCountInPast2Years\": \"N\",\n          \"EngineCapacity\": 999,\n          \"EngineNo\": \"K12MN1234567\",\n          \"FuelType\": \"PETROL\",\n          \"IsNewVehicle\": \"N\",\n          \"IsPUCCertificateValid\": \"Y\",\n          \"ManufactureYearInteger\": 2024,\n          \"MultipleClaimsInLast5Years\": \"N\",\n          \"OwnerSerialNumber\": 1,\n          \"PolicyCoverageList\": [\n            {\n              \"BeforeVatPremium\": 6521,\n              \"CoverageName\": \"Liability to Third Parties\",\n              \"DuePremium\": 7695,\n              \"ProductElementCode\": \"MOTORTP\",\n              \"PolicyBenefitList\": [\n                {\n                  \"BeforeVatPremium\": 6521,\n                  \"CoverageName\": \"Third Party Bodily Injury\",\n                  \"ProductElementCode\": \"BASICTP\",\n                  \"SumInsured\": 9999999999\n                },\n                {\n                  \"BeforeVatPremium\": 0,\n                  \"CoverageName\": \"Third Party Property Damage\",\n                  \"ProductElementCode\": \"IMT20\",\n                  \"SumInsured\": 750000,\n                  \"TPPDLimit\": 750000\n                }\n              ]\n            },\n            {\n              \"BeforeVatPremium\": 1125,\n              \"CoverageName\": \"Personal Accident Cover for Owner Driver\",\n              \"DuePremium\": 1327,\n              \"ProductElementCode\": \"PACOD\",\n              \"SumInsured\": 1500000\n            }\n          ],\n          \"RTOCode\": \"MH12\",\n          \"RegistrationDate\": \"2024-06-20\",\n          \"RegistrationNo\": \"MH12AB8202\",\n          \"SeatingCapacity\": 5,\n          \"TPEndDate\": \"2029-12-09T23:59:59\",\n          \"TPStartDate\": \"2026-12-10\",\n          \"TPTenure\": 3,\n          \"Variant\": \"1020001001\",\n          \"VehicleBodyType\": \"HATCHBACK\",\n          \"VehicleCategory\": \"11\",\n          \"VehicleMake\": \"1020\",\n          \"VehicleModel\": \"1020001\",\n          \"VehicleUsage\": \"PRIVATE\"\n        }\n      ]\n    }\n  ],\n  \"PolicyNo\": \"PP-1005-26-00021019-00\",\n  \"PolicyPaymentInfoList\": [\n    {\n      \"PayModeCode\": \"120\",\n      \"BillingType\": \"2\",\n      \"InstallmentType\": \"10\",\n      \"InstallmentPeriodCount\": 1,\n      \"IsInstallment\": \"N\"\n    }\n  ],\n  \"PremiumCurrencyCode\": \"INR\",\n  \"ProductCode\": \"PCAR\",\n  \"ProposalDate\": \"2026-12-09\",\n  \"ProposalNo\": \"PQ-1005-26-00044957\",\n  \"ProposalStatus\": \"Issued\",\n  \"SGST\": 0,\n  \"StampDuty\": 0.5\n}"
+            },
+            {
+              "name": "Codev response (live 11-12-2026)",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"PolicyNo\": \"PP-1005-26-00021019-00\",\n  \"AgentCode\": \"PTY00000000000030\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/{{tenant}}/api-orchestration/v1/flow/partner/loadPolicy",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "{{tenant}}",
+                    "api-orchestration",
+                    "v1",
+                    "flow",
+                    "partner",
+                    "loadPolicy"
+                  ]
+                },
+                "description": "Load by PolicyNo (issued long-term PCAR).\n\nLive today: ProposalStatus \"3\" (code); PolicyPaymentInfoList is null on this kit policy."
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"AgentCode\": \"PTY00000000000030\",\n  \"BeforeVatPremium\": 7646,\n  \"BusinessFrom\": \"NewBusiness\",\n  \"CGST\": 0,\n  \"ChannelType\": \"AP\",\n  \"DuePremium\": 9022,\n  \"EffectiveDate\": \"2026-12-10\",\n  \"ExpiryDate\": \"2029-12-09T23:59:59\",\n  \"IGST\": 1376,\n  \"IN_StateOfficeCode\": \"27\",\n  \"InsurerProductCode\": \"1005\",\n  \"IsPremiumCalcSuccess\": \"Y\",\n  \"IssueDate\": \"2026-12-10\",\n  \"OrgCode\": \"90000\",\n  \"PolicyCustomerList\": [\n    {\n      \"CustomerName\": \"AITest NUVAYV\",\n      \"IN_PinCode\": \"502102\",\n      \"IN_State\": \"36\",\n      \"IN_State_CodeDesc\": \"Telangana\"\n    }\n  ],\n  \"PolicyLobList\": [\n    {\n      \"MotorPolicyType\": \"TP\",\n      \"PolicyRiskList\": [\n        {\n          \"CPAEndDate\": \"2029-12-09T23:59:59\",\n          \"CPAOwnerDriverCover\": \"Y\",\n          \"CPAStartDate\": \"2026-12-10\",\n          \"CPATerm\": 3,\n          \"ChassisNo\": \"MA3EWDE1S00123456\",\n          \"ConsecutiveClaimCountInPast2Years\": \"N\",\n          \"EngineCapacity\": 999,\n          \"EngineNo\": \"K12MN1234567\",\n          \"FuelType\": \"PETROL\",\n          \"IsNewVehicle\": \"N\",\n          \"IsPUCCertificateValid\": \"Y\",\n          \"ManufactureYearInteger\": 2024,\n          \"MultipleClaimsInLast5Years\": \"N\",\n          \"OwnerSerialNumber\": 1,\n          \"PolicyCoverageList\": [\n            {\n              \"BeforeVatPremium\": 6521,\n              \"CoverageName\": \"Liability to Third Parties\",\n              \"DuePremium\": 7695,\n              \"PolicyBenefitList\": [\n                {\n                  \"BeforeVatPremium\": 6521,\n                  \"CoverageName\": \"Third Party Bodily Injury\",\n                  \"ProductElementCode\": \"BASICTP\",\n                  \"SumInsured\": 9999999999\n                },\n                {\n                  \"BeforeVatPremium\": 0,\n                  \"CoverageName\": \"Third Party Property Damage\",\n                  \"ProductElementCode\": \"IMT20\",\n                  \"SumInsured\": 750000,\n                  \"TPPDLimit\": 750000\n                }\n              ],\n              \"ProductElementCode\": \"MOTORTP\"\n            },\n            {\n              \"BeforeVatPremium\": 1125,\n              \"CoverageName\": \"Personal Accident Cover for Owner Driver\",\n              \"DuePremium\": 1327,\n              \"ProductElementCode\": \"PACOD\",\n              \"SumInsured\": 1500000\n            }\n          ],\n          \"RTOCode\": \"MH12\",\n          \"RegistrationDate\": \"2024-06-20\",\n          \"RegistrationNo\": \"MH12AB8202\",\n          \"SeatingCapacity\": 5,\n          \"TPEndDate\": \"2029-12-09T23:59:59\",\n          \"TPStartDate\": \"2026-12-10\",\n          \"TPTenure\": 3,\n          \"Variant\": \"1020001001\",\n          \"VehicleBodyType\": \"HATCHBACK\",\n          \"VehicleCategory\": \"11\",\n          \"VehicleMake\": \"1020\",\n          \"VehicleModel\": \"1020001\",\n          \"VehicleUsage\": \"PRIVATE\"\n        }\n      ],\n      \"TypeOfCoverOpted\": \"LongTerm\"\n    }\n  ],\n  \"PolicyNo\": \"PP-1005-26-00021019-00\",\n  \"PolicyPaymentInfoList\": [\n    {\n      \"BillingType\": \"2\",\n      \"BillingType_CodeDesc\": \"Agent Billing\",\n      \"InstallmentPeriodCount\": 1,\n      \"InstallmentType\": \"10\",\n      \"InstallmentType_CodeDesc\": \"No Installment\",\n      \"PayModeCode\": \"120\",\n      \"PayModeCode_CodeDesc\": \"Float\"\n    }\n  ],\n  \"PolicyStatus\": 2,\n  \"PolicyStatus_CodeDesc\": \"Effective\",\n  \"PremiumCurrencyCode\": \"INR\",\n  \"ProductCode\": \"PCAR\",\n  \"ProposalDate\": \"2026-12-09\",\n  \"ProposalNo\": \"PQ-1005-26-00044957\",\n  \"ProposalStatus\": \"3\",\n  \"ProposalStatus_CodeDesc\": \"Issued\",\n  \"SGST\": 0,\n  \"StampDuty\": 0.5\n}"
+            }
+          ]
+        },
+        {
+          "name": "LP02 By ProposalNo (Entry)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', ()=>pm.response.to.have.status(200));",
+                  "const b=pm.response.json();",
+                  "const deep=(o,p)=>{let r=[];if(Array.isArray(o))o.forEach((v,i)=>r=r.concat(deep(v,p+'[]')));else if(o&&typeof o==='object')Object.keys(o).forEach(k=>{if(/_CodeDesc$/.test(k))r.push(p+k);r=r.concat(deep(o[k],p+k+'.'));});return r;};",
+                  "pm.test('No _CodeDesc fields', ()=>pm.expect(deep(b,'')).to.eql([]));",
+                  "pm.test('No PolicyStatus fields', ()=>{pm.expect(b).to.not.have.property('PolicyStatus');pm.expect(b).to.not.have.property('PolicyStatus_CodeDesc');});",
+                  "pm.test('ProposalStatus is a display value', ()=>pm.expect(b.ProposalStatus).to.be.a('string').and.not.match(/^-?\\d+$/));",
+                  "pm.test('PolicyPaymentInfoList trimmed (5 fields incl. IsInstallment)', ()=>{const p=b.PolicyPaymentInfoList||[];pm.expect(p.length).to.be.above(0);p.forEach(x=>pm.expect(Object.keys(x).sort()).to.eql(['BillingType','InstallmentPeriodCount','InstallmentType','IsInstallment','PayModeCode']));});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ProposalNo\": \"PQ-1202-26-00031888\",\n  \"AgentCode\": \"PTY00000000000006\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/{{tenant}}/api-orchestration/v1/flow/partner/loadPolicy",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "{{tenant}}",
+                "api-orchestration",
+                "v1",
+                "flow",
+                "partner",
+                "loadPolicy"
+              ]
+            },
+            "description": "Load by ProposalNo (PCV, Entry).\n\nLive today: ProposalStatus \"1\" (code); extra _CodeDesc fields and PolicyStatus; payment rows lack IsInstallment."
+          },
+          "response": [
+            {
+              "name": "Expected (trimmed version)",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"ProposalNo\": \"PQ-1202-26-00031888\",\n  \"AgentCode\": \"PTY00000000000006\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/{{tenant}}/api-orchestration/v1/flow/partner/loadPolicy",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "{{tenant}}",
+                    "api-orchestration",
+                    "v1",
+                    "flow",
+                    "partner",
+                    "loadPolicy"
+                  ]
+                },
+                "description": "Load by ProposalNo (PCV, Entry).\n\nLive today: ProposalStatus \"1\" (code); extra _CodeDesc fields and PolicyStatus; payment rows lack IsInstallment."
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"AgentCode\": \"PTY00000000000006\",\n  \"BeforeVatPremium\": 17600,\n  \"BusinessFrom\": \"NewBusiness\",\n  \"CGST\": 0,\n  \"ChannelType\": \"AP\",\n  \"DuePremium\": 20768,\n  \"EffectiveDate\": \"2026-12-11\",\n  \"ExpiryDate\": \"2027-12-10T23:59:59\",\n  \"IGST\": 3168,\n  \"IN_StateOfficeCode\": \"27\",\n  \"InsurerProductCode\": \"1202\",\n  \"IsPremiumCalcSuccess\": \"Y\",\n  \"OrgCode\": \"90000\",\n  \"PolicyCustomerList\": [\n    {\n      \"CustomerName\": \"Ravi Teja Bhogavalli\",\n      \"IN_PinCode\": \"502107\",\n      \"IN_State\": \"36\"\n    }\n  ],\n  \"PolicyLobList\": [\n    {\n      \"MotorPolicyType\": \"TP\",\n      \"TypeOfCoverOpted\": \"Annual\",\n      \"PolicyRiskList\": [\n        {\n          \"CPAEndDate\": \"2027-12-10T23:59:59\",\n          \"CPAOwnerDriverCover\": \"Y\",\n          \"CPAStartDate\": \"2026-12-11\",\n          \"CPATerm\": 1,\n          \"ChassisNo\": \"MAT448041N3A12345\",\n          \"ConsecutiveClaimCountInPast2Years\": \"N\",\n          \"EngineCapacity\": 2179,\n          \"EngineNo\": \"497SPTC12ABC\",\n          \"FuelType\": \"DIESEL\",\n          \"IsFinancedVehicle\": \"N\",\n          \"IsNewVehicle\": \"N\",\n          \"IsPUCCertificateValid\": \"Y\",\n          \"ManufactureYearInteger\": 2024,\n          \"MultipleClaimsInLast5Years\": \"N\",\n          \"OwnerSerialNumber\": 1,\n          \"PolicyCoverageList\": [\n            {\n              \"BeforeVatPremium\": 17225,\n              \"CoverageName\": \"Liability to Third Parties\",\n              \"DuePremium\": 20326,\n              \"ProductElementCode\": \"MOTORTP\",\n              \"PolicyBenefitList\": [\n                {\n                  \"BeforeVatPremium\": 17225,\n                  \"CoverageName\": \"Third Party Bodily Injury\",\n                  \"ProductElementCode\": \"BASICTP\",\n                  \"SumInsured\": 9999999999\n                },\n                {\n                  \"BeforeVatPremium\": 0,\n                  \"CoverageName\": \"Third Party Property Damage\",\n                  \"ProductElementCode\": \"IMT20\",\n                  \"SumInsured\": 750000,\n                  \"TPPDLimit\": 750000\n                }\n              ]\n            },\n            {\n              \"BeforeVatPremium\": 375,\n              \"CoverageName\": \"Personal Accident Cover for Owner Driver\",\n              \"DuePremium\": 442,\n              \"ProductElementCode\": \"PACOD\",\n              \"SumInsured\": 1500000\n            }\n          ],\n          \"RTOCode\": \"MH12\",\n          \"RTOZone\": \"ZoneA\",\n          \"RegistrationDate\": \"2024-06-20\",\n          \"RegistrationNo\": \"MH12AB8202\",\n          \"SeatingCapacity\": 7,\n          \"TPEndDate\": \"2027-12-10T23:59:59\",\n          \"TPStartDate\": \"2026-12-11\",\n          \"TPTenure\": 1,\n          \"Variant\": \"3296001001\",\n          \"VehicleBodyType\": \"SUV\",\n          \"VehicleCategory\": \"41\",\n          \"VehicleMake\": \"3296\",\n          \"VehicleModel\": \"3296001\",\n          \"VehicleUsage\": \"PASSENGERS\"\n        }\n      ]\n    }\n  ],\n  \"PolicyPaymentInfoList\": [\n    {\n      \"PayModeCode\": \"108\",\n      \"BillingType\": \"2\",\n      \"InstallmentType\": \"10\",\n      \"InstallmentPeriodCount\": 1,\n      \"IsInstallment\": \"N\"\n    }\n  ],\n  \"PremiumCurrencyCode\": \"INR\",\n  \"ProductCode\": \"PCV\",\n  \"ProposalDate\": \"2026-12-11\",\n  \"ProposalNo\": \"PQ-1202-26-00031888\",\n  \"ProposalStatus\": \"Entry\",\n  \"SGST\": 0,\n  \"StampDuty\": 0.5\n}"
+            },
+            {
+              "name": "Codev response (live 11-12-2026)",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"ProposalNo\": \"PQ-1202-26-00031888\",\n  \"AgentCode\": \"PTY00000000000006\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/{{tenant}}/api-orchestration/v1/flow/partner/loadPolicy",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "{{tenant}}",
+                    "api-orchestration",
+                    "v1",
+                    "flow",
+                    "partner",
+                    "loadPolicy"
+                  ]
+                },
+                "description": "Load by ProposalNo (PCV, Entry).\n\nLive today: ProposalStatus \"1\" (code); extra _CodeDesc fields and PolicyStatus; payment rows lack IsInstallment."
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"AgentCode\": \"PTY00000000000006\",\n  \"BeforeVatPremium\": 17600,\n  \"BusinessFrom\": \"NewBusiness\",\n  \"CGST\": 0,\n  \"ChannelType\": \"AP\",\n  \"DuePremium\": 20768,\n  \"EffectiveDate\": \"2026-12-11\",\n  \"ExpiryDate\": \"2027-12-10T23:59:59\",\n  \"IGST\": 3168,\n  \"IN_StateOfficeCode\": \"27\",\n  \"InsurerProductCode\": \"1202\",\n  \"IsPremiumCalcSuccess\": \"Y\",\n  \"OrgCode\": \"90000\",\n  \"PolicyCustomerList\": [\n    {\n      \"CustomerName\": \"Ravi Teja Bhogavalli\",\n      \"IN_PinCode\": \"502107\",\n      \"IN_State\": \"36\",\n      \"IN_State_CodeDesc\": \"Telangana\"\n    }\n  ],\n  \"PolicyLobList\": [\n    {\n      \"MotorPolicyType\": \"TP\",\n      \"PolicyRiskList\": [\n        {\n          \"CPAEndDate\": \"2027-12-10T23:59:59\",\n          \"CPAOwnerDriverCover\": \"Y\",\n          \"CPAStartDate\": \"2026-12-11\",\n          \"CPATerm\": 1,\n          \"ChassisNo\": \"MAT448041N3A12345\",\n          \"ConsecutiveClaimCountInPast2Years\": \"N\",\n          \"EngineCapacity\": 2179,\n          \"EngineNo\": \"497SPTC12ABC\",\n          \"FuelType\": \"DIESEL\",\n          \"IsFinancedVehicle\": \"N\",\n          \"IsNewVehicle\": \"N\",\n          \"IsPUCCertificateValid\": \"Y\",\n          \"ManufactureYearInteger\": 2024,\n          \"MultipleClaimsInLast5Years\": \"N\",\n          \"OwnerSerialNumber\": 1,\n          \"PolicyCoverageList\": [\n            {\n              \"BeforeVatPremium\": 17225,\n              \"CoverageName\": \"Liability to Third Parties\",\n              \"DuePremium\": 20326,\n              \"PolicyBenefitList\": [\n                {\n                  \"BeforeVatPremium\": 17225,\n                  \"CoverageName\": \"Third Party Bodily Injury\",\n                  \"ProductElementCode\": \"BASICTP\",\n                  \"SumInsured\": 9999999999\n                },\n                {\n                  \"BeforeVatPremium\": 0,\n                  \"CoverageName\": \"Third Party Property Damage\",\n                  \"ProductElementCode\": \"IMT20\",\n                  \"SumInsured\": 750000,\n                  \"TPPDLimit\": 750000\n                }\n              ],\n              \"ProductElementCode\": \"MOTORTP\"\n            },\n            {\n              \"BeforeVatPremium\": 375,\n              \"CoverageName\": \"Personal Accident Cover for Owner Driver\",\n              \"DuePremium\": 442,\n              \"ProductElementCode\": \"PACOD\",\n              \"SumInsured\": 1500000\n            }\n          ],\n          \"RTOCode\": \"MH12\",\n          \"RTOZone\": \"ZoneA\",\n          \"RegistrationDate\": \"2024-06-20\",\n          \"RegistrationNo\": \"MH12AB8202\",\n          \"SeatingCapacity\": 7,\n          \"TPEndDate\": \"2027-12-10T23:59:59\",\n          \"TPStartDate\": \"2026-12-11\",\n          \"TPTenure\": 1,\n          \"Variant\": \"3296001001\",\n          \"VehicleBodyType\": \"SUV\",\n          \"VehicleCategory\": \"41\",\n          \"VehicleMake\": \"3296\",\n          \"VehicleModel\": \"3296001\",\n          \"VehicleUsage\": \"PASSENGERS\"\n        }\n      ],\n      \"TypeOfCoverOpted\": \"Annual\"\n    }\n  ],\n  \"PolicyPaymentInfoList\": [\n    {\n      \"BillingType\": \"2\",\n      \"BillingType_CodeDesc\": \"Agent Billing\",\n      \"InstallmentPeriodCount\": 1,\n      \"InstallmentType\": \"10\",\n      \"InstallmentType_CodeDesc\": \"No Installment\",\n      \"PayModeCode\": \"108\",\n      \"PayModeCode_CodeDesc\": \"Online Pay\"\n    }\n  ],\n  \"PolicyStatus\": 1,\n  \"PolicyStatus_CodeDesc\": \"Not Effective\",\n  \"PremiumCurrencyCode\": \"INR\",\n  \"ProductCode\": \"PCV\",\n  \"ProposalDate\": \"2026-12-11\",\n  \"ProposalNo\": \"PQ-1202-26-00031888\",\n  \"ProposalStatus\": \"1\",\n  \"ProposalStatus_CodeDesc\": \"Quote\",\n  \"SGST\": 0,\n  \"StampDuty\": 0.5\n}"
+            }
+          ]
+        },
+        {
+          "name": "LP03 Unknown policy",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const b=pm.response.json();",
+                  "pm.test('HTTP 404 (same as body status)', ()=>pm.response.to.have.status(404));",
+                  "pm.test('Error code LP-NF-001', ()=>pm.expect(b.code).to.eql('LP-NF-001'));",
+                  "pm.test('Body status 404', ()=>pm.expect(b.status).to.eql(404));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"PolicyNo\": \"PP-1005-26-99999999-00\",\n  \"AgentCode\": \"PTY00000000000030\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/{{tenant}}/api-orchestration/v1/flow/partner/loadPolicy",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "{{tenant}}",
+                "api-orchestration",
+                "v1",
+                "flow",
+                "partner",
+                "loadPolicy"
+              ]
+            },
+            "description": "Unknown PolicyNo.\n\nLive today: HTTP 200 with body status 404 (LP-NF-001). Expected: HTTP 404."
+          },
+          "response": [
+            {
+              "name": "Expected (trimmed version)",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"PolicyNo\": \"PP-1005-26-99999999-00\",\n  \"AgentCode\": \"PTY00000000000030\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/{{tenant}}/api-orchestration/v1/flow/partner/loadPolicy",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "{{tenant}}",
+                    "api-orchestration",
+                    "v1",
+                    "flow",
+                    "partner",
+                    "loadPolicy"
+                  ]
+                },
+                "description": "Unknown PolicyNo.\n\nLive today: HTTP 200 with body status 404 (LP-NF-001). Expected: HTTP 404."
+              },
+              "status": "Not Found",
+              "code": 404,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"code\": \"LP-NF-001\",\n  \"message\": \"No proposal or policy found for the given number.\",\n  \"status\": 404\n}"
+            },
+            {
+              "name": "Codev response (live 11-12-2026)",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"PolicyNo\": \"PP-1005-26-99999999-00\",\n  \"AgentCode\": \"PTY00000000000030\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/{{tenant}}/api-orchestration/v1/flow/partner/loadPolicy",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "{{tenant}}",
+                    "api-orchestration",
+                    "v1",
+                    "flow",
+                    "partner",
+                    "loadPolicy"
+                  ]
+                },
+                "description": "Unknown PolicyNo.\n\nLive today: HTTP 200 with body status 404 (LP-NF-001). Expected: HTTP 404."
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"code\": \"LP-NF-001\",\n  \"message\": \"No proposal or policy found for the given number.\",\n  \"status\": 404,\n  \"traceId\": \"9a41a623e1d16d90e3c989cd4642e83e\"\n}"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
