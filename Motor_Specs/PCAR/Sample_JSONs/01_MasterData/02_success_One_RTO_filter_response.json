@@ -1,0 +1,12 @@
+{
+  "records": [
+    {
+      "RTOAddress": "Regional Transport Office, Reasi, Jammu & Kashmir - 182311",
+      "RTOCode": "JK20",
+      "RTOName": "JK20-Reasi",
+      "RTOState": "JK"
+    }
+  ],
+  "tableName": "PCAR_TECH_RTOMaster",
+  "type": "dataTable"
+}

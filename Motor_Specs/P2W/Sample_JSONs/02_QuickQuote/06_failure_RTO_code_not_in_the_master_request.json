@@ -1,0 +1,59 @@
+{
+  "ProductCode": "P2W",
+  "InsurerProductCode": "1106",
+  "ChannelType": "AP",
+  "BusinessFrom": "NewBusiness",
+  "AgentCode": "PTY00000000000006",
+  "OrgCode": "90000",
+  "ProposalDate": "2026-12-12",
+  "EffectiveDate": "2026-12-14",
+  "PolicyCustomerList": [
+    {
+      "CustomerType": "IndiCustomer",
+      "IsPolicyHolder": "Y",
+      "IN_PinCode": "144401",
+      "IN_State": "03"
+    }
+  ],
+  "PolicyLobList": [
+    {
+      "MotorPolicyType": "TP",
+      "TypeOfCoverOpted": "Annual",
+      "PolicyRiskList": [
+        {
+          "Variant": "2162025012",
+          "VehicleCategory": "21",
+          "IsNewVehicle": "N",
+          "TPTenure": 1,
+          "CPATerm": 1,
+          "CPAOwnerDriverCover": "Y",
+          "TPStartDate": "2026-12-14",
+          "TPEndDate": "2027-12-13T23:59:59",
+          "CPAStartDate": "2026-12-14",
+          "CPAEndDate": "2027-12-13T23:59:59",
+          "RTOCode": "XX99",
+          "MultipleClaimsInLast5Years": "N",
+          "ConsecutiveClaimCountInPast2Years": "N",
+          "PolicyCoverageList": [
+            {
+              "ProductElementCode": "MOTORTP",
+              "PolicyBenefitList": [
+                {
+                  "ProductElementCode": "BASICTP"
+                },
+                {
+                  "ProductElementCode": "IMT20",
+                  "TPPDLimit": 100000
+                }
+              ]
+            },
+            {
+              "ProductElementCode": "PACOD",
+              "SumInsured": 1500000
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "sourceType": "AP",
+  "partyIndicator": "N",
+  "partyType": "IND",
+  "proposalNo": "PQ-1005-26-00048532",
+  "partyName": "Test Customer",
+  "panNumber": "ABCDE1234F",
+  "returnUrl": "https://partner.example.com/kyc-return"
+}

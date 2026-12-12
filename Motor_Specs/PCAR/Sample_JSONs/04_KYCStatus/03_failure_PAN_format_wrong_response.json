@@ -1,0 +1,5 @@
+{
+  "code": "MO-PLATFORM-COMMON-B0001",
+  "message": "PAN is not in the format AAAAA9999A.",
+  "status": 400
+}

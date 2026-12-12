@@ -1,0 +1,129 @@
+{
+  "AgentCode": "PTY00000000000006",
+  "BeforeVatPremium": 932,
+  "BusinessFrom": "NewBusiness",
+  "CGST": 0,
+  "ChannelType": "AP",
+  "DuePremium": 1100,
+  "EffectiveDate": "2026-12-10",
+  "ExpiryDate": "2027-12-09",
+  "IGST": 168,
+  "IN_StateOfficeCode": "27",
+  "InsurerProductCode": "1106",
+  "IssueDate": "2026-12-10",
+  "OrgCode": "90000",
+  "PolicyCustomerList": [
+    {
+      "CustomerName": "AITest NUVAYV",
+      "CustomerType": "IndiCustomer",
+      "IN_State": "36",
+      "IsPolicyHolder": "Y"
+    }
+  ],
+  "PolicyLobList": [
+    {
+      "BeforeVatPremium": 932,
+      "CGST": 0,
+      "DuePremium": 1100,
+      "IGST": 168,
+      "MotorPolicyType": "TP",
+      "PolicyRiskList": [
+        {
+          "BeforeVatPremium": 932,
+          "CGST": 0,
+          "CPAEndDate": "2027-12-09T23:59:59",
+          "CPAOwnerDriverCover": "Y",
+          "CPAStartDate": "2026-12-10",
+          "CPATerm": 1,
+          "ChassisNo": "ME4JF50AKLT012345",
+          "DuePremium": 1100,
+          "EngineCapacity": 4.4,
+          "EngineNo": "JF50ET2012345",
+          "FuelType": "ELECTRIC",
+          "IGST": 168,
+          "IsNewVehicle": "N",
+          "ManufactureYearInteger": 2024,
+          "PolicyCoverageList": [
+            {
+              "BeforeVatPremium": 557,
+              "CGST": 0,
+              "CoverageName": "Liability to Third Parties",
+              "DuePremium": 657,
+              "IGST": 100,
+              "PolicyBenefitList": [
+                {
+                  "BeforeVatPremium": 607,
+                  "CoverageName": "Third Party Bodily Injury",
+                  "DuePremium": 716,
+                  "ProductElementCode": "BASICTP",
+                  "SumInsured": 9999999999
+                },
+                {
+                  "BeforeVatPremium": -50,
+                  "CoverageName": "Third Party Property Damage",
+                  "DuePremium": -59,
+                  "ProductElementCode": "IMT20",
+                  "SumInsured": 6000,
+                  "TPPDLimit": 6000
+                }
+              ],
+              "ProductElementCode": "MOTORTP",
+              "SGST": 0,
+              "Vat": 100
+            },
+            {
+              "BeforeVatPremium": 375,
+              "CGST": 0,
+              "CoverageName": "Personal Accident Cover for Owner Driver",
+              "DuePremium": 443,
+              "IGST": 68,
+              "ProductElementCode": "PACOD",
+              "SGST": 0,
+              "SumInsured": 1500000,
+              "Vat": 68
+            }
+          ],
+          "RegistrationDate": "2024-06-20",
+          "RegistrationNo": "MH12AB8202",
+          "RiskName": "ME4JF50AKLT012345",
+          "SGST": 0,
+          "SeatingCapacity": 2,
+          "TPEndDate": "2027-12-09T23:59:59",
+          "TPStartDate": "2026-12-10",
+          "TPTenure": 1,
+          "Variant": "2012001001",
+          "Vat": 168,
+          "VehicleBodyType": "ESCOOTER",
+          "VehicleCategory": "21",
+          "VehicleMake": "2012",
+          "VehicleModel": "2012001"
+        }
+      ],
+      "ProductCode": "P2W",
+      "SGST": 0,
+      "TypeOfCoverOpted": "Annual",
+      "Vat": 168
+    }
+  ],
+  "PolicyNo": "PP-1106-26-00022885-00",
+  "PolicyStatus": 2,
+  "PolicyTaxList": [
+    {
+      "BeforeVatPremium": 932,
+      "CGST": 0,
+      "DuePremium": 1100,
+      "IGST": 168,
+      "IGSTRate": 0.18,
+      "SGST": 0,
+      "Vat": 168
+    }
+  ],
+  "PremiumCurrencyCode": "INR",
+  "ProductCode": "P2W",
+  "ProposalDate": "2026-12-09",
+  "ProposalNo": "PQ-1106-26-00035927",
+  "ProposalStatus": "3",
+  "SGST": 0,
+  "StampDuty": 0.5,
+  "Vat": 168
+}

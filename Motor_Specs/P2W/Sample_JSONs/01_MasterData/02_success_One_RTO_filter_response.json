@@ -1,0 +1,12 @@
+{
+  "records": [
+    {
+      "RTOAddress": "Regional Transport Office, Phagwara, Kapurthala District, Punjab - 144401",
+      "RTOCode": "PB36",
+      "RTOName": "PB36-Phagwara",
+      "RTOState": "PB"
+    }
+  ],
+  "tableName": "PCAR_TECH_RTOMaster",
+  "type": "dataTable"
+}

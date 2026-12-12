@@ -1,0 +1,138 @@
+{
+  "AgentCode": "PTY00000000000006",
+  "BeforeVatPremium": 35488,
+  "BusinessFrom": "NewBusiness",
+  "CGST": 0,
+  "ChannelType": "AP",
+  "DuePremium": 37312,
+  "EffectiveDate": "2026-12-10",
+  "ExpiryDate": "2027-12-09",
+  "IGST": 1824,
+  "IN_StateOfficeCode": "27",
+  "InsurerProductCode": "1204",
+  "IssueDate": "2026-12-10",
+  "OrgCode": "90000",
+  "PolicyCustomerList": [
+    {
+      "CustomerName": "AITest NUVAYV",
+      "CustomerType": "IndiCustomer",
+      "IN_State": "36",
+      "IsPolicyHolder": "Y"
+    }
+  ],
+  "PolicyLobList": [
+    {
+      "BeforeVatPremium": 35488,
+      "CGST": 0,
+      "DuePremium": 37312,
+      "IGST": 1824,
+      "MotorPolicyType": "TP",
+      "PolicyRiskList": [
+        {
+          "BeforeVatPremium": 35488,
+          "CGST": 0,
+          "CPAEndDate": "2027-12-09T23:59:59",
+          "CPAOwnerDriverCover": "Y",
+          "CPAStartDate": "2026-12-10",
+          "CPATerm": 1,
+          "ChassisNo": "MAT626033L2B54321",
+          "DuePremium": 37312,
+          "EngineCapacity": 5675,
+          "EngineNo": "B591803251A",
+          "FuelType": "DIESEL",
+          "IGST": 1824,
+          "IsNewVehicle": "N",
+          "ManufactureYearInteger": 2024,
+          "PolicyCoverageList": [
+            {
+              "BeforeVatPremium": 35113,
+              "CGST": 0,
+              "CoverageName": "Liability to Third Parties",
+              "DuePremium": 36869,
+              "IGST": 1756,
+              "PolicyBenefitList": [
+                {
+                  "BeforeVatPremium": 35313,
+                  "CoverageName": "Third Party Bodily Injury",
+                  "DuePremium": 37079,
+                  "ProductElementCode": "BASICTP",
+                  "SumInsured": 9999999999
+                },
+                {
+                  "BeforeVatPremium": -200,
+                  "CoverageName": "Third Party Property Damage",
+                  "DuePremium": -210,
+                  "ProductElementCode": "IMT20",
+                  "SumInsured": 6000,
+                  "TPPDLimit": 6000
+                }
+              ],
+              "ProductElementCode": "MOTORTP",
+              "SGST": 0,
+              "Vat": 1756
+            },
+            {
+              "BeforeVatPremium": 375,
+              "CGST": 0,
+              "CoverageName": "Personal Accident Cover for Owner Driver",
+              "DuePremium": 443,
+              "IGST": 68,
+              "ProductElementCode": "PACOD",
+              "SGST": 0,
+              "SumInsured": 1500000,
+              "Vat": 68
+            }
+          ],
+          "RegistrationDate": "2024-06-20",
+          "RegistrationNo": "MH12AB8202",
+          "RiskName": "MAT626033L2B54321",
+          "SGST": 0,
+          "SeatingCapacity": 3,
+          "TPEndDate": "2027-12-09T23:59:59",
+          "TPStartDate": "2026-12-10",
+          "TPTenure": 1,
+          "Variant": "4152082001",
+          "Vat": 1824,
+          "VehicleBodyType": "TRUCK",
+          "VehicleCategory": "31",
+          "VehicleMake": "4152",
+          "VehicleModel": "4152082"
+        }
+      ],
+      "ProductCode": "GCV",
+      "SGST": 0,
+      "TypeOfCoverOpted": "Annual",
+      "Vat": 1824
+    }
+  ],
+  "PolicyNo": "PP-1204-26-00017282-00",
+  "PolicyStatus": 2,
+  "PolicyTaxList": [
+    {
+      "BeforeVatPremium": 375,
+      "CGST": 0,
+      "DuePremium": 443,
+      "IGST": 68,
+      "IGSTRate": 0.18,
+      "SGST": 0,
+      "Vat": 68
+    },
+    {
+      "BeforeVatPremium": 35113,
+      "CGST": 0,
+      "DuePremium": 36869,
+      "IGST": 1756,
+      "IGSTRate": 0.05,
+      "SGST": 0,
+      "Vat": 1756
+    }
+  ],
+  "PremiumCurrencyCode": "INR",
+  "ProductCode": "GCV",
+  "ProposalDate": "2026-12-09",
+  "ProposalNo": "PQ-1204-26-00029172",
+  "ProposalStatus": "3",
+  "SGST": 0,
+  "StampDuty": 0.5,
+  "Vat": 1824
+}

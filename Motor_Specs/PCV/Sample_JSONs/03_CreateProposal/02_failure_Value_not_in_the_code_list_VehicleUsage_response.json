@@ -1,0 +1,5 @@
+{
+  "code": "MO-PLATFORM-DD-B4003",
+  "message": "Model is PolicyRisk, code is VEHICLE, field VehicleUsage is mapped with the code table PCAR_TECH_VehicleUsage, the value XYZ of the field is not within the code table value range",
+  "status": 400
+}

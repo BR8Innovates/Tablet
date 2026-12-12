@@ -1,0 +1,8 @@
+{
+  "sourceType": "AP",
+  "partyIndicator": "N",
+  "partyType": "IND",
+  "partyName": "Test Customer",
+  "panNumber": "ABCDE1234F",
+  "returnUrl": "https://partner.example.com/kyc-return"
+}

@@ -1,0 +1,19 @@
+{
+  "AgentCode": "PTY00000000000006",
+  "OrgCode": "90000",
+  "OrgCode_CodeDesc": "Mumbai",
+  "PolicyCustomerList": [
+    {
+      "CustomerName": "Test Customer",
+      "IN_State": "36",
+      "IN_State_CodeDesc": "Telangana"
+    }
+  ],
+  "PolicyStatus": 1,
+  "PolicyStatus_CodeDesc": "Not Effective",
+  "ProductCode": "PCV",
+  "ProposalDate": "2026-12-12",
+  "ProposalNo": "PQ-1202-26-00048533",
+  "ProposalStatus": "2",
+  "ProposalStatus_CodeDesc": "Bound"
+}

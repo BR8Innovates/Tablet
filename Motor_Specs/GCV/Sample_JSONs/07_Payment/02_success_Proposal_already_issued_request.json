@@ -1,0 +1,14 @@
+{
+  "ProposalNo": "PQ-1204-26-00048544",
+  "AgentCode": "PTY00000000000006",
+  "PolicyPaymentInfoList": [
+    {
+      "PayModeCode": "108",
+      "BillingType": "1",
+      "InstallmentType": "10",
+      "IsInstallment": "N",
+      "InstallmentPeriodCount": 1
+    }
+  ],
+  "ReturnUrl": "https://partner.example.com/payment/return"
+}

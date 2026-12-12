@@ -1,0 +1,76 @@
+{
+  "AgentCode": "PTY00000000000006",
+  "BeforeVatPremium": 2469,
+  "BusinessFrom": "NewBusiness",
+  "CGST": 0,
+  "ChannelType": "AP",
+  "DuePremium": 2913,
+  "EffectiveDate": "2026-12-15",
+  "IGST": 444,
+  "IN_StateOfficeCode": "27",
+  "InsurerProductCode": "1005",
+  "IsPremiumCalcSuccess": "Y",
+  "OrgCode": "90000",
+  "PolicyCustomerList": [
+    {
+      "IN_PinCode": "182311",
+      "IN_State": "JAMMU AND KASHMIR"
+    }
+  ],
+  "PolicyLobList": [
+    {
+      "MotorPolicyType": "TP",
+      "PolicyRiskList": [
+        {
+          "CPAEndDate": "2027-12-14T23:59:59",
+          "CPAOwnerDriverCover": "Y",
+          "CPAStartDate": "2026-12-15",
+          "CPATerm": 1,
+          "ConsecutiveClaimCountInPast2Years": "N",
+          "IsNewVehicle": "N",
+          "MultipleClaimsInLast5Years": "N",
+          "PolicyCoverageList": [
+            {
+              "BeforeVatPremium": 2094,
+              "CoverageName": "Liability to Third Parties",
+              "DuePremium": 2471,
+              "PolicyBenefitList": [
+                {
+                  "BeforeVatPremium": 2094,
+                  "CoverageName": "Third Party Bodily Injury",
+                  "ProductElementCode": "BASICTP",
+                  "SumInsured": 9999999999
+                },
+                {
+                  "BeforeVatPremium": 0,
+                  "CoverageName": "Third Party Property Damage",
+                  "ProductElementCode": "IMT20",
+                  "SumInsured": 750000,
+                  "TPPDLimit": 750000
+                }
+              ],
+              "ProductElementCode": "MOTORTP",
+              "SumInsured": 9999999999
+            },
+            {
+              "BeforeVatPremium": 375,
+              "CoverageName": "Personal Accident Cover for Owner Driver",
+              "DuePremium": 442,
+              "ProductElementCode": "PACOD",
+              "SumInsured": 1500000
+            }
+          ],
+          "TPEndDate": "2027-12-14T23:59:59",
+          "TPStartDate": "2026-12-15",
+          "TPTenure": 1,
+          "Variant": "1020032006",
+          "VehicleCategory": "11"
+        }
+      ],
+      "TypeOfCoverOpted": "Annual"
+    }
+  ],
+  "ProductCode": "PCAR",
+  "SGST": 0,
+  "StampDuty": 0.5
+}

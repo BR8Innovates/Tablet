@@ -1,0 +1,41 @@
+{
+  "DateOfBirth": "2000-02-02",
+  "FirstName": "AITest",
+  "Gender": "M",
+  "HighRiskCustomer": "N",
+  "IdNumber": "HQQFR****U",
+  "IsOrgParty": "N",
+  "IsPep": "N",
+  "KycStatus": "2",
+  "KycStatus_CodeDesc": "Verified",
+  "LastName": "NUVAYV",
+  "PartyAddressList": [
+    {
+      "AddressLine1": "Address Line 1",
+      "AddressType": "1",
+      "Country": "7",
+      "IN_Area": "38822",
+      "IN_Area_CodeDesc": "Bhumpally",
+      "IN_City": "41",
+      "IN_City_CodeDesc": "Nizampet",
+      "IN_District": "7",
+      "IN_PinCode": "502102",
+      "IN_State": "36",
+      "IN_State_CodeDesc": "Telangana",
+      "IsPrimaryAddress": "Y"
+    }
+  ],
+  "PartyCode": "PI-26-00017431",
+  "PartyContactList": [
+    {
+      "BusinessTel": "994****6918",
+      "Email": "a*******************3@test.com",
+      "IsPrimaryContact": "Y"
+    }
+  ],
+  "PartyName": "AITest NUVAYV",
+  "PartyStatus": "1",
+  "PartyStatus_CodeDesc": "Valid",
+  "PartyType": "1",
+  "PartyType_CodeDesc": "Individual"
+}

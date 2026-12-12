@@ -1,0 +1,12 @@
+{
+  "records": [
+    {
+      "RTOAddress": "Regional Transport Office, Shopian, Jammu & Kashmir - 192303",
+      "RTOCode": "JK22",
+      "RTOName": "JK22-Shopian",
+      "RTOState": "JK"
+    }
+  ],
+  "tableName": "PCAR_TECH_RTOMaster",
+  "type": "dataTable"
+}

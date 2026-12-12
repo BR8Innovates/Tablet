@@ -1,0 +1,76 @@
+{
+  "AgentCode": "PTY00000000000006",
+  "BeforeVatPremium": 913,
+  "BusinessFrom": "NewBusiness",
+  "CGST": 0,
+  "ChannelType": "AP",
+  "DuePremium": 1077,
+  "EffectiveDate": "2026-12-14",
+  "IGST": 164,
+  "IN_StateOfficeCode": "27",
+  "InsurerProductCode": "1106",
+  "IsPremiumCalcSuccess": "Y",
+  "OrgCode": "90000",
+  "PolicyCustomerList": [
+    {
+      "IN_PinCode": "144401",
+      "IN_State": "PUNJAB"
+    }
+  ],
+  "PolicyLobList": [
+    {
+      "MotorPolicyType": "TP",
+      "PolicyRiskList": [
+        {
+          "CPAEndDate": "2027-12-13T23:59:59",
+          "CPAOwnerDriverCover": "Y",
+          "CPAStartDate": "2026-12-14",
+          "CPATerm": 1,
+          "ConsecutiveClaimCountInPast2Years": "N",
+          "IsNewVehicle": "N",
+          "MultipleClaimsInLast5Years": "N",
+          "PolicyCoverageList": [
+            {
+              "BeforeVatPremium": 538,
+              "CoverageName": "Liability to Third Parties",
+              "DuePremium": 635,
+              "PolicyBenefitList": [
+                {
+                  "BeforeVatPremium": 538,
+                  "CoverageName": "Third Party Bodily Injury",
+                  "ProductElementCode": "BASICTP",
+                  "SumInsured": 9999999999
+                },
+                {
+                  "BeforeVatPremium": 0,
+                  "CoverageName": "Third Party Property Damage",
+                  "ProductElementCode": "IMT20",
+                  "SumInsured": 100000,
+                  "TPPDLimit": 100000
+                }
+              ],
+              "ProductElementCode": "MOTORTP",
+              "SumInsured": 9999999999
+            },
+            {
+              "BeforeVatPremium": 375,
+              "CoverageName": "Personal Accident Cover for Owner Driver",
+              "DuePremium": 442,
+              "ProductElementCode": "PACOD",
+              "SumInsured": 1500000
+            }
+          ],
+          "TPEndDate": "2027-12-13T23:59:59",
+          "TPStartDate": "2026-12-14",
+          "TPTenure": 1,
+          "Variant": "2162025012",
+          "VehicleCategory": "21"
+        }
+      ],
+      "TypeOfCoverOpted": "Annual"
+    }
+  ],
+  "ProductCode": "P2W",
+  "SGST": 0,
+  "StampDuty": 0.5
+}

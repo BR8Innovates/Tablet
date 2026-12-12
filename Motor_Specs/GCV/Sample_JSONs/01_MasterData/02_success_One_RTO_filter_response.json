@@ -1,0 +1,12 @@
+{
+  "records": [
+    {
+      "RTOAddress": "Regional Transport Office, Samba, Jammu & Kashmir - 184121",
+      "RTOCode": "JK21",
+      "RTOName": "JK21-Samba",
+      "RTOState": "JK"
+    }
+  ],
+  "tableName": "PCAR_TECH_RTOMaster",
+  "type": "dataTable"
+}

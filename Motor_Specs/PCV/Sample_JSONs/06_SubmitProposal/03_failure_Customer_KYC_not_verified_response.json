@@ -1,0 +1,5 @@
+{
+  "code": "MO-PLATFORM-COMMON-B0001",
+  "message": "Customer PI-26-00000001 has not completed KYC verification (current KYC status: none). The customer must be KYC-verified before prepayment/issue.",
+  "status": 400
+}

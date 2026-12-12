@@ -1,0 +1,17 @@
+{
+  "AgentCode": "PTY00000000000006",
+  "DuePremium": 2913,
+  "OrgCode": "90000",
+  "PaymentLink": "https://<payment-gateway-host>/pay/<link id>",
+  "PaymentLinkExpiry": "2026-12-12T23:59:59",
+  "PolicyCustomerList": [
+    {
+      "CustomerName": "Test Customer"
+    }
+  ],
+  "ProductCode": "PCV",
+  "ProposalDate": "2026-12-12",
+  "ProposalNo": "PQ-1202-26-00048533",
+  "ProposalStatus": "6",
+  "ProposalStatus_CodeDesc": "Waiting For Payment"
+}

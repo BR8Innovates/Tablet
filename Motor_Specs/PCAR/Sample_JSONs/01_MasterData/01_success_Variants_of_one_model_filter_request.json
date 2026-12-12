@@ -1,0 +1,8 @@
+{
+  "type": "dataTable",
+  "name": "PCAR_TECH_VariantMaster",
+  "filter": {
+    "MotorProductCode": "PCAR",
+    "ModelCode": "1020032"
+  }
+}

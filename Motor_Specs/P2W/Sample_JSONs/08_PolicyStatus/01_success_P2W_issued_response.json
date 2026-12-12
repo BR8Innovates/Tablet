@@ -1,0 +1,21 @@
+{
+  "AgentCode": "PTY00000000000006",
+  "AutoUwResultCode": "1",
+  "DuePremium": 1100,
+  "EffectiveDate": "2026-12-10",
+  "ExpiryDate": "2027-12-09",
+  "InsurerProductCode": "1106",
+  "IssueDate": "2026-12-10",
+  "OrgCode": "90000",
+  "PolicyCustomerList": [
+    {
+      "CustomerName": "AITest NUVAYV"
+    }
+  ],
+  "PolicyNo": "PP-1106-26-00022885-00",
+  "PolicyStatus": 2,
+  "ProductCode": "P2W",
+  "ProposalDate": "2026-12-09",
+  "ProposalNo": "PQ-1106-26-00035927",
+  "ProposalStatus": "3"
+}

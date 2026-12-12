@@ -1,0 +1,103 @@
+{
+  "AgentCode": "PTY00000000000006",
+  "BeforeVatPremium": 15366,
+  "BusinessFrom": "NewBusiness",
+  "CGST": 0,
+  "ChannelType": "AP",
+  "DuePremium": 18132,
+  "EffectiveDate": "2026-12-15",
+  "ExpiryDate": "2027-12-14T23:59:59",
+  "IGST": 2766,
+  "IN_StateOfficeCode": "27",
+  "InsurerProductCode": "1202",
+  "IsPremiumCalcSuccess": "Y",
+  "OrgCode": "90000",
+  "PolicyCustomerList": [
+    {
+      "CustomerName": "AITest NUVAYV",
+      "IN_PinCode": "502102",
+      "IN_State": "36",
+      "IN_State_CodeDesc": "Telangana"
+    }
+  ],
+  "PolicyLobList": [
+    {
+      "MotorPolicyType": "TP",
+      "PolicyRiskList": [
+        {
+          "CPAEndDate": "2027-12-14T23:59:59",
+          "CPAOwnerDriverCover": "Y",
+          "CPAStartDate": "2026-12-15",
+          "CPATerm": 1,
+          "ChassisNo": "MAT448041N3A12345",
+          "ConsecutiveClaimCountInPast2Years": "N",
+          "EngineCapacity": 1956,
+          "EngineNo": "497SPTC12ABC",
+          "FuelType": "DIESEL",
+          "IsFinancedVehicle": "N",
+          "IsNewVehicle": "N",
+          "IsPUCCertificateValid": "Y",
+          "ManufactureYearInteger": 2025,
+          "MultipleClaimsInLast5Years": "N",
+          "OwnerSerialNumber": 1,
+          "PolicyCoverageList": [
+            {
+              "BeforeVatPremium": 14991,
+              "CoverageName": "Liability to Third Parties",
+              "DuePremium": 17689,
+              "PolicyBenefitList": [
+                {
+                  "BeforeVatPremium": 14991,
+                  "CoverageName": "Third Party Bodily Injury",
+                  "ProductElementCode": "BASICTP",
+                  "SumInsured": 9999999999
+                },
+                {
+                  "BeforeVatPremium": 0,
+                  "CoverageName": "Third Party Property Damage",
+                  "ProductElementCode": "IMT20",
+                  "SumInsured": 750000,
+                  "TPPDLimit": 750000
+                }
+              ],
+              "ProductElementCode": "MOTORTP",
+              "SumInsured": 9999999999
+            },
+            {
+              "BeforeVatPremium": 375,
+              "CoverageName": "Personal Accident Cover for Owner Driver",
+              "DuePremium": 443,
+              "ProductElementCode": "PACOD",
+              "SumInsured": 1500000
+            }
+          ],
+          "RTOCode": "JK22",
+          "RTOZone": "ZoneC",
+          "RegistrationDate": "2025-06-20",
+          "RegistrationNo": "JK22AB4521",
+          "SeatingCapacity": 5,
+          "TPEndDate": "2027-12-14T23:59:59",
+          "TPStartDate": "2026-12-15",
+          "TPTenure": 1,
+          "Variant": "3296044059",
+          "VehicleAgeInteger": 1,
+          "VehicleBodyType": "SUV",
+          "VehicleCategory": "41",
+          "VehicleMake": "3296",
+          "VehicleModel": "3296044",
+          "VehicleUsage": "PASSENGERS"
+        }
+      ],
+      "TypeOfCoverOpted": "Annual"
+    }
+  ],
+  "PremiumCurrencyCode": "INR",
+  "PremiumLocalExchangeRate": 1,
+  "ProductCode": "PCV",
+  "ProposalDate": "2026-12-12",
+  "ProposalNo": "PQ-1202-26-00032617",
+  "ProposalStatus": "1",
+  "ProposalStatus_CodeDesc": "Quote",
+  "SGST": 0,
+  "StampDuty": 0.5
+}

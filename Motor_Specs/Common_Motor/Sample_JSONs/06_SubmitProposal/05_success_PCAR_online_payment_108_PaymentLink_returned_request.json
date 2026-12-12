@@ -1,0 +1,44 @@
+{
+  "ProposalNo": "PQ-1005-26-00048533",
+  "AgentCode": "PTY00000000000006",
+  "PolicyCustomerList": [
+    {
+      "CustomerType": "IndiCustomer",
+      "IsPolicyHolder": "Y",
+      "IN_State": "36",
+      "CustomerName": "Test Customer",
+      "FirstName": "Test",
+      "LastName": "Customer",
+      "GenderCode": "M",
+      "DateOfBirth": "1990-01-15",
+      "IdNo": "ABCDE1234F",
+      "BusinessTel": "9000000000",
+      "Email": "customer@example.com",
+      "AddressLine1": "Street 1",
+      "IN_PinCode": "502102",
+      "AnnualIncome": 500000,
+      "Country": "7",
+      "DpdaConsent": "Y",
+      "IN_Area": "38822",
+      "IN_City": "41",
+      "IN_District": "7",
+      "IN_Occupation": "1",
+      "IN_SourceOfIncome": "1",
+      "IsPep": "N",
+      "TermsAndConditions": "Y",
+      "IN_Salutation": "1"
+    }
+  ],
+  "PolicyPaymentInfoList": [
+    {
+      "PayModeCode": "108",
+      "BillingType": "2",
+      "InstallmentType": "10"
+    }
+  ],
+  "CofConsentMode": "online",
+  "CofConsentedAt": "2026-12-12T10:00:00+05:30",
+  "CofCustomerIp": "203.0.113.10",
+  "CofCustomerUserAgent": "Mozilla/5.0",
+  "CofPartnerReference": "PARTNER-CONSENT-0001"
+}

@@ -1,0 +1,8 @@
+{
+  "type": "dataTable",
+  "name": "PCAR_TECH_VariantMaster",
+  "filter": {
+    "MotorProductCode": "P2W",
+    "ModelCode": "2162025"
+  }
+}

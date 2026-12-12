@@ -1,0 +1,18 @@
+{
+  "records": [
+    {
+      "Id": "599",
+      "MarketProductCode": "PCAR,P2W,GCV",
+      "RTOCode": "JK22",
+      "RTOZone": "ZoneB"
+    },
+    {
+      "Id": "2170",
+      "MarketProductCode": "PCV",
+      "RTOCode": "JK22",
+      "RTOZone": "ZoneC"
+    }
+  ],
+  "tableName": "PCAR_TECH_RTOZoneMapMaster",
+  "type": "dataTable"
+}

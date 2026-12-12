@@ -1,0 +1,5 @@
+{
+  "code": "EA-INT-Validation-B0001",
+  "message": "proposalNo is mandatory",
+  "status": 422
+}

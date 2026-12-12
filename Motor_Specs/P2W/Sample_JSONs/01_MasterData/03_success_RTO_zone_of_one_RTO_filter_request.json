@@ -1,0 +1,7 @@
+{
+  "type": "dataTable",
+  "name": "PCAR_TECH_RTOZoneMapMaster",
+  "filter": {
+    "RTOCode": "PB36"
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "ProductCode": "PCAR",
+  "InsurerProductCode": "1005",
+  "ChannelType": "AP",
+  "BusinessFrom": "Rollover",
+  "AgentCode": "PTY00000000000006",
+  "OrgCode": "90000",
+  "ProposalDate": "2026-12-12",
+  "EffectiveDate": "2026-12-15",
+  "PolicyCustomerList": [
+    {
+      "CustomerType": "IndiCustomer",
+      "IsPolicyHolder": "Y",
+      "IN_PinCode": "182311",
+      "IN_State": "01"
+    }
+  ],
+  "PolicyLobList": [
+    {
+      "MotorPolicyType": "TP",
+      "TypeOfCoverOpted": "Annual",
+      "PolicyRiskList": [
+        {
+          "Variant": "1020032006",
+          "VehicleCategory": "11",
+          "IsNewVehicle": "N",
+          "TPTenure": 1,
+          "CPATerm": 1,
+          "CPAOwnerDriverCover": "Y",
+          "TPStartDate": "2026-12-15",
+          "TPEndDate": "2027-12-14T23:59:59",
+          "CPAStartDate": "2026-12-15",
+          "CPAEndDate": "2027-12-14T23:59:59",
+          "RTOCode": "JK20",
+          "MultipleClaimsInLast5Years": "N",
+          "ConsecutiveClaimCountInPast2Years": "N",
+          "PolicyCoverageList": [
+            {
+              "ProductElementCode": "MOTORTP",
+              "PolicyBenefitList": [
+                {
+                  "ProductElementCode": "BASICTP"
+                },
+                {
+                  "ProductElementCode": "IMT20",
+                  "TPPDLimit": 750000
+                }
+              ]
+            },
+            {
+              "ProductElementCode": "PACOD",
+              "SumInsured": 1500000
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "PrePolicyInfoList": [
+    {
+      "IN_Insurer": "ACKO",
+      "PrePolNo": "PREV-POL-0001",
+      "PrePolEffDate": "2025-12-15",
+      "PrePolExpDate": "2026-12-14",
+      "MotorPolicyType": "TP",
+      "TPEffectiveDate": "2025-12-15",
+      "TPExpiryDate": "2026-12-14"
+    }
+  ]
+}

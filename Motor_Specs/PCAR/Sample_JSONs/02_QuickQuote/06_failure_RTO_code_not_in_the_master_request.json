@@ -1,0 +1,59 @@
+{
+  "ProductCode": "PCAR",
+  "InsurerProductCode": "1005",
+  "ChannelType": "AP",
+  "BusinessFrom": "NewBusiness",
+  "AgentCode": "PTY00000000000006",
+  "OrgCode": "90000",
+  "ProposalDate": "2026-12-12",
+  "EffectiveDate": "2026-12-15",
+  "PolicyCustomerList": [
+    {
+      "CustomerType": "IndiCustomer",
+      "IsPolicyHolder": "Y",
+      "IN_PinCode": "182311",
+      "IN_State": "01"
+    }
+  ],
+  "PolicyLobList": [
+    {
+      "MotorPolicyType": "TP",
+      "TypeOfCoverOpted": "Annual",
+      "PolicyRiskList": [
+        {
+          "Variant": "1020032006",
+          "VehicleCategory": "11",
+          "IsNewVehicle": "N",
+          "TPTenure": 1,
+          "CPATerm": 1,
+          "CPAOwnerDriverCover": "Y",
+          "TPStartDate": "2026-12-15",
+          "TPEndDate": "2027-12-14T23:59:59",
+          "CPAStartDate": "2026-12-15",
+          "CPAEndDate": "2027-12-14T23:59:59",
+          "RTOCode": "XX99",
+          "MultipleClaimsInLast5Years": "N",
+          "ConsecutiveClaimCountInPast2Years": "N",
+          "PolicyCoverageList": [
+            {
+              "ProductElementCode": "MOTORTP",
+              "PolicyBenefitList": [
+                {
+                  "ProductElementCode": "BASICTP"
+                },
+                {
+                  "ProductElementCode": "IMT20",
+                  "TPPDLimit": 750000
+                }
+              ]
+            },
+            {
+              "ProductElementCode": "PACOD",
+              "SumInsured": 1500000
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

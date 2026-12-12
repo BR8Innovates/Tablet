@@ -1,0 +1,5 @@
+{
+  "code": "MO-PLATFORM-COMMON-B0001",
+  "message": "The proposal is Bound or Issued and cannot be changed.",
+  "status": 400
+}
