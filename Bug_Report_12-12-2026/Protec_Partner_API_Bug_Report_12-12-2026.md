@@ -20,6 +20,9 @@
 | BUG-04 | High | Submit Proposal (KYC) | KYC check only applies to existing parties. A new customer with no KYC record is issued; an existing customer with KYC Failed is blocked | Compliance: policies issued without KYC |
 | BUG-05 | Medium | Submit, KYC Status, Policy Status, Policy Download | Deployed flows still return custom codes with HTTP 200 (PR-ISS-001, PR-VAL-001, KS-NF-001, PS-VAL-001, PD-DOC-001/002) instead of MO-PLATFORM-COMMON-B0001 with HTTP 400 | Spec v2.0 error handling |
 | BUG-06 | Low | Policy Download | Right after issuance returns PD-DOC-002 "schedule is not stored yet"; works on retry | Download immediately after issuance |
+| BUG-07 | High | KYC Status | Success response: codes instead of display values, TempData (masking keys) returned, AddressLine2/3 missing | KYC Status response spec |
+| BUG-08 | Medium | Submit Proposal, Load Policy | Success response loses MOTORTP SumInsured and PremiumLocalExchangeRate; Load Policy has no IsInstallment | Submit / Load Policy response spec |
+| BUG-09 | Low | Quick Quote, Policy Status, Payment API | Success response: Quick Quote misses 3 fields; Policy Status still returns PolicyStatus; Payment (issued) omits DuePremium and PolicyCustomerList | Response specs |
 
 ## BUG-01 — Submit (agent float) returns status 6 instead of Issued
 
@@ -111,6 +114,28 @@ PQ-1005-26-00048532 (PP-1005-26-00023571-00): the first download right after iss
 The later retest on PQ-1005-26-00048544 returned the PDF 20 seconds after issuance (trace `71580b2b7300ff62b5c138d14875dd0a`).
 
 **Fix:** either generate the schedule as part of issuance, or keep the retry message but return it as `MO-PLATFORM-COMMON-B0001` (see BUG-05).
+
+## Success responses against v2.0 Final
+
+Only 3 of 10 success responses fully meet the v2.0 Final response field lists: KYC Redirection, Policy Download and (one extra field apart) Create Proposal. Each was compared field by field against the spec's Response Field Definitions.
+
+| API (success case) | Trace ID | Met | Gaps against v2.0 Final |
+|----------------|------------------|-------|--------------------------------------|
+| Quick Quote | `0ec1363e28bcfaec2d10a0bc806b6027` | Partly | Missing ExpiryDate, PremiumCurrencyCode, PremiumLocalExchangeRate (BUG-09) |
+| Create Proposal | `896249b81afb4accf404bed035e93f56` | Yes | Extra PolicyCustomerList[].IN_State_CodeDesc only |
+| KYC Redirection | `56fd5953163e8a1157702525f7280476` | Yes | None |
+| KYC Status | `63ee150ba7b3d95bdea58d953f67e373` | No | KycStatus, PartyStatus, PartyType return codes 3, 1, 1 (spec: Failed, Valid, Individual). TempData returned at party and contact level (spec: must not be returned). AddressLine2, AddressLine3 missing. Extra KycStatus/PartyStatus/PartyType/IN_Area/IN_City/IN_State _CodeDesc (BUG-07) |
+| Submit Proposal, agent float 120 | `5b1a992de24f5169d53952542a0ca77d` | No | No PolicyNo, IssueDate, PolicyStatus (BUG-01). No CofRequestId, CofConsent, CofConsentTime (BUG-03). MOTORTP SumInsured and PremiumLocalExchangeRate missing (BUG-08). Extra IN_State_CodeDesc, payment _CodeDesc fields and InstallmentPeriodCount |
+| Submit Proposal, Protec PG 108 | `38d97dfcc53acb87464088f91322f37c` | Partly | Status 2 Bound correct. No COF fields (BUG-03). MOTORTP SumInsured and PremiumLocalExchangeRate missing (BUG-08). Same extras as 120 |
+| Policy Status, issued | `9b34da3cbf17c81b3124c50e0f36f0cb` | Partly | PolicyNo, ProposalStatus 3 / Issued correct. PolicyStatus and PolicyStatus_CodeDesc still returned (spec removes them). Extra OrgCode_CodeDesc (BUG-09) |
+| Policy Status, Bound | `21e1fd3ae2cd37d6413a17016739717f` | Partly | Same as issued case |
+| Load Policy, issued | `2b82d212ae726b0dbae5f3f7f89d0fb8` | Partly | PolicyNo, IssueDate correct. PolicyPaymentInfoList[].IsInstallment missing; MOTORTP SumInsured and PremiumLocalExchangeRate missing (BUG-08). Extra PolicyStatus, PolicyStatus_CodeDesc, _CodeDesc fields |
+| Payment API, issued path | `dfca8f8353d2a73b35e60dc65cf1d3fe` | Partly | PolicyNo, ProposalNo, ProposalStatus 3 / Issued filled, rest empty, as required. DuePremium and PolicyCustomerList absent instead of empty (BUG-09) |
+| Policy Download, issued | `71580b2b7300ff62b5c138d14875dd0a` | Yes | None |
+
+Create Proposal returns MOTORTP SumInsured 9999999999 and PremiumLocalExchangeRate 1, so Submit and Load Policy drop them in their own trim. The Payment API link path has no success case yet (BUG-02).
+
+**Decision needed:** most extra fields are `_CodeDesc` descriptions (IN_State, PayModeCode, BillingType, InstallmentType, OrgCode, PolicyStatus). On 12-12-2026 only ProposalStatus_CodeDesc was accepted. Either accept _CodeDesc for every code field, or remove them as the field lists say.
 
 ## What works
 
