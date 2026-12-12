@@ -1,0 +1,9 @@
+{
+  "Code": "MO-PLATFORM-Rule-B4000",
+  "Messages": [
+    {
+      "Code": "MO-PLATFORM-Rule-B4000",
+      "Message": "Agent PTY00000000099999 is not active."
+    }
+  ]
+}

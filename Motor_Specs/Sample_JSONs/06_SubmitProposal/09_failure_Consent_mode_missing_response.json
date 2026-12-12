@@ -1,0 +1,9 @@
+{
+  "Code": "MO-PLATFORM-Rule-B4000",
+  "Messages": [
+    {
+      "Code": "MO-PLATFORM-Rule-B4000",
+      "Message": "Field CofConsentMode is mandatory for COF consent."
+    }
+  ]
+}

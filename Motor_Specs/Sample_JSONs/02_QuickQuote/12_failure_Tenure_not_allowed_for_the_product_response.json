@@ -1,0 +1,13 @@
+{
+  "Code": "MO-PLATFORM-Rule-B4000",
+  "Messages": [
+    {
+      "Code": "MO-PLATFORM-Rule-B4000",
+      "Message": "TP Tenure 2 is not allowed for product PCAR."
+    },
+    {
+      "Code": "MO-PLATFORM-Rule-B4000",
+      "Message": "Policy TP End Date is not consistent with TP Tenure."
+    }
+  ]
+}

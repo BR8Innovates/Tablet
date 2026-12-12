@@ -1,0 +1,21 @@
+{
+  "AgentCode": "PTY00000000000006",
+  "AutoUwResultCode": "1",
+  "DuePremium": 37312,
+  "EffectiveDate": "2026-12-10",
+  "ExpiryDate": "2027-12-09",
+  "InsurerProductCode": "1204",
+  "IssueDate": "2026-12-10",
+  "OrgCode": "90000",
+  "PolicyCustomerList": [
+    {
+      "CustomerName": "AITest NUVAYV"
+    }
+  ],
+  "PolicyNo": "PP-1204-26-00017282-00",
+  "PolicyStatus": 2,
+  "ProductCode": "GCV",
+  "ProposalDate": "2026-12-09",
+  "ProposalNo": "PQ-1204-26-00029172",
+  "ProposalStatus": "3"
+}

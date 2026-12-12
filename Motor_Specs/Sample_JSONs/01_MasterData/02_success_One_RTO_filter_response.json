@@ -1,0 +1,12 @@
+{
+  "records": [
+    {
+      "RTOAddress": "Regional Transport Office, Pimpri-Chinchwad, Pune, Maharashtra - 411018",
+      "RTOCode": "MH14",
+      "RTOName": "MH14-Pimpri-Chinchwad",
+      "RTOState": "MH"
+    }
+  ],
+  "tableName": "PCAR_TECH_RTOMaster",
+  "type": "dataTable"
+}

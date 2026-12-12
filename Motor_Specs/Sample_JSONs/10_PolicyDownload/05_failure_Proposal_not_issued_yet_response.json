@@ -1,0 +1,5 @@
+{
+  "code": "MO-PLATFORM-COMMON-B0001",
+  "message": "The policy schedule is available only after the policy is issued.",
+  "status": 400
+}

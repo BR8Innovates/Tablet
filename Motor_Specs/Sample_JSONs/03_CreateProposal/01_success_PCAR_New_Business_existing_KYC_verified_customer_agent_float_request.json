@@ -1,0 +1,113 @@
+{
+  "ProductCode": "PCAR",
+  "InsurerProductCode": "1005",
+  "ChannelType": "AP",
+  "BusinessFrom": "NewBusiness",
+  "AgentCode": "PTY00000000000006",
+  "OrgCode": "90000",
+  "ProposalDate": "2026-12-12",
+  "EffectiveDate": "2026-12-15",
+  "PolicyCustomerList": [
+    {
+      "CustomerType": "IndiCustomer",
+      "IsPolicyHolder": "Y",
+      "IN_State": "36",
+      "IN_Salutation": "2",
+      "CustomerName": "AITest NUVAYV",
+      "FirstName": "AITest",
+      "LastName": "NUVAYV",
+      "GenderCode": "M",
+      "DateOfBirth": "2000-02-02",
+      "IdNo": "HQQFR2288U",
+      "BusinessTel": "9942956918",
+      "Email": "autotest1796834482883@test.com",
+      "AddressLine1": "Address Line 1",
+      "IN_PinCode": "502102",
+      "IN_Area": "38822",
+      "IN_City": "41",
+      "IN_District": "7",
+      "Country": "7",
+      "IN_Occupation": "3",
+      "IN_SourceOfIncome": "1",
+      "AnnualIncome": 100000,
+      "IsPep": "N",
+      "TermsAndConditions": "Y",
+      "DpdaConsent": "Y"
+    }
+  ],
+  "PolicyLobList": [
+    {
+      "MotorPolicyType": "TP",
+      "TypeOfCoverOpted": "Annual",
+      "PolicyRiskList": [
+        {
+          "Variant": "1020032006",
+          "VehicleCategory": "11",
+          "IsNewVehicle": "N",
+          "TPTenure": 1,
+          "CPATerm": 1,
+          "CPAOwnerDriverCover": "Y",
+          "TPStartDate": "2026-12-15",
+          "TPEndDate": "2027-12-14T23:59:59",
+          "CPAStartDate": "2026-12-15",
+          "CPAEndDate": "2027-12-14T23:59:59",
+          "PolicyCoverageList": [
+            {
+              "ProductElementCode": "MOTORTP",
+              "PolicyBenefitList": [
+                {
+                  "ProductElementCode": "BASICTP"
+                },
+                {
+                  "ProductElementCode": "IMT20",
+                  "TPPDLimit": 750000
+                }
+              ]
+            },
+            {
+              "ProductElementCode": "PACOD",
+              "SumInsured": 1500000
+            }
+          ],
+          "RegistrationNo": "JK20AB4521",
+          "RegistrationDate": "2025-06-20",
+          "EngineNo": "K12MN1234567",
+          "ChassisNo": "MA3EWDE1S00123456",
+          "ManufactureYearInteger": 2025,
+          "VehicleUsage": "PRIVATE",
+          "RTOCode": "JK20",
+          "IsPUCCertificateValid": "Y",
+          "MultipleClaimsInLast5Years": "N",
+          "ConsecutiveClaimCountInPast2Years": "N",
+          "VehicleMake": "1020",
+          "VehicleModel": "1020032",
+          "FuelType": "PETROL",
+          "VehicleBodyType": "HATCHBACK",
+          "EngineCapacity": 998,
+          "SeatingCapacity": 5,
+          "OwnerSerialNumber": 1,
+          "IsFinancedVehicle": "N",
+          "IsCNGLPGKitApplicable": "N",
+          "RTOZone": "ZoneB"
+        }
+      ]
+    }
+  ],
+  "PolicyNomineeList": [
+    {
+      "NomineeName": "Test Nominee",
+      "NomineeRelationship": "F",
+      "NomineeAge": 62,
+      "SharePercentage": 100,
+      "NomineeMobileNo": "9000000001"
+    }
+  ],
+  "PolicyPaymentInfoList": [
+    {
+      "InstallmentType": 10,
+      "PayModeCode": "120",
+      "BillingType": "2"
+    }
+  ],
+  "ExpiryDate": "2027-12-14T23:59:59"
+}

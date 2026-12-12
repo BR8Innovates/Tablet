@@ -1,0 +1,171 @@
+{
+  "AgentCode": "PTY00000000000006",
+  "BeforeVatPremium": 2469,
+  "BookCurrencyCode": "INR",
+  "BusinessFrom": "NewBusiness",
+  "CGST": 0,
+  "ChannelType": "AP",
+  "CofConsent": "Y",
+  "CofConsentTime": "2026-12-12T10:00:00+05:30",
+  "CofRequestId": "<COF request id>",
+  "DuePremium": 2913,
+  "EffectiveDate": "2026-12-10",
+  "ExpiryDate": "2027-12-09T23:59:59",
+  "IGST": 444,
+  "IN_StateOfficeCode": "27",
+  "InsurerProductCode": "1005",
+  "IsPremiumCalcSuccess": "Y",
+  "IssueDate": "2026-12-10",
+  "LocalCurrencyCode": "INR",
+  "OrgCode": "90000",
+  "PolicyCustomerList": [
+    {
+      "AddressLine1": "Address Line 1",
+      "AddressLine2": "Address Line 2",
+      "AnnualIncome": 100000,
+      "BusinessTel": "994****6918",
+      "CustomerName": "AITest NUVAYV",
+      "CustomerNo": "PI-26-00017431",
+      "CustomerType": "IndiCustomer",
+      "DataSharingConsent": "Y",
+      "DateOfBirth": "2000-02-02",
+      "DpdaConsent": "Y",
+      "Email": "a*******************3@test.com",
+      "FirstName": "AITest",
+      "GenderCode": "M",
+      "HighRiskCustomer": "N",
+      "IN_Occupation": "3",
+      "IN_PinCode": "502102",
+      "IN_SourceOfIncome": "1",
+      "IN_State": "36",
+      "IdNo": "HQQFR****U",
+      "IsOrgParty": "N",
+      "IsPep": "N",
+      "IsPolicyHolder": "Y",
+      "IsVip": "Y",
+      "LastName": "NUVAYV",
+      "MarketingConsent": "Y",
+      "NegativeListMatch": "N",
+      "TermsAndConditions": "Y"
+    }
+  ],
+  "PolicyLobList": [
+    {
+      "MotorPolicyType": "TP",
+      "PolicyRiskList": [
+        {
+          "CPAEndDate": "2027-12-09T23:59:59",
+          "CPAOwnerDriverCover": "Y",
+          "CPAStartDate": "2026-12-10",
+          "CPATerm": 1,
+          "ChassisNo": "MA3EWDE1S00123456",
+          "ConsecutiveClaimCountInPast2Years": "N",
+          "EngineCapacity": 999,
+          "EngineNo": "K12MN1234567",
+          "FuelType": "PETROL",
+          "IsNewVehicle": "N",
+          "IsPUCCertificateValid": "Y",
+          "ManufactureYearInteger": 2024,
+          "MultipleClaimsInLast5Years": "N",
+          "OwnerSerialNumber": 1,
+          "PolicyCoverageList": [
+            {
+              "BeforeVatPremium": 2094,
+              "CGST": 0,
+              "CoverageName": "Liability to Third Parties",
+              "DuePremium": 2471,
+              "IGST": 377,
+              "PolicyBenefitList": [
+                {
+                  "BeforeVatPremium": 2094,
+                  "CoverageName": "Third Party Bodily Injury",
+                  "DuePremium": 2471,
+                  "ProductElementCode": "BASICTP",
+                  "SumInsured": 9999999999
+                },
+                {
+                  "BeforeVatPremium": 0,
+                  "CoverageName": "Third Party Property Damage",
+                  "DuePremium": 0,
+                  "ProductElementCode": "IMT20",
+                  "SumInsured": 750000,
+                  "TPPDLimit": 750000
+                }
+              ],
+              "ProductElementCode": "MOTORTP",
+              "SGST": 0,
+              "SumInsured": 9999999999,
+              "Vat": 377
+            },
+            {
+              "BeforeVatPremium": 375,
+              "CGST": 0,
+              "CoverageName": "Personal Accident Cover for Owner Driver",
+              "DuePremium": 442,
+              "IGST": 67,
+              "ProductElementCode": "PACOD",
+              "SGST": 0,
+              "SumInsured": 1500000,
+              "Vat": 67
+            }
+          ],
+          "RTOCode": "MH12",
+          "RegistrationDate": "2024-06-20",
+          "RegistrationNo": "MH12AB8202",
+          "SeatingCapacity": 5,
+          "TPEndDate": "2027-12-09T23:59:59",
+          "TPStartDate": "2026-12-10",
+          "TPTenure": 1,
+          "Variant": "1020001001",
+          "VehicleAgeInteger": 2,
+          "VehicleBodyType": "HATCHBACK",
+          "VehicleCategory": "11",
+          "VehicleMake": "1020",
+          "VehicleModel": "1020001",
+          "VehicleUsage": "PRIVATE"
+        }
+      ],
+      "TypeOfCoverOpted": "Annual"
+    }
+  ],
+  "PolicyNo": "PP-1005-26-00021017-00",
+  "PolicyNomineeList": [
+    {
+      "NomineeAge": "62",
+      "NomineeMobileNo": "9000000001",
+      "NomineeName": "Test Nominee",
+      "NomineeRelationship": "F",
+      "SharePercentage": "100"
+    }
+  ],
+  "PolicyPaymentInfoList": [
+    {
+      "BillingType": "2",
+      "PayModeCode": "120"
+    }
+  ],
+  "PolicyStatus": "2",
+  "PolicyStatus_CodeDesc": "Effective",
+  "PolicyTaxList": [
+    {
+      "BeforeVatPremium": 2469,
+      "CGST": 0,
+      "DuePremium": 2913,
+      "IGST": 444,
+      "IGSTRate": 0.18,
+      "SGST": 0,
+      "Vat": 444
+    }
+  ],
+  "PremiumBookExchangeRate": 1,
+  "PremiumCurrencyCode": "INR",
+  "PremiumLocalExchangeRate": 1,
+  "ProductCode": "PCAR",
+  "ProposalDate": "2026-12-09",
+  "ProposalNo": "PQ-1005-26-00044980",
+  "ProposalStatus": "3",
+  "ProposalStatus_CodeDesc": "Issued",
+  "SGST": 0,
+  "StampDuty": 0.5,
+  "Vat": 444
+}
