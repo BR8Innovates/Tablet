@@ -1,0 +1,145 @@
+[
+ {
+  "name": "COF: not sent",
+  "sent": {},
+  "status": 200,
+  "summary": {
+   "ProposalNo": "PQ-1005-26-00048083",
+   "ProposalStatus": "1",
+   "DuePremium": 2913,
+   "RegistrationNo": "MH12AB8202"
+  },
+  "echo": {
+   "CofRequestId": null,
+   "CofConsentTime": null,
+   "CofConsent": null,
+   "CofConsent_CodeDesc": null
+  },
+  "loadPolicy": {
+   "status": 200,
+   "CofRequestId": null,
+   "CofConsentTime": null,
+   "CofConsent": null
+  }
+ },
+ {
+  "name": "COF: all three valid (Y)",
+  "sent": {
+   "CofRequestId": "COFP-20261211-000001",
+   "CofConsentTime": "2026-12-11T10:00:00+05:30",
+   "CofConsent": "Y"
+  },
+  "status": 500,
+  "summary": {
+   "code": "MO-PLATFORM-COMMON-E9999",
+   "messages": "Exception has been thrown, check it in logging system with trace id: 55c56827df3cb98aba5695c87d1f7136, message content is: Response Code: 400 Response Body: {\"timestamp\":\"2026-12-12T11:16:22\",\"timesta"
+  },
+  "echo": {
+   "CofRequestId": null,
+   "CofConsentTime": null,
+   "CofConsent": null,
+   "CofConsent_CodeDesc": null
+  },
+  "loadPolicy": null
+ },
+ {
+  "name": "COF: CofConsentTime without offset",
+  "sent": {
+   "CofRequestId": "COFP-20261211-000001",
+   "CofConsentTime": "2026-12-11T10:00:00",
+   "CofConsent": "Y"
+  },
+  "status": 500,
+  "summary": {
+   "code": "MO-PLATFORM-COMMON-E9999",
+   "messages": "Exception has been thrown, check it in logging system with trace id: 7fcd9762a1dd84044fb165c1282c2158, message content is: Response Code: 400 Response Body: {\"timestamp\":\"2026-12-12T11:16:23\",\"timesta"
+  },
+  "echo": {
+   "CofRequestId": null,
+   "CofConsentTime": null,
+   "CofConsent": null,
+   "CofConsent_CodeDesc": null
+  },
+  "loadPolicy": null
+ },
+ {
+  "name": "COF: CofConsent N",
+  "sent": {
+   "CofRequestId": "COFP-20261211-000002",
+   "CofConsentTime": "2026-12-11T10:00:00",
+   "CofConsent": "N"
+  },
+  "status": 500,
+  "summary": {
+   "code": "MO-PLATFORM-COMMON-E9999",
+   "messages": "Exception has been thrown, check it in logging system with trace id: 501db9a3b5c1c75352d7e3b6af24613a, message content is: Response Code: 400 Response Body: {\"timestamp\":\"2026-12-12T11:16:24\",\"timesta"
+  },
+  "echo": {
+   "CofRequestId": null,
+   "CofConsentTime": null,
+   "CofConsent": null,
+   "CofConsent_CodeDesc": null
+  },
+  "loadPolicy": null
+ },
+ {
+  "name": "COF: CofConsent true (Protec value)",
+  "sent": {
+   "CofRequestId": "COFP-20261211-000003",
+   "CofConsentTime": "2026-12-11T10:00:00",
+   "CofConsent": "true"
+  },
+  "status": 500,
+  "summary": {
+   "code": "MO-PLATFORM-COMMON-E9999",
+   "messages": "Exception has been thrown, check it in logging system with trace id: 601f9740e8c103f486107f0998d46a07, message content is: Response Code: 400 Response Body: {\"timestamp\":\"2026-12-12T11:16:26\",\"timesta"
+  },
+  "echo": {
+   "CofRequestId": null,
+   "CofConsentTime": null,
+   "CofConsent": null,
+   "CofConsent_CodeDesc": null
+  },
+  "loadPolicy": null
+ },
+ {
+  "name": "COF: CofConsent X",
+  "sent": {
+   "CofRequestId": "COFP-20261211-000004",
+   "CofConsentTime": "2026-12-11T10:00:00",
+   "CofConsent": "X"
+  },
+  "status": 500,
+  "summary": {
+   "code": "MO-PLATFORM-COMMON-E9999",
+   "messages": "Exception has been thrown, check it in logging system with trace id: d8e75744881eed064e75b705fdbd4c62, message content is: Response Code: 400 Response Body: {\"timestamp\":\"2026-12-12T11:16:26\",\"timesta"
+  },
+  "echo": {
+   "CofRequestId": null,
+   "CofConsentTime": null,
+   "CofConsent": null,
+   "CofConsent_CodeDesc": null
+  },
+  "loadPolicy": null
+ },
+ {
+  "name": "COF: CofConsentTime bad",
+  "sent": {
+   "CofRequestId": "COFP-20261211-000005",
+   "CofConsentTime": "yesterday",
+   "CofConsent": "Y"
+  },
+  "status": 500,
+  "summary": {
+   "code": "MO-PLATFORM-COMMON-E9999",
+   "messages": "Exception has been thrown, check it in logging system with trace id: adee442790ef09fe6c32ffa885d1cbcf, message content is: Response Code: 400 Response Body: {\"timestamp\":\"2026-12-12T11:16:28\",\"timesta"
+  },
+  "echo": {
+   "CofRequestId": null,
+   "CofConsentTime": null,
+   "CofConsent": null,
+   "CofConsent_CodeDesc": null
+  },
+  "loadPolicy": null
+ }
+]
