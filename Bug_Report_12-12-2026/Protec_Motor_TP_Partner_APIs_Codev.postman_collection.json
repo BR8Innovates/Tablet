@@ -1,0 +1,1545 @@
+{
+  "info": {
+    "_postman_id": "29decade-831d-407c-965e-8b85c86bbe67",
+    "name": "Protec Motor TP Partner APIs - Codev (verified 12-12-2026)",
+    "description": "Protec Motor TP partner APIs on InsureMO Codev (tenant proteccodev), PCAR 1005.\n\nEvery request body and saved example comes from a real Codev call on 12-12-2026. The X-Mo-Trace-Id of that call is in each example name and header.\n\nRun order: 0 Get Token, then folder 1 (agent float, runs to Issuance) or folder 2 (Protec PG, runs to Bind, then Payment API).\n\nTest data: AgentCode PTY00000000000006 (active, with float balance), OrgCode 90000, existing customer CUS26000041 'Protec ERY EndToEnd' (PAN PROTE8248E, DOB 1988-02-29). That customer's KYC status is Failed, so agent float Submit stops with the KYC message. Use a KYC-verified customer to issue.\n\nDates are set by the collection pre-request script: ProposalDate today, EffectiveDate today+3 (PCAR), ExpiryDate one year less a day.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{access_token}}",
+        "type": "string"
+      }
+    ]
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "const pad=n=>String(n).padStart(2,'0');",
+          "const f=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());",
+          "const t=new Date(); const e=new Date(t); e.setDate(e.getDate()+3); const x=new Date(e); x.setFullYear(x.getFullYear()+1); x.setDate(x.getDate()-1);",
+          "pm.collectionVariables.set('proposalDate', f(t)); pm.collectionVariables.set('effDate', f(e)); pm.collectionVariables.set('expDate', f(x)+'T23:59:59');"
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "https://codev-in-gw.insuremo.com"
+    },
+    {
+      "key": "tenant",
+      "value": "proteccodev"
+    },
+    {
+      "key": "username",
+      "value": ""
+    },
+    {
+      "key": "password",
+      "value": ""
+    },
+    {
+      "key": "access_token",
+      "value": ""
+    },
+    {
+      "key": "agentCode",
+      "value": "PTY00000000000006"
+    },
+    {
+      "key": "proposalNo",
+      "value": ""
+    },
+    {
+      "key": "proposalDate",
+      "value": "2026-12-12"
+    },
+    {
+      "key": "effDate",
+      "value": "2026-12-15"
+    },
+    {
+      "key": "expDate",
+      "value": "2027-12-14T23:59:59"
+    }
+  ],
+  "item": [
+    {
+      "name": "0 Auth",
+      "item": [
+        {
+          "name": "Get Token",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"{{username}}\",\n  \"password\": \"{{password}}\",\n  \"tenant_code\": \"{{tenant}}\",\n  \"user_source_id\": \"platform\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/cas/get-token",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "cas",
+                "get-token"
+              ]
+            },
+            "description": "Fill the username and password collection variables first (do not save them in a shared copy). The token is stored in access_token for all other requests.",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('token returned', ()=>pm.expect(pm.response.json().access_token).to.be.a('string'));",
+                  "pm.collectionVariables.set('access_token', pm.response.json().access_token);"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "1 Agent float flow (PayMode 120)",
+      "item": [
+        {
+          "name": "1 Quick Quote",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ProductCode\": \"PCAR\",\n  \"InsurerProductCode\": \"1005\",\n  \"ChannelType\": \"AP\",\n  \"BusinessFrom\": \"NewBusiness\",\n  \"AgentCode\": \"{{agentCode}}\",\n  \"OrgCode\": \"90000\",\n  \"ProposalDate\": \"{{proposalDate}}\",\n  \"EffectiveDate\": \"{{effDate}}\",\n  \"PolicyCustomerList\": [\n    {\n      \"CustomerType\": \"IndiCustomer\",\n      \"IsPolicyHolder\": \"Y\",\n      \"IN_PinCode\": \"502107\",\n      \"IN_State\": \"36\"\n    }\n  ],\n  \"PolicyLobList\": [\n    {\n      \"MotorPolicyType\": \"TP\",\n      \"TypeOfCoverOpted\": \"Annual\",\n      \"PolicyRiskList\": [\n        {\n          \"Variant\": \"1020001001\",\n          \"VehicleCategory\": \"11\",\n          \"IsNewVehicle\": \"N\",\n          \"TPTenure\": 1,\n          \"CPATerm\": 1,\n          \"CPAOwnerDriverCover\": \"Y\",\n          \"TPStartDate\": \"{{effDate}}\",\n          \"TPEndDate\": \"{{expDate}}\",\n          \"CPAStartDate\": \"{{effDate}}\",\n          \"CPAEndDate\": \"{{expDate}}\",\n          \"RTOCode\": \"MH12\",\n          \"MultipleClaimsInLast5Years\": \"N\",\n          \"ConsecutiveClaimCountInPast2Years\": \"N\",\n          \"PolicyCoverageList\": [\n            {\n              \"ProductElementCode\": \"MOTORTP\",\n              \"PolicyBenefitList\": [\n                {\n                  \"ProductElementCode\": \"BASICTP\"\n                },\n                {\n                  \"ProductElementCode\": \"IMT20\",\n                  \"TPPDLimit\": 750000\n                }\n              ]\n            },\n            {\n              \"ProductElementCode\": \"PACOD\",\n              \"SumInsured\": 1500000\n            }\n          ]\n        }\n      ]\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/{{tenant}}/api-orchestration/v1/flow/partner/quickQuote",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "{{tenant}}",
+                "api-orchestration",
+                "v1",
+                "flow",
+                "partner",
+                "quickQuote"
+              ]
+            },
+            "description": ""
+          },
+          "response": [
+            {
+              "name": "Codev response (trace 0ec1363e28bcfaec2d10a0bc806b6027)",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"ProductCode\": \"PCAR\",\n  \"InsurerProductCode\": \"1005\",\n  \"ChannelType\": \"AP\",\n  \"BusinessFrom\": \"NewBusiness\",\n  \"AgentCode\": \"{{agentCode}}\",\n  \"OrgCode\": \"90000\",\n  \"ProposalDate\": \"{{proposalDate}}\",\n  \"EffectiveDate\": \"{{effDate}}\",\n  \"PolicyCustomerList\": [\n    {\n      \"CustomerType\": \"IndiCustomer\",\n      \"IsPolicyHolder\": \"Y\",\n      \"IN_PinCode\": \"502107\",\n      \"IN_State\": \"36\"\n    }\n  ],\n  \"PolicyLobList\": [\n    {\n      \"MotorPolicyType\": \"TP\",\n      \"TypeOfCoverOpted\": \"Annual\",\n      \"PolicyRiskList\": [\n        {\n          \"Variant\": \"1020001001\",\n          \"VehicleCategory\": \"11\",\n          \"IsNewVehicle\": \"N\",\n          \"TPTenure\": 1,\n          \"CPATerm\": 1,\n          \"CPAOwnerDriverCover\": \"Y\",\n          \"TPStartDate\": \"{{effDate}}\",\n          \"TPEndDate\": \"{{expDate}}\",\n          \"CPAStartDate\": \"{{effDate}}\",\n          \"CPAEndDate\": \"{{expDate}}\",\n          \"RTOCode\": \"MH12\",\n          \"MultipleClaimsInLast5Years\": \"N\",\n          \"ConsecutiveClaimCountInPast2Years\": \"N\",\n          \"PolicyCoverageList\": [\n            {\n              \"ProductElementCode\": \"MOTORTP\",\n              \"PolicyBenefitList\": [\n                {\n                  \"ProductElementCode\": \"BASICTP\"\n                },\n                {\n                  \"ProductElementCode\": \"IMT20\",\n                  \"TPPDLimit\": 750000\n                }\n              ]\n            },\n            {\n              \"ProductElementCode\": \"PACOD\",\n              \"SumInsured\": 1500000\n            }\n          ]\n        }\n      ]\n    }\n  ]\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/{{tenant}}/api-orchestration/v1/flow/partner/quickQuote",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "{{tenant}}",
+                    "api-orchestration",
+                    "v1",
+                    "flow",
+                    "partner",
+                    "quickQuote"
+                  ]
+                },
+                "description": ""
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "X-Mo-Trace-Id",
+                  "value": "0ec1363e28bcfaec2d10a0bc806b6027"
+                }
+              ],
+              "body": "{\n  \"AgentCode\": \"PTY00000000000006\",\n  \"BeforeVatPremium\": 2469,\n  \"BusinessFrom\": \"NewBusiness\",\n  \"CGST\": 0,\n  \"ChannelType\": \"AP\",\n  \"DuePremium\": 2913,\n  \"EffectiveDate\": \"2026-12-15\",\n  \"IGST\": 444,\n  \"IN_StateOfficeCode\": \"27\",\n  \"InsurerProductCode\": \"1005\",\n  \"IsPremiumCalcSuccess\": \"Y\",\n  \"OrgCode\": \"90000\",\n  \"PolicyCustomerList\": [\n    {\n      \"IN_PinCode\": \"502107\",\n      \"IN_State\": \"TELANGANA\"\n    }\n  ],\n  \"PolicyLobList\": [\n    {\n      \"MotorPolicyType\": \"TP\",\n      \"PolicyRiskList\": [\n        {\n          \"CPAEndDate\": \"2027-12-14T23:59:59\",\n          \"CPAOwnerDriverCover\": \"Y\",\n          \"CPAStartDate\": \"2026-12-15\",\n          \"CPATerm\": 1,\n          \"ConsecutiveClaimCountInPast2Years\": \"N\",\n          \"IsNewVehicle\": \"N\",\n          \"MultipleClaimsInLast5Years\": \"N\",\n          \"PolicyCoverageList\": [\n            {\n              \"BeforeVatPremium\": 2094,\n              \"CoverageName\": \"Liability to Third Parties\",\n              \"DuePremium\": 2471,\n              \"PolicyBenefitList\": [\n                {\n                  \"BeforeVatPremium\": 2094,\n                  \"CoverageName\": \"Third Party Bodily Injury\",\n                  \"ProductElementCode\": \"BASICTP\",\n                  \"SumInsured\": 9999999999\n                },\n                {\n                  \"BeforeVatPremium\": 0,\n                  \"CoverageName\": \"Third Party Property Damage\",\n                  \"ProductElementCode\": \"IMT20\",\n                  \"SumInsured\": 750000,\n                  \"TPPDLimit\": 750000\n                }\n              ],\n              \"ProductElementCode\": \"MOTORTP\",\n              \"SumInsured\": 9999999999\n            },\n            {\n              \"BeforeVatPremium\": 375,\n              \"CoverageName\": \"Personal Accident Cover for Owner Driver\",\n              \"DuePremium\": 442,\n              \"ProductElementCode\": \"PACOD\",\n              \"SumInsured\": 1500000\n            }\n          ],\n          \"TPEndDate\": \"2027-12-14T23:59:59\",\n          \"TPStartDate\": \"2026-12-15\",\n          \"TPTenure\": 1,\n          \"Variant\": \"1020001001\",\n          \"VehicleCategory\": \"11\"\n        }\n      ],\n      \"TypeOfCoverOpted\": \"Annual\"\n    }\n  ],\n  \"ProductCode\": \"PCAR\",\n  \"SGST\": 0,\n  \"StampDuty\": 0.5\n}"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', ()=>pm.response.to.have.status(200));",
+                  "const b=pm.response.json();",
+                  "pm.test('no error code', ()=>pm.expect(b.code, b.message).to.be.undefined);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "2 Create Proposal (agent float 120)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ProductCode\": \"PCAR\",\n  \"InsurerProductCode\": \"1005\",\n  \"ChannelType\": \"AP\",\n  \"BusinessFrom\": \"NewBusiness\",\n  \"AgentCode\": \"{{agentCode}}\",\n  \"OrgCode\": \"90000\",\n  \"ProposalDate\": \"{{proposalDate}}\",\n  \"EffectiveDate\": \"{{effDate}}\",\n  \"ExpiryDate\": \"{{expDate}}\",\n  \"PolicyCustomerList\": [\n    {\n      \"CustomerType\": \"IndiCustomer\",\n      \"IsPolicyHolder\": \"Y\",\n      \"IN_State\": \"36\",\n      \"CustomerName\": \"Protec ERY EndToEnd\",\n      \"FirstName\": \"Protec\",\n      \"LastName\": \"EndToEnd\",\n      \"GenderCode\": \"M\",\n      \"DateOfBirth\": \"1988-02-29\",\n      \"IdNo\": \"PROTE8248E\",\n      \"BusinessTel\": \"9000000000\",\n      \"Email\": \"customer@example.com\",\n      \"AddressLine1\": \"Street 1\",\n      \"IN_PinCode\": \"502107\",\n      \"AnnualIncome\": 500000,\n      \"Country\": \"IND\",\n      \"DpdaConsent\": \"Y\",\n      \"IN_Area\": \"Hitech City\",\n      \"IN_City\": \"Hyderabad\",\n      \"IN_District\": \"Rangareddy\",\n      \"IN_Occupation\": \"1\",\n      \"IN_SourceOfIncome\": \"1\",\n      \"IsPep\": \"N\",\n      \"TermsAndConditions\": \"Y\",\n      \"IN_Salutation\": \"1\"\n    }\n  ],\n  \"PolicyNomineeList\": [\n    {\n      \"NomineeName\": \"Test Nominee\",\n      \"NomineeRelationship\": \"F\",\n      \"NomineeAge\": 60,\n      \"SharePercentage\": 100,\n      \"NomineeMobileNo\": \"9000000001\"\n    }\n  ],\n  \"PolicyPaymentInfoList\": [\n    {\n      \"InstallmentType\": 10,\n      \"PayModeCode\": \"120\",\n      \"BillingType\": \"2\"\n    }\n  ],\n  \"PolicyLobList\": [\n    {\n      \"MotorPolicyType\": \"TP\",\n      \"TypeOfCoverOpted\": \"Annual\",\n      \"PolicyRiskList\": [\n        {\n          \"Variant\": \"1020001001\",\n          \"VehicleMake\": \"1020\",\n          \"VehicleModel\": \"1020001\",\n          \"VehicleCategory\": \"11\",\n          \"FuelType\": \"PETROL\",\n          \"VehicleBodyType\": \"HATCHBACK\",\n          \"EngineCapacity\": 999,\n          \"SeatingCapacity\": 5,\n          \"IsNewVehicle\": \"N\",\n          \"TPTenure\": 1,\n          \"CPATerm\": 1,\n          \"CPAOwnerDriverCover\": \"Y\",\n          \"TPStartDate\": \"{{effDate}}\",\n          \"TPEndDate\": \"{{expDate}}\",\n          \"CPAStartDate\": \"{{effDate}}\",\n          \"CPAEndDate\": \"{{expDate}}\",\n          \"RegistrationNo\": \"MH12AB8202\",\n          \"RegistrationDate\": \"2025-06-20\",\n          \"RTOCode\": \"MH12\",\n          \"RTOZone\": \"ZoneA\",\n          \"OwnerSerialNumber\": 1,\n          \"ChassisNo\": \"MA3EWDE1S00123456\",\n          \"EngineNo\": \"K12MN1234567\",\n          \"ManufactureYearInteger\": 2025,\n          \"IsPUCCertificateValid\": \"Y\",\n          \"VehicleUsage\": \"PRIVATE\",\n          \"MultipleClaimsInLast5Years\": \"N\",\n          \"ConsecutiveClaimCountInPast2Years\": \"N\",\n          \"PolicyCoverageList\": [\n            {\n              \"ProductElementCode\": \"MOTORTP\",\n              \"PolicyBenefitList\": [\n                {\n                  \"ProductElementCode\": \"BASICTP\"\n                },\n                {\n                  \"ProductElementCode\": \"IMT20\",\n                  \"TPPDLimit\": 750000\n                }\n              ]\n            },\n            {\n              \"ProductElementCode\": \"PACOD\",\n              \"SumInsured\": 1500000\n            }\n          ],\n          \"IsFinancedVehicle\": \"N\",\n          \"IsCNGLPGKitApplicable\": \"N\"\n        }\n      ]\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/{{tenant}}/api-orchestration/v1/flow/partner/create-proposal",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "{{tenant}}",
+                "api-orchestration",
+                "v1",
+                "flow",
+                "partner",
+                "create-proposal"
+              ]
+            },
+            "description": "Saves ProposalNo into the proposalNo variable."
+          },
+          "response": [
+            {
+              "name": "Codev response (trace 896249b81afb4accf404bed035e93f56)",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"ProductCode\": \"PCAR\",\n  \"InsurerProductCode\": \"1005\",\n  \"ChannelType\": \"AP\",\n  \"BusinessFrom\": \"NewBusiness\",\n  \"AgentCode\": \"{{agentCode}}\",\n  \"OrgCode\": \"90000\",\n  \"ProposalDate\": \"{{proposalDate}}\",\n  \"EffectiveDate\": \"{{effDate}}\",\n  \"ExpiryDate\": \"{{expDate}}\",\n  \"PolicyCustomerList\": [\n    {\n      \"CustomerType\": \"IndiCustomer\",\n      \"IsPolicyHolder\": \"Y\",\n      \"IN_State\": \"36\",\n      \"CustomerName\": \"Protec ERY EndToEnd\",\n      \"FirstName\": \"Protec\",\n      \"LastName\": \"EndToEnd\",\n      \"GenderCode\": \"M\",\n      \"DateOfBirth\": \"1988-02-29\",\n      \"IdNo\": \"PROTE8248E\",\n      \"BusinessTel\": \"9000000000\",\n      \"Email\": \"customer@example.com\",\n      \"AddressLine1\": \"Street 1\",\n      \"IN_PinCode\": \"502107\",\n      \"AnnualIncome\": 500000,\n      \"Country\": \"IND\",\n      \"DpdaConsent\": \"Y\",\n      \"IN_Area\": \"Hitech City\",\n      \"IN_City\": \"Hyderabad\",\n      \"IN_District\": \"Rangareddy\",\n      \"IN_Occupation\": \"1\",\n      \"IN_SourceOfIncome\": \"1\",\n      \"IsPep\": \"N\",\n      \"TermsAndConditions\": \"Y\",\n      \"IN_Salutation\": \"1\"\n    }\n  ],\n  \"PolicyNomineeList\": [\n    {\n      \"NomineeName\": \"Test Nominee\",\n      \"NomineeRelationship\": \"F\",\n      \"NomineeAge\": 60,\n      \"SharePercentage\": 100,\n      \"NomineeMobileNo\": \"9000000001\"\n    }\n  ],\n  \"PolicyPaymentInfoList\": [\n    {\n      \"InstallmentType\": 10,\n      \"PayModeCode\": \"120\",\n      \"BillingType\": \"2\"\n    }\n  ],\n  \"PolicyLobList\": [\n    {\n      \"MotorPolicyType\": \"TP\",\n      \"TypeOfCoverOpted\": \"Annual\",\n      \"PolicyRiskList\": [\n        {\n          \"Variant\": \"1020001001\",\n          \"VehicleMake\": \"1020\",\n          \"VehicleModel\": \"1020001\",\n          \"VehicleCategory\": \"11\",\n          \"FuelType\": \"PETROL\",\n          \"VehicleBodyType\": \"HATCHBACK\",\n          \"EngineCapacity\": 999,\n          \"SeatingCapacity\": 5,\n          \"IsNewVehicle\": \"N\",\n          \"TPTenure\": 1,\n          \"CPATerm\": 1,\n          \"CPAOwnerDriverCover\": \"Y\",\n          \"TPStartDate\": \"{{effDate}}\",\n          \"TPEndDate\": \"{{expDate}}\",\n          \"CPAStartDate\": \"{{effDate}}\",\n          \"CPAEndDate\": \"{{expDate}}\",\n          \"RegistrationNo\": \"MH12AB8202\",\n          \"RegistrationDate\": \"2025-06-20\",\n          \"RTOCode\": \"MH12\",\n          \"RTOZone\": \"ZoneA\",\n          \"OwnerSerialNumber\": 1,\n          \"ChassisNo\": \"MA3EWDE1S00123456\",\n          \"EngineNo\": \"K12MN1234567\",\n          \"ManufactureYearInteger\": 2025,\n          \"IsPUCCertificateValid\": \"Y\",\n          \"VehicleUsage\": \"PRIVATE\",\n          \"MultipleClaimsInLast5Years\": \"N\",\n          \"ConsecutiveClaimCountInPast2Years\": \"N\",\n          \"PolicyCoverageList\": [\n            {\n              \"ProductElementCode\": \"MOTORTP\",\n              \"PolicyBenefitList\": [\n                {\n                  \"ProductElementCode\": \"BASICTP\"\n                },\n                {\n                  \"ProductElementCode\": \"IMT20\",\n                  \"TPPDLimit\": 750000\n                }\n              ]\n            },\n            {\n              \"ProductElementCode\": \"PACOD\",\n              \"SumInsured\": 1500000\n            }\n          ],\n          \"IsFinancedVehicle\": \"N\",\n          \"IsCNGLPGKitApplicable\": \"N\"\n        }\n      ]\n    }\n  ]\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/{{tenant}}/api-orchestration/v1/flow/partner/create-proposal",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "{{tenant}}",
+                    "api-orchestration",
+                    "v1",
+                    "flow",
+                    "partner",
+                    "create-proposal"
+                  ]
+                },
+                "description": "Saves ProposalNo into the proposalNo variable."
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "X-Mo-Trace-Id",
+                  "value": "896249b81afb4accf404bed035e93f56"
+                }
+              ],
+              "body": "{\n  \"AgentCode\": \"PTY00000000000006\",\n  \"BeforeVatPremium\": 2469,\n  \"BusinessFrom\": \"NewBusiness\",\n  \"CGST\": 0,\n  \"ChannelType\": \"AP\",\n  \"DuePremium\": 2913,\n  \"EffectiveDate\": \"2026-12-15\",\n  \"ExpiryDate\": \"2027-12-14T23:59:59\",\n  \"IGST\": 444,\n  \"IN_StateOfficeCode\": \"27\",\n  \"InsurerProductCode\": \"1005\",\n  \"IsPremiumCalcSuccess\": \"Y\",\n  \"OrgCode\": \"90000\",\n  \"PolicyCustomerList\": [\n    {\n      \"CustomerName\": \"Protec ERY EndToEnd\",\n      \"IN_PinCode\": \"502107\",\n      \"IN_State\": \"36\",\n      \"IN_State_CodeDesc\": \"Telangana\"\n    }\n  ],\n  \"PolicyLobList\": [\n    {\n      \"MotorPolicyType\": \"TP\",\n      \"PolicyRiskList\": [\n        {\n          \"CPAEndDate\": \"2027-12-14T23:59:59\",\n          \"CPAOwnerDriverCover\": \"Y\",\n          \"CPAStartDate\": \"2026-12-15\",\n          \"CPATerm\": 1,\n          \"ChassisNo\": \"MA3EWDE1S00123456\",\n          \"ConsecutiveClaimCountInPast2Years\": \"N\",\n          \"EngineCapacity\": 999,\n          \"EngineNo\": \"K12MN1234567\",\n          \"FuelType\": \"PETROL\",\n          \"IsFinancedVehicle\": \"N\",\n          \"IsNewVehicle\": \"N\",\n          \"IsPUCCertificateValid\": \"Y\",\n          \"ManufactureYearInteger\": 2025,\n          \"MultipleClaimsInLast5Years\": \"N\",\n          \"OwnerSerialNumber\": 1,\n          \"PolicyCoverageList\": [\n            {\n              \"BeforeVatPremium\": 2094,\n              \"CoverageName\": \"Liability to Third Parties\",\n              \"DuePremium\": 2471,\n              \"PolicyBenefitList\": [\n                {\n                  \"BeforeVatPremium\": 2094,\n                  \"CoverageName\": \"Third Party Bodily Injury\",\n                  \"ProductElementCode\": \"BASICTP\",\n                  \"SumInsured\": 9999999999\n                },\n                {\n                  \"BeforeVatPremium\": 0,\n                  \"CoverageName\": \"Third Party Property Damage\",\n                  \"ProductElementCode\": \"IMT20\",\n                  \"SumInsured\": 750000,\n                  \"TPPDLimit\": 750000\n                }\n              ],\n              \"ProductElementCode\": \"MOTORTP\",\n              \"SumInsured\": 9999999999\n            },\n            {\n              \"BeforeVatPremium\": 375,\n              \"CoverageName\": \"Personal Accident Cover for Owner Driver\",\n              \"DuePremium\": 442,\n              \"ProductElementCode\": \"PACOD\",\n              \"SumInsured\": 1500000\n            }\n          ],\n          \"RTOCode\": \"MH12\",\n          \"RTOZone\": \"ZoneA\",\n          \"RegistrationDate\": \"2025-06-20\",\n          \"RegistrationNo\": \"MH12AB8202\",\n          \"SeatingCapacity\": 5,\n          \"TPEndDate\": \"2027-12-14T23:59:59\",\n          \"TPStartDate\": \"2026-12-15\",\n          \"TPTenure\": 1,\n          \"Variant\": \"1020001001\",\n          \"VehicleAgeInteger\": 1,\n          \"VehicleBodyType\": \"HATCHBACK\",\n          \"VehicleCategory\": \"11\",\n          \"VehicleMake\": \"1020\",\n          \"VehicleModel\": \"1020001\",\n          \"VehicleUsage\": \"PRIVATE\"\n        }\n      ],\n      \"TypeOfCoverOpted\": \"Annual\"\n    }\n  ],\n  \"PremiumCurrencyCode\": \"INR\",\n  \"PremiumLocalExchangeRate\": 1,\n  \"ProductCode\": \"PCAR\",\n  \"ProposalDate\": \"2026-12-12\",\n  \"ProposalNo\": \"PQ-1005-26-00048534\",\n  \"ProposalStatus\": \"1\",\n  \"ProposalStatus_CodeDesc\": \"Quote\",\n  \"SGST\": 0,\n  \"StampDuty\": 0.5\n}"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', ()=>pm.response.to.have.status(200));",
+                  "const b=pm.response.json();",
+                  "pm.test('no error code', ()=>pm.expect(b.code, b.message).to.be.undefined);",
+                  "if(b.ProposalNo){pm.collectionVariables.set('proposalNo', b.ProposalNo);}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "3 KYC Redirection",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"sourceType\": \"AP\",\n  \"partyIndicator\": \"N\",\n  \"partyType\": \"IND\",\n  \"proposalNo\": \"{{proposalNo}}\",\n  \"partyName\": \"Protec ERY EndToEnd\",\n  \"panNumber\": \"PROTE8248E\",\n  \"returnUrl\": \"https://partner.example.com/kyc-return\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/{{tenant}}/api-orchestration/v1/flow/KycInitiate",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "{{tenant}}",
+                "api-orchestration",
+                "v1",
+                "flow",
+                "KycInitiate"
+              ]
+            },
+            "description": ""
+          },
+          "response": [
+            {
+              "name": "Codev response (trace 56fd5953163e8a1157702525f7280476)",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"sourceType\": \"AP\",\n  \"partyIndicator\": \"N\",\n  \"partyType\": \"IND\",\n  \"proposalNo\": \"{{proposalNo}}\",\n  \"partyName\": \"Protec ERY EndToEnd\",\n  \"panNumber\": \"PROTE8248E\",\n  \"returnUrl\": \"https://partner.example.com/kyc-return\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/{{tenant}}/api-orchestration/v1/flow/KycInitiate",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "{{tenant}}",
+                    "api-orchestration",
+                    "v1",
+                    "flow",
+                    "KycInitiate"
+                  ]
+                },
+                "description": ""
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "X-Mo-Trace-Id",
+                  "value": "56fd5953163e8a1157702525f7280476"
+                }
+              ],
+              "body": "{\n  \"requestId\": \"1797070100345-9762f064-8032-406f-84ac-67f959a3e79e\",\n  \"result\": {\n    \"startKycUrl\": \"https://link-kyc.idv.hyperverge.co/?identifier=24628f1d-caab-43c8-a647-c6ab4070506b_NAP_PQ-1005-26-00048534_20261212\"\n  },\n  \"status\": \"success\",\n  \"statusCode\": 200,\n  \"transactionId\": \"NAP_PQ-1005-26-00048534_20261212\"\n}"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', ()=>pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "4 KYC Status",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"PAN\": \"PROTE8248E\",\n  \"DateOfBirth\": \"1988-02-29\",\n  \"Name\": \"Protec ERY EndToEnd\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/{{tenant}}/api-orchestration/v1/flow/partner/kycStatus",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "{{tenant}}",
+                "api-orchestration",
+                "v1",
+                "flow",
+                "partner",
+                "kycStatus"
+              ]
+            },
+            "description": ""
+          },
+          "response": [
+            {
+              "name": "Codev response - existing customer CUS26000041 (trace 63ee150ba7b3d95bdea58d953f67e373)",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"PAN\": \"PROTE8248E\",\n  \"DateOfBirth\": \"1988-02-29\",\n  \"Name\": \"Protec ERY EndToEnd\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/{{tenant}}/api-orchestration/v1/flow/partner/kycStatus",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "{{tenant}}",
+                    "api-orchestration",
+                    "v1",
+                    "flow",
+                    "partner",
+                    "kycStatus"
+                  ]
+                },
+                "description": ""
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "X-Mo-Trace-Id",
+                  "value": "63ee150ba7b3d95bdea58d953f67e373"
+                }
+              ],
+              "body": "{\n  \"DateOfBirth\": \"1988-02-29\",\n  \"FirstName\": \"Protec\",\n  \"Gender\": \"M\",\n  \"HighRiskCustomer\": \"N\",\n  \"IdNumber\": \"PROTE****E\",\n  \"IsOrgParty\": \"N\",\n  \"IsPep\": \"N\",\n  \"KycStatus\": \"3\",\n  \"KycStatus_CodeDesc\": \"Failed\",\n  \"LastName\": \"EndToEnd\",\n  \"PartyAddressList\": [\n    {\n      \"AddressLine1\": \"1111\",\n      \"AddressType\": \"1\",\n      \"Country\": \"7\",\n      \"IN_Area\": \"36663\",\n      \"IN_Area_CodeDesc\": \"Bangarampeta\",\n      \"IN_City\": \"275\",\n      \"IN_City_CodeDesc\": \"Addatigala\",\n      \"IN_District\": \"29\",\n      \"IN_PinCode\": \"535591\",\n      \"IN_State\": \"35\",\n      \"IN_State_CodeDesc\": \"Andaman and Nicobar Islands\",\n      \"IsPrimaryAddress\": \"Y\"\n    }\n  ],\n  \"PartyCode\": \"CUS26000041\",\n  \"PartyContactList\": [\n    {\n      \"BusinessTel\": \"90*****000\",\n      \"Email\": \"c******r@example.com\",\n      \"IsPrimaryContact\": \"Y\"\n    }\n  ],\n  \"PartyName\": \"Protec ERY EndToEnd\",\n  \"PartyStatus\": \"1\",\n  \"PartyStatus_CodeDesc\": \"Valid\",\n  \"PartyType\": \"1\",\n  \"PartyType_CodeDesc\": \"Individual\"\n}"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', ()=>pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "5 Submit Proposal",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ProposalNo\": \"{{proposalNo}}\",\n  \"AgentCode\": \"{{agentCode}}\",\n  \"PolicyCustomerList\": [\n    {\n      \"CustomerType\": \"IndiCustomer\",\n      \"IsPolicyHolder\": \"Y\",\n      \"IN_State\": \"36\",\n      \"CustomerName\": \"Protec ERY EndToEnd\",\n      \"FirstName\": \"Protec\",\n      \"LastName\": \"EndToEnd\",\n      \"GenderCode\": \"M\",\n      \"DateOfBirth\": \"1988-02-29\",\n      \"IdNo\": \"PROTE8248E\",\n      \"BusinessTel\": \"9000000000\",\n      \"Email\": \"customer@example.com\",\n      \"AddressLine1\": \"Street 1\",\n      \"IN_PinCode\": \"502107\",\n      \"AnnualIncome\": 500000,\n      \"Country\": \"IND\",\n      \"DpdaConsent\": \"Y\",\n      \"IN_Area\": \"Hitech City\",\n      \"IN_City\": \"Hyderabad\",\n      \"IN_District\": \"Rangareddy\",\n      \"IN_Occupation\": \"1\",\n      \"IN_SourceOfIncome\": \"1\",\n      \"IsPep\": \"N\",\n      \"TermsAndConditions\": \"Y\",\n      \"IN_Salutation\": \"1\"\n    }\n  ],\n  \"PolicyPaymentInfoList\": [\n    {\n      \"PayModeCode\": \"120\",\n      \"BillingType\": \"2\",\n      \"InstallmentType\": 10\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/{{tenant}}/api-orchestration/v1/flow/partner/proposal",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "{{tenant}}",
+                "api-orchestration",
+                "v1",
+                "flow",
+                "partner",
+                "proposal"
+              ]
+            },
+            "description": "Agent float (120) runs to Issuance; Protec PG (108) runs to Bind."
+          },
+          "response": [
+            {
+              "name": "Codev response - existing customer (KYC Failed) (trace 07e7d64f08c7834dde9e5667f160c4e0)",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"ProposalNo\": \"{{proposalNo}}\",\n  \"AgentCode\": \"{{agentCode}}\",\n  \"PolicyCustomerList\": [\n    {\n      \"CustomerType\": \"IndiCustomer\",\n      \"IsPolicyHolder\": \"Y\",\n      \"IN_State\": \"36\",\n      \"CustomerName\": \"Protec ERY EndToEnd\",\n      \"FirstName\": \"Protec\",\n      \"LastName\": \"EndToEnd\",\n      \"GenderCode\": \"M\",\n      \"DateOfBirth\": \"1988-02-29\",\n      \"IdNo\": \"PROTE8248E\",\n      \"BusinessTel\": \"9000000000\",\n      \"Email\": \"customer@example.com\",\n      \"AddressLine1\": \"Street 1\",\n      \"IN_PinCode\": \"502107\",\n      \"AnnualIncome\": 500000,\n      \"Country\": \"IND\",\n      \"DpdaConsent\": \"Y\",\n      \"IN_Area\": \"Hitech City\",\n      \"IN_City\": \"Hyderabad\",\n      \"IN_District\": \"Rangareddy\",\n      \"IN_Occupation\": \"1\",\n      \"IN_SourceOfIncome\": \"1\",\n      \"IsPep\": \"N\",\n      \"TermsAndConditions\": \"Y\",\n      \"IN_Salutation\": \"1\"\n    }\n  ],\n  \"PolicyPaymentInfoList\": [\n    {\n      \"PayModeCode\": \"120\",\n      \"BillingType\": \"2\",\n      \"InstallmentType\": 10\n    }\n  ]\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/{{tenant}}/api-orchestration/v1/flow/partner/proposal",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "{{tenant}}",
+                    "api-orchestration",
+                    "v1",
+                    "flow",
+                    "partner",
+                    "proposal"
+                  ]
+                },
+                "description": "Agent float (120) runs to Issuance; Protec PG (108) runs to Bind."
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "X-Mo-Trace-Id",
+                  "value": "07e7d64f08c7834dde9e5667f160c4e0"
+                }
+              ],
+              "body": "{\n  \"code\": \"PR-ISS-001\",\n  \"message\": \"The policy could not be issued.\",\n  \"messages\": [\n    {\n      \"message\": \"Customer CUS26000041 has not completed KYC verification (current KYC status: Failed). The customer must be KYC-verified before prepayment/issue.\"\n    }\n  ],\n  \"status\": 422,\n  \"traceId\": \"07e7d64f08c7834dde9e5667f160c4e0\"\n}"
+            },
+            {
+              "name": "Codev response - new customer, issued a moment later (BUG-01: status 6 returned) (trace 5b1a992de24f5169d53952542a0ca77d)",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"ProposalNo\": \"{{proposalNo}}\",\n  \"AgentCode\": \"{{agentCode}}\",\n  \"PolicyCustomerList\": [\n    {\n      \"CustomerType\": \"IndiCustomer\",\n      \"IsPolicyHolder\": \"Y\",\n      \"IN_State\": \"36\",\n      \"CustomerName\": \"Protec ERY EndToEnd\",\n      \"FirstName\": \"Protec\",\n      \"LastName\": \"EndToEnd\",\n      \"GenderCode\": \"M\",\n      \"DateOfBirth\": \"1988-02-29\",\n      \"IdNo\": \"PROTE8248E\",\n      \"BusinessTel\": \"9000000000\",\n      \"Email\": \"customer@example.com\",\n      \"AddressLine1\": \"Street 1\",\n      \"IN_PinCode\": \"502107\",\n      \"AnnualIncome\": 500000,\n      \"Country\": \"IND\",\n      \"DpdaConsent\": \"Y\",\n      \"IN_Area\": \"Hitech City\",\n      \"IN_City\": \"Hyderabad\",\n      \"IN_District\": \"Rangareddy\",\n      \"IN_Occupation\": \"1\",\n      \"IN_SourceOfIncome\": \"1\",\n      \"IsPep\": \"N\",\n      \"TermsAndConditions\": \"Y\",\n      \"IN_Salutation\": \"1\"\n    }\n  ],\n  \"PolicyPaymentInfoList\": [\n    {\n      \"PayModeCode\": \"120\",\n      \"BillingType\": \"2\",\n      \"InstallmentType\": 10\n    }\n  ]\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/{{tenant}}/api-orchestration/v1/flow/partner/proposal",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "{{tenant}}",
+                    "api-orchestration",
+                    "v1",
+                    "flow",
+                    "partner",
+                    "proposal"
+                  ]
+                },
+                "description": "Agent float (120) runs to Issuance; Protec PG (108) runs to Bind."
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "X-Mo-Trace-Id",
+                  "value": "5b1a992de24f5169d53952542a0ca77d"
+                }
+              ],
+              "body": "{\n  \"AgentCode\": \"PTY00000000000006\",\n  \"BeforeVatPremium\": 2469,\n  \"BusinessFrom\": \"NewBusiness\",\n  \"CGST\": 0,\n  \"ChannelType\": \"AP\",\n  \"DuePremium\": 2913,\n  \"EffectiveDate\": \"2026-12-15\",\n  \"ExpiryDate\": \"2027-12-14T23:59:59\",\n  \"IGST\": 444,\n  \"IN_StateOfficeCode\": \"27\",\n  \"InsurerProductCode\": \"1005\",\n  \"IsPremiumCalcSuccess\": \"Y\",\n  \"OrgCode\": \"90000\",\n  \"PolicyCustomerList\": [\n    {\n      \"CustomerName\": \"Test Customer\",\n      \"IN_PinCode\": \"502107\",\n      \"IN_State\": \"36\",\n      \"IN_State_CodeDesc\": \"Telangana\"\n    }\n  ],\n  \"PolicyLobList\": [\n    {\n      \"MotorPolicyType\": \"TP\",\n      \"PolicyRiskList\": [\n        {\n          \"CPAEndDate\": \"2027-12-14T23:59:59\",\n          \"CPAOwnerDriverCover\": \"Y\",\n          \"CPAStartDate\": \"2026-12-15\",\n          \"CPATerm\": 1,\n          \"ChassisNo\": \"MA3EWDE1S00123456\",\n          \"ConsecutiveClaimCountInPast2Years\": \"N\",\n          \"EngineCapacity\": 999,\n          \"EngineNo\": \"K12MN1234567\",\n          \"FuelType\": \"PETROL\",\n          \"IsFinancedVehicle\": \"N\",\n          \"IsNewVehicle\": \"N\",\n          \"IsPUCCertificateValid\": \"Y\",\n          \"ManufactureYearInteger\": 2025,\n          \"MultipleClaimsInLast5Years\": \"N\",\n          \"OwnerSerialNumber\": 1,\n          \"PolicyCoverageList\": [\n            {\n              \"BeforeVatPremium\": 2094,\n              \"CoverageName\": \"Liability to Third Parties\",\n              \"DuePremium\": 2471,\n              \"PolicyBenefitList\": [\n                {\n                  \"BeforeVatPremium\": 2094,\n                  \"CoverageName\": \"Third Party Bodily Injury\",\n                  \"ProductElementCode\": \"BASICTP\",\n                  \"SumInsured\": 9999999999\n                },\n                {\n                  \"BeforeVatPremium\": 0,\n                  \"CoverageName\": \"Third Party Property Damage\",\n                  \"ProductElementCode\": \"IMT20\",\n                  \"SumInsured\": 750000,\n                  \"TPPDLimit\": 750000\n                }\n              ],\n              \"ProductElementCode\": \"MOTORTP\"\n            },\n            {\n              \"BeforeVatPremium\": 375,\n              \"CoverageName\": \"Personal Accident Cover for Owner Driver\",\n              \"DuePremium\": 442,\n              \"ProductElementCode\": \"PACOD\",\n              \"SumInsured\": 1500000\n            }\n          ],\n          \"RTOCode\": \"MH12\",\n          \"RTOZone\": \"ZoneA\",\n          \"RegistrationDate\": \"2025-06-20\",\n          \"RegistrationNo\": \"MH12AB8202\",\n          \"SeatingCapacity\": 5,\n          \"TPEndDate\": \"2027-12-14T23:59:59\",\n          \"TPStartDate\": \"2026-12-15\",\n          \"TPTenure\": 1,\n          \"Variant\": \"1020001001\",\n          \"VehicleBodyType\": \"HATCHBACK\",\n          \"VehicleCategory\": \"11\",\n          \"VehicleMake\": \"1020\",\n          \"VehicleModel\": \"1020001\",\n          \"VehicleUsage\": \"PRIVATE\"\n        }\n      ],\n      \"TypeOfCoverOpted\": \"Annual\"\n    }\n  ],\n  \"PolicyPaymentInfoList\": [\n    {\n      \"BillingType\": \"2\",\n      \"BillingType_CodeDesc\": \"Agent Billing\",\n      \"InstallmentPeriodCount\": 1,\n      \"InstallmentType\": \"10\",\n      \"InstallmentType_CodeDesc\": \"No Installment\",\n      \"PayModeCode\": \"120\",\n      \"PayModeCode_CodeDesc\": \"Float\"\n    }\n  ],\n  \"PremiumCurrencyCode\": \"INR\",\n  \"ProductCode\": \"PCAR\",\n  \"ProposalDate\": \"2026-12-12\",\n  \"ProposalNo\": \"PQ-1005-26-00048544\",\n  \"ProposalStatus\": \"6\",\n  \"ProposalStatus_CodeDesc\": \"Waiting For Payment\",\n  \"SGST\": 0,\n  \"StampDuty\": 0.5\n}"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', ()=>pm.response.to.have.status(200));",
+                  "const b=pm.response.json();",
+                  "pm.test('no error code', ()=>pm.expect(b.code, b.message).to.be.undefined);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "6 Policy Status",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ProposalNo\": \"{{proposalNo}}\",\n  \"AgentCode\": \"{{agentCode}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/{{tenant}}/api-orchestration/v1/flow/partner/policyStatus",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "{{tenant}}",
+                "api-orchestration",
+                "v1",
+                "flow",
+                "partner",
+                "policyStatus"
+              ]
+            },
+            "description": ""
+          },
+          "response": [
+            {
+              "name": "Codev response (trace 39a07937c5a01577fa8a4083e4ef9e6f)",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"ProposalNo\": \"{{proposalNo}}\",\n  \"AgentCode\": \"{{agentCode}}\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/{{tenant}}/api-orchestration/v1/flow/partner/policyStatus",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "{{tenant}}",
+                    "api-orchestration",
+                    "v1",
+                    "flow",
+                    "partner",
+                    "policyStatus"
+                  ]
+                },
+                "description": ""
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "X-Mo-Trace-Id",
+                  "value": "39a07937c5a01577fa8a4083e4ef9e6f"
+                }
+              ],
+              "body": "{\n  \"AgentCode\": \"PTY00000000000006\",\n  \"OrgCode\": \"90000\",\n  \"OrgCode_CodeDesc\": \"Mumbai\",\n  \"PolicyCustomerList\": [\n    {\n      \"CustomerName\": \"Protec ERY EndToEnd\",\n      \"IN_State\": \"36\",\n      \"IN_State_CodeDesc\": \"Telangana\"\n    }\n  ],\n  \"PolicyStatus\": 1,\n  \"PolicyStatus_CodeDesc\": \"Not Effective\",\n  \"ProductCode\": \"PCAR\",\n  \"ProposalDate\": \"2026-12-12\",\n  \"ProposalNo\": \"PQ-1005-26-00048534\",\n  \"ProposalStatus\": \"6\",\n  \"ProposalStatus_CodeDesc\": \"Waiting For Payment\"\n}"
+            },
+            {
+              "name": "Codev response - issued policy (trace 9b34da3cbf17c81b3124c50e0f36f0cb)",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"ProposalNo\": \"{{proposalNo}}\",\n  \"AgentCode\": \"{{agentCode}}\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/{{tenant}}/api-orchestration/v1/flow/partner/policyStatus",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "{{tenant}}",
+                    "api-orchestration",
+                    "v1",
+                    "flow",
+                    "partner",
+                    "policyStatus"
+                  ]
+                },
+                "description": ""
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "X-Mo-Trace-Id",
+                  "value": "9b34da3cbf17c81b3124c50e0f36f0cb"
+                }
+              ],
+              "body": "{\n  \"AgentCode\": \"PTY00000000000006\",\n  \"OrgCode\": \"90000\",\n  \"OrgCode_CodeDesc\": \"Mumbai\",\n  \"PolicyCustomerList\": [\n    {\n      \"CustomerName\": \"Test Customer\",\n      \"IN_State\": \"36\",\n      \"IN_State_CodeDesc\": \"Telangana\"\n    }\n  ],\n  \"PolicyNo\": \"PP-1005-26-00023558-00\",\n  \"PolicyStatus\": 2,\n  \"PolicyStatus_CodeDesc\": \"Effective\",\n  \"ProductCode\": \"PCAR\",\n  \"ProposalDate\": \"2026-12-12\",\n  \"ProposalNo\": \"PQ-1005-26-00048544\",\n  \"ProposalStatus\": \"3\",\n  \"ProposalStatus_CodeDesc\": \"Issued\"\n}"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', ()=>pm.response.to.have.status(200));",
+                  "const b=pm.response.json();",
+                  "pm.test('no error code', ()=>pm.expect(b.code, b.message).to.be.undefined);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "7 Load Policy",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ProposalNo\": \"{{proposalNo}}\",\n  \"AgentCode\": \"{{agentCode}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/{{tenant}}/api-orchestration/v1/flow/partner/loadPolicy",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "{{tenant}}",
+                "api-orchestration",
+                "v1",
+                "flow",
+                "partner",
+                "loadPolicy"
+              ]
+            },
+            "description": ""
+          },
+          "response": [
+            {
+              "name": "Codev response (trace 88d441aac75de43b24854e10e153acf6)",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"ProposalNo\": \"{{proposalNo}}\",\n  \"AgentCode\": \"{{agentCode}}\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/{{tenant}}/api-orchestration/v1/flow/partner/loadPolicy",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "{{tenant}}",
+                    "api-orchestration",
+                    "v1",
+                    "flow",
+                    "partner",
+                    "loadPolicy"
+                  ]
+                },
+                "description": ""
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "X-Mo-Trace-Id",
+                  "value": "88d441aac75de43b24854e10e153acf6"
+                }
+              ],
+              "body": "{\n  \"AgentCode\": \"PTY00000000000006\",\n  \"BeforeVatPremium\": 2469,\n  \"BusinessFrom\": \"NewBusiness\",\n  \"CGST\": 0,\n  \"ChannelType\": \"AP\",\n  \"DuePremium\": 2913,\n  \"EffectiveDate\": \"2026-12-15\",\n  \"ExpiryDate\": \"2027-12-14T23:59:59\",\n  \"IGST\": 444,\n  \"IN_StateOfficeCode\": \"27\",\n  \"InsurerProductCode\": \"1005\",\n  \"IsPremiumCalcSuccess\": \"Y\",\n  \"OrgCode\": \"90000\",\n  \"PolicyCustomerList\": [\n    {\n      \"CustomerName\": \"Protec ERY EndToEnd\",\n      \"IN_PinCode\": \"502107\",\n      \"IN_State\": \"36\",\n      \"IN_State_CodeDesc\": \"Telangana\"\n    }\n  ],\n  \"PolicyLobList\": [\n    {\n      \"MotorPolicyType\": \"TP\",\n      \"PolicyRiskList\": [\n        {\n          \"CPAEndDate\": \"2027-12-14T23:59:59\",\n          \"CPAOwnerDriverCover\": \"Y\",\n          \"CPAStartDate\": \"2026-12-15\",\n          \"CPATerm\": 1,\n          \"ChassisNo\": \"MA3EWDE1S00123456\",\n          \"ConsecutiveClaimCountInPast2Years\": \"N\",\n          \"EngineCapacity\": 999,\n          \"EngineNo\": \"K12MN1234567\",\n          \"FuelType\": \"PETROL\",\n          \"IsFinancedVehicle\": \"N\",\n          \"IsNewVehicle\": \"N\",\n          \"IsPUCCertificateValid\": \"Y\",\n          \"ManufactureYearInteger\": 2025,\n          \"MultipleClaimsInLast5Years\": \"N\",\n          \"OwnerSerialNumber\": 1,\n          \"PolicyCoverageList\": [\n            {\n              \"BeforeVatPremium\": 2094,\n              \"CoverageName\": \"Liability to Third Parties\",\n              \"DuePremium\": 2471,\n              \"PolicyBenefitList\": [\n                {\n                  \"BeforeVatPremium\": 2094,\n                  \"CoverageName\": \"Third Party Bodily Injury\",\n                  \"ProductElementCode\": \"BASICTP\",\n                  \"SumInsured\": 9999999999\n                },\n                {\n                  \"BeforeVatPremium\": 0,\n                  \"CoverageName\": \"Third Party Property Damage\",\n                  \"ProductElementCode\": \"IMT20\",\n                  \"SumInsured\": 750000,\n                  \"TPPDLimit\": 750000\n                }\n              ],\n              \"ProductElementCode\": \"MOTORTP\"\n            },\n            {\n              \"BeforeVatPremium\": 375,\n              \"CoverageName\": \"Personal Accident Cover for Owner Driver\",\n              \"DuePremium\": 442,\n              \"ProductElementCode\": \"PACOD\",\n              \"SumInsured\": 1500000\n            }\n          ],\n          \"RTOCode\": \"MH12\",\n          \"RTOZone\": \"ZoneA\",\n          \"RegistrationDate\": \"2025-06-20\",\n          \"RegistrationNo\": \"MH12AB8202\",\n          \"SeatingCapacity\": 5,\n          \"TPEndDate\": \"2027-12-14T23:59:59\",\n          \"TPStartDate\": \"2026-12-15\",\n          \"TPTenure\": 1,\n          \"Variant\": \"1020001001\",\n          \"VehicleBodyType\": \"HATCHBACK\",\n          \"VehicleCategory\": \"11\",\n          \"VehicleMake\": \"1020\",\n          \"VehicleModel\": \"1020001\",\n          \"VehicleUsage\": \"PRIVATE\"\n        }\n      ],\n      \"TypeOfCoverOpted\": \"Annual\"\n    }\n  ],\n  \"PolicyPaymentInfoList\": [\n    {\n      \"BillingType\": \"2\",\n      \"BillingType_CodeDesc\": \"Agent Billing\",\n      \"InstallmentPeriodCount\": 1,\n      \"InstallmentType\": \"10\",\n      \"InstallmentType_CodeDesc\": \"No Installment\",\n      \"PayModeCode\": \"120\",\n      \"PayModeCode_CodeDesc\": \"Float\"\n    }\n  ],\n  \"PolicyStatus\": 1,\n  \"PolicyStatus_CodeDesc\": \"Not Effective\",\n  \"PremiumCurrencyCode\": \"INR\",\n  \"ProductCode\": \"PCAR\",\n  \"ProposalDate\": \"2026-12-12\",\n  \"ProposalNo\": \"PQ-1005-26-00048534\",\n  \"ProposalStatus\": \"6\",\n  \"ProposalStatus_CodeDesc\": \"Waiting For Payment\",\n  \"SGST\": 0,\n  \"StampDuty\": 0.5\n}"
+            },
+            {
+              "name": "Codev response - issued policy",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"ProposalNo\": \"{{proposalNo}}\",\n  \"AgentCode\": \"{{agentCode}}\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/{{tenant}}/api-orchestration/v1/flow/partner/loadPolicy",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "{{tenant}}",
+                    "api-orchestration",
+                    "v1",
+                    "flow",
+                    "partner",
+                    "loadPolicy"
+                  ]
+                },
+                "description": ""
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"AgentCode\": \"PTY00000000000006\",\n  \"BeforeVatPremium\": 2469,\n  \"BusinessFrom\": \"NewBusiness\",\n  \"CGST\": 0,\n  \"ChannelType\": \"AP\",\n  \"DuePremium\": 2913,\n  \"EffectiveDate\": \"2026-12-15\",\n  \"ExpiryDate\": \"2027-12-14T23:59:59\",\n  \"IGST\": 444,\n  \"IN_StateOfficeCode\": \"27\",\n  \"InsurerProductCode\": \"1005\",\n  \"IsPremiumCalcSuccess\": \"Y\",\n  \"IssueDate\": \"2026-12-12\",\n  \"OrgCode\": \"90000\",\n  \"PolicyCustomerList\": [\n    {\n      \"CustomerName\": \"Test Customer\",\n      \"IN_PinCode\": \"502107\",\n      \"IN_State\": \"36\",\n      \"IN_State_CodeDesc\": \"Telangana\"\n    }\n  ],\n  \"PolicyLobList\": [\n    {\n      \"MotorPolicyType\": \"TP\",\n      \"PolicyRiskList\": [\n        {\n          \"CPAEndDate\": \"2027-12-14T23:59:59\",\n          \"CPAOwnerDriverCover\": \"Y\",\n          \"CPAStartDate\": \"2026-12-15\",\n          \"CPATerm\": 1,\n          \"ChassisNo\": \"MA3EWDE1S00123456\",\n          \"ConsecutiveClaimCountInPast2Years\": \"N\",\n          \"EngineCapacity\": 999,\n          \"EngineNo\": \"K12MN1234567\",\n          \"FuelType\": \"PETROL\",\n          \"IsFinancedVehicle\": \"N\",\n          \"IsNewVehicle\": \"N\",\n          \"IsPUCCertificateValid\": \"Y\",\n          \"ManufactureYearInteger\": 2025,\n          \"MultipleClaimsInLast5Years\": \"N\",\n          \"OwnerSerialNumber\": 1,\n          \"PolicyCoverageList\": [\n            {\n              \"BeforeVatPremium\": 2094,\n              \"CoverageName\": \"Liability to Third Parties\",\n              \"DuePremium\": 2471,\n              \"PolicyBenefitList\": [\n                {\n                  \"BeforeVatPremium\": 2094,\n                  \"CoverageName\": \"Third Party Bodily Injury\",\n                  \"ProductElementCode\": \"BASICTP\",\n                  \"SumInsured\": 9999999999\n                },\n                {\n                  \"BeforeVatPremium\": 0,\n                  \"CoverageName\": \"Third Party Property Damage\",\n                  \"ProductElementCode\": \"IMT20\",\n                  \"SumInsured\": 750000,\n                  \"TPPDLimit\": 750000\n                }\n              ],\n              \"ProductElementCode\": \"MOTORTP\"\n            },\n            {\n              \"BeforeVatPremium\": 375,\n              \"CoverageName\": \"Personal Accident Cover for Owner Driver\",\n              \"DuePremium\": 442,\n              \"ProductElementCode\": \"PACOD\",\n              \"SumInsured\": 1500000\n            }\n          ],\n          \"RTOCode\": \"MH12\",\n          \"RTOZone\": \"ZoneA\",\n          \"RegistrationDate\": \"2025-06-20\",\n          \"RegistrationNo\": \"MH12AB8202\",\n          \"SeatingCapacity\": 5,\n          \"TPEndDate\": \"2027-12-14T23:59:59\",\n          \"TPStartDate\": \"2026-12-15\",\n          \"TPTenure\": 1,\n          \"Variant\": \"1020001001\",\n          \"VehicleBodyType\": \"HATCHBACK\",\n          \"VehicleCategory\": \"11\",\n          \"VehicleMake\": \"1020\",\n          \"VehicleModel\": \"1020001\",\n          \"VehicleUsage\": \"PRIVATE\"\n        }\n      ],\n      \"TypeOfCoverOpted\": \"Annual\"\n    }\n  ],\n  \"PolicyNo\": \"PP-1005-26-00023571-00\",\n  \"PolicyPaymentInfoList\": [\n    {\n      \"BillingType\": \"2\",\n      \"BillingType_CodeDesc\": \"Agent Billing\",\n      \"InstallmentPeriodCount\": 1,\n      \"InstallmentType\": \"10\",\n      \"InstallmentType_CodeDesc\": \"No Installment\",\n      \"PayModeCode\": \"120\",\n      \"PayModeCode_CodeDesc\": \"Float\"\n    }\n  ],\n  \"PolicyStatus\": 2,\n  \"PolicyStatus_CodeDesc\": \"Effective\",\n  \"PremiumCurrencyCode\": \"INR\",\n  \"ProductCode\": \"PCAR\",\n  \"ProposalDate\": \"2026-12-12\",\n  \"ProposalNo\": \"PQ-1005-26-00048532\",\n  \"ProposalStatus\": \"3\",\n  \"ProposalStatus_CodeDesc\": \"Issued\",\n  \"SGST\": 0,\n  \"StampDuty\": 0.5\n}"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', ()=>pm.response.to.have.status(200));",
+                  "const b=pm.response.json();",
+                  "pm.test('no error code', ()=>pm.expect(b.code, b.message).to.be.undefined);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "8 Policy Download",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ProposalNo\": \"{{proposalNo}}\",\n  \"AgentCode\": \"{{agentCode}}\",\n  \"DocumentType\": \"01\",\n  \"Format\": \"BASE64\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/{{tenant}}/api-orchestration/v1/flow/partner/policyDocument",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "{{tenant}}",
+                "api-orchestration",
+                "v1",
+                "flow",
+                "partner",
+                "policyDocument"
+              ]
+            },
+            "description": ""
+          },
+          "response": [
+            {
+              "name": "Codev response - not issued (trace a07eab24c7de404063c568276fc2e035)",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"ProposalNo\": \"{{proposalNo}}\",\n  \"AgentCode\": \"{{agentCode}}\",\n  \"DocumentType\": \"01\",\n  \"Format\": \"BASE64\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/{{tenant}}/api-orchestration/v1/flow/partner/policyDocument",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "{{tenant}}",
+                    "api-orchestration",
+                    "v1",
+                    "flow",
+                    "partner",
+                    "policyDocument"
+                  ]
+                },
+                "description": ""
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "X-Mo-Trace-Id",
+                  "value": "a07eab24c7de404063c568276fc2e035"
+                }
+              ],
+              "body": "{\n  \"code\": \"PD-DOC-001\",\n  \"message\": \"The policy schedule is available only after the policy is issued.\",\n  \"status\": 404,\n  \"traceId\": \"a07eab24c7de404063c568276fc2e035\"\n}"
+            },
+            {
+              "name": "Codev response - issued policy (Base64 truncated) (trace 71580b2b7300ff62b5c138d14875dd0a)",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"ProposalNo\": \"{{proposalNo}}\",\n  \"AgentCode\": \"{{agentCode}}\",\n  \"DocumentType\": \"01\",\n  \"Format\": \"BASE64\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/{{tenant}}/api-orchestration/v1/flow/partner/policyDocument",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "{{tenant}}",
+                    "api-orchestration",
+                    "v1",
+                    "flow",
+                    "partner",
+                    "policyDocument"
+                  ]
+                },
+                "description": ""
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "X-Mo-Trace-Id",
+                  "value": "71580b2b7300ff62b5c138d14875dd0a"
+                }
+              ],
+              "body": "{\n  \"ContentBase64\": \"JVBERi0xLjQKJdPr6eEKMSAwIG9iag...\",\n  \"ContentType\": \"application/pdf\",\n  \"FileExt\": \".pdf\",\n  \"FileSize\": 822504,\n  \"OrgFileName\": \"PP-1005-26-00023558-00_20261212153714.pdf\",\n  \"Path\": \"01\",\n  \"PolicyNo\": \"PP-1005-26-00023558-00\",\n  \"ProposalNo\": \"PQ-1005-26-00048544\",\n  \"UploadDate\": \"2026-12-12T15:37:15\"\n}"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', ()=>pm.response.to.have.status(200));",
+                  "const b=pm.response.json();",
+                  "pm.test('no error code', ()=>pm.expect(b.code, b.message).to.be.undefined);",
+                  "pm.test('PDF content', ()=>pm.expect(b.ContentBase64).to.be.a('string'));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "2 Protec PG flow (PayMode 108)",
+      "item": [
+        {
+          "name": "1 Create Proposal (Protec PG 108)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ProductCode\": \"PCAR\",\n  \"InsurerProductCode\": \"1005\",\n  \"ChannelType\": \"AP\",\n  \"BusinessFrom\": \"NewBusiness\",\n  \"AgentCode\": \"{{agentCode}}\",\n  \"OrgCode\": \"90000\",\n  \"ProposalDate\": \"{{proposalDate}}\",\n  \"EffectiveDate\": \"{{effDate}}\",\n  \"ExpiryDate\": \"{{expDate}}\",\n  \"PolicyCustomerList\": [\n    {\n      \"CustomerType\": \"IndiCustomer\",\n      \"IsPolicyHolder\": \"Y\",\n      \"IN_State\": \"36\",\n      \"CustomerName\": \"Protec ERY EndToEnd\",\n      \"FirstName\": \"Protec\",\n      \"LastName\": \"EndToEnd\",\n      \"GenderCode\": \"M\",\n      \"DateOfBirth\": \"1988-02-29\",\n      \"IdNo\": \"PROTE8248E\",\n      \"BusinessTel\": \"9000000000\",\n      \"Email\": \"customer@example.com\",\n      \"AddressLine1\": \"Street 1\",\n      \"IN_PinCode\": \"502107\",\n      \"AnnualIncome\": 500000,\n      \"Country\": \"IND\",\n      \"DpdaConsent\": \"Y\",\n      \"IN_Area\": \"Hitech City\",\n      \"IN_City\": \"Hyderabad\",\n      \"IN_District\": \"Rangareddy\",\n      \"IN_Occupation\": \"1\",\n      \"IN_SourceOfIncome\": \"1\",\n      \"IsPep\": \"N\",\n      \"TermsAndConditions\": \"Y\",\n      \"IN_Salutation\": \"1\"\n    }\n  ],\n  \"PolicyNomineeList\": [\n    {\n      \"NomineeName\": \"Test Nominee\",\n      \"NomineeRelationship\": \"F\",\n      \"NomineeAge\": 60,\n      \"SharePercentage\": 100,\n      \"NomineeMobileNo\": \"9000000001\"\n    }\n  ],\n  \"PolicyPaymentInfoList\": [\n    {\n      \"InstallmentType\": 10,\n      \"PayModeCode\": \"108\",\n      \"BillingType\": \"2\"\n    }\n  ],\n  \"PolicyLobList\": [\n    {\n      \"MotorPolicyType\": \"TP\",\n      \"TypeOfCoverOpted\": \"Annual\",\n      \"PolicyRiskList\": [\n        {\n          \"Variant\": \"1020001001\",\n          \"VehicleMake\": \"1020\",\n          \"VehicleModel\": \"1020001\",\n          \"VehicleCategory\": \"11\",\n          \"FuelType\": \"PETROL\",\n          \"VehicleBodyType\": \"HATCHBACK\",\n          \"EngineCapacity\": 999,\n          \"SeatingCapacity\": 5,\n          \"IsNewVehicle\": \"N\",\n          \"TPTenure\": 1,\n          \"CPATerm\": 1,\n          \"CPAOwnerDriverCover\": \"Y\",\n          \"TPStartDate\": \"{{effDate}}\",\n          \"TPEndDate\": \"{{expDate}}\",\n          \"CPAStartDate\": \"{{effDate}}\",\n          \"CPAEndDate\": \"{{expDate}}\",\n          \"RegistrationNo\": \"MH12AB8202\",\n          \"RegistrationDate\": \"2025-06-20\",\n          \"RTOCode\": \"MH12\",\n          \"RTOZone\": \"ZoneA\",\n          \"OwnerSerialNumber\": 1,\n          \"ChassisNo\": \"MA3EWDE1S00123456\",\n          \"EngineNo\": \"K12MN1234567\",\n          \"ManufactureYearInteger\": 2025,\n          \"IsPUCCertificateValid\": \"Y\",\n          \"VehicleUsage\": \"PRIVATE\",\n          \"MultipleClaimsInLast5Years\": \"N\",\n          \"ConsecutiveClaimCountInPast2Years\": \"N\",\n          \"PolicyCoverageList\": [\n            {\n              \"ProductElementCode\": \"MOTORTP\",\n              \"PolicyBenefitList\": [\n                {\n                  \"ProductElementCode\": \"BASICTP\"\n                },\n                {\n                  \"ProductElementCode\": \"IMT20\",\n                  \"TPPDLimit\": 750000\n                }\n              ]\n            },\n            {\n              \"ProductElementCode\": \"PACOD\",\n              \"SumInsured\": 1500000\n            }\n          ],\n          \"IsFinancedVehicle\": \"N\",\n          \"IsCNGLPGKitApplicable\": \"N\"\n        }\n      ]\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/{{tenant}}/api-orchestration/v1/flow/partner/create-proposal",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "{{tenant}}",
+                "api-orchestration",
+                "v1",
+                "flow",
+                "partner",
+                "create-proposal"
+              ]
+            },
+            "description": "Saves ProposalNo into the proposalNo variable."
+          },
+          "response": [
+            {
+              "name": "Codev response (trace 219c07e22797fd2f47ef1fcd083dd9da)",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"ProductCode\": \"PCAR\",\n  \"InsurerProductCode\": \"1005\",\n  \"ChannelType\": \"AP\",\n  \"BusinessFrom\": \"NewBusiness\",\n  \"AgentCode\": \"{{agentCode}}\",\n  \"OrgCode\": \"90000\",\n  \"ProposalDate\": \"{{proposalDate}}\",\n  \"EffectiveDate\": \"{{effDate}}\",\n  \"ExpiryDate\": \"{{expDate}}\",\n  \"PolicyCustomerList\": [\n    {\n      \"CustomerType\": \"IndiCustomer\",\n      \"IsPolicyHolder\": \"Y\",\n      \"IN_State\": \"36\",\n      \"CustomerName\": \"Protec ERY EndToEnd\",\n      \"FirstName\": \"Protec\",\n      \"LastName\": \"EndToEnd\",\n      \"GenderCode\": \"M\",\n      \"DateOfBirth\": \"1988-02-29\",\n      \"IdNo\": \"PROTE8248E\",\n      \"BusinessTel\": \"9000000000\",\n      \"Email\": \"customer@example.com\",\n      \"AddressLine1\": \"Street 1\",\n      \"IN_PinCode\": \"502107\",\n      \"AnnualIncome\": 500000,\n      \"Country\": \"IND\",\n      \"DpdaConsent\": \"Y\",\n      \"IN_Area\": \"Hitech City\",\n      \"IN_City\": \"Hyderabad\",\n      \"IN_District\": \"Rangareddy\",\n      \"IN_Occupation\": \"1\",\n      \"IN_SourceOfIncome\": \"1\",\n      \"IsPep\": \"N\",\n      \"TermsAndConditions\": \"Y\",\n      \"IN_Salutation\": \"1\"\n    }\n  ],\n  \"PolicyNomineeList\": [\n    {\n      \"NomineeName\": \"Test Nominee\",\n      \"NomineeRelationship\": \"F\",\n      \"NomineeAge\": 60,\n      \"SharePercentage\": 100,\n      \"NomineeMobileNo\": \"9000000001\"\n    }\n  ],\n  \"PolicyPaymentInfoList\": [\n    {\n      \"InstallmentType\": 10,\n      \"PayModeCode\": \"108\",\n      \"BillingType\": \"2\"\n    }\n  ],\n  \"PolicyLobList\": [\n    {\n      \"MotorPolicyType\": \"TP\",\n      \"TypeOfCoverOpted\": \"Annual\",\n      \"PolicyRiskList\": [\n        {\n          \"Variant\": \"1020001001\",\n          \"VehicleMake\": \"1020\",\n          \"VehicleModel\": \"1020001\",\n          \"VehicleCategory\": \"11\",\n          \"FuelType\": \"PETROL\",\n          \"VehicleBodyType\": \"HATCHBACK\",\n          \"EngineCapacity\": 999,\n          \"SeatingCapacity\": 5,\n          \"IsNewVehicle\": \"N\",\n          \"TPTenure\": 1,\n          \"CPATerm\": 1,\n          \"CPAOwnerDriverCover\": \"Y\",\n          \"TPStartDate\": \"{{effDate}}\",\n          \"TPEndDate\": \"{{expDate}}\",\n          \"CPAStartDate\": \"{{effDate}}\",\n          \"CPAEndDate\": \"{{expDate}}\",\n          \"RegistrationNo\": \"MH12AB8202\",\n          \"RegistrationDate\": \"2025-06-20\",\n          \"RTOCode\": \"MH12\",\n          \"RTOZone\": \"ZoneA\",\n          \"OwnerSerialNumber\": 1,\n          \"ChassisNo\": \"MA3EWDE1S00123456\",\n          \"EngineNo\": \"K12MN1234567\",\n          \"ManufactureYearInteger\": 2025,\n          \"IsPUCCertificateValid\": \"Y\",\n          \"VehicleUsage\": \"PRIVATE\",\n          \"MultipleClaimsInLast5Years\": \"N\",\n          \"ConsecutiveClaimCountInPast2Years\": \"N\",\n          \"PolicyCoverageList\": [\n            {\n              \"ProductElementCode\": \"MOTORTP\",\n              \"PolicyBenefitList\": [\n                {\n                  \"ProductElementCode\": \"BASICTP\"\n                },\n                {\n                  \"ProductElementCode\": \"IMT20\",\n                  \"TPPDLimit\": 750000\n                }\n              ]\n            },\n            {\n              \"ProductElementCode\": \"PACOD\",\n              \"SumInsured\": 1500000\n            }\n          ],\n          \"IsFinancedVehicle\": \"N\",\n          \"IsCNGLPGKitApplicable\": \"N\"\n        }\n      ]\n    }\n  ]\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/{{tenant}}/api-orchestration/v1/flow/partner/create-proposal",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "{{tenant}}",
+                    "api-orchestration",
+                    "v1",
+                    "flow",
+                    "partner",
+                    "create-proposal"
+                  ]
+                },
+                "description": "Saves ProposalNo into the proposalNo variable."
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "X-Mo-Trace-Id",
+                  "value": "219c07e22797fd2f47ef1fcd083dd9da"
+                }
+              ],
+              "body": "{\n  \"AgentCode\": \"PTY00000000000006\",\n  \"BeforeVatPremium\": 2469,\n  \"BusinessFrom\": \"NewBusiness\",\n  \"CGST\": 0,\n  \"ChannelType\": \"AP\",\n  \"DuePremium\": 2913,\n  \"EffectiveDate\": \"2026-12-15\",\n  \"ExpiryDate\": \"2027-12-14T23:59:59\",\n  \"IGST\": 444,\n  \"IN_StateOfficeCode\": \"27\",\n  \"InsurerProductCode\": \"1005\",\n  \"IsPremiumCalcSuccess\": \"Y\",\n  \"OrgCode\": \"90000\",\n  \"PolicyCustomerList\": [\n    {\n      \"CustomerName\": \"Protec ERY EndToEnd\",\n      \"IN_PinCode\": \"502107\",\n      \"IN_State\": \"36\",\n      \"IN_State_CodeDesc\": \"Telangana\"\n    }\n  ],\n  \"PolicyLobList\": [\n    {\n      \"MotorPolicyType\": \"TP\",\n      \"PolicyRiskList\": [\n        {\n          \"CPAEndDate\": \"2027-12-14T23:59:59\",\n          \"CPAOwnerDriverCover\": \"Y\",\n          \"CPAStartDate\": \"2026-12-15\",\n          \"CPATerm\": 1,\n          \"ChassisNo\": \"MA3EWDE1S00123456\",\n          \"ConsecutiveClaimCountInPast2Years\": \"N\",\n          \"EngineCapacity\": 999,\n          \"EngineNo\": \"K12MN1234567\",\n          \"FuelType\": \"PETROL\",\n          \"IsFinancedVehicle\": \"N\",\n          \"IsNewVehicle\": \"N\",\n          \"IsPUCCertificateValid\": \"Y\",\n          \"ManufactureYearInteger\": 2025,\n          \"MultipleClaimsInLast5Years\": \"N\",\n          \"OwnerSerialNumber\": 1,\n          \"PolicyCoverageList\": [\n            {\n              \"BeforeVatPremium\": 2094,\n              \"CoverageName\": \"Liability to Third Parties\",\n              \"DuePremium\": 2471,\n              \"PolicyBenefitList\": [\n                {\n                  \"BeforeVatPremium\": 2094,\n                  \"CoverageName\": \"Third Party Bodily Injury\",\n                  \"ProductElementCode\": \"BASICTP\",\n                  \"SumInsured\": 9999999999\n                },\n                {\n                  \"BeforeVatPremium\": 0,\n                  \"CoverageName\": \"Third Party Property Damage\",\n                  \"ProductElementCode\": \"IMT20\",\n                  \"SumInsured\": 750000,\n                  \"TPPDLimit\": 750000\n                }\n              ],\n              \"ProductElementCode\": \"MOTORTP\",\n              \"SumInsured\": 9999999999\n            },\n            {\n              \"BeforeVatPremium\": 375,\n              \"CoverageName\": \"Personal Accident Cover for Owner Driver\",\n              \"DuePremium\": 442,\n              \"ProductElementCode\": \"PACOD\",\n              \"SumInsured\": 1500000\n            }\n          ],\n          \"RTOCode\": \"MH12\",\n          \"RTOZone\": \"ZoneA\",\n          \"RegistrationDate\": \"2025-06-20\",\n          \"RegistrationNo\": \"MH12AB8202\",\n          \"SeatingCapacity\": 5,\n          \"TPEndDate\": \"2027-12-14T23:59:59\",\n          \"TPStartDate\": \"2026-12-15\",\n          \"TPTenure\": 1,\n          \"Variant\": \"1020001001\",\n          \"VehicleAgeInteger\": 1,\n          \"VehicleBodyType\": \"HATCHBACK\",\n          \"VehicleCategory\": \"11\",\n          \"VehicleMake\": \"1020\",\n          \"VehicleModel\": \"1020001\",\n          \"VehicleUsage\": \"PRIVATE\"\n        }\n      ],\n      \"TypeOfCoverOpted\": \"Annual\"\n    }\n  ],\n  \"PremiumCurrencyCode\": \"INR\",\n  \"PremiumLocalExchangeRate\": 1,\n  \"ProductCode\": \"PCAR\",\n  \"ProposalDate\": \"2026-12-12\",\n  \"ProposalNo\": \"PQ-1005-26-00048546\",\n  \"ProposalStatus\": \"1\",\n  \"ProposalStatus_CodeDesc\": \"Quote\",\n  \"SGST\": 0,\n  \"StampDuty\": 0.5\n}"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', ()=>pm.response.to.have.status(200));",
+                  "const b=pm.response.json();",
+                  "pm.test('no error code', ()=>pm.expect(b.code, b.message).to.be.undefined);",
+                  "if(b.ProposalNo){pm.collectionVariables.set('proposalNo', b.ProposalNo);}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "2 Submit Proposal",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ProposalNo\": \"{{proposalNo}}\",\n  \"AgentCode\": \"{{agentCode}}\",\n  \"PolicyCustomerList\": [\n    {\n      \"CustomerType\": \"IndiCustomer\",\n      \"IsPolicyHolder\": \"Y\",\n      \"IN_State\": \"36\",\n      \"CustomerName\": \"Protec ERY EndToEnd\",\n      \"FirstName\": \"Protec\",\n      \"LastName\": \"EndToEnd\",\n      \"GenderCode\": \"M\",\n      \"DateOfBirth\": \"1988-02-29\",\n      \"IdNo\": \"PROTE8248E\",\n      \"BusinessTel\": \"9000000000\",\n      \"Email\": \"customer@example.com\",\n      \"AddressLine1\": \"Street 1\",\n      \"IN_PinCode\": \"502107\",\n      \"AnnualIncome\": 500000,\n      \"Country\": \"IND\",\n      \"DpdaConsent\": \"Y\",\n      \"IN_Area\": \"Hitech City\",\n      \"IN_City\": \"Hyderabad\",\n      \"IN_District\": \"Rangareddy\",\n      \"IN_Occupation\": \"1\",\n      \"IN_SourceOfIncome\": \"1\",\n      \"IsPep\": \"N\",\n      \"TermsAndConditions\": \"Y\",\n      \"IN_Salutation\": \"1\"\n    }\n  ],\n  \"PolicyPaymentInfoList\": [\n    {\n      \"PayModeCode\": \"108\",\n      \"BillingType\": \"2\",\n      \"InstallmentType\": 10\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/{{tenant}}/api-orchestration/v1/flow/partner/proposal",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "{{tenant}}",
+                "api-orchestration",
+                "v1",
+                "flow",
+                "partner",
+                "proposal"
+              ]
+            },
+            "description": "Agent float (120) runs to Issuance; Protec PG (108) runs to Bind."
+          },
+          "response": [
+            {
+              "name": "Codev response - existing customer (KYC Failed) (trace 38d97dfcc53acb87464088f91322f37c)",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"ProposalNo\": \"{{proposalNo}}\",\n  \"AgentCode\": \"{{agentCode}}\",\n  \"PolicyCustomerList\": [\n    {\n      \"CustomerType\": \"IndiCustomer\",\n      \"IsPolicyHolder\": \"Y\",\n      \"IN_State\": \"36\",\n      \"CustomerName\": \"Protec ERY EndToEnd\",\n      \"FirstName\": \"Protec\",\n      \"LastName\": \"EndToEnd\",\n      \"GenderCode\": \"M\",\n      \"DateOfBirth\": \"1988-02-29\",\n      \"IdNo\": \"PROTE8248E\",\n      \"BusinessTel\": \"9000000000\",\n      \"Email\": \"customer@example.com\",\n      \"AddressLine1\": \"Street 1\",\n      \"IN_PinCode\": \"502107\",\n      \"AnnualIncome\": 500000,\n      \"Country\": \"IND\",\n      \"DpdaConsent\": \"Y\",\n      \"IN_Area\": \"Hitech City\",\n      \"IN_City\": \"Hyderabad\",\n      \"IN_District\": \"Rangareddy\",\n      \"IN_Occupation\": \"1\",\n      \"IN_SourceOfIncome\": \"1\",\n      \"IsPep\": \"N\",\n      \"TermsAndConditions\": \"Y\",\n      \"IN_Salutation\": \"1\"\n    }\n  ],\n  \"PolicyPaymentInfoList\": [\n    {\n      \"PayModeCode\": \"108\",\n      \"BillingType\": \"2\",\n      \"InstallmentType\": 10\n    }\n  ]\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/{{tenant}}/api-orchestration/v1/flow/partner/proposal",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "{{tenant}}",
+                    "api-orchestration",
+                    "v1",
+                    "flow",
+                    "partner",
+                    "proposal"
+                  ]
+                },
+                "description": "Agent float (120) runs to Issuance; Protec PG (108) runs to Bind."
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "X-Mo-Trace-Id",
+                  "value": "38d97dfcc53acb87464088f91322f37c"
+                }
+              ],
+              "body": "{\n  \"AgentCode\": \"PTY00000000000006\",\n  \"BeforeVatPremium\": 2469,\n  \"BusinessFrom\": \"NewBusiness\",\n  \"CGST\": 0,\n  \"ChannelType\": \"AP\",\n  \"DuePremium\": 2913,\n  \"EffectiveDate\": \"2026-12-15\",\n  \"ExpiryDate\": \"2027-12-14T23:59:59\",\n  \"IGST\": 444,\n  \"IN_StateOfficeCode\": \"27\",\n  \"InsurerProductCode\": \"1005\",\n  \"IsPremiumCalcSuccess\": \"Y\",\n  \"OrgCode\": \"90000\",\n  \"PolicyCustomerList\": [\n    {\n      \"CustomerName\": \"Protec ERY EndToEnd\",\n      \"IN_PinCode\": \"502107\",\n      \"IN_State\": \"36\",\n      \"IN_State_CodeDesc\": \"Telangana\"\n    }\n  ],\n  \"PolicyLobList\": [\n    {\n      \"MotorPolicyType\": \"TP\",\n      \"PolicyRiskList\": [\n        {\n          \"CPAEndDate\": \"2027-12-14T23:59:59\",\n          \"CPAOwnerDriverCover\": \"Y\",\n          \"CPAStartDate\": \"2026-12-15\",\n          \"CPATerm\": 1,\n          \"ChassisNo\": \"MA3EWDE1S00123456\",\n          \"ConsecutiveClaimCountInPast2Years\": \"N\",\n          \"EngineCapacity\": 999,\n          \"EngineNo\": \"K12MN1234567\",\n          \"FuelType\": \"PETROL\",\n          \"IsFinancedVehicle\": \"N\",\n          \"IsNewVehicle\": \"N\",\n          \"IsPUCCertificateValid\": \"Y\",\n          \"ManufactureYearInteger\": 2025,\n          \"MultipleClaimsInLast5Years\": \"N\",\n          \"OwnerSerialNumber\": 1,\n          \"PolicyCoverageList\": [\n            {\n              \"BeforeVatPremium\": 2094,\n              \"CoverageName\": \"Liability to Third Parties\",\n              \"DuePremium\": 2471,\n              \"PolicyBenefitList\": [\n                {\n                  \"BeforeVatPremium\": 2094,\n                  \"CoverageName\": \"Third Party Bodily Injury\",\n                  \"ProductElementCode\": \"BASICTP\",\n                  \"SumInsured\": 9999999999\n                },\n                {\n                  \"BeforeVatPremium\": 0,\n                  \"CoverageName\": \"Third Party Property Damage\",\n                  \"ProductElementCode\": \"IMT20\",\n                  \"SumInsured\": 750000,\n                  \"TPPDLimit\": 750000\n                }\n              ],\n              \"ProductElementCode\": \"MOTORTP\"\n            },\n            {\n              \"BeforeVatPremium\": 375,\n              \"CoverageName\": \"Personal Accident Cover for Owner Driver\",\n              \"DuePremium\": 442,\n              \"ProductElementCode\": \"PACOD\",\n              \"SumInsured\": 1500000\n            }\n          ],\n          \"RTOCode\": \"MH12\",\n          \"RTOZone\": \"ZoneA\",\n          \"RegistrationDate\": \"2025-06-20\",\n          \"RegistrationNo\": \"MH12AB8202\",\n          \"SeatingCapacity\": 5,\n          \"TPEndDate\": \"2027-12-14T23:59:59\",\n          \"TPStartDate\": \"2026-12-15\",\n          \"TPTenure\": 1,\n          \"Variant\": \"1020001001\",\n          \"VehicleBodyType\": \"HATCHBACK\",\n          \"VehicleCategory\": \"11\",\n          \"VehicleMake\": \"1020\",\n          \"VehicleModel\": \"1020001\",\n          \"VehicleUsage\": \"PRIVATE\"\n        }\n      ],\n      \"TypeOfCoverOpted\": \"Annual\"\n    }\n  ],\n  \"PolicyPaymentInfoList\": [\n    {\n      \"BillingType\": \"2\",\n      \"BillingType_CodeDesc\": \"Agent Billing\",\n      \"InstallmentPeriodCount\": 1,\n      \"InstallmentType\": \"10\",\n      \"InstallmentType_CodeDesc\": \"No Installment\",\n      \"PayModeCode\": \"108\",\n      \"PayModeCode_CodeDesc\": \"Online Pay\"\n    }\n  ],\n  \"PremiumCurrencyCode\": \"INR\",\n  \"ProductCode\": \"PCAR\",\n  \"ProposalDate\": \"2026-12-12\",\n  \"ProposalNo\": \"PQ-1005-26-00048546\",\n  \"ProposalStatus\": \"2\",\n  \"ProposalStatus_CodeDesc\": \"Bound\",\n  \"SGST\": 0,\n  \"StampDuty\": 0.5\n}"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', ()=>pm.response.to.have.status(200));",
+                  "const b=pm.response.json();",
+                  "pm.test('no error code', ()=>pm.expect(b.code, b.message).to.be.undefined);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "3 Payment API",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ProposalNo\": \"{{proposalNo}}\",\n  \"AgentCode\": \"{{agentCode}}\",\n  \"PolicyPaymentInfoList\": [\n    {\n      \"PayModeCode\": \"108\",\n      \"BillingType\": \"1\",\n      \"InstallmentType\": \"10\",\n      \"IsInstallment\": \"N\",\n      \"InstallmentPeriodCount\": 1\n    }\n  ],\n  \"ReturnUrl\": \"https://partner.example.com/payment/return\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/{{tenant}}/api-orchestration/v1/flow/partner/payment",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "{{tenant}}",
+                "api-orchestration",
+                "v1",
+                "flow",
+                "partner",
+                "payment"
+              ]
+            },
+            "description": ""
+          },
+          "response": [
+            {
+              "name": "Codev response (BUG-02) (trace 221d0462a1f25b4ab08a3c1e8666ed5b)",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"ProposalNo\": \"{{proposalNo}}\",\n  \"AgentCode\": \"{{agentCode}}\",\n  \"PolicyPaymentInfoList\": [\n    {\n      \"PayModeCode\": \"108\",\n      \"BillingType\": \"1\",\n      \"InstallmentType\": \"10\",\n      \"IsInstallment\": \"N\",\n      \"InstallmentPeriodCount\": 1\n    }\n  ],\n  \"ReturnUrl\": \"https://partner.example.com/payment/return\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/{{tenant}}/api-orchestration/v1/flow/partner/payment",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "{{tenant}}",
+                    "api-orchestration",
+                    "v1",
+                    "flow",
+                    "partner",
+                    "payment"
+                  ]
+                },
+                "description": ""
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "X-Mo-Trace-Id",
+                  "value": "221d0462a1f25b4ab08a3c1e8666ed5b"
+                }
+              ],
+              "body": "{\n  \"Messages\": [\n    {\n      \"Message\": \"Reason category is not a RequoteReason code: PaymentRequote\"\n    }\n  ],\n  \"code\": \"MO-PLATFORM-COMMON-B0001\",\n  \"message\": \"The policy could not be issued.\",\n  \"status\": 400\n}"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', ()=>pm.response.to.have.status(200));",
+                  "const b=pm.response.json();",
+                  "pm.test('no error code', ()=>pm.expect(b.code, b.message).to.be.undefined);",
+                  "pm.test('payment link', ()=>pm.expect(b.PaymentLink).to.be.a('string'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "4 Policy Status",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ProposalNo\": \"{{proposalNo}}\",\n  \"AgentCode\": \"{{agentCode}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/{{tenant}}/api-orchestration/v1/flow/partner/policyStatus",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "{{tenant}}",
+                "api-orchestration",
+                "v1",
+                "flow",
+                "partner",
+                "policyStatus"
+              ]
+            },
+            "description": ""
+          },
+          "response": [
+            {
+              "name": "Codev response (trace 21e1fd3ae2cd37d6413a17016739717f)",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"ProposalNo\": \"{{proposalNo}}\",\n  \"AgentCode\": \"{{agentCode}}\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/{{tenant}}/api-orchestration/v1/flow/partner/policyStatus",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "{{tenant}}",
+                    "api-orchestration",
+                    "v1",
+                    "flow",
+                    "partner",
+                    "policyStatus"
+                  ]
+                },
+                "description": ""
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "X-Mo-Trace-Id",
+                  "value": "21e1fd3ae2cd37d6413a17016739717f"
+                }
+              ],
+              "body": "{\n  \"AgentCode\": \"PTY00000000000006\",\n  \"OrgCode\": \"90000\",\n  \"OrgCode_CodeDesc\": \"Mumbai\",\n  \"PolicyCustomerList\": [\n    {\n      \"CustomerName\": \"Protec ERY EndToEnd\",\n      \"IN_State\": \"36\",\n      \"IN_State_CodeDesc\": \"Telangana\"\n    }\n  ],\n  \"PolicyStatus\": 1,\n  \"PolicyStatus_CodeDesc\": \"Not Effective\",\n  \"ProductCode\": \"PCAR\",\n  \"ProposalDate\": \"2026-12-12\",\n  \"ProposalNo\": \"PQ-1005-26-00048546\",\n  \"ProposalStatus\": \"2\",\n  \"ProposalStatus_CodeDesc\": \"Bound\"\n}"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', ()=>pm.response.to.have.status(200));",
+                  "const b=pm.response.json();",
+                  "pm.test('no error code', ()=>pm.expect(b.code, b.message).to.be.undefined);"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
