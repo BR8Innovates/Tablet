@@ -1369,6 +1369,100 @@
        }
       }
      ]
+    },
+    {
+     "name": "Quick Quote: PCAR: New Business with RegistrationNo (non-mandatory)",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       },
+       {
+        "key": "Authorization",
+        "value": "Bearer {{token}}"
+       }
+      ],
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"ProductCode\": \"PCAR\",\n  \"InsurerProductCode\": \"1005\",\n  \"ChannelType\": \"AP\",\n  \"BusinessFrom\": \"NewBusiness\",\n  \"AgentCode\": \"{{agentCode}}\",\n  \"OrgCode\": \"90000\",\n  \"ProposalDate\": \"2026-12-12\",\n  \"EffectiveDate\": \"2026-12-15\",\n  \"PolicyCustomerList\": [\n    {\n      \"CustomerType\": \"IndiCustomer\",\n      \"IsPolicyHolder\": \"Y\",\n      \"IN_PinCode\": \"182311\",\n      \"IN_State\": \"01\"\n    }\n  ],\n  \"PolicyLobList\": [\n    {\n      \"MotorPolicyType\": \"TP\",\n      \"TypeOfCoverOpted\": \"Annual\",\n      \"PolicyRiskList\": [\n        {\n          \"Variant\": \"1020032006\",\n          \"VehicleCategory\": \"11\",\n          \"IsNewVehicle\": \"N\",\n          \"TPTenure\": 1,\n          \"CPATerm\": 1,\n          \"CPAOwnerDriverCover\": \"Y\",\n          \"TPStartDate\": \"2026-12-15\",\n          \"TPEndDate\": \"2027-12-14T23:59:59\",\n          \"CPAStartDate\": \"2026-12-15\",\n          \"CPAEndDate\": \"2027-12-14T23:59:59\",\n          \"RTOCode\": \"JK20\",\n          \"MultipleClaimsInLast5Years\": \"N\",\n          \"ConsecutiveClaimCountInPast2Years\": \"N\",\n          \"PolicyCoverageList\": [\n            {\n              \"ProductElementCode\": \"MOTORTP\",\n              \"PolicyBenefitList\": [\n                {\n                  \"ProductElementCode\": \"BASICTP\"\n                },\n                {\n                  \"ProductElementCode\": \"IMT20\",\n                  \"TPPDLimit\": 750000\n                }\n              ]\n            },\n            {\n              \"ProductElementCode\": \"PACOD\",\n              \"SumInsured\": 1500000\n            }\n          ],\n          \"RegistrationNo\": \"JK20AB4521\"\n        }\n      ]\n    }\n  ]\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      },
+      "url": {
+       "raw": "{{baseUrl}}/partner/quickQuote",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "partner",
+        "quickQuote"
+       ]
+      },
+      "description": ""
+     },
+     "response": [
+      {
+       "name": "PCAR: New Business with RegistrationNo (non-mandatory) (success)",
+       "originalRequest": {
+        "method": "POST",
+        "header": [
+         {
+          "key": "Content-Type",
+          "value": "application/json"
+         },
+         {
+          "key": "Authorization",
+          "value": "Bearer {{token}}"
+         }
+        ],
+        "body": {
+         "mode": "raw",
+         "raw": "{\n  \"ProductCode\": \"PCAR\",\n  \"InsurerProductCode\": \"1005\",\n  \"ChannelType\": \"AP\",\n  \"BusinessFrom\": \"NewBusiness\",\n  \"AgentCode\": \"PTY00000000000006\",\n  \"OrgCode\": \"90000\",\n  \"ProposalDate\": \"2026-12-12\",\n  \"EffectiveDate\": \"2026-12-15\",\n  \"PolicyCustomerList\": [\n    {\n      \"CustomerType\": \"IndiCustomer\",\n      \"IsPolicyHolder\": \"Y\",\n      \"IN_PinCode\": \"182311\",\n      \"IN_State\": \"01\"\n    }\n  ],\n  \"PolicyLobList\": [\n    {\n      \"MotorPolicyType\": \"TP\",\n      \"TypeOfCoverOpted\": \"Annual\",\n      \"PolicyRiskList\": [\n        {\n          \"Variant\": \"1020032006\",\n          \"VehicleCategory\": \"11\",\n          \"IsNewVehicle\": \"N\",\n          \"TPTenure\": 1,\n          \"CPATerm\": 1,\n          \"CPAOwnerDriverCover\": \"Y\",\n          \"TPStartDate\": \"2026-12-15\",\n          \"TPEndDate\": \"2027-12-14T23:59:59\",\n          \"CPAStartDate\": \"2026-12-15\",\n          \"CPAEndDate\": \"2027-12-14T23:59:59\",\n          \"RTOCode\": \"JK20\",\n          \"MultipleClaimsInLast5Years\": \"N\",\n          \"ConsecutiveClaimCountInPast2Years\": \"N\",\n          \"PolicyCoverageList\": [\n            {\n              \"ProductElementCode\": \"MOTORTP\",\n              \"PolicyBenefitList\": [\n                {\n                  \"ProductElementCode\": \"BASICTP\"\n                },\n                {\n                  \"ProductElementCode\": \"IMT20\",\n                  \"TPPDLimit\": 750000\n                }\n              ]\n            },\n            {\n              \"ProductElementCode\": \"PACOD\",\n              \"SumInsured\": 1500000\n            }\n          ],\n          \"RegistrationNo\": \"JK20AB4521\"\n        }\n      ]\n    }\n  ]\n}",
+         "options": {
+          "raw": {
+           "language": "json"
+          }
+         }
+        },
+        "url": {
+         "raw": "{{baseUrl}}/partner/quickQuote",
+         "host": [
+          "{{baseUrl}}"
+         ],
+         "path": [
+          "partner",
+          "quickQuote"
+         ]
+        }
+       },
+       "status": "OK",
+       "code": 200,
+       "_postman_previewlanguage": "json",
+       "header": [
+        {
+         "key": "Content-Type",
+         "value": "application/json"
+        }
+       ],
+       "body": "{\n  \"AgentCode\": \"PTY00000000000006\",\n  \"BeforeVatPremium\": 2469,\n  \"BusinessFrom\": \"NewBusiness\",\n  \"CGST\": 0,\n  \"ChannelType\": \"AP\",\n  \"DuePremium\": 2913,\n  \"EffectiveDate\": \"2026-12-15\",\n  \"IGST\": 444,\n  \"IN_StateOfficeCode\": \"27\",\n  \"InsurerProductCode\": \"1005\",\n  \"IsPremiumCalcSuccess\": \"Y\",\n  \"OrgCode\": \"90000\",\n  \"PolicyCustomerList\": [\n    {\n      \"IN_PinCode\": \"182311\",\n      \"IN_State\": \"JAMMU AND KASHMIR\"\n    }\n  ],\n  \"PolicyLobList\": [\n    {\n      \"MotorPolicyType\": \"TP\",\n      \"PolicyRiskList\": [\n        {\n          \"CPAEndDate\": \"2027-12-14T23:59:59\",\n          \"CPAOwnerDriverCover\": \"Y\",\n          \"CPAStartDate\": \"2026-12-15\",\n          \"CPATerm\": 1,\n          \"ConsecutiveClaimCountInPast2Years\": \"N\",\n          \"IsNewVehicle\": \"N\",\n          \"MultipleClaimsInLast5Years\": \"N\",\n          \"PolicyCoverageList\": [\n            {\n              \"BeforeVatPremium\": 2094,\n              \"CoverageName\": \"Liability to Third Parties\",\n              \"DuePremium\": 2471,\n              \"PolicyBenefitList\": [\n                {\n                  \"BeforeVatPremium\": 2094,\n                  \"CoverageName\": \"Third Party Bodily Injury\",\n                  \"ProductElementCode\": \"BASICTP\",\n                  \"SumInsured\": 9999999999\n                },\n                {\n                  \"BeforeVatPremium\": 0,\n                  \"CoverageName\": \"Third Party Property Damage\",\n                  \"ProductElementCode\": \"IMT20\",\n                  \"SumInsured\": 750000,\n                  \"TPPDLimit\": 750000\n                }\n              ],\n              \"ProductElementCode\": \"MOTORTP\",\n              \"SumInsured\": 9999999999\n            },\n            {\n              \"BeforeVatPremium\": 375,\n              \"CoverageName\": \"Personal Accident Cover for Owner Driver\",\n              \"DuePremium\": 442,\n              \"ProductElementCode\": \"PACOD\",\n              \"SumInsured\": 1500000\n            }\n          ],\n          \"TPEndDate\": \"2027-12-14T23:59:59\",\n          \"TPStartDate\": \"2026-12-15\",\n          \"TPTenure\": 1,\n          \"Variant\": \"1020032006\",\n          \"VehicleCategory\": \"11\"\n        }\n      ],\n      \"TypeOfCoverOpted\": \"Annual\"\n    }\n  ],\n  \"ProductCode\": \"PCAR\",\n  \"SGST\": 0,\n  \"StampDuty\": 0.5\n}"
+      }
+     ],
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });"
+        ]
+       }
+      }
+     ]
     }
    ],
    "description": "Change ProposalDate to today and the start and end dates to the product risk start date before sending."
