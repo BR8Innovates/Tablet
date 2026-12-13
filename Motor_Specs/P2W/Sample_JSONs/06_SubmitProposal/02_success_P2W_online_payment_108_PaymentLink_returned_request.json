@@ -57,7 +57,7 @@
     {
       "InstallmentType": "10",
       "PayModeCode": "108",
-      "BillingType": "2"
+      "BillingType": "1"
     }
   ],
   "CofConsentMode": "online",

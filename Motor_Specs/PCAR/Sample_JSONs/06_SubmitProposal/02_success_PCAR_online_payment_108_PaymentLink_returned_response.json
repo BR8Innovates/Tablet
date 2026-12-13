@@ -96,8 +96,8 @@
   ],
   "PolicyPaymentInfoList": [
     {
-      "BillingType": "2",
-      "BillingType_CodeDesc": "Agent Billing",
+      "BillingType": "1",
+      "BillingType_CodeDesc": "Direct Billing",
       "InstallmentPeriodCount": 1,
       "InstallmentType": "10",
       "InstallmentType_CodeDesc": "No Installment",

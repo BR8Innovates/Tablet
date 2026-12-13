@@ -140,9 +140,10 @@
   ],
   "PolicyPaymentInfoList": [
     {
-      "BillingType": "2",
+      "BillingType": "1",
       "PayModeCode": "108",
-      "PayModeCode_CodeDesc": "Online Pay"
+      "PayModeCode_CodeDesc": "Online Pay",
+      "BillingType_CodeDesc": "Direct Billing"
     }
   ],
   "PolicyTaxList": [

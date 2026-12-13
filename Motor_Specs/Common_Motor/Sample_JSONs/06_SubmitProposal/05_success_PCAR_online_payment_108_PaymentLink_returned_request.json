@@ -32,7 +32,7 @@
   "PolicyPaymentInfoList": [
     {
       "PayModeCode": "108",
-      "BillingType": "2",
+      "BillingType": "1",
       "InstallmentType": "10"
     }
   ],
