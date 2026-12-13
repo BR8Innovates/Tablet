@@ -1,6 +1,6 @@
 {
-  "ProductCode": "PCV",
-  "InsurerProductCode": "1202",
+  "ProductCode": "PCAR",
+  "InsurerProductCode": "1005",
   "ChannelType": "AP",
   "BusinessFrom": "NewBusiness",
   "AgentCode": "PTY00000000000006",
@@ -41,8 +41,8 @@
       "TypeOfCoverOpted": "Annual",
       "PolicyRiskList": [
         {
-          "Variant": "3296044059",
-          "VehicleCategory": "41",
+          "Variant": "1020032006",
+          "VehicleCategory": "11",
           "IsNewVehicle": "N",
           "TPTenure": 1,
           "CPATerm": 1,
@@ -70,28 +70,24 @@
             }
           ],
           "RegistrationDate": "2025-06-20",
-          "EngineNo": "497SPTC12ABC",
-          "ChassisNo": "MAT448041N3A12345",
+          "EngineNo": "K12MN1234567",
+          "ChassisNo": "MA3EWDE1S00123456",
           "ManufactureYearInteger": 2025,
-          "VehicleUsage": "PASSENGERS",
-          "RTOCode": "JK22",
+          "VehicleUsage": "PRIVATE",
+          "RTOCode": "JK20",
           "IsPUCCertificateValid": "Y",
-          "IsPermitTypeValid": "Y",
           "MultipleClaimsInLast5Years": "N",
           "ConsecutiveClaimCountInPast2Years": "N",
-          "VehicleMake": "3296",
-          "VehicleModel": "3296044",
-          "FuelType": "DIESEL",
-          "VehicleBodyType": "SUV",
-          "EngineCapacity": 1956,
+          "VehicleMake": "1020",
+          "VehicleModel": "1020032",
+          "FuelType": "PETROL",
+          "VehicleBodyType": "HATCHBACK",
+          "EngineCapacity": 998,
           "SeatingCapacity": 5,
           "OwnerSerialNumber": 1,
           "IsFinancedVehicle": "N",
           "IsCNGLPGKitApplicable": "N",
-          "RTOZone": "ZoneC",
-          "VehicleSubType": "TAXI",
-          "PermitType": "PUBLIC",
-          "IsExternalCNGLPGKitFitted": "N"
+          "RTOZone": "ZoneB"
         }
       ]
     }
@@ -107,7 +103,7 @@
   ],
   "PolicyPaymentInfoList": [
     {
-      "InstallmentType": 10,
+      "InstallmentType": "10",
       "PayModeCode": "120",
       "BillingType": "2"
     }

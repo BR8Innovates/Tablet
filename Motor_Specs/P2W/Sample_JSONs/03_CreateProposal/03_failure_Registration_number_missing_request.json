@@ -1,12 +1,12 @@
 {
-  "ProductCode": "GCV",
-  "InsurerProductCode": "1204",
+  "ProductCode": "P2W",
+  "InsurerProductCode": "1106",
   "ChannelType": "AP",
   "BusinessFrom": "NewBusiness",
   "AgentCode": "PTY00000000000006",
   "OrgCode": "90000",
   "ProposalDate": "2026-12-12",
-  "EffectiveDate": "2026-12-15",
+  "EffectiveDate": "2026-12-14",
   "PolicyCustomerList": [
     {
       "CustomerType": "IndiCustomer",
@@ -41,16 +41,16 @@
       "TypeOfCoverOpted": "Annual",
       "PolicyRiskList": [
         {
-          "Variant": "4097276019",
-          "VehicleCategory": "31",
+          "Variant": "2162025012",
+          "VehicleCategory": "21",
           "IsNewVehicle": "N",
           "TPTenure": 1,
           "CPATerm": 1,
           "CPAOwnerDriverCover": "Y",
-          "TPStartDate": "2026-12-15",
-          "TPEndDate": "2027-12-14T23:59:59",
-          "CPAStartDate": "2026-12-15",
-          "CPAEndDate": "2027-12-14T23:59:59",
+          "TPStartDate": "2026-12-14",
+          "TPEndDate": "2027-12-13T23:59:59",
+          "CPAStartDate": "2026-12-14",
+          "CPAEndDate": "2027-12-13T23:59:59",
           "PolicyCoverageList": [
             {
               "ProductElementCode": "MOTORTP",
@@ -60,7 +60,7 @@
                 },
                 {
                   "ProductElementCode": "IMT20",
-                  "TPPDLimit": 750000
+                  "TPPDLimit": 100000
                 }
               ]
             },
@@ -70,30 +70,24 @@
             }
           ],
           "RegistrationDate": "2025-06-20",
-          "EngineNo": "B591803251A",
-          "ChassisNo": "MAT626033L2B54321",
+          "EngineNo": "JF50ET2012345",
+          "ChassisNo": "ME4JF50AKLT012345",
           "ManufactureYearInteger": 2025,
-          "VehicleUsage": "GOODS",
-          "RTOCode": "JK21",
+          "VehicleUsage": "PRIVATE",
+          "RTOCode": "PB36",
           "IsPUCCertificateValid": "Y",
-          "IsPermitTypeValid": "Y",
           "MultipleClaimsInLast5Years": "N",
           "ConsecutiveClaimCountInPast2Years": "N",
-          "VehicleMake": "4097",
-          "VehicleModel": "4097276",
-          "FuelType": "DIESEL",
-          "VehicleBodyType": "VAN",
-          "EngineCapacity": 999,
+          "VehicleMake": "2162",
+          "VehicleModel": "2162025",
+          "FuelType": "PETROL",
+          "VehicleBodyType": "STREET",
+          "EngineCapacity": 109,
           "SeatingCapacity": 2,
-          "GVW": 1580,
-          "CarryingCapacity": 1,
           "OwnerSerialNumber": 1,
           "IsFinancedVehicle": "N",
           "IsCNGLPGKitApplicable": "N",
-          "RTOZone": "ZoneB",
-          "VehicleSubType": "TRUCK",
-          "PermitType": "PUBLIC",
-          "IsExternalCNGLPGKitFitted": "N"
+          "RTOZone": "ZoneB"
         }
       ]
     }
@@ -109,10 +103,10 @@
   ],
   "PolicyPaymentInfoList": [
     {
-      "InstallmentType": 10,
+      "InstallmentType": "10",
       "PayModeCode": "120",
       "BillingType": "2"
     }
   ],
-  "ExpiryDate": "2027-12-14T23:59:59"
+  "ExpiryDate": "2027-12-13T23:59:59"
 }

@@ -110,7 +110,7 @@
   ],
   "PolicyPaymentInfoList": [
     {
-      "InstallmentType": 10,
+      "InstallmentType": "10",
       "PayModeCode": "120",
       "BillingType": "2"
     }

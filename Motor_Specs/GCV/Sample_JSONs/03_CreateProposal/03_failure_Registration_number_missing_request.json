@@ -1,6 +1,6 @@
 {
-  "ProductCode": "PCAR",
-  "InsurerProductCode": "1005",
+  "ProductCode": "GCV",
+  "InsurerProductCode": "1204",
   "ChannelType": "AP",
   "BusinessFrom": "NewBusiness",
   "AgentCode": "PTY00000000000006",
@@ -41,8 +41,8 @@
       "TypeOfCoverOpted": "Annual",
       "PolicyRiskList": [
         {
-          "Variant": "1020032006",
-          "VehicleCategory": "11",
+          "Variant": "4097276019",
+          "VehicleCategory": "31",
           "IsNewVehicle": "N",
           "TPTenure": 1,
           "CPATerm": 1,
@@ -70,24 +70,30 @@
             }
           ],
           "RegistrationDate": "2025-06-20",
-          "EngineNo": "K12MN1234567",
-          "ChassisNo": "MA3EWDE1S00123456",
+          "EngineNo": "B591803251A",
+          "ChassisNo": "MAT626033L2B54321",
           "ManufactureYearInteger": 2025,
-          "VehicleUsage": "PRIVATE",
-          "RTOCode": "JK20",
+          "VehicleUsage": "GOODS",
+          "RTOCode": "JK21",
           "IsPUCCertificateValid": "Y",
+          "IsPermitTypeValid": "Y",
           "MultipleClaimsInLast5Years": "N",
           "ConsecutiveClaimCountInPast2Years": "N",
-          "VehicleMake": "1020",
-          "VehicleModel": "1020032",
-          "FuelType": "PETROL",
-          "VehicleBodyType": "HATCHBACK",
-          "EngineCapacity": 998,
-          "SeatingCapacity": 5,
+          "VehicleMake": "4097",
+          "VehicleModel": "4097276",
+          "FuelType": "DIESEL",
+          "VehicleBodyType": "VAN",
+          "EngineCapacity": 999,
+          "SeatingCapacity": 2,
+          "GVW": 1580,
+          "CarryingCapacity": 1,
           "OwnerSerialNumber": 1,
           "IsFinancedVehicle": "N",
           "IsCNGLPGKitApplicable": "N",
-          "RTOZone": "ZoneB"
+          "RTOZone": "ZoneB",
+          "VehicleSubType": "TRUCK",
+          "PermitType": "PUBLIC",
+          "IsExternalCNGLPGKitFitted": "N"
         }
       ]
     }
@@ -103,7 +109,7 @@
   ],
   "PolicyPaymentInfoList": [
     {
-      "InstallmentType": 10,
+      "InstallmentType": "10",
       "PayModeCode": "120",
       "BillingType": "2"
     }
