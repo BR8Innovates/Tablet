@@ -51,7 +51,12 @@
               "ProductElementCode": "PACOD",
               "SumInsured": 1500000
             }
-          ]
+          ],
+          "RegistrationDate": "2026-12-12",
+          "VehiclePurchaseDate": "2026-12-12",
+          "ManufactureYearInteger": 2025,
+          "IsCNGLPGKitApplicable": "N",
+          "VehicleUsage": "PRIVATE"
         }
       ]
     }
