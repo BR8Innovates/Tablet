@@ -58,7 +58,8 @@
           "VehicleUsage": "GOODS",
           "VehicleSubType": "TRUCK",
           "PermitType": "PUBLIC",
-          "IsExternalCNGLPGKitFitted": "N"
+          "IsExternalCNGLPGKitFitted": "N",
+          "IsPermitTypeValid": "Y"
         }
       ]
     }
