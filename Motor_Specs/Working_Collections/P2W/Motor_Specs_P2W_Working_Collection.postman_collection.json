@@ -3,7 +3,7 @@
   "_postman_id": "eef608a4-6577-52ce-bae0-a40770f2fb57",
   "name": "Motor Specs: P2W: Working Collection and Test Suite (UAT)",
   "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
-  "description": "Runnable end-to-end collection for P2W. Fill username and password in the environment, then run the whole collection (Runner). Dates, registration, chassis and engine numbers are generated on each flow. Each request carries tests. The Payment Gateway flow stops at the PaymentLink: pay it, then run the \"After payment\" folder."
+  "description": "Runnable end-to-end collection for P2W. Fill username and password in the environment, then run the whole collection (Runner). Dates, registration, chassis and engine numbers are generated on each flow. Each request carries tests. Each Payment Gateway flow stops at the PaymentLink: pay it, then run the matching \"After payment\" folder."
  },
  "item": [
   {
@@ -225,7 +225,7 @@
          "const em = JSON.stringify(j.messages||j.Messages||j.message||j.Message||\"\").slice(0,500); const T = (n,f) => pm.test(n, function(){ try { f(); } catch(e) { e.message += \" | server said: \" + em; throw e; } });",
          "T(\"ProposalNo returned\", function () { pm.expect(j.ProposalNo).to.be.a(\"string\"); });",
          "T(\"Premium calculated\", function () { pm.expect(j.DuePremium).to.be.above(0); });",
-         "if (j.ProposalNo) { pm.collectionVariables.set(\"proposalNo\", j.ProposalNo); }",
+         "if (j.ProposalNo) { console.log(\"ProposalNo: \" + j.ProposalNo + \"  premium: \" + j.DuePremium); pm.collectionVariables.set(\"proposalNo\", j.ProposalNo); pm.collectionVariables.set(\"pn_PG-N\", j.ProposalNo); }",
          "pm.collectionVariables.set(\"proposalPremium\", j.DuePremium);"
         ]
        }
@@ -345,7 +345,8 @@
          "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
          "const j = pm.response.json();",
          "const em = JSON.stringify(j.messages||j.Messages||j.message||j.Message||\"\").slice(0,500); const T = (n,f) => pm.test(n, function(){ try { f(); } catch(e) { e.message += \" | server said: \" + em; throw e; } });",
-         "T(\"Proposal accepted (Bound, Waiting For Payment or Issued)\", function () { pm.expect([\"Waiting For Payment\",\"Bound\",\"Issued\"]).to.include(j.ProposalStatus_CodeDesc); });"
+         "T(\"Proposal accepted (Bound, Waiting For Payment or Issued)\", function () { pm.expect([\"Waiting For Payment\",\"Bound\",\"Issued\"]).to.include(j.ProposalStatus_CodeDesc); });",
+         "T(\"Submit has no error message (float balance sufficient)\", function () { pm.expect(j.messages || j.Messages || []).to.have.lengthOf(0); });"
         ]
        }
       }
@@ -405,8 +406,8 @@
          "const j = pm.response.json();",
          "const em = JSON.stringify(j.messages||j.Messages||j.message||j.Message||\"\").slice(0,500); const T = (n,f) => pm.test(n, function(){ try { f(); } catch(e) { e.message += \" | server said: \" + em; throw e; } });",
          "const n = parseInt(pm.collectionVariables.get(\"statusTry\")||\"0\");",
-         "if (j.ProposalStatus_CodeDesc !== \"Issued\" && n < 8) { pm.collectionVariables.set(\"statusTry\", String(n+1)); setTimeout(function(){}, 5000); postman.setNextRequest(pm.info.requestName); }",
-         "else { T(\"Policy Issued\", function () { pm.expect(j.ProposalStatus_CodeDesc).to.eql(\"Issued\"); pm.expect(j.PolicyNo).to.be.a(\"string\"); }); if (j.PolicyNo) { pm.collectionVariables.set(\"policyNo\", j.PolicyNo); } }"
+         "if (j.ProposalStatus_CodeDesc !== \"Issued\" && n < 12) { pm.collectionVariables.set(\"statusTry\", String(n+1)); setTimeout(function(){}, 5000); postman.setNextRequest(pm.info.requestName); }",
+         "else { T(\"Policy Issued\", function () { pm.expect(j.ProposalStatus_CodeDesc).to.eql(\"Issued\"); pm.expect(j.PolicyNo).to.be.a(\"string\"); }); if (j.PolicyNo) { console.log(\"PolicyNo: \" + j.PolicyNo); pm.collectionVariables.set(\"policyNo\", j.PolicyNo); } }"
         ]
        }
       }
@@ -465,7 +466,7 @@
          "const j = pm.response.json();",
          "const em = JSON.stringify(j.messages||j.Messages||j.message||j.Message||\"\").slice(0,500); const T = (n,f) => pm.test(n, function(){ try { f(); } catch(e) { e.message += \" | server said: \" + em; throw e; } });",
          "const n = parseInt(pm.collectionVariables.get(\"lpTry\")||\"0\");",
-         "if (!j.DuePremium && n < 8) { pm.collectionVariables.set(\"lpTry\", String(n+1)); setTimeout(function(){}, 5000); postman.setNextRequest(pm.info.requestName); }",
+         "if (!j.DuePremium && n < 12) { pm.collectionVariables.set(\"lpTry\", String(n+1)); setTimeout(function(){}, 5000); postman.setNextRequest(pm.info.requestName); }",
          "else { pm.collectionVariables.set(\"lpTry\",\"0\"); pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); }); T(\"Policy loaded (retries while the issued policy is still being stored)\", function () { pm.expect(j.DuePremium).to.be.above(0); pm.expect(j.PolicyLobList).to.be.an(\"array\"); }); }"
         ]
        }
@@ -525,7 +526,7 @@
          "const j = pm.response.json();",
          "const em = JSON.stringify(j.messages||j.Messages||j.message||j.Message||\"\").slice(0,500); const T = (n,f) => pm.test(n, function(){ try { f(); } catch(e) { e.message += \" | server said: \" + em; throw e; } });",
          "const n = parseInt(pm.collectionVariables.get(\"dlTry\")||\"0\");",
-         "if (!j.ContentBase64 && n < 8) { pm.collectionVariables.set(\"dlTry\", String(n+1)); setTimeout(function(){}, 5000); postman.setNextRequest(pm.info.requestName); }",
+         "if (!j.ContentBase64 && n < 12) { pm.collectionVariables.set(\"dlTry\", String(n+1)); setTimeout(function(){}, 5000); postman.setNextRequest(pm.info.requestName); }",
          "else { pm.collectionVariables.set(\"dlTry\",\"0\"); pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); }); T(\"PDF returned (the policy schedule can take a few seconds to be stored; this request retries)\", function () { pm.expect(j.ContentType).to.eql(\"application/pdf\"); pm.expect(j.ContentBase64.length).to.be.above(1000); }); }"
         ]
        }
@@ -654,7 +655,7 @@
          "const em = JSON.stringify(j.messages||j.Messages||j.message||j.Message||\"\").slice(0,500); const T = (n,f) => pm.test(n, function(){ try { f(); } catch(e) { e.message += \" | server said: \" + em; throw e; } });",
          "T(\"ProposalNo returned\", function () { pm.expect(j.ProposalNo).to.be.a(\"string\"); });",
          "T(\"Premium calculated\", function () { pm.expect(j.DuePremium).to.be.above(0); });",
-         "if (j.ProposalNo) { pm.collectionVariables.set(\"proposalNo\", j.ProposalNo); }",
+         "if (j.ProposalNo) { console.log(\"ProposalNo: \" + j.ProposalNo + \"  premium: \" + j.DuePremium); pm.collectionVariables.set(\"proposalNo\", j.ProposalNo); pm.collectionVariables.set(\"pn_PG-R\", j.ProposalNo); }",
          "pm.collectionVariables.set(\"proposalPremium\", j.DuePremium);"
         ]
        }
@@ -774,7 +775,8 @@
          "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
          "const j = pm.response.json();",
          "const em = JSON.stringify(j.messages||j.Messages||j.message||j.Message||\"\").slice(0,500); const T = (n,f) => pm.test(n, function(){ try { f(); } catch(e) { e.message += \" | server said: \" + em; throw e; } });",
-         "T(\"Proposal accepted (Bound, Waiting For Payment or Issued)\", function () { pm.expect([\"Waiting For Payment\",\"Bound\",\"Issued\"]).to.include(j.ProposalStatus_CodeDesc); });"
+         "T(\"Proposal accepted (Bound, Waiting For Payment or Issued)\", function () { pm.expect([\"Waiting For Payment\",\"Bound\",\"Issued\"]).to.include(j.ProposalStatus_CodeDesc); });",
+         "T(\"Submit has no error message (float balance sufficient)\", function () { pm.expect(j.messages || j.Messages || []).to.have.lengthOf(0); });"
         ]
        }
       }
@@ -834,8 +836,8 @@
          "const j = pm.response.json();",
          "const em = JSON.stringify(j.messages||j.Messages||j.message||j.Message||\"\").slice(0,500); const T = (n,f) => pm.test(n, function(){ try { f(); } catch(e) { e.message += \" | server said: \" + em; throw e; } });",
          "const n = parseInt(pm.collectionVariables.get(\"statusTry\")||\"0\");",
-         "if (j.ProposalStatus_CodeDesc !== \"Issued\" && n < 8) { pm.collectionVariables.set(\"statusTry\", String(n+1)); setTimeout(function(){}, 5000); postman.setNextRequest(pm.info.requestName); }",
-         "else { T(\"Policy Issued\", function () { pm.expect(j.ProposalStatus_CodeDesc).to.eql(\"Issued\"); pm.expect(j.PolicyNo).to.be.a(\"string\"); }); if (j.PolicyNo) { pm.collectionVariables.set(\"policyNo\", j.PolicyNo); } }"
+         "if (j.ProposalStatus_CodeDesc !== \"Issued\" && n < 12) { pm.collectionVariables.set(\"statusTry\", String(n+1)); setTimeout(function(){}, 5000); postman.setNextRequest(pm.info.requestName); }",
+         "else { T(\"Policy Issued\", function () { pm.expect(j.ProposalStatus_CodeDesc).to.eql(\"Issued\"); pm.expect(j.PolicyNo).to.be.a(\"string\"); }); if (j.PolicyNo) { console.log(\"PolicyNo: \" + j.PolicyNo); pm.collectionVariables.set(\"policyNo\", j.PolicyNo); } }"
         ]
        }
       }
@@ -894,7 +896,7 @@
          "const j = pm.response.json();",
          "const em = JSON.stringify(j.messages||j.Messages||j.message||j.Message||\"\").slice(0,500); const T = (n,f) => pm.test(n, function(){ try { f(); } catch(e) { e.message += \" | server said: \" + em; throw e; } });",
          "const n = parseInt(pm.collectionVariables.get(\"lpTry\")||\"0\");",
-         "if (!j.DuePremium && n < 8) { pm.collectionVariables.set(\"lpTry\", String(n+1)); setTimeout(function(){}, 5000); postman.setNextRequest(pm.info.requestName); }",
+         "if (!j.DuePremium && n < 12) { pm.collectionVariables.set(\"lpTry\", String(n+1)); setTimeout(function(){}, 5000); postman.setNextRequest(pm.info.requestName); }",
          "else { pm.collectionVariables.set(\"lpTry\",\"0\"); pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); }); T(\"Policy loaded (retries while the issued policy is still being stored)\", function () { pm.expect(j.DuePremium).to.be.above(0); pm.expect(j.PolicyLobList).to.be.an(\"array\"); }); }"
         ]
        }
@@ -954,7 +956,7 @@
          "const j = pm.response.json();",
          "const em = JSON.stringify(j.messages||j.Messages||j.message||j.Message||\"\").slice(0,500); const T = (n,f) => pm.test(n, function(){ try { f(); } catch(e) { e.message += \" | server said: \" + em; throw e; } });",
          "const n = parseInt(pm.collectionVariables.get(\"dlTry\")||\"0\");",
-         "if (!j.ContentBase64 && n < 8) { pm.collectionVariables.set(\"dlTry\", String(n+1)); setTimeout(function(){}, 5000); postman.setNextRequest(pm.info.requestName); }",
+         "if (!j.ContentBase64 && n < 12) { pm.collectionVariables.set(\"dlTry\", String(n+1)); setTimeout(function(){}, 5000); postman.setNextRequest(pm.info.requestName); }",
          "else { pm.collectionVariables.set(\"dlTry\",\"0\"); pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); }); T(\"PDF returned (the policy schedule can take a few seconds to be stored; this request retries)\", function () { pm.expect(j.ContentType).to.eql(\"application/pdf\"); pm.expect(j.ContentBase64.length).to.be.above(1000); }); }"
         ]
        }
@@ -1083,7 +1085,7 @@
          "const em = JSON.stringify(j.messages||j.Messages||j.message||j.Message||\"\").slice(0,500); const T = (n,f) => pm.test(n, function(){ try { f(); } catch(e) { e.message += \" | server said: \" + em; throw e; } });",
          "T(\"ProposalNo returned\", function () { pm.expect(j.ProposalNo).to.be.a(\"string\"); });",
          "T(\"Premium calculated\", function () { pm.expect(j.DuePremium).to.be.above(0); });",
-         "if (j.ProposalNo) { pm.collectionVariables.set(\"proposalNo\", j.ProposalNo); }",
+         "if (j.ProposalNo) { console.log(\"ProposalNo: \" + j.ProposalNo + \"  premium: \" + j.DuePremium); pm.collectionVariables.set(\"proposalNo\", j.ProposalNo); pm.collectionVariables.set(\"pn_PG-L\", j.ProposalNo); }",
          "pm.collectionVariables.set(\"proposalPremium\", j.DuePremium);"
         ]
        }
@@ -1203,7 +1205,8 @@
          "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
          "const j = pm.response.json();",
          "const em = JSON.stringify(j.messages||j.Messages||j.message||j.Message||\"\").slice(0,500); const T = (n,f) => pm.test(n, function(){ try { f(); } catch(e) { e.message += \" | server said: \" + em; throw e; } });",
-         "T(\"Proposal accepted (Bound, Waiting For Payment or Issued)\", function () { pm.expect([\"Waiting For Payment\",\"Bound\",\"Issued\"]).to.include(j.ProposalStatus_CodeDesc); });"
+         "T(\"Proposal accepted (Bound, Waiting For Payment or Issued)\", function () { pm.expect([\"Waiting For Payment\",\"Bound\",\"Issued\"]).to.include(j.ProposalStatus_CodeDesc); });",
+         "T(\"Submit has no error message (float balance sufficient)\", function () { pm.expect(j.messages || j.Messages || []).to.have.lengthOf(0); });"
         ]
        }
       }
@@ -1263,8 +1266,8 @@
          "const j = pm.response.json();",
          "const em = JSON.stringify(j.messages||j.Messages||j.message||j.Message||\"\").slice(0,500); const T = (n,f) => pm.test(n, function(){ try { f(); } catch(e) { e.message += \" | server said: \" + em; throw e; } });",
          "const n = parseInt(pm.collectionVariables.get(\"statusTry\")||\"0\");",
-         "if (j.ProposalStatus_CodeDesc !== \"Issued\" && n < 8) { pm.collectionVariables.set(\"statusTry\", String(n+1)); setTimeout(function(){}, 5000); postman.setNextRequest(pm.info.requestName); }",
-         "else { T(\"Policy Issued\", function () { pm.expect(j.ProposalStatus_CodeDesc).to.eql(\"Issued\"); pm.expect(j.PolicyNo).to.be.a(\"string\"); }); if (j.PolicyNo) { pm.collectionVariables.set(\"policyNo\", j.PolicyNo); } }"
+         "if (j.ProposalStatus_CodeDesc !== \"Issued\" && n < 12) { pm.collectionVariables.set(\"statusTry\", String(n+1)); setTimeout(function(){}, 5000); postman.setNextRequest(pm.info.requestName); }",
+         "else { T(\"Policy Issued\", function () { pm.expect(j.ProposalStatus_CodeDesc).to.eql(\"Issued\"); pm.expect(j.PolicyNo).to.be.a(\"string\"); }); if (j.PolicyNo) { console.log(\"PolicyNo: \" + j.PolicyNo); pm.collectionVariables.set(\"policyNo\", j.PolicyNo); } }"
         ]
        }
       }
@@ -1323,7 +1326,7 @@
          "const j = pm.response.json();",
          "const em = JSON.stringify(j.messages||j.Messages||j.message||j.Message||\"\").slice(0,500); const T = (n,f) => pm.test(n, function(){ try { f(); } catch(e) { e.message += \" | server said: \" + em; throw e; } });",
          "const n = parseInt(pm.collectionVariables.get(\"lpTry\")||\"0\");",
-         "if (!j.DuePremium && n < 8) { pm.collectionVariables.set(\"lpTry\", String(n+1)); setTimeout(function(){}, 5000); postman.setNextRequest(pm.info.requestName); }",
+         "if (!j.DuePremium && n < 12) { pm.collectionVariables.set(\"lpTry\", String(n+1)); setTimeout(function(){}, 5000); postman.setNextRequest(pm.info.requestName); }",
          "else { pm.collectionVariables.set(\"lpTry\",\"0\"); pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); }); T(\"Policy loaded (retries while the issued policy is still being stored)\", function () { pm.expect(j.DuePremium).to.be.above(0); pm.expect(j.PolicyLobList).to.be.an(\"array\"); }); }"
         ]
        }
@@ -1383,7 +1386,7 @@
          "const j = pm.response.json();",
          "const em = JSON.stringify(j.messages||j.Messages||j.message||j.Message||\"\").slice(0,500); const T = (n,f) => pm.test(n, function(){ try { f(); } catch(e) { e.message += \" | server said: \" + em; throw e; } });",
          "const n = parseInt(pm.collectionVariables.get(\"dlTry\")||\"0\");",
-         "if (!j.ContentBase64 && n < 8) { pm.collectionVariables.set(\"dlTry\", String(n+1)); setTimeout(function(){}, 5000); postman.setNextRequest(pm.info.requestName); }",
+         "if (!j.ContentBase64 && n < 12) { pm.collectionVariables.set(\"dlTry\", String(n+1)); setTimeout(function(){}, 5000); postman.setNextRequest(pm.info.requestName); }",
          "else { pm.collectionVariables.set(\"dlTry\",\"0\"); pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); }); T(\"PDF returned (the policy schedule can take a few seconds to be stored; this request retries)\", function () { pm.expect(j.ContentType).to.eql(\"application/pdf\"); pm.expect(j.ContentBase64.length).to.be.above(1000); }); }"
         ]
        }
@@ -1429,7 +1432,7 @@
    "name": "Payment Gateway (108): New Business, annual",
    "item": [
     {
-     "name": "PG 1. Quick Quote",
+     "name": "PG-N 1. Quick Quote",
      "event": [
       {
        "listen": "prerequest",
@@ -1500,7 +1503,7 @@
      }
     },
     {
-     "name": "PG 2. Create Proposal",
+     "name": "PG-N 2. Create Proposal",
      "event": [
       {
        "listen": "test",
@@ -1512,7 +1515,7 @@
          "const em = JSON.stringify(j.messages||j.Messages||j.message||j.Message||\"\").slice(0,500); const T = (n,f) => pm.test(n, function(){ try { f(); } catch(e) { e.message += \" | server said: \" + em; throw e; } });",
          "T(\"ProposalNo returned\", function () { pm.expect(j.ProposalNo).to.be.a(\"string\"); });",
          "T(\"Premium calculated\", function () { pm.expect(j.DuePremium).to.be.above(0); });",
-         "if (j.ProposalNo) { pm.collectionVariables.set(\"proposalNo\", j.ProposalNo); }",
+         "if (j.ProposalNo) { console.log(\"ProposalNo: \" + j.ProposalNo + \"  premium: \" + j.DuePremium); pm.collectionVariables.set(\"proposalNo\", j.ProposalNo); pm.collectionVariables.set(\"pn_PG-N\", j.ProposalNo); }",
          "pm.collectionVariables.set(\"proposalPremium\", j.DuePremium);"
         ]
        }
@@ -1553,7 +1556,7 @@
      }
     },
     {
-     "name": "PG 3. KYC Status",
+     "name": "PG-N 3. KYC Status",
      "event": [
       {
        "listen": "prerequest",
@@ -1612,7 +1615,7 @@
      }
     },
     {
-     "name": "PG 4. Submit Proposal (online payment 108)",
+     "name": "PG-N 4. Submit Proposal (online payment 108)",
      "event": [
       {
        "listen": "prerequest",
@@ -1673,7 +1676,7 @@
      }
     },
     {
-     "name": "PG 5. Payment (get the PaymentLink)",
+     "name": "PG-N 5. Payment (get the PaymentLink)",
      "event": [
       {
        "listen": "prerequest",
@@ -1710,7 +1713,7 @@
         "value": "Bearer {{token}}"
        }
       ],
-      "description": "Open {{paymentLink}} in a browser and complete the payment. Then run the \"After payment\" folder.",
+      "description": "Open {{paymentLink}} in a browser and complete the payment. Then run the matching \"After payment\" folder.",
       "url": {
        "raw": "{{baseUrl}}/partner/payment",
        "host": [
@@ -1735,16 +1738,635 @@
    ]
   },
   {
-   "name": "Payment Gateway (108): After payment (run once the link is paid)",
+   "name": "Payment Gateway (108): Rollover, annual",
    "item": [
     {
-     "name": "PG-after 1. Policy Status (polls until Issued)",
+     "name": "PG-R 1. Quick Quote",
      "event": [
       {
        "listen": "prerequest",
        "script": {
         "type": "text/javascript",
         "exec": [
+         "// run values: dates in IST, vehicle numbers unique per run",
+         "const ist = new Date(Date.now() + 5.5*3600*1000);",
+         "const day = (n) => new Date(Date.UTC(ist.getUTCFullYear(), ist.getUTCMonth(), ist.getUTCDate()+n));",
+         "const f = (d) => d.toISOString().slice(0,10);",
+         "const eff = day(2); const end = new Date(eff); end.setUTCFullYear(end.getUTCFullYear()+1); end.setUTCDate(end.getUTCDate()-1);",
+         "const pe = day(2-1); const ps = new Date(pe); ps.setUTCFullYear(ps.getUTCFullYear()-1); ps.setUTCDate(ps.getUTCDate()+1);",
+         "const v = (k,x) => pm.collectionVariables.set(k, x);",
+         "v(\"proposalDate\", f(day(0))); v(\"effDate\", f(eff)); v(\"endDate\", f(end)); v(\"endDateTime\", f(end)+\"T23:59:59\");",
+         "v(\"prevStart\", f(ps)); v(\"prevEnd\", f(pe)); v(\"today\", f(day(0)));",
+         "const r = (n) => Math.floor(Math.random()*Math.pow(10,n)).toString().padStart(n,\"0\");",
+         "v(\"regNo\", \"PB36\"+\"AB\"+r(4)); v(\"chassisNo\", \"MA3\"+r(14)); v(\"engineNo\", \"ENG\"+r(9)); v(\"prePolNo\", \"PREV-POL-\"+r(4));",
+         "v(\"proposalNo\", \"\"); v(\"policyNo\", \"\"); v(\"paymentLink\", \"\"); v(\"statusTry\", \"0\");"
+        ]
+       }
+      },
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+         "const j = pm.response.json();",
+         "const em = JSON.stringify(j.messages||j.Messages||j.message||j.Message||\"\").slice(0,500); const T = (n,f) => pm.test(n, function(){ try { f(); } catch(e) { e.message += \" | server said: \" + em; throw e; } });",
+         "T(\"DuePremium is a positive number\", function () { pm.expect(j.DuePremium).to.be.a(\"number\"); pm.expect(j.DuePremium).to.be.above(0); });",
+         "pm.collectionVariables.set(\"quotePremium\", j.DuePremium);"
+        ]
+       }
+      }
+     ],
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       },
+       {
+        "key": "Authorization",
+        "value": "Bearer {{token}}"
+       }
+      ],
+      "description": "",
+      "url": {
+       "raw": "{{baseUrl}}/partner/quickQuote",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "partner",
+        "quickQuote"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"ProductCode\": \"P2W\",\n  \"InsurerProductCode\": \"1106\",\n  \"ChannelType\": \"AP\",\n  \"BusinessFrom\": \"Rollover\",\n  \"AgentCode\": \"{{agentCode}}\",\n  \"OrgCode\": \"90000\",\n  \"ProposalDate\": \"{{proposalDate}}\",\n  \"EffectiveDate\": \"{{effDate}}\",\n  \"PolicyCustomerList\": [\n    {\n      \"CustomerType\": \"IndiCustomer\",\n      \"IsPolicyHolder\": \"Y\",\n      \"IN_PinCode\": \"144401\",\n      \"IN_State\": \"03\"\n    }\n  ],\n  \"PolicyLobList\": [\n    {\n      \"MotorPolicyType\": \"TP\",\n      \"TypeOfCoverOpted\": \"Annual\",\n      \"PolicyRiskList\": [\n        {\n          \"Variant\": \"2162025012\",\n          \"VehicleCategory\": \"21\",\n          \"IsNewVehicle\": \"N\",\n          \"TPTenure\": 1,\n          \"CPATerm\": 1,\n          \"CPAOwnerDriverCover\": \"Y\",\n          \"TPStartDate\": \"{{effDate}}\",\n          \"TPEndDate\": \"{{endDateTime}}\",\n          \"CPAStartDate\": \"{{effDate}}\",\n          \"CPAEndDate\": \"{{endDateTime}}\",\n          \"RTOCode\": \"PB36\",\n          \"MultipleClaimsInLast5Years\": \"N\",\n          \"ConsecutiveClaimCountInPast2Years\": \"N\",\n          \"PolicyCoverageList\": [\n            {\n              \"ProductElementCode\": \"MOTORTP\",\n              \"PolicyBenefitList\": [\n                {\n                  \"ProductElementCode\": \"BASICTP\"\n                },\n                {\n                  \"ProductElementCode\": \"IMT20\",\n                  \"TPPDLimit\": 100000\n                }\n              ]\n            },\n            {\n              \"ProductElementCode\": \"PACOD\",\n              \"SumInsured\": 1500000\n            }\n          ],\n          \"RegistrationDate\": \"2025-06-20\",\n          \"ManufactureYearInteger\": 2025,\n          \"IsCNGLPGKitApplicable\": \"N\",\n          \"VehicleUsage\": \"PRIVATE\",\n          \"IsExternalCNGLPGKitFitted\": \"N\"\n        }\n      ]\n    }\n  ],\n  \"PrePolicyInfoList\": [\n    {\n      \"IN_Insurer\": \"ACKO\",\n      \"PrePolNo\": \"{{prePolNo}}\",\n      \"PrePolEffDate\": \"{{prevStart}}\",\n      \"PrePolExpDate\": \"{{prevEnd}}\",\n      \"MotorPolicyType\": \"TP\",\n      \"TPEffectiveDate\": \"{{prevStart}}\",\n      \"TPExpiryDate\": \"{{prevEnd}}\"\n    }\n  ],\n  \"ExpiryDate\": \"{{endDateTime}}\"\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      }
+     }
+    },
+    {
+     "name": "PG-R 2. Create Proposal",
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+         "const j = pm.response.json();",
+         "const em = JSON.stringify(j.messages||j.Messages||j.message||j.Message||\"\").slice(0,500); const T = (n,f) => pm.test(n, function(){ try { f(); } catch(e) { e.message += \" | server said: \" + em; throw e; } });",
+         "T(\"ProposalNo returned\", function () { pm.expect(j.ProposalNo).to.be.a(\"string\"); });",
+         "T(\"Premium calculated\", function () { pm.expect(j.DuePremium).to.be.above(0); });",
+         "if (j.ProposalNo) { console.log(\"ProposalNo: \" + j.ProposalNo + \"  premium: \" + j.DuePremium); pm.collectionVariables.set(\"proposalNo\", j.ProposalNo); pm.collectionVariables.set(\"pn_PG-R\", j.ProposalNo); }",
+         "pm.collectionVariables.set(\"proposalPremium\", j.DuePremium);"
+        ]
+       }
+      }
+     ],
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       },
+       {
+        "key": "Authorization",
+        "value": "Bearer {{token}}"
+       }
+      ],
+      "description": "Same request as Quick Quote, plus the risk details, customer, nominee and currency fields. Payment information is not sent here; it goes in Submit.",
+      "url": {
+       "raw": "{{baseUrl}}/partner/create-proposal",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "partner",
+        "create-proposal"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"ProductCode\": \"P2W\",\n  \"InsurerProductCode\": \"1106\",\n  \"ChannelType\": \"AP\",\n  \"BusinessFrom\": \"Rollover\",\n  \"AgentCode\": \"{{agentCode}}\",\n  \"OrgCode\": \"90000\",\n  \"ProposalDate\": \"{{proposalDate}}\",\n  \"EffectiveDate\": \"{{effDate}}\",\n  \"PolicyCustomerList\": [\n    {\n      \"CustomerType\": \"IndiCustomer\",\n      \"IsPolicyHolder\": \"Y\",\n      \"IN_State\": \"36\",\n      \"IN_Salutation\": \"2\",\n      \"CustomerName\": \"AITest NUVAYV\",\n      \"FirstName\": \"AITest\",\n      \"LastName\": \"NUVAYV\",\n      \"GenderCode\": \"M\",\n      \"DateOfBirth\": \"2000-02-02\",\n      \"IdNo\": \"HQQFR2288U\",\n      \"BusinessTel\": \"9942956918\",\n      \"Email\": \"autotest1796834482883@test.com\",\n      \"AddressLine1\": \"Address Line 1\",\n      \"IN_PinCode\": \"502102\",\n      \"IN_Area\": \"38822\",\n      \"IN_City\": \"41\",\n      \"IN_District\": \"7\",\n      \"Country\": \"7\",\n      \"IN_Occupation\": \"3\",\n      \"IN_SourceOfIncome\": \"1\",\n      \"AnnualIncome\": 100000,\n      \"IsPep\": \"N\",\n      \"TermsAndConditions\": \"Y\",\n      \"DpdaConsent\": \"Y\"\n    }\n  ],\n  \"PolicyLobList\": [\n    {\n      \"MotorPolicyType\": \"TP\",\n      \"TypeOfCoverOpted\": \"Annual\",\n      \"PolicyRiskList\": [\n        {\n          \"Variant\": \"2162025012\",\n          \"VehicleCategory\": \"21\",\n          \"IsNewVehicle\": \"N\",\n          \"TPTenure\": 1,\n          \"CPATerm\": 1,\n          \"CPAOwnerDriverCover\": \"Y\",\n          \"TPStartDate\": \"{{effDate}}\",\n          \"TPEndDate\": \"{{endDateTime}}\",\n          \"CPAStartDate\": \"{{effDate}}\",\n          \"CPAEndDate\": \"{{endDateTime}}\",\n          \"RTOCode\": \"PB36\",\n          \"MultipleClaimsInLast5Years\": \"N\",\n          \"ConsecutiveClaimCountInPast2Years\": \"N\",\n          \"PolicyCoverageList\": [\n            {\n              \"ProductElementCode\": \"MOTORTP\",\n              \"PolicyBenefitList\": [\n                {\n                  \"ProductElementCode\": \"BASICTP\"\n                },\n                {\n                  \"ProductElementCode\": \"IMT20\",\n                  \"TPPDLimit\": 100000\n                }\n              ]\n            },\n            {\n              \"ProductElementCode\": \"PACOD\",\n              \"SumInsured\": 1500000\n            }\n          ],\n          \"RegistrationDate\": \"2025-06-20\",\n          \"ManufactureYearInteger\": 2025,\n          \"IsCNGLPGKitApplicable\": \"N\",\n          \"VehicleUsage\": \"PRIVATE\",\n          \"IsExternalCNGLPGKitFitted\": \"N\",\n          \"RegistrationNo\": \"{{regNo}}\",\n          \"EngineNo\": \"{{engineNo}}\",\n          \"ChassisNo\": \"{{chassisNo}}\",\n          \"IsPUCCertificateValid\": \"Y\",\n          \"OwnerSerialNumber\": 1,\n          \"IsFinancedVehicle\": \"N\"\n        }\n      ]\n    }\n  ],\n  \"PrePolicyInfoList\": [\n    {\n      \"IN_Insurer\": \"ACKO\",\n      \"PrePolNo\": \"{{prePolNo}}\",\n      \"PrePolEffDate\": \"{{prevStart}}\",\n      \"PrePolExpDate\": \"{{prevEnd}}\",\n      \"MotorPolicyType\": \"TP\",\n      \"TPEffectiveDate\": \"{{prevStart}}\",\n      \"TPExpiryDate\": \"{{prevEnd}}\",\n      \"PreInsurerName\": \"Test Insurer\"\n    }\n  ],\n  \"ExpiryDate\": \"{{endDateTime}}\",\n  \"PolicyNomineeList\": [\n    {\n      \"NomineeName\": \"Test Nominee\",\n      \"NomineeRelationship\": \"F\",\n      \"NomineeAge\": 62,\n      \"SharePercentage\": 100,\n      \"NomineeMobileNo\": \"9000000001\"\n    }\n  ],\n  \"LocalCurrencyCode\": \"INR\",\n  \"PremiumCurrencyCode\": \"INR\",\n  \"PremiumLocalExchangeRate\": 1\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      }
+     }
+    },
+    {
+     "name": "PG-R 3. KYC Status",
+     "event": [
+      {
+       "listen": "prerequest",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "setTimeout(function(){}, 3000);"
+        ]
+       }
+      },
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+         "const j = pm.response.json();",
+         "const em = JSON.stringify(j.messages||j.Messages||j.message||j.Message||\"\").slice(0,500); const T = (n,f) => pm.test(n, function(){ try { f(); } catch(e) { e.message += \" | server said: \" + em; throw e; } });",
+         "if (j.PartyCode) { pm.collectionVariables.set(\"partyCode\", j.PartyCode); }"
+        ]
+       }
+      }
+     ],
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       },
+       {
+        "key": "Authorization",
+        "value": "Bearer {{token}}"
+       }
+      ],
+      "description": "",
+      "url": {
+       "raw": "{{baseUrl}}/partner/kycStatus",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "partner",
+        "kycStatus"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"PAN\": \"HQQFR2288U\",\n  \"DateOfBirth\": \"2000-02-02\",\n  \"Name\": \"AITest NUVAYV\"\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      }
+     }
+    },
+    {
+     "name": "PG-R 4. Submit Proposal (online payment 108)",
+     "event": [
+      {
+       "listen": "prerequest",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "const ist = new Date(Date.now() + 5.5*3600*1000);",
+         "pm.collectionVariables.set(\"cofAt\", ist.toISOString().slice(0,19)+\"+05:30\");"
+        ]
+       }
+      },
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+         "const j = pm.response.json();",
+         "const em = JSON.stringify(j.messages||j.Messages||j.message||j.Message||\"\").slice(0,500); const T = (n,f) => pm.test(n, function(){ try { f(); } catch(e) { e.message += \" | server said: \" + em; throw e; } });",
+         "T(\"Proposal accepted (Bound, Waiting For Payment or Issued)\", function () { pm.expect([\"Waiting For Payment\",\"Bound\",\"Issued\"]).to.include(j.ProposalStatus_CodeDesc); });",
+         "if (j.PaymentLink) { pm.collectionVariables.set(\"paymentLink\", j.PaymentLink); }"
+        ]
+       }
+      }
+     ],
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       },
+       {
+        "key": "Authorization",
+        "value": "Bearer {{token}}"
+       }
+      ],
+      "description": "",
+      "url": {
+       "raw": "{{baseUrl}}/partner/proposal",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "partner",
+        "proposal"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"ProposalNo\": \"{{proposalNo}}\",\n  \"AgentCode\": \"{{agentCode}}\",\n  \"PolicyCustomerList\": [\n    {\n      \"CustomerNo\": \"PI-26-00017431\",\n      \"CustomerType\": \"IndiCustomer\",\n      \"IsPolicyHolder\": \"Y\",\n      \"IN_Salutation\": \"2\",\n      \"CustomerName\": \"AITest NUVAYV\",\n      \"FirstName\": \"AITest\",\n      \"LastName\": \"NUVAYV\",\n      \"GenderCode\": \"M\",\n      \"DateOfBirth\": \"2000-02-02\",\n      \"IdNo\": \"HQQFR2288U\",\n      \"BusinessTel\": \"9942956918\",\n      \"Email\": \"autotest1796834482883@test.com\",\n      \"AddressLine1\": \"Address Line 1\",\n      \"AddressLine2\": \"Address Line 2\",\n      \"IN_PinCode\": \"502102\",\n      \"IN_State\": \"36\",\n      \"IN_Area\": \"38822\",\n      \"IN_City\": \"41\",\n      \"IN_District\": \"7\",\n      \"Country\": \"7\",\n      \"IN_Occupation\": \"3\",\n      \"IN_SourceOfIncome\": \"1\",\n      \"AnnualIncome\": 100000,\n      \"IsPep\": \"N\",\n      \"TermsAndConditions\": \"Y\",\n      \"DpdaConsent\": \"Y\",\n      \"HighRiskCustomer\": \"N\",\n      \"NegativeListMatch\": \"N\",\n      \"MarketingConsent\": \"Y\",\n      \"DataSharingConsent\": \"Y\",\n      \"IsVip\": \"Y\",\n      \"Telephone\": \"020-78787878\"\n    }\n  ],\n  \"PolicyPaymentInfoList\": [\n    {\n      \"PayModeCode\": \"108\",\n      \"BillingType\": \"1\",\n      \"InstallmentType\": \"10\"\n    }\n  ],\n  \"PolicyNomineeList\": [\n    {\n      \"NomineeName\": \"Test Nominee\",\n      \"NomineeRelationship\": \"F\",\n      \"NomineeAge\": 62,\n      \"SharePercentage\": 100,\n      \"NomineeMobileNo\": \"9000000001\"\n    }\n  ],\n  \"CofConsentMode\": \"online\",\n  \"CofConsentedAt\": \"{{cofAt}}\"\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      }
+     }
+    },
+    {
+     "name": "PG-R 5. Payment (get the PaymentLink)",
+     "event": [
+      {
+       "listen": "prerequest",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "setTimeout(function(){}, 3000);"
+        ]
+       }
+      },
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+         "const j = pm.response.json();",
+         "const em = JSON.stringify(j.messages||j.Messages||j.message||j.Message||\"\").slice(0,500); const T = (n,f) => pm.test(n, function(){ try { f(); } catch(e) { e.message += \" | server said: \" + em; throw e; } });",
+         "T(\"PaymentLink returned\", function () { pm.expect(j.PaymentLink).to.be.a(\"string\"); });",
+         "if (j.PaymentLink) { pm.collectionVariables.set(\"paymentLink\", j.PaymentLink); console.log(\"PAY HERE: \" + j.PaymentLink); }"
+        ]
+       }
+      }
+     ],
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       },
+       {
+        "key": "Authorization",
+        "value": "Bearer {{token}}"
+       }
+      ],
+      "description": "Open {{paymentLink}} in a browser and complete the payment. Then run the matching \"After payment\" folder.",
+      "url": {
+       "raw": "{{baseUrl}}/partner/payment",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "partner",
+        "payment"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"ProposalNo\": \"{{proposalNo}}\",\n  \"AgentCode\": \"{{agentCode}}\",\n  \"PolicyPaymentInfoList\": [\n    {\n      \"PayModeCode\": \"108\",\n      \"BillingType\": \"1\",\n      \"InstallmentType\": \"10\"\n    }\n  ],\n  \"ReturnUrl\": \"https://partner.example.com/payment/return\"\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "Payment Gateway (108): New vehicle, long term",
+   "item": [
+    {
+     "name": "PG-L 1. Quick Quote",
+     "event": [
+      {
+       "listen": "prerequest",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "// run values: dates in IST, vehicle numbers unique per run",
+         "const ist = new Date(Date.now() + 5.5*3600*1000);",
+         "const day = (n) => new Date(Date.UTC(ist.getUTCFullYear(), ist.getUTCMonth(), ist.getUTCDate()+n));",
+         "const f = (d) => d.toISOString().slice(0,10);",
+         "const eff = day(2); const end = new Date(eff); end.setUTCFullYear(end.getUTCFullYear()+5); end.setUTCDate(end.getUTCDate()-1);",
+         "const pe = day(2-1); const ps = new Date(pe); ps.setUTCFullYear(ps.getUTCFullYear()-1); ps.setUTCDate(ps.getUTCDate()+1);",
+         "const v = (k,x) => pm.collectionVariables.set(k, x);",
+         "v(\"proposalDate\", f(day(0))); v(\"effDate\", f(eff)); v(\"endDate\", f(end)); v(\"endDateTime\", f(end)+\"T23:59:59\");",
+         "v(\"prevStart\", f(ps)); v(\"prevEnd\", f(pe)); v(\"today\", f(day(0)));",
+         "const r = (n) => Math.floor(Math.random()*Math.pow(10,n)).toString().padStart(n,\"0\");",
+         "v(\"regNo\", \"PB36\"+\"AB\"+r(4)); v(\"chassisNo\", \"MA3\"+r(14)); v(\"engineNo\", \"ENG\"+r(9)); v(\"prePolNo\", \"PREV-POL-\"+r(4));",
+         "v(\"proposalNo\", \"\"); v(\"policyNo\", \"\"); v(\"paymentLink\", \"\"); v(\"statusTry\", \"0\");"
+        ]
+       }
+      },
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+         "const j = pm.response.json();",
+         "const em = JSON.stringify(j.messages||j.Messages||j.message||j.Message||\"\").slice(0,500); const T = (n,f) => pm.test(n, function(){ try { f(); } catch(e) { e.message += \" | server said: \" + em; throw e; } });",
+         "T(\"DuePremium is a positive number\", function () { pm.expect(j.DuePremium).to.be.a(\"number\"); pm.expect(j.DuePremium).to.be.above(0); });",
+         "pm.collectionVariables.set(\"quotePremium\", j.DuePremium);"
+        ]
+       }
+      }
+     ],
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       },
+       {
+        "key": "Authorization",
+        "value": "Bearer {{token}}"
+       }
+      ],
+      "description": "",
+      "url": {
+       "raw": "{{baseUrl}}/partner/quickQuote",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "partner",
+        "quickQuote"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"ProductCode\": \"P2W\",\n  \"InsurerProductCode\": \"1106\",\n  \"ChannelType\": \"AP\",\n  \"BusinessFrom\": \"NewBusiness\",\n  \"AgentCode\": \"{{agentCode}}\",\n  \"OrgCode\": \"90000\",\n  \"ProposalDate\": \"{{proposalDate}}\",\n  \"EffectiveDate\": \"{{effDate}}\",\n  \"PolicyCustomerList\": [\n    {\n      \"CustomerType\": \"IndiCustomer\",\n      \"IsPolicyHolder\": \"Y\",\n      \"IN_PinCode\": \"144401\",\n      \"IN_State\": \"03\"\n    }\n  ],\n  \"PolicyLobList\": [\n    {\n      \"MotorPolicyType\": \"TP\",\n      \"TypeOfCoverOpted\": \"LongTerm\",\n      \"PolicyRiskList\": [\n        {\n          \"Variant\": \"2162025012\",\n          \"VehicleCategory\": \"21\",\n          \"IsNewVehicle\": \"Y\",\n          \"TPTenure\": 5,\n          \"CPATerm\": 5,\n          \"CPAOwnerDriverCover\": \"Y\",\n          \"TPStartDate\": \"{{effDate}}\",\n          \"TPEndDate\": \"{{endDateTime}}\",\n          \"CPAStartDate\": \"{{effDate}}\",\n          \"CPAEndDate\": \"{{endDateTime}}\",\n          \"RTOCode\": \"PB36\",\n          \"MultipleClaimsInLast5Years\": \"N\",\n          \"ConsecutiveClaimCountInPast2Years\": \"N\",\n          \"PolicyCoverageList\": [\n            {\n              \"ProductElementCode\": \"MOTORTP\",\n              \"PolicyBenefitList\": [\n                {\n                  \"ProductElementCode\": \"BASICTP\"\n                },\n                {\n                  \"ProductElementCode\": \"IMT20\",\n                  \"TPPDLimit\": 100000\n                }\n              ]\n            },\n            {\n              \"ProductElementCode\": \"PACOD\",\n              \"SumInsured\": 1500000\n            }\n          ],\n          \"RegistrationDate\": \"{{today}}\",\n          \"VehiclePurchaseDate\": \"{{today}}\",\n          \"ManufactureYearInteger\": 2025,\n          \"IsCNGLPGKitApplicable\": \"N\",\n          \"VehicleUsage\": \"PRIVATE\",\n          \"IsExternalCNGLPGKitFitted\": \"N\"\n        }\n      ]\n    }\n  ],\n  \"ExpiryDate\": \"{{endDateTime}}\"\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      }
+     }
+    },
+    {
+     "name": "PG-L 2. Create Proposal",
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+         "const j = pm.response.json();",
+         "const em = JSON.stringify(j.messages||j.Messages||j.message||j.Message||\"\").slice(0,500); const T = (n,f) => pm.test(n, function(){ try { f(); } catch(e) { e.message += \" | server said: \" + em; throw e; } });",
+         "T(\"ProposalNo returned\", function () { pm.expect(j.ProposalNo).to.be.a(\"string\"); });",
+         "T(\"Premium calculated\", function () { pm.expect(j.DuePremium).to.be.above(0); });",
+         "if (j.ProposalNo) { console.log(\"ProposalNo: \" + j.ProposalNo + \"  premium: \" + j.DuePremium); pm.collectionVariables.set(\"proposalNo\", j.ProposalNo); pm.collectionVariables.set(\"pn_PG-L\", j.ProposalNo); }",
+         "pm.collectionVariables.set(\"proposalPremium\", j.DuePremium);"
+        ]
+       }
+      }
+     ],
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       },
+       {
+        "key": "Authorization",
+        "value": "Bearer {{token}}"
+       }
+      ],
+      "description": "Same request as Quick Quote, plus the risk details, customer, nominee and currency fields. Payment information is not sent here; it goes in Submit.",
+      "url": {
+       "raw": "{{baseUrl}}/partner/create-proposal",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "partner",
+        "create-proposal"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"ProductCode\": \"P2W\",\n  \"InsurerProductCode\": \"1106\",\n  \"ChannelType\": \"AP\",\n  \"BusinessFrom\": \"NewBusiness\",\n  \"AgentCode\": \"{{agentCode}}\",\n  \"OrgCode\": \"90000\",\n  \"ProposalDate\": \"{{proposalDate}}\",\n  \"EffectiveDate\": \"{{effDate}}\",\n  \"PolicyCustomerList\": [\n    {\n      \"CustomerType\": \"IndiCustomer\",\n      \"IsPolicyHolder\": \"Y\",\n      \"IN_State\": \"36\",\n      \"IN_Salutation\": \"2\",\n      \"CustomerName\": \"AITest NUVAYV\",\n      \"FirstName\": \"AITest\",\n      \"LastName\": \"NUVAYV\",\n      \"GenderCode\": \"M\",\n      \"DateOfBirth\": \"2000-02-02\",\n      \"IdNo\": \"HQQFR2288U\",\n      \"BusinessTel\": \"9942956918\",\n      \"Email\": \"autotest1796834482883@test.com\",\n      \"AddressLine1\": \"Address Line 1\",\n      \"IN_PinCode\": \"502102\",\n      \"IN_Area\": \"38822\",\n      \"IN_City\": \"41\",\n      \"IN_District\": \"7\",\n      \"Country\": \"7\",\n      \"IN_Occupation\": \"3\",\n      \"IN_SourceOfIncome\": \"1\",\n      \"AnnualIncome\": 100000,\n      \"IsPep\": \"N\",\n      \"TermsAndConditions\": \"Y\",\n      \"DpdaConsent\": \"Y\"\n    }\n  ],\n  \"PolicyLobList\": [\n    {\n      \"MotorPolicyType\": \"TP\",\n      \"TypeOfCoverOpted\": \"LongTerm\",\n      \"PolicyRiskList\": [\n        {\n          \"Variant\": \"2162025012\",\n          \"VehicleCategory\": \"21\",\n          \"IsNewVehicle\": \"Y\",\n          \"TPTenure\": 5,\n          \"CPATerm\": 5,\n          \"CPAOwnerDriverCover\": \"Y\",\n          \"TPStartDate\": \"{{effDate}}\",\n          \"TPEndDate\": \"{{endDateTime}}\",\n          \"CPAStartDate\": \"{{effDate}}\",\n          \"CPAEndDate\": \"{{endDateTime}}\",\n          \"RTOCode\": \"PB36\",\n          \"MultipleClaimsInLast5Years\": \"N\",\n          \"ConsecutiveClaimCountInPast2Years\": \"N\",\n          \"PolicyCoverageList\": [\n            {\n              \"ProductElementCode\": \"MOTORTP\",\n              \"PolicyBenefitList\": [\n                {\n                  \"ProductElementCode\": \"BASICTP\"\n                },\n                {\n                  \"ProductElementCode\": \"IMT20\",\n                  \"TPPDLimit\": 100000\n                }\n              ]\n            },\n            {\n              \"ProductElementCode\": \"PACOD\",\n              \"SumInsured\": 1500000\n            }\n          ],\n          \"RegistrationDate\": \"{{today}}\",\n          \"VehiclePurchaseDate\": \"{{today}}\",\n          \"ManufactureYearInteger\": 2025,\n          \"IsCNGLPGKitApplicable\": \"N\",\n          \"VehicleUsage\": \"PRIVATE\",\n          \"IsExternalCNGLPGKitFitted\": \"N\",\n          \"RegistrationNo\": \"{{regNo}}\",\n          \"EngineNo\": \"{{engineNo}}\",\n          \"ChassisNo\": \"{{chassisNo}}\",\n          \"IsPUCCertificateValid\": \"Y\",\n          \"OwnerSerialNumber\": 1,\n          \"IsFinancedVehicle\": \"N\"\n        }\n      ]\n    }\n  ],\n  \"ExpiryDate\": \"{{endDateTime}}\",\n  \"PolicyNomineeList\": [\n    {\n      \"NomineeName\": \"Test Nominee\",\n      \"NomineeRelationship\": \"F\",\n      \"NomineeAge\": 62,\n      \"SharePercentage\": 100,\n      \"NomineeMobileNo\": \"9000000001\"\n    }\n  ],\n  \"LocalCurrencyCode\": \"INR\",\n  \"PremiumCurrencyCode\": \"INR\",\n  \"PremiumLocalExchangeRate\": 1\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      }
+     }
+    },
+    {
+     "name": "PG-L 3. KYC Status",
+     "event": [
+      {
+       "listen": "prerequest",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "setTimeout(function(){}, 3000);"
+        ]
+       }
+      },
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+         "const j = pm.response.json();",
+         "const em = JSON.stringify(j.messages||j.Messages||j.message||j.Message||\"\").slice(0,500); const T = (n,f) => pm.test(n, function(){ try { f(); } catch(e) { e.message += \" | server said: \" + em; throw e; } });",
+         "if (j.PartyCode) { pm.collectionVariables.set(\"partyCode\", j.PartyCode); }"
+        ]
+       }
+      }
+     ],
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       },
+       {
+        "key": "Authorization",
+        "value": "Bearer {{token}}"
+       }
+      ],
+      "description": "",
+      "url": {
+       "raw": "{{baseUrl}}/partner/kycStatus",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "partner",
+        "kycStatus"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"PAN\": \"HQQFR2288U\",\n  \"DateOfBirth\": \"2000-02-02\",\n  \"Name\": \"AITest NUVAYV\"\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      }
+     }
+    },
+    {
+     "name": "PG-L 4. Submit Proposal (online payment 108)",
+     "event": [
+      {
+       "listen": "prerequest",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "const ist = new Date(Date.now() + 5.5*3600*1000);",
+         "pm.collectionVariables.set(\"cofAt\", ist.toISOString().slice(0,19)+\"+05:30\");"
+        ]
+       }
+      },
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+         "const j = pm.response.json();",
+         "const em = JSON.stringify(j.messages||j.Messages||j.message||j.Message||\"\").slice(0,500); const T = (n,f) => pm.test(n, function(){ try { f(); } catch(e) { e.message += \" | server said: \" + em; throw e; } });",
+         "T(\"Proposal accepted (Bound, Waiting For Payment or Issued)\", function () { pm.expect([\"Waiting For Payment\",\"Bound\",\"Issued\"]).to.include(j.ProposalStatus_CodeDesc); });",
+         "if (j.PaymentLink) { pm.collectionVariables.set(\"paymentLink\", j.PaymentLink); }"
+        ]
+       }
+      }
+     ],
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       },
+       {
+        "key": "Authorization",
+        "value": "Bearer {{token}}"
+       }
+      ],
+      "description": "",
+      "url": {
+       "raw": "{{baseUrl}}/partner/proposal",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "partner",
+        "proposal"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"ProposalNo\": \"{{proposalNo}}\",\n  \"AgentCode\": \"{{agentCode}}\",\n  \"PolicyCustomerList\": [\n    {\n      \"CustomerNo\": \"PI-26-00017431\",\n      \"CustomerType\": \"IndiCustomer\",\n      \"IsPolicyHolder\": \"Y\",\n      \"IN_Salutation\": \"2\",\n      \"CustomerName\": \"AITest NUVAYV\",\n      \"FirstName\": \"AITest\",\n      \"LastName\": \"NUVAYV\",\n      \"GenderCode\": \"M\",\n      \"DateOfBirth\": \"2000-02-02\",\n      \"IdNo\": \"HQQFR2288U\",\n      \"BusinessTel\": \"9942956918\",\n      \"Email\": \"autotest1796834482883@test.com\",\n      \"AddressLine1\": \"Address Line 1\",\n      \"AddressLine2\": \"Address Line 2\",\n      \"IN_PinCode\": \"502102\",\n      \"IN_State\": \"36\",\n      \"IN_Area\": \"38822\",\n      \"IN_City\": \"41\",\n      \"IN_District\": \"7\",\n      \"Country\": \"7\",\n      \"IN_Occupation\": \"3\",\n      \"IN_SourceOfIncome\": \"1\",\n      \"AnnualIncome\": 100000,\n      \"IsPep\": \"N\",\n      \"TermsAndConditions\": \"Y\",\n      \"DpdaConsent\": \"Y\",\n      \"HighRiskCustomer\": \"N\",\n      \"NegativeListMatch\": \"N\",\n      \"MarketingConsent\": \"Y\",\n      \"DataSharingConsent\": \"Y\",\n      \"IsVip\": \"Y\",\n      \"Telephone\": \"020-78787878\"\n    }\n  ],\n  \"PolicyPaymentInfoList\": [\n    {\n      \"PayModeCode\": \"108\",\n      \"BillingType\": \"1\",\n      \"InstallmentType\": \"10\"\n    }\n  ],\n  \"PolicyNomineeList\": [\n    {\n      \"NomineeName\": \"Test Nominee\",\n      \"NomineeRelationship\": \"F\",\n      \"NomineeAge\": 62,\n      \"SharePercentage\": 100,\n      \"NomineeMobileNo\": \"9000000001\"\n    }\n  ],\n  \"CofConsentMode\": \"online\",\n  \"CofConsentedAt\": \"{{cofAt}}\"\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      }
+     }
+    },
+    {
+     "name": "PG-L 5. Payment (get the PaymentLink)",
+     "event": [
+      {
+       "listen": "prerequest",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "setTimeout(function(){}, 3000);"
+        ]
+       }
+      },
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+         "const j = pm.response.json();",
+         "const em = JSON.stringify(j.messages||j.Messages||j.message||j.Message||\"\").slice(0,500); const T = (n,f) => pm.test(n, function(){ try { f(); } catch(e) { e.message += \" | server said: \" + em; throw e; } });",
+         "T(\"PaymentLink returned\", function () { pm.expect(j.PaymentLink).to.be.a(\"string\"); });",
+         "if (j.PaymentLink) { pm.collectionVariables.set(\"paymentLink\", j.PaymentLink); console.log(\"PAY HERE: \" + j.PaymentLink); }"
+        ]
+       }
+      }
+     ],
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       },
+       {
+        "key": "Authorization",
+        "value": "Bearer {{token}}"
+       }
+      ],
+      "description": "Open {{paymentLink}} in a browser and complete the payment. Then run the matching \"After payment\" folder.",
+      "url": {
+       "raw": "{{baseUrl}}/partner/payment",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "partner",
+        "payment"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"ProposalNo\": \"{{proposalNo}}\",\n  \"AgentCode\": \"{{agentCode}}\",\n  \"PolicyPaymentInfoList\": [\n    {\n      \"PayModeCode\": \"108\",\n      \"BillingType\": \"1\",\n      \"InstallmentType\": \"10\"\n    }\n  ],\n  \"ReturnUrl\": \"https://partner.example.com/payment/return\"\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "Payment Gateway (108): After payment: New Business, annual",
+   "item": [
+    {
+     "name": "PG-N-after 1. Policy Status (polls until Issued)",
+     "event": [
+      {
+       "listen": "prerequest",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.collectionVariables.set(\"statusTry\",\"0\");",
          "setTimeout(function(){}, 4000);"
         ]
        }
@@ -1758,8 +2380,8 @@
          "const j = pm.response.json();",
          "const em = JSON.stringify(j.messages||j.Messages||j.message||j.Message||\"\").slice(0,500); const T = (n,f) => pm.test(n, function(){ try { f(); } catch(e) { e.message += \" | server said: \" + em; throw e; } });",
          "const n = parseInt(pm.collectionVariables.get(\"statusTry\")||\"0\");",
-         "if (j.ProposalStatus_CodeDesc !== \"Issued\" && n < 8) { pm.collectionVariables.set(\"statusTry\", String(n+1)); setTimeout(function(){}, 5000); postman.setNextRequest(pm.info.requestName); }",
-         "else { T(\"Policy Issued after payment\", function () { pm.expect(j.ProposalStatus_CodeDesc).to.eql(\"Issued\"); }); if (j.PolicyNo) { pm.collectionVariables.set(\"policyNo\", j.PolicyNo); } }"
+         "if (j.ProposalStatus_CodeDesc !== \"Issued\" && n < 12) { pm.collectionVariables.set(\"statusTry\", String(n+1)); setTimeout(function(){}, 5000); postman.setNextRequest(pm.info.requestName); }",
+         "else { T(\"Policy Issued after payment\", function () { pm.expect(j.ProposalStatus_CodeDesc).to.eql(\"Issued\"); }); if (j.PolicyNo) { console.log(\"PolicyNo: \" + j.PolicyNo); pm.collectionVariables.set(\"policyNo\", j.PolicyNo); } }"
         ]
        }
       }
@@ -1789,7 +2411,7 @@
       },
       "body": {
        "mode": "raw",
-       "raw": "{\n  \"ProposalNo\": \"{{proposalNo}}\",\n  \"AgentCode\": \"{{agentCode}}\"\n}",
+       "raw": "{\n  \"ProposalNo\": \"{{pn_PG-N}}\",\n  \"AgentCode\": \"{{agentCode}}\"\n}",
        "options": {
         "raw": {
          "language": "json"
@@ -1799,7 +2421,7 @@
      }
     },
     {
-     "name": "PG-after 2. Load Policy",
+     "name": "PG-N-after 2. Load Policy",
      "event": [
       {
        "listen": "prerequest",
@@ -1818,7 +2440,7 @@
          "const j = pm.response.json();",
          "const em = JSON.stringify(j.messages||j.Messages||j.message||j.Message||\"\").slice(0,500); const T = (n,f) => pm.test(n, function(){ try { f(); } catch(e) { e.message += \" | server said: \" + em; throw e; } });",
          "const n = parseInt(pm.collectionVariables.get(\"lpTry\")||\"0\");",
-         "if (!j.DuePremium && n < 8) { pm.collectionVariables.set(\"lpTry\", String(n+1)); setTimeout(function(){}, 5000); postman.setNextRequest(pm.info.requestName); }",
+         "if (!j.DuePremium && n < 12) { pm.collectionVariables.set(\"lpTry\", String(n+1)); setTimeout(function(){}, 5000); postman.setNextRequest(pm.info.requestName); }",
          "else { pm.collectionVariables.set(\"lpTry\",\"0\"); pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); }); T(\"Policy loaded (retries while the issued policy is still being stored)\", function () { pm.expect(j.DuePremium).to.be.above(0); pm.expect(j.PolicyLobList).to.be.an(\"array\"); }); }"
         ]
        }
@@ -1859,7 +2481,7 @@
      }
     },
     {
-     "name": "PG-after 3. Policy Download (BASE64 PDF)",
+     "name": "PG-N-after 3. Policy Download (BASE64 PDF)",
      "event": [
       {
        "listen": "prerequest",
@@ -1878,7 +2500,7 @@
          "const j = pm.response.json();",
          "const em = JSON.stringify(j.messages||j.Messages||j.message||j.Message||\"\").slice(0,500); const T = (n,f) => pm.test(n, function(){ try { f(); } catch(e) { e.message += \" | server said: \" + em; throw e; } });",
          "const n = parseInt(pm.collectionVariables.get(\"dlTry\")||\"0\");",
-         "if (!j.ContentBase64 && n < 8) { pm.collectionVariables.set(\"dlTry\", String(n+1)); setTimeout(function(){}, 5000); postman.setNextRequest(pm.info.requestName); }",
+         "if (!j.ContentBase64 && n < 12) { pm.collectionVariables.set(\"dlTry\", String(n+1)); setTimeout(function(){}, 5000); postman.setNextRequest(pm.info.requestName); }",
          "else { pm.collectionVariables.set(\"dlTry\",\"0\"); pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); }); T(\"PDF returned (the policy schedule can take a few seconds to be stored; this request retries)\", function () { pm.expect(j.ContentType).to.eql(\"application/pdf\"); pm.expect(j.ContentBase64.length).to.be.above(1000); }); }"
         ]
        }
@@ -1909,7 +2531,381 @@
       },
       "body": {
        "mode": "raw",
-       "raw": "{\n  \"ProposalNo\": \"{{proposalNo}}\",\n  \"AgentCode\": \"{{agentCode}}\",\n  \"DocumentType\": \"01\",\n  \"Format\": \"BASE64\"\n}",
+       "raw": "{\n  \"ProposalNo\": \"{{pn_PG-N}}\",\n  \"AgentCode\": \"{{agentCode}}\",\n  \"DocumentType\": \"01\",\n  \"Format\": \"BASE64\"\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "Payment Gateway (108): After payment: Rollover, annual",
+   "item": [
+    {
+     "name": "PG-R-after 1. Policy Status (polls until Issued)",
+     "event": [
+      {
+       "listen": "prerequest",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.collectionVariables.set(\"statusTry\",\"0\");",
+         "setTimeout(function(){}, 4000);"
+        ]
+       }
+      },
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+         "const j = pm.response.json();",
+         "const em = JSON.stringify(j.messages||j.Messages||j.message||j.Message||\"\").slice(0,500); const T = (n,f) => pm.test(n, function(){ try { f(); } catch(e) { e.message += \" | server said: \" + em; throw e; } });",
+         "const n = parseInt(pm.collectionVariables.get(\"statusTry\")||\"0\");",
+         "if (j.ProposalStatus_CodeDesc !== \"Issued\" && n < 12) { pm.collectionVariables.set(\"statusTry\", String(n+1)); setTimeout(function(){}, 5000); postman.setNextRequest(pm.info.requestName); }",
+         "else { T(\"Policy Issued after payment\", function () { pm.expect(j.ProposalStatus_CodeDesc).to.eql(\"Issued\"); }); if (j.PolicyNo) { console.log(\"PolicyNo: \" + j.PolicyNo); pm.collectionVariables.set(\"policyNo\", j.PolicyNo); } }"
+        ]
+       }
+      }
+     ],
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       },
+       {
+        "key": "Authorization",
+        "value": "Bearer {{token}}"
+       }
+      ],
+      "description": "",
+      "url": {
+       "raw": "{{baseUrl}}/partner/policyStatus",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "partner",
+        "policyStatus"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"ProposalNo\": \"{{pn_PG-R}}\",\n  \"AgentCode\": \"{{agentCode}}\"\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      }
+     }
+    },
+    {
+     "name": "PG-R-after 2. Load Policy",
+     "event": [
+      {
+       "listen": "prerequest",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "setTimeout(function(){}, 4000);"
+        ]
+       }
+      },
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "const j = pm.response.json();",
+         "const em = JSON.stringify(j.messages||j.Messages||j.message||j.Message||\"\").slice(0,500); const T = (n,f) => pm.test(n, function(){ try { f(); } catch(e) { e.message += \" | server said: \" + em; throw e; } });",
+         "const n = parseInt(pm.collectionVariables.get(\"lpTry\")||\"0\");",
+         "if (!j.DuePremium && n < 12) { pm.collectionVariables.set(\"lpTry\", String(n+1)); setTimeout(function(){}, 5000); postman.setNextRequest(pm.info.requestName); }",
+         "else { pm.collectionVariables.set(\"lpTry\",\"0\"); pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); }); T(\"Policy loaded (retries while the issued policy is still being stored)\", function () { pm.expect(j.DuePremium).to.be.above(0); pm.expect(j.PolicyLobList).to.be.an(\"array\"); }); }"
+        ]
+       }
+      }
+     ],
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       },
+       {
+        "key": "Authorization",
+        "value": "Bearer {{token}}"
+       }
+      ],
+      "description": "",
+      "url": {
+       "raw": "{{baseUrl}}/partner/loadPolicy",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "partner",
+        "loadPolicy"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"PolicyNo\": \"{{policyNo}}\",\n  \"AgentCode\": \"{{agentCode}}\"\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      }
+     }
+    },
+    {
+     "name": "PG-R-after 3. Policy Download (BASE64 PDF)",
+     "event": [
+      {
+       "listen": "prerequest",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "setTimeout(function(){}, 4000);"
+        ]
+       }
+      },
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "const j = pm.response.json();",
+         "const em = JSON.stringify(j.messages||j.Messages||j.message||j.Message||\"\").slice(0,500); const T = (n,f) => pm.test(n, function(){ try { f(); } catch(e) { e.message += \" | server said: \" + em; throw e; } });",
+         "const n = parseInt(pm.collectionVariables.get(\"dlTry\")||\"0\");",
+         "if (!j.ContentBase64 && n < 12) { pm.collectionVariables.set(\"dlTry\", String(n+1)); setTimeout(function(){}, 5000); postman.setNextRequest(pm.info.requestName); }",
+         "else { pm.collectionVariables.set(\"dlTry\",\"0\"); pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); }); T(\"PDF returned (the policy schedule can take a few seconds to be stored; this request retries)\", function () { pm.expect(j.ContentType).to.eql(\"application/pdf\"); pm.expect(j.ContentBase64.length).to.be.above(1000); }); }"
+        ]
+       }
+      }
+     ],
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       },
+       {
+        "key": "Authorization",
+        "value": "Bearer {{token}}"
+       }
+      ],
+      "description": "",
+      "url": {
+       "raw": "{{baseUrl}}/partner/policyDocument",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "partner",
+        "policyDocument"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"ProposalNo\": \"{{pn_PG-R}}\",\n  \"AgentCode\": \"{{agentCode}}\",\n  \"DocumentType\": \"01\",\n  \"Format\": \"BASE64\"\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "Payment Gateway (108): After payment: New vehicle, long term",
+   "item": [
+    {
+     "name": "PG-L-after 1. Policy Status (polls until Issued)",
+     "event": [
+      {
+       "listen": "prerequest",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.collectionVariables.set(\"statusTry\",\"0\");",
+         "setTimeout(function(){}, 4000);"
+        ]
+       }
+      },
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+         "const j = pm.response.json();",
+         "const em = JSON.stringify(j.messages||j.Messages||j.message||j.Message||\"\").slice(0,500); const T = (n,f) => pm.test(n, function(){ try { f(); } catch(e) { e.message += \" | server said: \" + em; throw e; } });",
+         "const n = parseInt(pm.collectionVariables.get(\"statusTry\")||\"0\");",
+         "if (j.ProposalStatus_CodeDesc !== \"Issued\" && n < 12) { pm.collectionVariables.set(\"statusTry\", String(n+1)); setTimeout(function(){}, 5000); postman.setNextRequest(pm.info.requestName); }",
+         "else { T(\"Policy Issued after payment\", function () { pm.expect(j.ProposalStatus_CodeDesc).to.eql(\"Issued\"); }); if (j.PolicyNo) { console.log(\"PolicyNo: \" + j.PolicyNo); pm.collectionVariables.set(\"policyNo\", j.PolicyNo); } }"
+        ]
+       }
+      }
+     ],
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       },
+       {
+        "key": "Authorization",
+        "value": "Bearer {{token}}"
+       }
+      ],
+      "description": "",
+      "url": {
+       "raw": "{{baseUrl}}/partner/policyStatus",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "partner",
+        "policyStatus"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"ProposalNo\": \"{{pn_PG-L}}\",\n  \"AgentCode\": \"{{agentCode}}\"\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      }
+     }
+    },
+    {
+     "name": "PG-L-after 2. Load Policy",
+     "event": [
+      {
+       "listen": "prerequest",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "setTimeout(function(){}, 4000);"
+        ]
+       }
+      },
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "const j = pm.response.json();",
+         "const em = JSON.stringify(j.messages||j.Messages||j.message||j.Message||\"\").slice(0,500); const T = (n,f) => pm.test(n, function(){ try { f(); } catch(e) { e.message += \" | server said: \" + em; throw e; } });",
+         "const n = parseInt(pm.collectionVariables.get(\"lpTry\")||\"0\");",
+         "if (!j.DuePremium && n < 12) { pm.collectionVariables.set(\"lpTry\", String(n+1)); setTimeout(function(){}, 5000); postman.setNextRequest(pm.info.requestName); }",
+         "else { pm.collectionVariables.set(\"lpTry\",\"0\"); pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); }); T(\"Policy loaded (retries while the issued policy is still being stored)\", function () { pm.expect(j.DuePremium).to.be.above(0); pm.expect(j.PolicyLobList).to.be.an(\"array\"); }); }"
+        ]
+       }
+      }
+     ],
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       },
+       {
+        "key": "Authorization",
+        "value": "Bearer {{token}}"
+       }
+      ],
+      "description": "",
+      "url": {
+       "raw": "{{baseUrl}}/partner/loadPolicy",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "partner",
+        "loadPolicy"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"PolicyNo\": \"{{policyNo}}\",\n  \"AgentCode\": \"{{agentCode}}\"\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      }
+     }
+    },
+    {
+     "name": "PG-L-after 3. Policy Download (BASE64 PDF)",
+     "event": [
+      {
+       "listen": "prerequest",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "setTimeout(function(){}, 4000);"
+        ]
+       }
+      },
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "const j = pm.response.json();",
+         "const em = JSON.stringify(j.messages||j.Messages||j.message||j.Message||\"\").slice(0,500); const T = (n,f) => pm.test(n, function(){ try { f(); } catch(e) { e.message += \" | server said: \" + em; throw e; } });",
+         "const n = parseInt(pm.collectionVariables.get(\"dlTry\")||\"0\");",
+         "if (!j.ContentBase64 && n < 12) { pm.collectionVariables.set(\"dlTry\", String(n+1)); setTimeout(function(){}, 5000); postman.setNextRequest(pm.info.requestName); }",
+         "else { pm.collectionVariables.set(\"dlTry\",\"0\"); pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); }); T(\"PDF returned (the policy schedule can take a few seconds to be stored; this request retries)\", function () { pm.expect(j.ContentType).to.eql(\"application/pdf\"); pm.expect(j.ContentBase64.length).to.be.above(1000); }); }"
+        ]
+       }
+      }
+     ],
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       },
+       {
+        "key": "Authorization",
+        "value": "Bearer {{token}}"
+       }
+      ],
+      "description": "",
+      "url": {
+       "raw": "{{baseUrl}}/partner/policyDocument",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "partner",
+        "policyDocument"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"ProposalNo\": \"{{pn_PG-L}}\",\n  \"AgentCode\": \"{{agentCode}}\",\n  \"DocumentType\": \"01\",\n  \"Format\": \"BASE64\"\n}",
        "options": {
         "raw": {
          "language": "json"
