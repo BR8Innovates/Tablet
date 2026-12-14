@@ -1,4 +1,4 @@
-# Working Collections and Test Suite (UAT)
+# Final Working Collections and Test Suite (UAT)
 
 One runnable Postman collection per product (PCAR, P2W, PCV, GCV) with its UAT environment file, and the end-to-end test report.
 
@@ -9,6 +9,11 @@ One runnable Postman collection per product (PCAR, P2W, PCV, GCV) with its UAT e
 
 Dates, registration, chassis and engine numbers are generated per flow, so each run creates new proposals. Every request has tests; a failing test shows what the server said. ProposalNo and PolicyNo are written to the console.
 
+## Create Proposal
+- Same request as Quick Quote plus the risk details and the currency fields (`LocalCurrencyCode`, `PremiumCurrencyCode`, `PremiumLocalExchangeRate`).
+- Minimal customer block: `CustomerType`, `IsPolicyHolder`, `IN_State`, `IN_PinCode`.
+- Nominee and payment information are not sent (non-mandatory). The nominee is required later, in Submit.
+
 ## Flows
 | Folder | Steps |
 |---|---|
@@ -18,5 +23,5 @@ Dates, registration, chassis and engine numbers are generated per flow, so each 
 
 ## Notes
 - Float needs enough agent float for the premium; Submit is rejected otherwise.
-- Create Proposal carries no payment information; payment information goes in Submit.
+- Submit needs the full KYC customer record, the nominee and the payment information.
 - The documents are unchanged; these are the runnable companion.
