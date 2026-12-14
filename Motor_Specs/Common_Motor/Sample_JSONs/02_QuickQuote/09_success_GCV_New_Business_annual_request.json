@@ -57,7 +57,8 @@
           "IsCNGLPGKitApplicable": "N",
           "VehicleUsage": "GOODS",
           "VehicleSubType": "TRUCK",
-          "PermitType": "PUBLIC"
+          "PermitType": "PUBLIC",
+          "IsExternalCNGLPGKitFitted": "N"
         }
       ]
     }

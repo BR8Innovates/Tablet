@@ -57,7 +57,8 @@
           "IsCNGLPGKitApplicable": "N",
           "VehicleUsage": "PASSENGERS",
           "VehicleSubType": "TAXI",
-          "PermitType": "PUBLIC"
+          "PermitType": "PUBLIC",
+          "IsExternalCNGLPGKitFitted": "N"
         }
       ]
     }
