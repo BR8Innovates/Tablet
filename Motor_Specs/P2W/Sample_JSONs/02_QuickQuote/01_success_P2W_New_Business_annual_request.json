@@ -55,7 +55,8 @@
           "RegistrationDate": "2025-06-20",
           "ManufactureYearInteger": 2025,
           "IsCNGLPGKitApplicable": "N",
-          "VehicleUsage": "PRIVATE"
+          "VehicleUsage": "PRIVATE",
+          "IsExternalCNGLPGKitFitted": "N"
         }
       ]
     }

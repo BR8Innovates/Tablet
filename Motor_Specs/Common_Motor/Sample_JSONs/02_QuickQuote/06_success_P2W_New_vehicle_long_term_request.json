@@ -56,7 +56,8 @@
           "VehiclePurchaseDate": "2026-12-12",
           "ManufactureYearInteger": 2025,
           "IsCNGLPGKitApplicable": "N",
-          "VehicleUsage": "PRIVATE"
+          "VehicleUsage": "PRIVATE",
+          "IsExternalCNGLPGKitFitted": "N"
         }
       ]
     }

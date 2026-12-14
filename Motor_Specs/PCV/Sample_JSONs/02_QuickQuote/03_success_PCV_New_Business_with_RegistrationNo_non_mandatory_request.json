@@ -57,9 +57,9 @@
           "ManufactureYearInteger": 2025,
           "IsCNGLPGKitApplicable": "N",
           "VehicleUsage": "PASSENGERS",
+          "IsExternalCNGLPGKitFitted": "N",
           "VehicleSubType": "TAXI",
           "PermitType": "PUBLIC",
-          "IsExternalCNGLPGKitFitted": "N",
           "IsPermitTypeValid": "Y"
         }
       ]

@@ -87,7 +87,8 @@
           "OwnerSerialNumber": 1,
           "IsFinancedVehicle": "N",
           "IsCNGLPGKitApplicable": "N",
-          "RTOZone": "ZoneB"
+          "RTOZone": "ZoneB",
+          "IsExternalCNGLPGKitFitted": "N"
         }
       ]
     }

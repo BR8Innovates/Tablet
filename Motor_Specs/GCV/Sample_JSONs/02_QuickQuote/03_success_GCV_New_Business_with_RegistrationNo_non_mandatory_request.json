@@ -57,9 +57,9 @@
           "ManufactureYearInteger": 2025,
           "IsCNGLPGKitApplicable": "N",
           "VehicleUsage": "GOODS",
+          "IsExternalCNGLPGKitFitted": "N",
           "VehicleSubType": "TRUCK",
           "PermitType": "PUBLIC",
-          "IsExternalCNGLPGKitFitted": "N",
           "IsPermitTypeValid": "Y"
         }
       ]
