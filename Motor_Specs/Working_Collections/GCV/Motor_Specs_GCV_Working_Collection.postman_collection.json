@@ -190,7 +190,7 @@
         "value": "Bearer {{token}}"
        }
       ],
-      "description": "",
+      "description": "Returns the premium for the risk. Mandatory: ProductCode, InsurerProductCode, ChannelType, BusinessFrom, AgentCode, OrgCode, ProposalDate, EffectiveDate, ExpiryDate, CustomerType, IsPolicyHolder, IN_PinCode, MotorPolicyType, TypeOfCoverOpted, Variant, VehicleCategory, VehicleSubType, PermitType, IsExternalCNGLPGKitFitted, IsPermitTypeValid, IsNewVehicle, RTOCode, TPTenure, TPStartDate, TPEndDate, CPAOwnerDriverCover, MultipleClaimsInLast5Years, ConsecutiveClaimCountInPast2Years, ProductElementCode, ProductElementCode, RegistrationDate, ManufactureYearInteger, IsCNGLPGKitApplicable, VehicleUsage. Conditional: CPATerm (Yes when CPAOwnerDriverCover is Y); CPAStartDate (Yes when CPAOwnerDriverCover is Y); CPAEndDate (Yes when CPAOwnerDriverCover is Y); CPAExemptionReason (Yes when CPAOwnerDriverCover is N); SumInsured (Yes for PACOD); TPPDLimit (Yes for IMT20); PrePolicyInfoList (Yes when BusinessFrom is Rollover); IN_Insurer (Yes (Rollover)); PrePolNo (Yes (Rollover)); PrePolEffDate (Yes (Rollover)); PrePolExpDate (Yes (Rollover)); MotorPolicyType (Yes (Rollover)); TPEffectiveDate (Yes (Rollover)); TPExpiryDate (Yes (Rollover)); VehiclePurchaseDate (Yes when IsNewVehicle is Y). Field rules are in the Request table of the document.",
       "url": {
        "raw": "{{baseUrl}}/partner/quickQuote",
        "host": [
@@ -302,7 +302,7 @@
         "value": "Bearer {{token}}"
        }
       ],
-      "description": "",
+      "description": "Checks the KYC status of an existing customer by PAN, date of birth and name. Mandatory: PAN, DateOfBirth, Name. Field rules are in the Request table of the document.",
       "url": {
        "raw": "{{baseUrl}}/partner/kycStatus",
        "host": [
@@ -363,7 +363,7 @@
         "value": "Bearer {{token}}"
        }
       ],
-      "description": "",
+      "description": "Submits the proposal with the payment information. Agent float (120) issues the policy; online payment (108) returns the PaymentLink. Mandatory: ProposalNo, AgentCode, CustomerType, IsPolicyHolder, IN_Salutation, CustomerName, FirstName, LastName, GenderCode, DateOfBirth, IdNo, BusinessTel, Email, AddressLine1, AddressLine2, IN_Area, IN_City, IN_District, IN_State, IN_PinCode, Country, IN_Occupation, IN_SourceOfIncome, AnnualIncome, IsPep, TermsAndConditions, DpdaConsent, Telephone, HighRiskCustomer, IsVip, NegativeListMatch, MarketingConsent, DataSharingConsent, PayModeCode, BillingType, InstallmentType, NomineeName, NomineeRelationship, NomineeAge, SharePercentage, CofConsentMode, CofConsentedAt. Conditional: CustomerNo (Existing customer: Yes). Field rules are in the Request table of the document.",
       "url": {
        "raw": "{{baseUrl}}/partner/proposal",
        "host": [
@@ -424,7 +424,7 @@
         "value": "Bearer {{token}}"
        }
       ],
-      "description": "",
+      "description": "Returns the proposal and policy status. Mandatory: ProposalNo, AgentCode. Field rules are in the Request table of the document.",
       "url": {
        "raw": "{{baseUrl}}/partner/policyStatus",
        "host": [
@@ -484,7 +484,7 @@
         "value": "Bearer {{token}}"
        }
       ],
-      "description": "",
+      "description": "Returns the policy. Mandatory: AgentCode. Conditional: PolicyNo (Conditional); ProposalNo (Conditional). Field rules are in the Request table of the document.",
       "url": {
        "raw": "{{baseUrl}}/partner/loadPolicy",
        "host": [
@@ -544,7 +544,7 @@
         "value": "Bearer {{token}}"
        }
       ],
-      "description": "",
+      "description": "Returns the policy schedule (LINK or BASE64). Mandatory: AgentCode. Conditional: ProposalNo (Conditional); PolicyNo (Conditional). Field rules are in the Request table of the document.",
       "url": {
        "raw": "{{baseUrl}}/partner/policyDocument",
        "host": [
@@ -620,7 +620,7 @@
         "value": "Bearer {{token}}"
        }
       ],
-      "description": "",
+      "description": "Returns the premium for the risk. Mandatory: ProductCode, InsurerProductCode, ChannelType, BusinessFrom, AgentCode, OrgCode, ProposalDate, EffectiveDate, ExpiryDate, CustomerType, IsPolicyHolder, IN_PinCode, MotorPolicyType, TypeOfCoverOpted, Variant, VehicleCategory, VehicleSubType, PermitType, IsExternalCNGLPGKitFitted, IsPermitTypeValid, IsNewVehicle, RTOCode, TPTenure, TPStartDate, TPEndDate, CPAOwnerDriverCover, MultipleClaimsInLast5Years, ConsecutiveClaimCountInPast2Years, ProductElementCode, ProductElementCode, RegistrationDate, ManufactureYearInteger, IsCNGLPGKitApplicable, VehicleUsage. Conditional: CPATerm (Yes when CPAOwnerDriverCover is Y); CPAStartDate (Yes when CPAOwnerDriverCover is Y); CPAEndDate (Yes when CPAOwnerDriverCover is Y); CPAExemptionReason (Yes when CPAOwnerDriverCover is N); SumInsured (Yes for PACOD); TPPDLimit (Yes for IMT20); PrePolicyInfoList (Yes when BusinessFrom is Rollover); IN_Insurer (Yes (Rollover)); PrePolNo (Yes (Rollover)); PrePolEffDate (Yes (Rollover)); PrePolExpDate (Yes (Rollover)); MotorPolicyType (Yes (Rollover)); TPEffectiveDate (Yes (Rollover)); TPExpiryDate (Yes (Rollover)); VehiclePurchaseDate (Yes when IsNewVehicle is Y). Field rules are in the Request table of the document.",
       "url": {
        "raw": "{{baseUrl}}/partner/quickQuote",
        "host": [
@@ -732,7 +732,7 @@
         "value": "Bearer {{token}}"
        }
       ],
-      "description": "",
+      "description": "Checks the KYC status of an existing customer by PAN, date of birth and name. Mandatory: PAN, DateOfBirth, Name. Field rules are in the Request table of the document.",
       "url": {
        "raw": "{{baseUrl}}/partner/kycStatus",
        "host": [
@@ -793,7 +793,7 @@
         "value": "Bearer {{token}}"
        }
       ],
-      "description": "",
+      "description": "Submits the proposal with the payment information. Agent float (120) issues the policy; online payment (108) returns the PaymentLink. Mandatory: ProposalNo, AgentCode, CustomerType, IsPolicyHolder, IN_Salutation, CustomerName, FirstName, LastName, GenderCode, DateOfBirth, IdNo, BusinessTel, Email, AddressLine1, AddressLine2, IN_Area, IN_City, IN_District, IN_State, IN_PinCode, Country, IN_Occupation, IN_SourceOfIncome, AnnualIncome, IsPep, TermsAndConditions, DpdaConsent, Telephone, HighRiskCustomer, IsVip, NegativeListMatch, MarketingConsent, DataSharingConsent, PayModeCode, BillingType, InstallmentType, NomineeName, NomineeRelationship, NomineeAge, SharePercentage, CofConsentMode, CofConsentedAt. Conditional: CustomerNo (Existing customer: Yes). Field rules are in the Request table of the document.",
       "url": {
        "raw": "{{baseUrl}}/partner/proposal",
        "host": [
@@ -854,7 +854,7 @@
         "value": "Bearer {{token}}"
        }
       ],
-      "description": "",
+      "description": "Returns the proposal and policy status. Mandatory: ProposalNo, AgentCode. Field rules are in the Request table of the document.",
       "url": {
        "raw": "{{baseUrl}}/partner/policyStatus",
        "host": [
@@ -914,7 +914,7 @@
         "value": "Bearer {{token}}"
        }
       ],
-      "description": "",
+      "description": "Returns the policy. Mandatory: AgentCode. Conditional: PolicyNo (Conditional); ProposalNo (Conditional). Field rules are in the Request table of the document.",
       "url": {
        "raw": "{{baseUrl}}/partner/loadPolicy",
        "host": [
@@ -974,7 +974,7 @@
         "value": "Bearer {{token}}"
        }
       ],
-      "description": "",
+      "description": "Returns the policy schedule (LINK or BASE64). Mandatory: AgentCode. Conditional: ProposalNo (Conditional); PolicyNo (Conditional). Field rules are in the Request table of the document.",
       "url": {
        "raw": "{{baseUrl}}/partner/policyDocument",
        "host": [
@@ -1050,7 +1050,7 @@
         "value": "Bearer {{token}}"
        }
       ],
-      "description": "",
+      "description": "Returns the premium for the risk. Mandatory: ProductCode, InsurerProductCode, ChannelType, BusinessFrom, AgentCode, OrgCode, ProposalDate, EffectiveDate, ExpiryDate, CustomerType, IsPolicyHolder, IN_PinCode, MotorPolicyType, TypeOfCoverOpted, Variant, VehicleCategory, VehicleSubType, PermitType, IsExternalCNGLPGKitFitted, IsPermitTypeValid, IsNewVehicle, RTOCode, TPTenure, TPStartDate, TPEndDate, CPAOwnerDriverCover, MultipleClaimsInLast5Years, ConsecutiveClaimCountInPast2Years, ProductElementCode, ProductElementCode, RegistrationDate, ManufactureYearInteger, IsCNGLPGKitApplicable, VehicleUsage. Conditional: CPATerm (Yes when CPAOwnerDriverCover is Y); CPAStartDate (Yes when CPAOwnerDriverCover is Y); CPAEndDate (Yes when CPAOwnerDriverCover is Y); CPAExemptionReason (Yes when CPAOwnerDriverCover is N); SumInsured (Yes for PACOD); TPPDLimit (Yes for IMT20); PrePolicyInfoList (Yes when BusinessFrom is Rollover); IN_Insurer (Yes (Rollover)); PrePolNo (Yes (Rollover)); PrePolEffDate (Yes (Rollover)); PrePolExpDate (Yes (Rollover)); MotorPolicyType (Yes (Rollover)); TPEffectiveDate (Yes (Rollover)); TPExpiryDate (Yes (Rollover)); VehiclePurchaseDate (Yes when IsNewVehicle is Y). Field rules are in the Request table of the document.",
       "url": {
        "raw": "{{baseUrl}}/partner/quickQuote",
        "host": [
@@ -1162,7 +1162,7 @@
         "value": "Bearer {{token}}"
        }
       ],
-      "description": "",
+      "description": "Checks the KYC status of an existing customer by PAN, date of birth and name. Mandatory: PAN, DateOfBirth, Name. Field rules are in the Request table of the document.",
       "url": {
        "raw": "{{baseUrl}}/partner/kycStatus",
        "host": [
@@ -1223,7 +1223,7 @@
         "value": "Bearer {{token}}"
        }
       ],
-      "description": "",
+      "description": "Submits the proposal with the payment information. Agent float (120) issues the policy; online payment (108) returns the PaymentLink. Mandatory: ProposalNo, AgentCode, CustomerType, IsPolicyHolder, IN_Salutation, CustomerName, FirstName, LastName, GenderCode, DateOfBirth, IdNo, BusinessTel, Email, AddressLine1, AddressLine2, IN_Area, IN_City, IN_District, IN_State, IN_PinCode, Country, IN_Occupation, IN_SourceOfIncome, AnnualIncome, IsPep, TermsAndConditions, DpdaConsent, Telephone, HighRiskCustomer, IsVip, NegativeListMatch, MarketingConsent, DataSharingConsent, PayModeCode, BillingType, InstallmentType, NomineeName, NomineeRelationship, NomineeAge, SharePercentage, CofConsentMode, CofConsentedAt. Conditional: CustomerNo (Existing customer: Yes). Field rules are in the Request table of the document.",
       "url": {
        "raw": "{{baseUrl}}/partner/proposal",
        "host": [
@@ -1359,7 +1359,7 @@
         "value": "Bearer {{token}}"
        }
       ],
-      "description": "",
+      "description": "Returns the premium for the risk. Mandatory: ProductCode, InsurerProductCode, ChannelType, BusinessFrom, AgentCode, OrgCode, ProposalDate, EffectiveDate, ExpiryDate, CustomerType, IsPolicyHolder, IN_PinCode, MotorPolicyType, TypeOfCoverOpted, Variant, VehicleCategory, VehicleSubType, PermitType, IsExternalCNGLPGKitFitted, IsPermitTypeValid, IsNewVehicle, RTOCode, TPTenure, TPStartDate, TPEndDate, CPAOwnerDriverCover, MultipleClaimsInLast5Years, ConsecutiveClaimCountInPast2Years, ProductElementCode, ProductElementCode, RegistrationDate, ManufactureYearInteger, IsCNGLPGKitApplicable, VehicleUsage. Conditional: CPATerm (Yes when CPAOwnerDriverCover is Y); CPAStartDate (Yes when CPAOwnerDriverCover is Y); CPAEndDate (Yes when CPAOwnerDriverCover is Y); CPAExemptionReason (Yes when CPAOwnerDriverCover is N); SumInsured (Yes for PACOD); TPPDLimit (Yes for IMT20); PrePolicyInfoList (Yes when BusinessFrom is Rollover); IN_Insurer (Yes (Rollover)); PrePolNo (Yes (Rollover)); PrePolEffDate (Yes (Rollover)); PrePolExpDate (Yes (Rollover)); MotorPolicyType (Yes (Rollover)); TPEffectiveDate (Yes (Rollover)); TPExpiryDate (Yes (Rollover)); VehiclePurchaseDate (Yes when IsNewVehicle is Y). Field rules are in the Request table of the document.",
       "url": {
        "raw": "{{baseUrl}}/partner/quickQuote",
        "host": [
@@ -1471,7 +1471,7 @@
         "value": "Bearer {{token}}"
        }
       ],
-      "description": "",
+      "description": "Checks the KYC status of an existing customer by PAN, date of birth and name. Mandatory: PAN, DateOfBirth, Name. Field rules are in the Request table of the document.",
       "url": {
        "raw": "{{baseUrl}}/partner/kycStatus",
        "host": [
@@ -1532,7 +1532,7 @@
         "value": "Bearer {{token}}"
        }
       ],
-      "description": "",
+      "description": "Submits the proposal with the payment information. Agent float (120) issues the policy; online payment (108) returns the PaymentLink. Mandatory: ProposalNo, AgentCode, CustomerType, IsPolicyHolder, IN_Salutation, CustomerName, FirstName, LastName, GenderCode, DateOfBirth, IdNo, BusinessTel, Email, AddressLine1, AddressLine2, IN_Area, IN_City, IN_District, IN_State, IN_PinCode, Country, IN_Occupation, IN_SourceOfIncome, AnnualIncome, IsPep, TermsAndConditions, DpdaConsent, Telephone, HighRiskCustomer, IsVip, NegativeListMatch, MarketingConsent, DataSharingConsent, PayModeCode, BillingType, InstallmentType, NomineeName, NomineeRelationship, NomineeAge, SharePercentage, CofConsentMode, CofConsentedAt. Conditional: CustomerNo (Existing customer: Yes). Field rules are in the Request table of the document.",
       "url": {
        "raw": "{{baseUrl}}/partner/proposal",
        "host": [
@@ -1659,7 +1659,7 @@
         "value": "Bearer {{token}}"
        }
       ],
-      "description": "",
+      "description": "Returns the proposal and policy status. Mandatory: ProposalNo, AgentCode. Field rules are in the Request table of the document.",
       "url": {
        "raw": "{{baseUrl}}/partner/policyStatus",
        "host": [
@@ -1719,7 +1719,7 @@
         "value": "Bearer {{token}}"
        }
       ],
-      "description": "",
+      "description": "Returns the policy. Mandatory: AgentCode. Conditional: PolicyNo (Conditional); ProposalNo (Conditional). Field rules are in the Request table of the document.",
       "url": {
        "raw": "{{baseUrl}}/partner/loadPolicy",
        "host": [
@@ -1779,7 +1779,7 @@
         "value": "Bearer {{token}}"
        }
       ],
-      "description": "",
+      "description": "Returns the policy schedule (LINK or BASE64). Mandatory: AgentCode. Conditional: ProposalNo (Conditional); PolicyNo (Conditional). Field rules are in the Request table of the document.",
       "url": {
        "raw": "{{baseUrl}}/partner/policyDocument",
        "host": [
@@ -1846,7 +1846,7 @@
         "value": "Bearer {{token}}"
        }
       ],
-      "description": "",
+      "description": "Returns the proposal and policy status. Mandatory: ProposalNo, AgentCode. Field rules are in the Request table of the document.",
       "url": {
        "raw": "{{baseUrl}}/partner/policyStatus",
        "host": [
@@ -1906,7 +1906,7 @@
         "value": "Bearer {{token}}"
        }
       ],
-      "description": "",
+      "description": "Returns the policy. Mandatory: AgentCode. Conditional: PolicyNo (Conditional); ProposalNo (Conditional). Field rules are in the Request table of the document.",
       "url": {
        "raw": "{{baseUrl}}/partner/loadPolicy",
        "host": [
@@ -1966,7 +1966,7 @@
         "value": "Bearer {{token}}"
        }
       ],
-      "description": "",
+      "description": "Returns the policy schedule (LINK or BASE64). Mandatory: AgentCode. Conditional: ProposalNo (Conditional); PolicyNo (Conditional). Field rules are in the Request table of the document.",
       "url": {
        "raw": "{{baseUrl}}/partner/policyDocument",
        "host": [

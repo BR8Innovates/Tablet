@@ -190,7 +190,7 @@
         "value": "Bearer {{token}}"
        }
       ],
-      "description": "",
+      "description": "Returns the premium for the risk. Mandatory: ProductCode, InsurerProductCode, ChannelType, BusinessFrom, AgentCode, OrgCode, ProposalDate, EffectiveDate, ExpiryDate, CustomerType, IsPolicyHolder, IN_PinCode, MotorPolicyType, TypeOfCoverOpted, Variant, EngineCapacity, VehicleCategory, IsExternalCNGLPGKitFitted, IsNewVehicle, RTOCode, TPTenure, TPStartDate, TPEndDate, CPAOwnerDriverCover, MultipleClaimsInLast5Years, ConsecutiveClaimCountInPast2Years, ProductElementCode, ProductElementCode, RegistrationDate, ManufactureYearInteger, IsCNGLPGKitApplicable, VehicleUsage. Conditional: CPATerm (Yes when CPAOwnerDriverCover is Y); CPAStartDate (Yes when CPAOwnerDriverCover is Y); CPAEndDate (Yes when CPAOwnerDriverCover is Y); CPAExemptionReason (Yes when CPAOwnerDriverCover is N); SumInsured (Yes for PACOD); TPPDLimit (Yes for IMT20); PrePolicyInfoList (Yes when BusinessFrom is Rollover); IN_Insurer (Yes (Rollover)); PrePolNo (Yes (Rollover)); PrePolEffDate (Yes (Rollover)); PrePolExpDate (Yes (Rollover)); MotorPolicyType (Yes (Rollover)); TPEffectiveDate (Yes (Rollover)); TPExpiryDate (Yes (Rollover)); VehiclePurchaseDate (Yes when IsNewVehicle is Y). Field rules are in the Request table of the document.",
       "url": {
        "raw": "{{baseUrl}}/partner/quickQuote",
        "host": [
@@ -203,7 +203,7 @@
       },
       "body": {
        "mode": "raw",
-       "raw": "{\n  \"ProductCode\": \"PCAR\",\n  \"InsurerProductCode\": \"1005\",\n  \"ChannelType\": \"AP\",\n  \"BusinessFrom\": \"NewBusiness\",\n  \"AgentCode\": \"{{agentCode}}\",\n  \"OrgCode\": \"90000\",\n  \"ProposalDate\": \"{{proposalDate}}\",\n  \"EffectiveDate\": \"{{effDate}}\",\n  \"PolicyCustomerList\": [\n    {\n      \"CustomerType\": \"IndiCustomer\",\n      \"IsPolicyHolder\": \"Y\",\n      \"IN_PinCode\": \"182311\",\n      \"IN_State\": \"01\"\n    }\n  ],\n  \"PolicyLobList\": [\n    {\n      \"MotorPolicyType\": \"TP\",\n      \"TypeOfCoverOpted\": \"Annual\",\n      \"PolicyRiskList\": [\n        {\n          \"Variant\": \"1020032006\",\n          \"VehicleCategory\": \"11\",\n          \"IsNewVehicle\": \"N\",\n          \"TPTenure\": 1,\n          \"CPATerm\": 1,\n          \"CPAOwnerDriverCover\": \"Y\",\n          \"TPStartDate\": \"{{effDate}}\",\n          \"TPEndDate\": \"{{endDateTime}}\",\n          \"CPAStartDate\": \"{{effDate}}\",\n          \"CPAEndDate\": \"{{endDateTime}}\",\n          \"RTOCode\": \"JK20\",\n          \"MultipleClaimsInLast5Years\": \"N\",\n          \"ConsecutiveClaimCountInPast2Years\": \"N\",\n          \"PolicyCoverageList\": [\n            {\n              \"ProductElementCode\": \"MOTORTP\",\n              \"PolicyBenefitList\": [\n                {\n                  \"ProductElementCode\": \"BASICTP\"\n                },\n                {\n                  \"ProductElementCode\": \"IMT20\",\n                  \"TPPDLimit\": 750000\n                }\n              ]\n            },\n            {\n              \"ProductElementCode\": \"PACOD\",\n              \"SumInsured\": 1500000\n            }\n          ],\n          \"RegistrationDate\": \"2025-06-20\",\n          \"ManufactureYearInteger\": 2025,\n          \"IsCNGLPGKitApplicable\": \"N\",\n          \"VehicleUsage\": \"PRIVATE\",\n          \"IsExternalCNGLPGKitFitted\": \"N\"\n        }\n      ]\n    }\n  ],\n  \"ExpiryDate\": \"{{endDateTime}}\"\n}",
+       "raw": "{\n  \"ProductCode\": \"PCAR\",\n  \"InsurerProductCode\": \"1005\",\n  \"ChannelType\": \"AP\",\n  \"BusinessFrom\": \"NewBusiness\",\n  \"AgentCode\": \"{{agentCode}}\",\n  \"OrgCode\": \"90000\",\n  \"ProposalDate\": \"{{proposalDate}}\",\n  \"EffectiveDate\": \"{{effDate}}\",\n  \"PolicyCustomerList\": [\n    {\n      \"CustomerType\": \"IndiCustomer\",\n      \"IsPolicyHolder\": \"Y\",\n      \"IN_PinCode\": \"182311\",\n      \"IN_State\": \"01\"\n    }\n  ],\n  \"PolicyLobList\": [\n    {\n      \"MotorPolicyType\": \"TP\",\n      \"TypeOfCoverOpted\": \"Annual\",\n      \"PolicyRiskList\": [\n        {\n          \"Variant\": \"1020032006\",\n          \"VehicleCategory\": \"11\",\n          \"IsNewVehicle\": \"N\",\n          \"TPTenure\": 1,\n          \"CPATerm\": 1,\n          \"CPAOwnerDriverCover\": \"Y\",\n          \"TPStartDate\": \"{{effDate}}\",\n          \"TPEndDate\": \"{{endDateTime}}\",\n          \"CPAStartDate\": \"{{effDate}}\",\n          \"CPAEndDate\": \"{{endDateTime}}\",\n          \"RTOCode\": \"JK20\",\n          \"MultipleClaimsInLast5Years\": \"N\",\n          \"ConsecutiveClaimCountInPast2Years\": \"N\",\n          \"PolicyCoverageList\": [\n            {\n              \"ProductElementCode\": \"MOTORTP\",\n              \"PolicyBenefitList\": [\n                {\n                  \"ProductElementCode\": \"BASICTP\"\n                },\n                {\n                  \"ProductElementCode\": \"IMT20\",\n                  \"TPPDLimit\": 750000\n                }\n              ]\n            },\n            {\n              \"ProductElementCode\": \"PACOD\",\n              \"SumInsured\": 1500000\n            }\n          ],\n          \"RegistrationDate\": \"2025-06-20\",\n          \"ManufactureYearInteger\": 2025,\n          \"IsCNGLPGKitApplicable\": \"N\",\n          \"VehicleUsage\": \"PRIVATE\",\n          \"IsExternalCNGLPGKitFitted\": \"N\",\n          \"EngineCapacity\": 998\n        }\n      ]\n    }\n  ],\n  \"ExpiryDate\": \"{{endDateTime}}\"\n}",
        "options": {
         "raw": {
          "language": "json"
@@ -256,7 +256,7 @@
       },
       "body": {
        "mode": "raw",
-       "raw": "{\n  \"ProductCode\": \"PCAR\",\n  \"InsurerProductCode\": \"1005\",\n  \"ChannelType\": \"AP\",\n  \"BusinessFrom\": \"NewBusiness\",\n  \"AgentCode\": \"{{agentCode}}\",\n  \"OrgCode\": \"90000\",\n  \"ProposalDate\": \"{{proposalDate}}\",\n  \"EffectiveDate\": \"{{effDate}}\",\n  \"PolicyCustomerList\": [\n    {\n      \"CustomerType\": \"IndiCustomer\",\n      \"IsPolicyHolder\": \"Y\",\n      \"IN_PinCode\": \"182311\",\n      \"IN_State\": \"01\"\n    }\n  ],\n  \"PolicyLobList\": [\n    {\n      \"MotorPolicyType\": \"TP\",\n      \"TypeOfCoverOpted\": \"Annual\",\n      \"PolicyRiskList\": [\n        {\n          \"Variant\": \"1020032006\",\n          \"VehicleCategory\": \"11\",\n          \"IsNewVehicle\": \"N\",\n          \"TPTenure\": 1,\n          \"CPATerm\": 1,\n          \"CPAOwnerDriverCover\": \"Y\",\n          \"TPStartDate\": \"{{effDate}}\",\n          \"TPEndDate\": \"{{endDateTime}}\",\n          \"CPAStartDate\": \"{{effDate}}\",\n          \"CPAEndDate\": \"{{endDateTime}}\",\n          \"RTOCode\": \"JK20\",\n          \"MultipleClaimsInLast5Years\": \"N\",\n          \"ConsecutiveClaimCountInPast2Years\": \"N\",\n          \"PolicyCoverageList\": [\n            {\n              \"ProductElementCode\": \"MOTORTP\",\n              \"PolicyBenefitList\": [\n                {\n                  \"ProductElementCode\": \"BASICTP\"\n                },\n                {\n                  \"ProductElementCode\": \"IMT20\",\n                  \"TPPDLimit\": 750000\n                }\n              ]\n            },\n            {\n              \"ProductElementCode\": \"PACOD\",\n              \"SumInsured\": 1500000\n            }\n          ],\n          \"RegistrationDate\": \"2025-06-20\",\n          \"ManufactureYearInteger\": 2025,\n          \"IsCNGLPGKitApplicable\": \"N\",\n          \"VehicleUsage\": \"PRIVATE\",\n          \"IsExternalCNGLPGKitFitted\": \"N\",\n          \"RegistrationNo\": \"{{regNo}}\",\n          \"EngineNo\": \"{{engineNo}}\",\n          \"ChassisNo\": \"{{chassisNo}}\",\n          \"IsPUCCertificateValid\": \"Y\",\n          \"OwnerSerialNumber\": 1,\n          \"IsFinancedVehicle\": \"N\"\n        }\n      ]\n    }\n  ],\n  \"ExpiryDate\": \"{{endDateTime}}\",\n  \"LocalCurrencyCode\": \"INR\",\n  \"PremiumCurrencyCode\": \"INR\",\n  \"PremiumLocalExchangeRate\": 1\n}",
+       "raw": "{\n  \"ProductCode\": \"PCAR\",\n  \"InsurerProductCode\": \"1005\",\n  \"ChannelType\": \"AP\",\n  \"BusinessFrom\": \"NewBusiness\",\n  \"AgentCode\": \"{{agentCode}}\",\n  \"OrgCode\": \"90000\",\n  \"ProposalDate\": \"{{proposalDate}}\",\n  \"EffectiveDate\": \"{{effDate}}\",\n  \"PolicyCustomerList\": [\n    {\n      \"CustomerType\": \"IndiCustomer\",\n      \"IsPolicyHolder\": \"Y\",\n      \"IN_PinCode\": \"182311\",\n      \"IN_State\": \"01\"\n    }\n  ],\n  \"PolicyLobList\": [\n    {\n      \"MotorPolicyType\": \"TP\",\n      \"TypeOfCoverOpted\": \"Annual\",\n      \"PolicyRiskList\": [\n        {\n          \"Variant\": \"1020032006\",\n          \"VehicleCategory\": \"11\",\n          \"IsNewVehicle\": \"N\",\n          \"TPTenure\": 1,\n          \"CPATerm\": 1,\n          \"CPAOwnerDriverCover\": \"Y\",\n          \"TPStartDate\": \"{{effDate}}\",\n          \"TPEndDate\": \"{{endDateTime}}\",\n          \"CPAStartDate\": \"{{effDate}}\",\n          \"CPAEndDate\": \"{{endDateTime}}\",\n          \"RTOCode\": \"JK20\",\n          \"MultipleClaimsInLast5Years\": \"N\",\n          \"ConsecutiveClaimCountInPast2Years\": \"N\",\n          \"PolicyCoverageList\": [\n            {\n              \"ProductElementCode\": \"MOTORTP\",\n              \"PolicyBenefitList\": [\n                {\n                  \"ProductElementCode\": \"BASICTP\"\n                },\n                {\n                  \"ProductElementCode\": \"IMT20\",\n                  \"TPPDLimit\": 750000\n                }\n              ]\n            },\n            {\n              \"ProductElementCode\": \"PACOD\",\n              \"SumInsured\": 1500000\n            }\n          ],\n          \"RegistrationDate\": \"2025-06-20\",\n          \"ManufactureYearInteger\": 2025,\n          \"IsCNGLPGKitApplicable\": \"N\",\n          \"VehicleUsage\": \"PRIVATE\",\n          \"IsExternalCNGLPGKitFitted\": \"N\",\n          \"EngineCapacity\": 998,\n          \"RegistrationNo\": \"{{regNo}}\",\n          \"EngineNo\": \"{{engineNo}}\",\n          \"ChassisNo\": \"{{chassisNo}}\",\n          \"IsPUCCertificateValid\": \"Y\",\n          \"OwnerSerialNumber\": 1,\n          \"IsFinancedVehicle\": \"N\"\n        }\n      ]\n    }\n  ],\n  \"ExpiryDate\": \"{{endDateTime}}\",\n  \"LocalCurrencyCode\": \"INR\",\n  \"PremiumCurrencyCode\": \"INR\",\n  \"PremiumLocalExchangeRate\": 1\n}",
        "options": {
         "raw": {
          "language": "json"
@@ -302,7 +302,7 @@
         "value": "Bearer {{token}}"
        }
       ],
-      "description": "",
+      "description": "Checks the KYC status of an existing customer by PAN, date of birth and name. Mandatory: PAN, DateOfBirth, Name. Field rules are in the Request table of the document.",
       "url": {
        "raw": "{{baseUrl}}/partner/kycStatus",
        "host": [
@@ -363,7 +363,7 @@
         "value": "Bearer {{token}}"
        }
       ],
-      "description": "",
+      "description": "Submits the proposal with the payment information. Agent float (120) issues the policy; online payment (108) returns the PaymentLink. Mandatory: ProposalNo, AgentCode, CustomerType, IsPolicyHolder, IN_Salutation, CustomerName, FirstName, LastName, GenderCode, DateOfBirth, IdNo, BusinessTel, Email, AddressLine1, AddressLine2, IN_Area, IN_City, IN_District, IN_State, IN_PinCode, Country, IN_Occupation, IN_SourceOfIncome, AnnualIncome, IsPep, TermsAndConditions, DpdaConsent, Telephone, HighRiskCustomer, IsVip, NegativeListMatch, MarketingConsent, DataSharingConsent, PayModeCode, BillingType, InstallmentType, NomineeName, NomineeRelationship, NomineeAge, SharePercentage, CofConsentMode, CofConsentedAt. Conditional: CustomerNo (Existing customer: Yes). Field rules are in the Request table of the document.",
       "url": {
        "raw": "{{baseUrl}}/partner/proposal",
        "host": [
@@ -424,7 +424,7 @@
         "value": "Bearer {{token}}"
        }
       ],
-      "description": "",
+      "description": "Returns the proposal and policy status. Mandatory: ProposalNo, AgentCode. Field rules are in the Request table of the document.",
       "url": {
        "raw": "{{baseUrl}}/partner/policyStatus",
        "host": [
@@ -484,7 +484,7 @@
         "value": "Bearer {{token}}"
        }
       ],
-      "description": "",
+      "description": "Returns the policy. Mandatory: AgentCode. Conditional: PolicyNo (Conditional); ProposalNo (Conditional). Field rules are in the Request table of the document.",
       "url": {
        "raw": "{{baseUrl}}/partner/loadPolicy",
        "host": [
@@ -544,7 +544,7 @@
         "value": "Bearer {{token}}"
        }
       ],
-      "description": "",
+      "description": "Returns the policy schedule (LINK or BASE64). Mandatory: AgentCode. Conditional: ProposalNo (Conditional); PolicyNo (Conditional). Field rules are in the Request table of the document.",
       "url": {
        "raw": "{{baseUrl}}/partner/policyDocument",
        "host": [
@@ -620,7 +620,7 @@
         "value": "Bearer {{token}}"
        }
       ],
-      "description": "",
+      "description": "Returns the premium for the risk. Mandatory: ProductCode, InsurerProductCode, ChannelType, BusinessFrom, AgentCode, OrgCode, ProposalDate, EffectiveDate, ExpiryDate, CustomerType, IsPolicyHolder, IN_PinCode, MotorPolicyType, TypeOfCoverOpted, Variant, EngineCapacity, VehicleCategory, IsExternalCNGLPGKitFitted, IsNewVehicle, RTOCode, TPTenure, TPStartDate, TPEndDate, CPAOwnerDriverCover, MultipleClaimsInLast5Years, ConsecutiveClaimCountInPast2Years, ProductElementCode, ProductElementCode, RegistrationDate, ManufactureYearInteger, IsCNGLPGKitApplicable, VehicleUsage. Conditional: CPATerm (Yes when CPAOwnerDriverCover is Y); CPAStartDate (Yes when CPAOwnerDriverCover is Y); CPAEndDate (Yes when CPAOwnerDriverCover is Y); CPAExemptionReason (Yes when CPAOwnerDriverCover is N); SumInsured (Yes for PACOD); TPPDLimit (Yes for IMT20); PrePolicyInfoList (Yes when BusinessFrom is Rollover); IN_Insurer (Yes (Rollover)); PrePolNo (Yes (Rollover)); PrePolEffDate (Yes (Rollover)); PrePolExpDate (Yes (Rollover)); MotorPolicyType (Yes (Rollover)); TPEffectiveDate (Yes (Rollover)); TPExpiryDate (Yes (Rollover)); VehiclePurchaseDate (Yes when IsNewVehicle is Y). Field rules are in the Request table of the document.",
       "url": {
        "raw": "{{baseUrl}}/partner/quickQuote",
        "host": [
@@ -633,7 +633,7 @@
       },
       "body": {
        "mode": "raw",
-       "raw": "{\n  \"ProductCode\": \"PCAR\",\n  \"InsurerProductCode\": \"1005\",\n  \"ChannelType\": \"AP\",\n  \"BusinessFrom\": \"Rollover\",\n  \"AgentCode\": \"{{agentCode}}\",\n  \"OrgCode\": \"90000\",\n  \"ProposalDate\": \"{{proposalDate}}\",\n  \"EffectiveDate\": \"{{effDate}}\",\n  \"PolicyCustomerList\": [\n    {\n      \"CustomerType\": \"IndiCustomer\",\n      \"IsPolicyHolder\": \"Y\",\n      \"IN_PinCode\": \"182311\",\n      \"IN_State\": \"01\"\n    }\n  ],\n  \"PolicyLobList\": [\n    {\n      \"MotorPolicyType\": \"TP\",\n      \"TypeOfCoverOpted\": \"Annual\",\n      \"PolicyRiskList\": [\n        {\n          \"Variant\": \"1020032006\",\n          \"VehicleCategory\": \"11\",\n          \"IsNewVehicle\": \"N\",\n          \"TPTenure\": 1,\n          \"CPATerm\": 1,\n          \"CPAOwnerDriverCover\": \"Y\",\n          \"TPStartDate\": \"{{effDate}}\",\n          \"TPEndDate\": \"{{endDateTime}}\",\n          \"CPAStartDate\": \"{{effDate}}\",\n          \"CPAEndDate\": \"{{endDateTime}}\",\n          \"RTOCode\": \"JK20\",\n          \"MultipleClaimsInLast5Years\": \"N\",\n          \"ConsecutiveClaimCountInPast2Years\": \"N\",\n          \"PolicyCoverageList\": [\n            {\n              \"ProductElementCode\": \"MOTORTP\",\n              \"PolicyBenefitList\": [\n                {\n                  \"ProductElementCode\": \"BASICTP\"\n                },\n                {\n                  \"ProductElementCode\": \"IMT20\",\n                  \"TPPDLimit\": 750000\n                }\n              ]\n            },\n            {\n              \"ProductElementCode\": \"PACOD\",\n              \"SumInsured\": 1500000\n            }\n          ],\n          \"RegistrationDate\": \"2025-06-20\",\n          \"ManufactureYearInteger\": 2025,\n          \"IsCNGLPGKitApplicable\": \"N\",\n          \"VehicleUsage\": \"PRIVATE\",\n          \"IsExternalCNGLPGKitFitted\": \"N\"\n        }\n      ]\n    }\n  ],\n  \"PrePolicyInfoList\": [\n    {\n      \"IN_Insurer\": \"ACKO\",\n      \"PrePolNo\": \"{{prePolNo}}\",\n      \"PrePolEffDate\": \"{{prevStart}}\",\n      \"PrePolExpDate\": \"{{prevEnd}}\",\n      \"MotorPolicyType\": \"TP\",\n      \"TPEffectiveDate\": \"{{prevStart}}\",\n      \"TPExpiryDate\": \"{{prevEnd}}\"\n    }\n  ],\n  \"ExpiryDate\": \"{{endDateTime}}\"\n}",
+       "raw": "{\n  \"ProductCode\": \"PCAR\",\n  \"InsurerProductCode\": \"1005\",\n  \"ChannelType\": \"AP\",\n  \"BusinessFrom\": \"Rollover\",\n  \"AgentCode\": \"{{agentCode}}\",\n  \"OrgCode\": \"90000\",\n  \"ProposalDate\": \"{{proposalDate}}\",\n  \"EffectiveDate\": \"{{effDate}}\",\n  \"PolicyCustomerList\": [\n    {\n      \"CustomerType\": \"IndiCustomer\",\n      \"IsPolicyHolder\": \"Y\",\n      \"IN_PinCode\": \"182311\",\n      \"IN_State\": \"01\"\n    }\n  ],\n  \"PolicyLobList\": [\n    {\n      \"MotorPolicyType\": \"TP\",\n      \"TypeOfCoverOpted\": \"Annual\",\n      \"PolicyRiskList\": [\n        {\n          \"Variant\": \"1020032006\",\n          \"VehicleCategory\": \"11\",\n          \"IsNewVehicle\": \"N\",\n          \"TPTenure\": 1,\n          \"CPATerm\": 1,\n          \"CPAOwnerDriverCover\": \"Y\",\n          \"TPStartDate\": \"{{effDate}}\",\n          \"TPEndDate\": \"{{endDateTime}}\",\n          \"CPAStartDate\": \"{{effDate}}\",\n          \"CPAEndDate\": \"{{endDateTime}}\",\n          \"RTOCode\": \"JK20\",\n          \"MultipleClaimsInLast5Years\": \"N\",\n          \"ConsecutiveClaimCountInPast2Years\": \"N\",\n          \"PolicyCoverageList\": [\n            {\n              \"ProductElementCode\": \"MOTORTP\",\n              \"PolicyBenefitList\": [\n                {\n                  \"ProductElementCode\": \"BASICTP\"\n                },\n                {\n                  \"ProductElementCode\": \"IMT20\",\n                  \"TPPDLimit\": 750000\n                }\n              ]\n            },\n            {\n              \"ProductElementCode\": \"PACOD\",\n              \"SumInsured\": 1500000\n            }\n          ],\n          \"RegistrationDate\": \"2025-06-20\",\n          \"ManufactureYearInteger\": 2025,\n          \"IsCNGLPGKitApplicable\": \"N\",\n          \"VehicleUsage\": \"PRIVATE\",\n          \"IsExternalCNGLPGKitFitted\": \"N\",\n          \"EngineCapacity\": 998\n        }\n      ]\n    }\n  ],\n  \"PrePolicyInfoList\": [\n    {\n      \"IN_Insurer\": \"ACKO\",\n      \"PrePolNo\": \"{{prePolNo}}\",\n      \"PrePolEffDate\": \"{{prevStart}}\",\n      \"PrePolExpDate\": \"{{prevEnd}}\",\n      \"MotorPolicyType\": \"TP\",\n      \"TPEffectiveDate\": \"{{prevStart}}\",\n      \"TPExpiryDate\": \"{{prevEnd}}\"\n    }\n  ],\n  \"ExpiryDate\": \"{{endDateTime}}\"\n}",
        "options": {
         "raw": {
          "language": "json"
@@ -686,7 +686,7 @@
       },
       "body": {
        "mode": "raw",
-       "raw": "{\n  \"ProductCode\": \"PCAR\",\n  \"InsurerProductCode\": \"1005\",\n  \"ChannelType\": \"AP\",\n  \"BusinessFrom\": \"Rollover\",\n  \"AgentCode\": \"{{agentCode}}\",\n  \"OrgCode\": \"90000\",\n  \"ProposalDate\": \"{{proposalDate}}\",\n  \"EffectiveDate\": \"{{effDate}}\",\n  \"PolicyCustomerList\": [\n    {\n      \"CustomerType\": \"IndiCustomer\",\n      \"IsPolicyHolder\": \"Y\",\n      \"IN_PinCode\": \"182311\",\n      \"IN_State\": \"01\"\n    }\n  ],\n  \"PolicyLobList\": [\n    {\n      \"MotorPolicyType\": \"TP\",\n      \"TypeOfCoverOpted\": \"Annual\",\n      \"PolicyRiskList\": [\n        {\n          \"Variant\": \"1020032006\",\n          \"VehicleCategory\": \"11\",\n          \"IsNewVehicle\": \"N\",\n          \"TPTenure\": 1,\n          \"CPATerm\": 1,\n          \"CPAOwnerDriverCover\": \"Y\",\n          \"TPStartDate\": \"{{effDate}}\",\n          \"TPEndDate\": \"{{endDateTime}}\",\n          \"CPAStartDate\": \"{{effDate}}\",\n          \"CPAEndDate\": \"{{endDateTime}}\",\n          \"RTOCode\": \"JK20\",\n          \"MultipleClaimsInLast5Years\": \"N\",\n          \"ConsecutiveClaimCountInPast2Years\": \"N\",\n          \"PolicyCoverageList\": [\n            {\n              \"ProductElementCode\": \"MOTORTP\",\n              \"PolicyBenefitList\": [\n                {\n                  \"ProductElementCode\": \"BASICTP\"\n                },\n                {\n                  \"ProductElementCode\": \"IMT20\",\n                  \"TPPDLimit\": 750000\n                }\n              ]\n            },\n            {\n              \"ProductElementCode\": \"PACOD\",\n              \"SumInsured\": 1500000\n            }\n          ],\n          \"RegistrationDate\": \"2025-06-20\",\n          \"ManufactureYearInteger\": 2025,\n          \"IsCNGLPGKitApplicable\": \"N\",\n          \"VehicleUsage\": \"PRIVATE\",\n          \"IsExternalCNGLPGKitFitted\": \"N\",\n          \"RegistrationNo\": \"{{regNo}}\",\n          \"EngineNo\": \"{{engineNo}}\",\n          \"ChassisNo\": \"{{chassisNo}}\",\n          \"IsPUCCertificateValid\": \"Y\",\n          \"OwnerSerialNumber\": 1,\n          \"IsFinancedVehicle\": \"N\"\n        }\n      ]\n    }\n  ],\n  \"PrePolicyInfoList\": [\n    {\n      \"IN_Insurer\": \"ACKO\",\n      \"PrePolNo\": \"{{prePolNo}}\",\n      \"PrePolEffDate\": \"{{prevStart}}\",\n      \"PrePolExpDate\": \"{{prevEnd}}\",\n      \"MotorPolicyType\": \"TP\",\n      \"TPEffectiveDate\": \"{{prevStart}}\",\n      \"TPExpiryDate\": \"{{prevEnd}}\",\n      \"PreInsurerName\": \"Test Insurer\"\n    }\n  ],\n  \"ExpiryDate\": \"{{endDateTime}}\",\n  \"LocalCurrencyCode\": \"INR\",\n  \"PremiumCurrencyCode\": \"INR\",\n  \"PremiumLocalExchangeRate\": 1\n}",
+       "raw": "{\n  \"ProductCode\": \"PCAR\",\n  \"InsurerProductCode\": \"1005\",\n  \"ChannelType\": \"AP\",\n  \"BusinessFrom\": \"Rollover\",\n  \"AgentCode\": \"{{agentCode}}\",\n  \"OrgCode\": \"90000\",\n  \"ProposalDate\": \"{{proposalDate}}\",\n  \"EffectiveDate\": \"{{effDate}}\",\n  \"PolicyCustomerList\": [\n    {\n      \"CustomerType\": \"IndiCustomer\",\n      \"IsPolicyHolder\": \"Y\",\n      \"IN_PinCode\": \"182311\",\n      \"IN_State\": \"01\"\n    }\n  ],\n  \"PolicyLobList\": [\n    {\n      \"MotorPolicyType\": \"TP\",\n      \"TypeOfCoverOpted\": \"Annual\",\n      \"PolicyRiskList\": [\n        {\n          \"Variant\": \"1020032006\",\n          \"VehicleCategory\": \"11\",\n          \"IsNewVehicle\": \"N\",\n          \"TPTenure\": 1,\n          \"CPATerm\": 1,\n          \"CPAOwnerDriverCover\": \"Y\",\n          \"TPStartDate\": \"{{effDate}}\",\n          \"TPEndDate\": \"{{endDateTime}}\",\n          \"CPAStartDate\": \"{{effDate}}\",\n          \"CPAEndDate\": \"{{endDateTime}}\",\n          \"RTOCode\": \"JK20\",\n          \"MultipleClaimsInLast5Years\": \"N\",\n          \"ConsecutiveClaimCountInPast2Years\": \"N\",\n          \"PolicyCoverageList\": [\n            {\n              \"ProductElementCode\": \"MOTORTP\",\n              \"PolicyBenefitList\": [\n                {\n                  \"ProductElementCode\": \"BASICTP\"\n                },\n                {\n                  \"ProductElementCode\": \"IMT20\",\n                  \"TPPDLimit\": 750000\n                }\n              ]\n            },\n            {\n              \"ProductElementCode\": \"PACOD\",\n              \"SumInsured\": 1500000\n            }\n          ],\n          \"RegistrationDate\": \"2025-06-20\",\n          \"ManufactureYearInteger\": 2025,\n          \"IsCNGLPGKitApplicable\": \"N\",\n          \"VehicleUsage\": \"PRIVATE\",\n          \"IsExternalCNGLPGKitFitted\": \"N\",\n          \"EngineCapacity\": 998,\n          \"RegistrationNo\": \"{{regNo}}\",\n          \"EngineNo\": \"{{engineNo}}\",\n          \"ChassisNo\": \"{{chassisNo}}\",\n          \"IsPUCCertificateValid\": \"Y\",\n          \"OwnerSerialNumber\": 1,\n          \"IsFinancedVehicle\": \"N\"\n        }\n      ]\n    }\n  ],\n  \"PrePolicyInfoList\": [\n    {\n      \"IN_Insurer\": \"ACKO\",\n      \"PrePolNo\": \"{{prePolNo}}\",\n      \"PrePolEffDate\": \"{{prevStart}}\",\n      \"PrePolExpDate\": \"{{prevEnd}}\",\n      \"MotorPolicyType\": \"TP\",\n      \"TPEffectiveDate\": \"{{prevStart}}\",\n      \"TPExpiryDate\": \"{{prevEnd}}\",\n      \"PreInsurerName\": \"Test Insurer\"\n    }\n  ],\n  \"ExpiryDate\": \"{{endDateTime}}\",\n  \"LocalCurrencyCode\": \"INR\",\n  \"PremiumCurrencyCode\": \"INR\",\n  \"PremiumLocalExchangeRate\": 1\n}",
        "options": {
         "raw": {
          "language": "json"
@@ -732,7 +732,7 @@
         "value": "Bearer {{token}}"
        }
       ],
-      "description": "",
+      "description": "Checks the KYC status of an existing customer by PAN, date of birth and name. Mandatory: PAN, DateOfBirth, Name. Field rules are in the Request table of the document.",
       "url": {
        "raw": "{{baseUrl}}/partner/kycStatus",
        "host": [
@@ -793,7 +793,7 @@
         "value": "Bearer {{token}}"
        }
       ],
-      "description": "",
+      "description": "Submits the proposal with the payment information. Agent float (120) issues the policy; online payment (108) returns the PaymentLink. Mandatory: ProposalNo, AgentCode, CustomerType, IsPolicyHolder, IN_Salutation, CustomerName, FirstName, LastName, GenderCode, DateOfBirth, IdNo, BusinessTel, Email, AddressLine1, AddressLine2, IN_Area, IN_City, IN_District, IN_State, IN_PinCode, Country, IN_Occupation, IN_SourceOfIncome, AnnualIncome, IsPep, TermsAndConditions, DpdaConsent, Telephone, HighRiskCustomer, IsVip, NegativeListMatch, MarketingConsent, DataSharingConsent, PayModeCode, BillingType, InstallmentType, NomineeName, NomineeRelationship, NomineeAge, SharePercentage, CofConsentMode, CofConsentedAt. Conditional: CustomerNo (Existing customer: Yes). Field rules are in the Request table of the document.",
       "url": {
        "raw": "{{baseUrl}}/partner/proposal",
        "host": [
@@ -854,7 +854,7 @@
         "value": "Bearer {{token}}"
        }
       ],
-      "description": "",
+      "description": "Returns the proposal and policy status. Mandatory: ProposalNo, AgentCode. Field rules are in the Request table of the document.",
       "url": {
        "raw": "{{baseUrl}}/partner/policyStatus",
        "host": [
@@ -914,7 +914,7 @@
         "value": "Bearer {{token}}"
        }
       ],
-      "description": "",
+      "description": "Returns the policy. Mandatory: AgentCode. Conditional: PolicyNo (Conditional); ProposalNo (Conditional). Field rules are in the Request table of the document.",
       "url": {
        "raw": "{{baseUrl}}/partner/loadPolicy",
        "host": [
@@ -974,7 +974,7 @@
         "value": "Bearer {{token}}"
        }
       ],
-      "description": "",
+      "description": "Returns the policy schedule (LINK or BASE64). Mandatory: AgentCode. Conditional: ProposalNo (Conditional); PolicyNo (Conditional). Field rules are in the Request table of the document.",
       "url": {
        "raw": "{{baseUrl}}/partner/policyDocument",
        "host": [
@@ -1050,7 +1050,7 @@
         "value": "Bearer {{token}}"
        }
       ],
-      "description": "",
+      "description": "Returns the premium for the risk. Mandatory: ProductCode, InsurerProductCode, ChannelType, BusinessFrom, AgentCode, OrgCode, ProposalDate, EffectiveDate, ExpiryDate, CustomerType, IsPolicyHolder, IN_PinCode, MotorPolicyType, TypeOfCoverOpted, Variant, EngineCapacity, VehicleCategory, IsExternalCNGLPGKitFitted, IsNewVehicle, RTOCode, TPTenure, TPStartDate, TPEndDate, CPAOwnerDriverCover, MultipleClaimsInLast5Years, ConsecutiveClaimCountInPast2Years, ProductElementCode, ProductElementCode, RegistrationDate, ManufactureYearInteger, IsCNGLPGKitApplicable, VehicleUsage. Conditional: CPATerm (Yes when CPAOwnerDriverCover is Y); CPAStartDate (Yes when CPAOwnerDriverCover is Y); CPAEndDate (Yes when CPAOwnerDriverCover is Y); CPAExemptionReason (Yes when CPAOwnerDriverCover is N); SumInsured (Yes for PACOD); TPPDLimit (Yes for IMT20); PrePolicyInfoList (Yes when BusinessFrom is Rollover); IN_Insurer (Yes (Rollover)); PrePolNo (Yes (Rollover)); PrePolEffDate (Yes (Rollover)); PrePolExpDate (Yes (Rollover)); MotorPolicyType (Yes (Rollover)); TPEffectiveDate (Yes (Rollover)); TPExpiryDate (Yes (Rollover)); VehiclePurchaseDate (Yes when IsNewVehicle is Y). Field rules are in the Request table of the document.",
       "url": {
        "raw": "{{baseUrl}}/partner/quickQuote",
        "host": [
@@ -1063,7 +1063,7 @@
       },
       "body": {
        "mode": "raw",
-       "raw": "{\n  \"ProductCode\": \"PCAR\",\n  \"InsurerProductCode\": \"1005\",\n  \"ChannelType\": \"AP\",\n  \"BusinessFrom\": \"NewBusiness\",\n  \"AgentCode\": \"{{agentCode}}\",\n  \"OrgCode\": \"90000\",\n  \"ProposalDate\": \"{{proposalDate}}\",\n  \"EffectiveDate\": \"{{effDate}}\",\n  \"PolicyCustomerList\": [\n    {\n      \"CustomerType\": \"IndiCustomer\",\n      \"IsPolicyHolder\": \"Y\",\n      \"IN_PinCode\": \"182311\",\n      \"IN_State\": \"01\"\n    }\n  ],\n  \"PolicyLobList\": [\n    {\n      \"MotorPolicyType\": \"TP\",\n      \"TypeOfCoverOpted\": \"LongTerm\",\n      \"PolicyRiskList\": [\n        {\n          \"Variant\": \"1020032006\",\n          \"VehicleCategory\": \"11\",\n          \"IsNewVehicle\": \"Y\",\n          \"TPTenure\": 3,\n          \"CPATerm\": 3,\n          \"CPAOwnerDriverCover\": \"Y\",\n          \"TPStartDate\": \"{{effDate}}\",\n          \"TPEndDate\": \"{{endDateTime}}\",\n          \"CPAStartDate\": \"{{effDate}}\",\n          \"CPAEndDate\": \"{{endDateTime}}\",\n          \"RTOCode\": \"JK20\",\n          \"MultipleClaimsInLast5Years\": \"N\",\n          \"ConsecutiveClaimCountInPast2Years\": \"N\",\n          \"PolicyCoverageList\": [\n            {\n              \"ProductElementCode\": \"MOTORTP\",\n              \"PolicyBenefitList\": [\n                {\n                  \"ProductElementCode\": \"BASICTP\"\n                },\n                {\n                  \"ProductElementCode\": \"IMT20\",\n                  \"TPPDLimit\": 750000\n                }\n              ]\n            },\n            {\n              \"ProductElementCode\": \"PACOD\",\n              \"SumInsured\": 1500000\n            }\n          ],\n          \"RegistrationDate\": \"{{today}}\",\n          \"VehiclePurchaseDate\": \"{{today}}\",\n          \"ManufactureYearInteger\": 2025,\n          \"IsCNGLPGKitApplicable\": \"N\",\n          \"VehicleUsage\": \"PRIVATE\",\n          \"IsExternalCNGLPGKitFitted\": \"N\"\n        }\n      ]\n    }\n  ],\n  \"ExpiryDate\": \"{{endDateTime}}\"\n}",
+       "raw": "{\n  \"ProductCode\": \"PCAR\",\n  \"InsurerProductCode\": \"1005\",\n  \"ChannelType\": \"AP\",\n  \"BusinessFrom\": \"NewBusiness\",\n  \"AgentCode\": \"{{agentCode}}\",\n  \"OrgCode\": \"90000\",\n  \"ProposalDate\": \"{{proposalDate}}\",\n  \"EffectiveDate\": \"{{effDate}}\",\n  \"PolicyCustomerList\": [\n    {\n      \"CustomerType\": \"IndiCustomer\",\n      \"IsPolicyHolder\": \"Y\",\n      \"IN_PinCode\": \"182311\",\n      \"IN_State\": \"01\"\n    }\n  ],\n  \"PolicyLobList\": [\n    {\n      \"MotorPolicyType\": \"TP\",\n      \"TypeOfCoverOpted\": \"LongTerm\",\n      \"PolicyRiskList\": [\n        {\n          \"Variant\": \"1020032006\",\n          \"VehicleCategory\": \"11\",\n          \"IsNewVehicle\": \"Y\",\n          \"TPTenure\": 3,\n          \"CPATerm\": 3,\n          \"CPAOwnerDriverCover\": \"Y\",\n          \"TPStartDate\": \"{{effDate}}\",\n          \"TPEndDate\": \"{{endDateTime}}\",\n          \"CPAStartDate\": \"{{effDate}}\",\n          \"CPAEndDate\": \"{{endDateTime}}\",\n          \"RTOCode\": \"JK20\",\n          \"MultipleClaimsInLast5Years\": \"N\",\n          \"ConsecutiveClaimCountInPast2Years\": \"N\",\n          \"PolicyCoverageList\": [\n            {\n              \"ProductElementCode\": \"MOTORTP\",\n              \"PolicyBenefitList\": [\n                {\n                  \"ProductElementCode\": \"BASICTP\"\n                },\n                {\n                  \"ProductElementCode\": \"IMT20\",\n                  \"TPPDLimit\": 750000\n                }\n              ]\n            },\n            {\n              \"ProductElementCode\": \"PACOD\",\n              \"SumInsured\": 1500000\n            }\n          ],\n          \"RegistrationDate\": \"{{today}}\",\n          \"VehiclePurchaseDate\": \"{{today}}\",\n          \"ManufactureYearInteger\": 2025,\n          \"IsCNGLPGKitApplicable\": \"N\",\n          \"VehicleUsage\": \"PRIVATE\",\n          \"IsExternalCNGLPGKitFitted\": \"N\",\n          \"EngineCapacity\": 998\n        }\n      ]\n    }\n  ],\n  \"ExpiryDate\": \"{{endDateTime}}\"\n}",
        "options": {
         "raw": {
          "language": "json"
@@ -1116,7 +1116,7 @@
       },
       "body": {
        "mode": "raw",
-       "raw": "{\n  \"ProductCode\": \"PCAR\",\n  \"InsurerProductCode\": \"1005\",\n  \"ChannelType\": \"AP\",\n  \"BusinessFrom\": \"NewBusiness\",\n  \"AgentCode\": \"{{agentCode}}\",\n  \"OrgCode\": \"90000\",\n  \"ProposalDate\": \"{{proposalDate}}\",\n  \"EffectiveDate\": \"{{effDate}}\",\n  \"PolicyCustomerList\": [\n    {\n      \"CustomerType\": \"IndiCustomer\",\n      \"IsPolicyHolder\": \"Y\",\n      \"IN_PinCode\": \"182311\",\n      \"IN_State\": \"01\"\n    }\n  ],\n  \"PolicyLobList\": [\n    {\n      \"MotorPolicyType\": \"TP\",\n      \"TypeOfCoverOpted\": \"LongTerm\",\n      \"PolicyRiskList\": [\n        {\n          \"Variant\": \"1020032006\",\n          \"VehicleCategory\": \"11\",\n          \"IsNewVehicle\": \"Y\",\n          \"TPTenure\": 3,\n          \"CPATerm\": 3,\n          \"CPAOwnerDriverCover\": \"Y\",\n          \"TPStartDate\": \"{{effDate}}\",\n          \"TPEndDate\": \"{{endDateTime}}\",\n          \"CPAStartDate\": \"{{effDate}}\",\n          \"CPAEndDate\": \"{{endDateTime}}\",\n          \"RTOCode\": \"JK20\",\n          \"MultipleClaimsInLast5Years\": \"N\",\n          \"ConsecutiveClaimCountInPast2Years\": \"N\",\n          \"PolicyCoverageList\": [\n            {\n              \"ProductElementCode\": \"MOTORTP\",\n              \"PolicyBenefitList\": [\n                {\n                  \"ProductElementCode\": \"BASICTP\"\n                },\n                {\n                  \"ProductElementCode\": \"IMT20\",\n                  \"TPPDLimit\": 750000\n                }\n              ]\n            },\n            {\n              \"ProductElementCode\": \"PACOD\",\n              \"SumInsured\": 1500000\n            }\n          ],\n          \"RegistrationDate\": \"{{today}}\",\n          \"VehiclePurchaseDate\": \"{{today}}\",\n          \"ManufactureYearInteger\": 2025,\n          \"IsCNGLPGKitApplicable\": \"N\",\n          \"VehicleUsage\": \"PRIVATE\",\n          \"IsExternalCNGLPGKitFitted\": \"N\",\n          \"RegistrationNo\": \"{{regNo}}\",\n          \"EngineNo\": \"{{engineNo}}\",\n          \"ChassisNo\": \"{{chassisNo}}\",\n          \"IsPUCCertificateValid\": \"Y\",\n          \"OwnerSerialNumber\": 1,\n          \"IsFinancedVehicle\": \"N\"\n        }\n      ]\n    }\n  ],\n  \"ExpiryDate\": \"{{endDateTime}}\",\n  \"LocalCurrencyCode\": \"INR\",\n  \"PremiumCurrencyCode\": \"INR\",\n  \"PremiumLocalExchangeRate\": 1\n}",
+       "raw": "{\n  \"ProductCode\": \"PCAR\",\n  \"InsurerProductCode\": \"1005\",\n  \"ChannelType\": \"AP\",\n  \"BusinessFrom\": \"NewBusiness\",\n  \"AgentCode\": \"{{agentCode}}\",\n  \"OrgCode\": \"90000\",\n  \"ProposalDate\": \"{{proposalDate}}\",\n  \"EffectiveDate\": \"{{effDate}}\",\n  \"PolicyCustomerList\": [\n    {\n      \"CustomerType\": \"IndiCustomer\",\n      \"IsPolicyHolder\": \"Y\",\n      \"IN_PinCode\": \"182311\",\n      \"IN_State\": \"01\"\n    }\n  ],\n  \"PolicyLobList\": [\n    {\n      \"MotorPolicyType\": \"TP\",\n      \"TypeOfCoverOpted\": \"LongTerm\",\n      \"PolicyRiskList\": [\n        {\n          \"Variant\": \"1020032006\",\n          \"VehicleCategory\": \"11\",\n          \"IsNewVehicle\": \"Y\",\n          \"TPTenure\": 3,\n          \"CPATerm\": 3,\n          \"CPAOwnerDriverCover\": \"Y\",\n          \"TPStartDate\": \"{{effDate}}\",\n          \"TPEndDate\": \"{{endDateTime}}\",\n          \"CPAStartDate\": \"{{effDate}}\",\n          \"CPAEndDate\": \"{{endDateTime}}\",\n          \"RTOCode\": \"JK20\",\n          \"MultipleClaimsInLast5Years\": \"N\",\n          \"ConsecutiveClaimCountInPast2Years\": \"N\",\n          \"PolicyCoverageList\": [\n            {\n              \"ProductElementCode\": \"MOTORTP\",\n              \"PolicyBenefitList\": [\n                {\n                  \"ProductElementCode\": \"BASICTP\"\n                },\n                {\n                  \"ProductElementCode\": \"IMT20\",\n                  \"TPPDLimit\": 750000\n                }\n              ]\n            },\n            {\n              \"ProductElementCode\": \"PACOD\",\n              \"SumInsured\": 1500000\n            }\n          ],\n          \"RegistrationDate\": \"{{today}}\",\n          \"VehiclePurchaseDate\": \"{{today}}\",\n          \"ManufactureYearInteger\": 2025,\n          \"IsCNGLPGKitApplicable\": \"N\",\n          \"VehicleUsage\": \"PRIVATE\",\n          \"IsExternalCNGLPGKitFitted\": \"N\",\n          \"EngineCapacity\": 998,\n          \"RegistrationNo\": \"{{regNo}}\",\n          \"EngineNo\": \"{{engineNo}}\",\n          \"ChassisNo\": \"{{chassisNo}}\",\n          \"IsPUCCertificateValid\": \"Y\",\n          \"OwnerSerialNumber\": 1,\n          \"IsFinancedVehicle\": \"N\"\n        }\n      ]\n    }\n  ],\n  \"ExpiryDate\": \"{{endDateTime}}\",\n  \"LocalCurrencyCode\": \"INR\",\n  \"PremiumCurrencyCode\": \"INR\",\n  \"PremiumLocalExchangeRate\": 1\n}",
        "options": {
         "raw": {
          "language": "json"
@@ -1162,7 +1162,7 @@
         "value": "Bearer {{token}}"
        }
       ],
-      "description": "",
+      "description": "Checks the KYC status of an existing customer by PAN, date of birth and name. Mandatory: PAN, DateOfBirth, Name. Field rules are in the Request table of the document.",
       "url": {
        "raw": "{{baseUrl}}/partner/kycStatus",
        "host": [
@@ -1223,7 +1223,7 @@
         "value": "Bearer {{token}}"
        }
       ],
-      "description": "",
+      "description": "Submits the proposal with the payment information. Agent float (120) issues the policy; online payment (108) returns the PaymentLink. Mandatory: ProposalNo, AgentCode, CustomerType, IsPolicyHolder, IN_Salutation, CustomerName, FirstName, LastName, GenderCode, DateOfBirth, IdNo, BusinessTel, Email, AddressLine1, AddressLine2, IN_Area, IN_City, IN_District, IN_State, IN_PinCode, Country, IN_Occupation, IN_SourceOfIncome, AnnualIncome, IsPep, TermsAndConditions, DpdaConsent, Telephone, HighRiskCustomer, IsVip, NegativeListMatch, MarketingConsent, DataSharingConsent, PayModeCode, BillingType, InstallmentType, NomineeName, NomineeRelationship, NomineeAge, SharePercentage, CofConsentMode, CofConsentedAt. Conditional: CustomerNo (Existing customer: Yes). Field rules are in the Request table of the document.",
       "url": {
        "raw": "{{baseUrl}}/partner/proposal",
        "host": [
@@ -1284,7 +1284,7 @@
         "value": "Bearer {{token}}"
        }
       ],
-      "description": "",
+      "description": "Returns the proposal and policy status. Mandatory: ProposalNo, AgentCode. Field rules are in the Request table of the document.",
       "url": {
        "raw": "{{baseUrl}}/partner/policyStatus",
        "host": [
@@ -1344,7 +1344,7 @@
         "value": "Bearer {{token}}"
        }
       ],
-      "description": "",
+      "description": "Returns the policy. Mandatory: AgentCode. Conditional: PolicyNo (Conditional); ProposalNo (Conditional). Field rules are in the Request table of the document.",
       "url": {
        "raw": "{{baseUrl}}/partner/loadPolicy",
        "host": [
@@ -1404,7 +1404,7 @@
         "value": "Bearer {{token}}"
        }
       ],
-      "description": "",
+      "description": "Returns the policy schedule (LINK or BASE64). Mandatory: AgentCode. Conditional: ProposalNo (Conditional); PolicyNo (Conditional). Field rules are in the Request table of the document.",
       "url": {
        "raw": "{{baseUrl}}/partner/policyDocument",
        "host": [
@@ -1480,7 +1480,7 @@
         "value": "Bearer {{token}}"
        }
       ],
-      "description": "",
+      "description": "Returns the premium for the risk. Mandatory: ProductCode, InsurerProductCode, ChannelType, BusinessFrom, AgentCode, OrgCode, ProposalDate, EffectiveDate, ExpiryDate, CustomerType, IsPolicyHolder, IN_PinCode, MotorPolicyType, TypeOfCoverOpted, Variant, EngineCapacity, VehicleCategory, IsExternalCNGLPGKitFitted, IsNewVehicle, RTOCode, TPTenure, TPStartDate, TPEndDate, CPAOwnerDriverCover, MultipleClaimsInLast5Years, ConsecutiveClaimCountInPast2Years, ProductElementCode, ProductElementCode, RegistrationDate, ManufactureYearInteger, IsCNGLPGKitApplicable, VehicleUsage. Conditional: CPATerm (Yes when CPAOwnerDriverCover is Y); CPAStartDate (Yes when CPAOwnerDriverCover is Y); CPAEndDate (Yes when CPAOwnerDriverCover is Y); CPAExemptionReason (Yes when CPAOwnerDriverCover is N); SumInsured (Yes for PACOD); TPPDLimit (Yes for IMT20); PrePolicyInfoList (Yes when BusinessFrom is Rollover); IN_Insurer (Yes (Rollover)); PrePolNo (Yes (Rollover)); PrePolEffDate (Yes (Rollover)); PrePolExpDate (Yes (Rollover)); MotorPolicyType (Yes (Rollover)); TPEffectiveDate (Yes (Rollover)); TPExpiryDate (Yes (Rollover)); VehiclePurchaseDate (Yes when IsNewVehicle is Y). Field rules are in the Request table of the document.",
       "url": {
        "raw": "{{baseUrl}}/partner/quickQuote",
        "host": [
@@ -1493,7 +1493,7 @@
       },
       "body": {
        "mode": "raw",
-       "raw": "{\n  \"ProductCode\": \"PCAR\",\n  \"InsurerProductCode\": \"1005\",\n  \"ChannelType\": \"AP\",\n  \"BusinessFrom\": \"NewBusiness\",\n  \"AgentCode\": \"{{agentCode}}\",\n  \"OrgCode\": \"90000\",\n  \"ProposalDate\": \"{{proposalDate}}\",\n  \"EffectiveDate\": \"{{effDate}}\",\n  \"PolicyCustomerList\": [\n    {\n      \"CustomerType\": \"IndiCustomer\",\n      \"IsPolicyHolder\": \"Y\",\n      \"IN_PinCode\": \"182311\",\n      \"IN_State\": \"01\"\n    }\n  ],\n  \"PolicyLobList\": [\n    {\n      \"MotorPolicyType\": \"TP\",\n      \"TypeOfCoverOpted\": \"Annual\",\n      \"PolicyRiskList\": [\n        {\n          \"Variant\": \"1020032006\",\n          \"VehicleCategory\": \"11\",\n          \"IsNewVehicle\": \"N\",\n          \"TPTenure\": 1,\n          \"CPATerm\": 1,\n          \"CPAOwnerDriverCover\": \"Y\",\n          \"TPStartDate\": \"{{effDate}}\",\n          \"TPEndDate\": \"{{endDateTime}}\",\n          \"CPAStartDate\": \"{{effDate}}\",\n          \"CPAEndDate\": \"{{endDateTime}}\",\n          \"RTOCode\": \"JK20\",\n          \"MultipleClaimsInLast5Years\": \"N\",\n          \"ConsecutiveClaimCountInPast2Years\": \"N\",\n          \"PolicyCoverageList\": [\n            {\n              \"ProductElementCode\": \"MOTORTP\",\n              \"PolicyBenefitList\": [\n                {\n                  \"ProductElementCode\": \"BASICTP\"\n                },\n                {\n                  \"ProductElementCode\": \"IMT20\",\n                  \"TPPDLimit\": 750000\n                }\n              ]\n            },\n            {\n              \"ProductElementCode\": \"PACOD\",\n              \"SumInsured\": 1500000\n            }\n          ],\n          \"RegistrationDate\": \"2025-06-20\",\n          \"ManufactureYearInteger\": 2025,\n          \"IsCNGLPGKitApplicable\": \"N\",\n          \"VehicleUsage\": \"PRIVATE\",\n          \"IsExternalCNGLPGKitFitted\": \"N\"\n        }\n      ]\n    }\n  ],\n  \"ExpiryDate\": \"{{endDateTime}}\"\n}",
+       "raw": "{\n  \"ProductCode\": \"PCAR\",\n  \"InsurerProductCode\": \"1005\",\n  \"ChannelType\": \"AP\",\n  \"BusinessFrom\": \"NewBusiness\",\n  \"AgentCode\": \"{{agentCode}}\",\n  \"OrgCode\": \"90000\",\n  \"ProposalDate\": \"{{proposalDate}}\",\n  \"EffectiveDate\": \"{{effDate}}\",\n  \"PolicyCustomerList\": [\n    {\n      \"CustomerType\": \"IndiCustomer\",\n      \"IsPolicyHolder\": \"Y\",\n      \"IN_PinCode\": \"182311\",\n      \"IN_State\": \"01\"\n    }\n  ],\n  \"PolicyLobList\": [\n    {\n      \"MotorPolicyType\": \"TP\",\n      \"TypeOfCoverOpted\": \"Annual\",\n      \"PolicyRiskList\": [\n        {\n          \"Variant\": \"1020032006\",\n          \"VehicleCategory\": \"11\",\n          \"IsNewVehicle\": \"N\",\n          \"TPTenure\": 1,\n          \"CPATerm\": 1,\n          \"CPAOwnerDriverCover\": \"Y\",\n          \"TPStartDate\": \"{{effDate}}\",\n          \"TPEndDate\": \"{{endDateTime}}\",\n          \"CPAStartDate\": \"{{effDate}}\",\n          \"CPAEndDate\": \"{{endDateTime}}\",\n          \"RTOCode\": \"JK20\",\n          \"MultipleClaimsInLast5Years\": \"N\",\n          \"ConsecutiveClaimCountInPast2Years\": \"N\",\n          \"PolicyCoverageList\": [\n            {\n              \"ProductElementCode\": \"MOTORTP\",\n              \"PolicyBenefitList\": [\n                {\n                  \"ProductElementCode\": \"BASICTP\"\n                },\n                {\n                  \"ProductElementCode\": \"IMT20\",\n                  \"TPPDLimit\": 750000\n                }\n              ]\n            },\n            {\n              \"ProductElementCode\": \"PACOD\",\n              \"SumInsured\": 1500000\n            }\n          ],\n          \"RegistrationDate\": \"2025-06-20\",\n          \"ManufactureYearInteger\": 2025,\n          \"IsCNGLPGKitApplicable\": \"N\",\n          \"VehicleUsage\": \"PRIVATE\",\n          \"IsExternalCNGLPGKitFitted\": \"N\",\n          \"EngineCapacity\": 998\n        }\n      ]\n    }\n  ],\n  \"ExpiryDate\": \"{{endDateTime}}\"\n}",
        "options": {
         "raw": {
          "language": "json"
@@ -1546,7 +1546,7 @@
       },
       "body": {
        "mode": "raw",
-       "raw": "{\n  \"ProductCode\": \"PCAR\",\n  \"InsurerProductCode\": \"1005\",\n  \"ChannelType\": \"AP\",\n  \"BusinessFrom\": \"NewBusiness\",\n  \"AgentCode\": \"{{agentCode}}\",\n  \"OrgCode\": \"90000\",\n  \"ProposalDate\": \"{{proposalDate}}\",\n  \"EffectiveDate\": \"{{effDate}}\",\n  \"PolicyCustomerList\": [\n    {\n      \"CustomerType\": \"IndiCustomer\",\n      \"IsPolicyHolder\": \"Y\",\n      \"IN_PinCode\": \"182311\",\n      \"IN_State\": \"01\"\n    }\n  ],\n  \"PolicyLobList\": [\n    {\n      \"MotorPolicyType\": \"TP\",\n      \"TypeOfCoverOpted\": \"Annual\",\n      \"PolicyRiskList\": [\n        {\n          \"Variant\": \"1020032006\",\n          \"VehicleCategory\": \"11\",\n          \"IsNewVehicle\": \"N\",\n          \"TPTenure\": 1,\n          \"CPATerm\": 1,\n          \"CPAOwnerDriverCover\": \"Y\",\n          \"TPStartDate\": \"{{effDate}}\",\n          \"TPEndDate\": \"{{endDateTime}}\",\n          \"CPAStartDate\": \"{{effDate}}\",\n          \"CPAEndDate\": \"{{endDateTime}}\",\n          \"RTOCode\": \"JK20\",\n          \"MultipleClaimsInLast5Years\": \"N\",\n          \"ConsecutiveClaimCountInPast2Years\": \"N\",\n          \"PolicyCoverageList\": [\n            {\n              \"ProductElementCode\": \"MOTORTP\",\n              \"PolicyBenefitList\": [\n                {\n                  \"ProductElementCode\": \"BASICTP\"\n                },\n                {\n                  \"ProductElementCode\": \"IMT20\",\n                  \"TPPDLimit\": 750000\n                }\n              ]\n            },\n            {\n              \"ProductElementCode\": \"PACOD\",\n              \"SumInsured\": 1500000\n            }\n          ],\n          \"RegistrationDate\": \"2025-06-20\",\n          \"ManufactureYearInteger\": 2025,\n          \"IsCNGLPGKitApplicable\": \"N\",\n          \"VehicleUsage\": \"PRIVATE\",\n          \"IsExternalCNGLPGKitFitted\": \"N\",\n          \"RegistrationNo\": \"{{regNo}}\",\n          \"EngineNo\": \"{{engineNo}}\",\n          \"ChassisNo\": \"{{chassisNo}}\",\n          \"IsPUCCertificateValid\": \"Y\",\n          \"OwnerSerialNumber\": 1,\n          \"IsFinancedVehicle\": \"N\"\n        }\n      ]\n    }\n  ],\n  \"ExpiryDate\": \"{{endDateTime}}\",\n  \"LocalCurrencyCode\": \"INR\",\n  \"PremiumCurrencyCode\": \"INR\",\n  \"PremiumLocalExchangeRate\": 1\n}",
+       "raw": "{\n  \"ProductCode\": \"PCAR\",\n  \"InsurerProductCode\": \"1005\",\n  \"ChannelType\": \"AP\",\n  \"BusinessFrom\": \"NewBusiness\",\n  \"AgentCode\": \"{{agentCode}}\",\n  \"OrgCode\": \"90000\",\n  \"ProposalDate\": \"{{proposalDate}}\",\n  \"EffectiveDate\": \"{{effDate}}\",\n  \"PolicyCustomerList\": [\n    {\n      \"CustomerType\": \"IndiCustomer\",\n      \"IsPolicyHolder\": \"Y\",\n      \"IN_PinCode\": \"182311\",\n      \"IN_State\": \"01\"\n    }\n  ],\n  \"PolicyLobList\": [\n    {\n      \"MotorPolicyType\": \"TP\",\n      \"TypeOfCoverOpted\": \"Annual\",\n      \"PolicyRiskList\": [\n        {\n          \"Variant\": \"1020032006\",\n          \"VehicleCategory\": \"11\",\n          \"IsNewVehicle\": \"N\",\n          \"TPTenure\": 1,\n          \"CPATerm\": 1,\n          \"CPAOwnerDriverCover\": \"Y\",\n          \"TPStartDate\": \"{{effDate}}\",\n          \"TPEndDate\": \"{{endDateTime}}\",\n          \"CPAStartDate\": \"{{effDate}}\",\n          \"CPAEndDate\": \"{{endDateTime}}\",\n          \"RTOCode\": \"JK20\",\n          \"MultipleClaimsInLast5Years\": \"N\",\n          \"ConsecutiveClaimCountInPast2Years\": \"N\",\n          \"PolicyCoverageList\": [\n            {\n              \"ProductElementCode\": \"MOTORTP\",\n              \"PolicyBenefitList\": [\n                {\n                  \"ProductElementCode\": \"BASICTP\"\n                },\n                {\n                  \"ProductElementCode\": \"IMT20\",\n                  \"TPPDLimit\": 750000\n                }\n              ]\n            },\n            {\n              \"ProductElementCode\": \"PACOD\",\n              \"SumInsured\": 1500000\n            }\n          ],\n          \"RegistrationDate\": \"2025-06-20\",\n          \"ManufactureYearInteger\": 2025,\n          \"IsCNGLPGKitApplicable\": \"N\",\n          \"VehicleUsage\": \"PRIVATE\",\n          \"IsExternalCNGLPGKitFitted\": \"N\",\n          \"EngineCapacity\": 998,\n          \"RegistrationNo\": \"{{regNo}}\",\n          \"EngineNo\": \"{{engineNo}}\",\n          \"ChassisNo\": \"{{chassisNo}}\",\n          \"IsPUCCertificateValid\": \"Y\",\n          \"OwnerSerialNumber\": 1,\n          \"IsFinancedVehicle\": \"N\"\n        }\n      ]\n    }\n  ],\n  \"ExpiryDate\": \"{{endDateTime}}\",\n  \"LocalCurrencyCode\": \"INR\",\n  \"PremiumCurrencyCode\": \"INR\",\n  \"PremiumLocalExchangeRate\": 1\n}",
        "options": {
         "raw": {
          "language": "json"
@@ -1592,7 +1592,7 @@
         "value": "Bearer {{token}}"
        }
       ],
-      "description": "",
+      "description": "Checks the KYC status of an existing customer by PAN, date of birth and name. Mandatory: PAN, DateOfBirth, Name. Field rules are in the Request table of the document.",
       "url": {
        "raw": "{{baseUrl}}/partner/kycStatus",
        "host": [
@@ -1653,7 +1653,7 @@
         "value": "Bearer {{token}}"
        }
       ],
-      "description": "",
+      "description": "Submits the proposal with the payment information. Agent float (120) issues the policy; online payment (108) returns the PaymentLink. Mandatory: ProposalNo, AgentCode, CustomerType, IsPolicyHolder, IN_Salutation, CustomerName, FirstName, LastName, GenderCode, DateOfBirth, IdNo, BusinessTel, Email, AddressLine1, AddressLine2, IN_Area, IN_City, IN_District, IN_State, IN_PinCode, Country, IN_Occupation, IN_SourceOfIncome, AnnualIncome, IsPep, TermsAndConditions, DpdaConsent, Telephone, HighRiskCustomer, IsVip, NegativeListMatch, MarketingConsent, DataSharingConsent, PayModeCode, BillingType, InstallmentType, NomineeName, NomineeRelationship, NomineeAge, SharePercentage, CofConsentMode, CofConsentedAt. Conditional: CustomerNo (Existing customer: Yes). Field rules are in the Request table of the document.",
       "url": {
        "raw": "{{baseUrl}}/partner/proposal",
        "host": [
@@ -1789,7 +1789,7 @@
         "value": "Bearer {{token}}"
        }
       ],
-      "description": "",
+      "description": "Returns the premium for the risk. Mandatory: ProductCode, InsurerProductCode, ChannelType, BusinessFrom, AgentCode, OrgCode, ProposalDate, EffectiveDate, ExpiryDate, CustomerType, IsPolicyHolder, IN_PinCode, MotorPolicyType, TypeOfCoverOpted, Variant, EngineCapacity, VehicleCategory, IsExternalCNGLPGKitFitted, IsNewVehicle, RTOCode, TPTenure, TPStartDate, TPEndDate, CPAOwnerDriverCover, MultipleClaimsInLast5Years, ConsecutiveClaimCountInPast2Years, ProductElementCode, ProductElementCode, RegistrationDate, ManufactureYearInteger, IsCNGLPGKitApplicable, VehicleUsage. Conditional: CPATerm (Yes when CPAOwnerDriverCover is Y); CPAStartDate (Yes when CPAOwnerDriverCover is Y); CPAEndDate (Yes when CPAOwnerDriverCover is Y); CPAExemptionReason (Yes when CPAOwnerDriverCover is N); SumInsured (Yes for PACOD); TPPDLimit (Yes for IMT20); PrePolicyInfoList (Yes when BusinessFrom is Rollover); IN_Insurer (Yes (Rollover)); PrePolNo (Yes (Rollover)); PrePolEffDate (Yes (Rollover)); PrePolExpDate (Yes (Rollover)); MotorPolicyType (Yes (Rollover)); TPEffectiveDate (Yes (Rollover)); TPExpiryDate (Yes (Rollover)); VehiclePurchaseDate (Yes when IsNewVehicle is Y). Field rules are in the Request table of the document.",
       "url": {
        "raw": "{{baseUrl}}/partner/quickQuote",
        "host": [
@@ -1802,7 +1802,7 @@
       },
       "body": {
        "mode": "raw",
-       "raw": "{\n  \"ProductCode\": \"PCAR\",\n  \"InsurerProductCode\": \"1005\",\n  \"ChannelType\": \"AP\",\n  \"BusinessFrom\": \"Rollover\",\n  \"AgentCode\": \"{{agentCode}}\",\n  \"OrgCode\": \"90000\",\n  \"ProposalDate\": \"{{proposalDate}}\",\n  \"EffectiveDate\": \"{{effDate}}\",\n  \"PolicyCustomerList\": [\n    {\n      \"CustomerType\": \"IndiCustomer\",\n      \"IsPolicyHolder\": \"Y\",\n      \"IN_PinCode\": \"182311\",\n      \"IN_State\": \"01\"\n    }\n  ],\n  \"PolicyLobList\": [\n    {\n      \"MotorPolicyType\": \"TP\",\n      \"TypeOfCoverOpted\": \"Annual\",\n      \"PolicyRiskList\": [\n        {\n          \"Variant\": \"1020032006\",\n          \"VehicleCategory\": \"11\",\n          \"IsNewVehicle\": \"N\",\n          \"TPTenure\": 1,\n          \"CPATerm\": 1,\n          \"CPAOwnerDriverCover\": \"Y\",\n          \"TPStartDate\": \"{{effDate}}\",\n          \"TPEndDate\": \"{{endDateTime}}\",\n          \"CPAStartDate\": \"{{effDate}}\",\n          \"CPAEndDate\": \"{{endDateTime}}\",\n          \"RTOCode\": \"JK20\",\n          \"MultipleClaimsInLast5Years\": \"N\",\n          \"ConsecutiveClaimCountInPast2Years\": \"N\",\n          \"PolicyCoverageList\": [\n            {\n              \"ProductElementCode\": \"MOTORTP\",\n              \"PolicyBenefitList\": [\n                {\n                  \"ProductElementCode\": \"BASICTP\"\n                },\n                {\n                  \"ProductElementCode\": \"IMT20\",\n                  \"TPPDLimit\": 750000\n                }\n              ]\n            },\n            {\n              \"ProductElementCode\": \"PACOD\",\n              \"SumInsured\": 1500000\n            }\n          ],\n          \"RegistrationDate\": \"2025-06-20\",\n          \"ManufactureYearInteger\": 2025,\n          \"IsCNGLPGKitApplicable\": \"N\",\n          \"VehicleUsage\": \"PRIVATE\",\n          \"IsExternalCNGLPGKitFitted\": \"N\"\n        }\n      ]\n    }\n  ],\n  \"PrePolicyInfoList\": [\n    {\n      \"IN_Insurer\": \"ACKO\",\n      \"PrePolNo\": \"{{prePolNo}}\",\n      \"PrePolEffDate\": \"{{prevStart}}\",\n      \"PrePolExpDate\": \"{{prevEnd}}\",\n      \"MotorPolicyType\": \"TP\",\n      \"TPEffectiveDate\": \"{{prevStart}}\",\n      \"TPExpiryDate\": \"{{prevEnd}}\"\n    }\n  ],\n  \"ExpiryDate\": \"{{endDateTime}}\"\n}",
+       "raw": "{\n  \"ProductCode\": \"PCAR\",\n  \"InsurerProductCode\": \"1005\",\n  \"ChannelType\": \"AP\",\n  \"BusinessFrom\": \"Rollover\",\n  \"AgentCode\": \"{{agentCode}}\",\n  \"OrgCode\": \"90000\",\n  \"ProposalDate\": \"{{proposalDate}}\",\n  \"EffectiveDate\": \"{{effDate}}\",\n  \"PolicyCustomerList\": [\n    {\n      \"CustomerType\": \"IndiCustomer\",\n      \"IsPolicyHolder\": \"Y\",\n      \"IN_PinCode\": \"182311\",\n      \"IN_State\": \"01\"\n    }\n  ],\n  \"PolicyLobList\": [\n    {\n      \"MotorPolicyType\": \"TP\",\n      \"TypeOfCoverOpted\": \"Annual\",\n      \"PolicyRiskList\": [\n        {\n          \"Variant\": \"1020032006\",\n          \"VehicleCategory\": \"11\",\n          \"IsNewVehicle\": \"N\",\n          \"TPTenure\": 1,\n          \"CPATerm\": 1,\n          \"CPAOwnerDriverCover\": \"Y\",\n          \"TPStartDate\": \"{{effDate}}\",\n          \"TPEndDate\": \"{{endDateTime}}\",\n          \"CPAStartDate\": \"{{effDate}}\",\n          \"CPAEndDate\": \"{{endDateTime}}\",\n          \"RTOCode\": \"JK20\",\n          \"MultipleClaimsInLast5Years\": \"N\",\n          \"ConsecutiveClaimCountInPast2Years\": \"N\",\n          \"PolicyCoverageList\": [\n            {\n              \"ProductElementCode\": \"MOTORTP\",\n              \"PolicyBenefitList\": [\n                {\n                  \"ProductElementCode\": \"BASICTP\"\n                },\n                {\n                  \"ProductElementCode\": \"IMT20\",\n                  \"TPPDLimit\": 750000\n                }\n              ]\n            },\n            {\n              \"ProductElementCode\": \"PACOD\",\n              \"SumInsured\": 1500000\n            }\n          ],\n          \"RegistrationDate\": \"2025-06-20\",\n          \"ManufactureYearInteger\": 2025,\n          \"IsCNGLPGKitApplicable\": \"N\",\n          \"VehicleUsage\": \"PRIVATE\",\n          \"IsExternalCNGLPGKitFitted\": \"N\",\n          \"EngineCapacity\": 998\n        }\n      ]\n    }\n  ],\n  \"PrePolicyInfoList\": [\n    {\n      \"IN_Insurer\": \"ACKO\",\n      \"PrePolNo\": \"{{prePolNo}}\",\n      \"PrePolEffDate\": \"{{prevStart}}\",\n      \"PrePolExpDate\": \"{{prevEnd}}\",\n      \"MotorPolicyType\": \"TP\",\n      \"TPEffectiveDate\": \"{{prevStart}}\",\n      \"TPExpiryDate\": \"{{prevEnd}}\"\n    }\n  ],\n  \"ExpiryDate\": \"{{endDateTime}}\"\n}",
        "options": {
         "raw": {
          "language": "json"
@@ -1855,7 +1855,7 @@
       },
       "body": {
        "mode": "raw",
-       "raw": "{\n  \"ProductCode\": \"PCAR\",\n  \"InsurerProductCode\": \"1005\",\n  \"ChannelType\": \"AP\",\n  \"BusinessFrom\": \"Rollover\",\n  \"AgentCode\": \"{{agentCode}}\",\n  \"OrgCode\": \"90000\",\n  \"ProposalDate\": \"{{proposalDate}}\",\n  \"EffectiveDate\": \"{{effDate}}\",\n  \"PolicyCustomerList\": [\n    {\n      \"CustomerType\": \"IndiCustomer\",\n      \"IsPolicyHolder\": \"Y\",\n      \"IN_PinCode\": \"182311\",\n      \"IN_State\": \"01\"\n    }\n  ],\n  \"PolicyLobList\": [\n    {\n      \"MotorPolicyType\": \"TP\",\n      \"TypeOfCoverOpted\": \"Annual\",\n      \"PolicyRiskList\": [\n        {\n          \"Variant\": \"1020032006\",\n          \"VehicleCategory\": \"11\",\n          \"IsNewVehicle\": \"N\",\n          \"TPTenure\": 1,\n          \"CPATerm\": 1,\n          \"CPAOwnerDriverCover\": \"Y\",\n          \"TPStartDate\": \"{{effDate}}\",\n          \"TPEndDate\": \"{{endDateTime}}\",\n          \"CPAStartDate\": \"{{effDate}}\",\n          \"CPAEndDate\": \"{{endDateTime}}\",\n          \"RTOCode\": \"JK20\",\n          \"MultipleClaimsInLast5Years\": \"N\",\n          \"ConsecutiveClaimCountInPast2Years\": \"N\",\n          \"PolicyCoverageList\": [\n            {\n              \"ProductElementCode\": \"MOTORTP\",\n              \"PolicyBenefitList\": [\n                {\n                  \"ProductElementCode\": \"BASICTP\"\n                },\n                {\n                  \"ProductElementCode\": \"IMT20\",\n                  \"TPPDLimit\": 750000\n                }\n              ]\n            },\n            {\n              \"ProductElementCode\": \"PACOD\",\n              \"SumInsured\": 1500000\n            }\n          ],\n          \"RegistrationDate\": \"2025-06-20\",\n          \"ManufactureYearInteger\": 2025,\n          \"IsCNGLPGKitApplicable\": \"N\",\n          \"VehicleUsage\": \"PRIVATE\",\n          \"IsExternalCNGLPGKitFitted\": \"N\",\n          \"RegistrationNo\": \"{{regNo}}\",\n          \"EngineNo\": \"{{engineNo}}\",\n          \"ChassisNo\": \"{{chassisNo}}\",\n          \"IsPUCCertificateValid\": \"Y\",\n          \"OwnerSerialNumber\": 1,\n          \"IsFinancedVehicle\": \"N\"\n        }\n      ]\n    }\n  ],\n  \"PrePolicyInfoList\": [\n    {\n      \"IN_Insurer\": \"ACKO\",\n      \"PrePolNo\": \"{{prePolNo}}\",\n      \"PrePolEffDate\": \"{{prevStart}}\",\n      \"PrePolExpDate\": \"{{prevEnd}}\",\n      \"MotorPolicyType\": \"TP\",\n      \"TPEffectiveDate\": \"{{prevStart}}\",\n      \"TPExpiryDate\": \"{{prevEnd}}\",\n      \"PreInsurerName\": \"Test Insurer\"\n    }\n  ],\n  \"ExpiryDate\": \"{{endDateTime}}\",\n  \"LocalCurrencyCode\": \"INR\",\n  \"PremiumCurrencyCode\": \"INR\",\n  \"PremiumLocalExchangeRate\": 1\n}",
+       "raw": "{\n  \"ProductCode\": \"PCAR\",\n  \"InsurerProductCode\": \"1005\",\n  \"ChannelType\": \"AP\",\n  \"BusinessFrom\": \"Rollover\",\n  \"AgentCode\": \"{{agentCode}}\",\n  \"OrgCode\": \"90000\",\n  \"ProposalDate\": \"{{proposalDate}}\",\n  \"EffectiveDate\": \"{{effDate}}\",\n  \"PolicyCustomerList\": [\n    {\n      \"CustomerType\": \"IndiCustomer\",\n      \"IsPolicyHolder\": \"Y\",\n      \"IN_PinCode\": \"182311\",\n      \"IN_State\": \"01\"\n    }\n  ],\n  \"PolicyLobList\": [\n    {\n      \"MotorPolicyType\": \"TP\",\n      \"TypeOfCoverOpted\": \"Annual\",\n      \"PolicyRiskList\": [\n        {\n          \"Variant\": \"1020032006\",\n          \"VehicleCategory\": \"11\",\n          \"IsNewVehicle\": \"N\",\n          \"TPTenure\": 1,\n          \"CPATerm\": 1,\n          \"CPAOwnerDriverCover\": \"Y\",\n          \"TPStartDate\": \"{{effDate}}\",\n          \"TPEndDate\": \"{{endDateTime}}\",\n          \"CPAStartDate\": \"{{effDate}}\",\n          \"CPAEndDate\": \"{{endDateTime}}\",\n          \"RTOCode\": \"JK20\",\n          \"MultipleClaimsInLast5Years\": \"N\",\n          \"ConsecutiveClaimCountInPast2Years\": \"N\",\n          \"PolicyCoverageList\": [\n            {\n              \"ProductElementCode\": \"MOTORTP\",\n              \"PolicyBenefitList\": [\n                {\n                  \"ProductElementCode\": \"BASICTP\"\n                },\n                {\n                  \"ProductElementCode\": \"IMT20\",\n                  \"TPPDLimit\": 750000\n                }\n              ]\n            },\n            {\n              \"ProductElementCode\": \"PACOD\",\n              \"SumInsured\": 1500000\n            }\n          ],\n          \"RegistrationDate\": \"2025-06-20\",\n          \"ManufactureYearInteger\": 2025,\n          \"IsCNGLPGKitApplicable\": \"N\",\n          \"VehicleUsage\": \"PRIVATE\",\n          \"IsExternalCNGLPGKitFitted\": \"N\",\n          \"EngineCapacity\": 998,\n          \"RegistrationNo\": \"{{regNo}}\",\n          \"EngineNo\": \"{{engineNo}}\",\n          \"ChassisNo\": \"{{chassisNo}}\",\n          \"IsPUCCertificateValid\": \"Y\",\n          \"OwnerSerialNumber\": 1,\n          \"IsFinancedVehicle\": \"N\"\n        }\n      ]\n    }\n  ],\n  \"PrePolicyInfoList\": [\n    {\n      \"IN_Insurer\": \"ACKO\",\n      \"PrePolNo\": \"{{prePolNo}}\",\n      \"PrePolEffDate\": \"{{prevStart}}\",\n      \"PrePolExpDate\": \"{{prevEnd}}\",\n      \"MotorPolicyType\": \"TP\",\n      \"TPEffectiveDate\": \"{{prevStart}}\",\n      \"TPExpiryDate\": \"{{prevEnd}}\",\n      \"PreInsurerName\": \"Test Insurer\"\n    }\n  ],\n  \"ExpiryDate\": \"{{endDateTime}}\",\n  \"LocalCurrencyCode\": \"INR\",\n  \"PremiumCurrencyCode\": \"INR\",\n  \"PremiumLocalExchangeRate\": 1\n}",
        "options": {
         "raw": {
          "language": "json"
@@ -1901,7 +1901,7 @@
         "value": "Bearer {{token}}"
        }
       ],
-      "description": "",
+      "description": "Checks the KYC status of an existing customer by PAN, date of birth and name. Mandatory: PAN, DateOfBirth, Name. Field rules are in the Request table of the document.",
       "url": {
        "raw": "{{baseUrl}}/partner/kycStatus",
        "host": [
@@ -1962,7 +1962,7 @@
         "value": "Bearer {{token}}"
        }
       ],
-      "description": "",
+      "description": "Submits the proposal with the payment information. Agent float (120) issues the policy; online payment (108) returns the PaymentLink. Mandatory: ProposalNo, AgentCode, CustomerType, IsPolicyHolder, IN_Salutation, CustomerName, FirstName, LastName, GenderCode, DateOfBirth, IdNo, BusinessTel, Email, AddressLine1, AddressLine2, IN_Area, IN_City, IN_District, IN_State, IN_PinCode, Country, IN_Occupation, IN_SourceOfIncome, AnnualIncome, IsPep, TermsAndConditions, DpdaConsent, Telephone, HighRiskCustomer, IsVip, NegativeListMatch, MarketingConsent, DataSharingConsent, PayModeCode, BillingType, InstallmentType, NomineeName, NomineeRelationship, NomineeAge, SharePercentage, CofConsentMode, CofConsentedAt. Conditional: CustomerNo (Existing customer: Yes). Field rules are in the Request table of the document.",
       "url": {
        "raw": "{{baseUrl}}/partner/proposal",
        "host": [
@@ -2098,7 +2098,7 @@
         "value": "Bearer {{token}}"
        }
       ],
-      "description": "",
+      "description": "Returns the premium for the risk. Mandatory: ProductCode, InsurerProductCode, ChannelType, BusinessFrom, AgentCode, OrgCode, ProposalDate, EffectiveDate, ExpiryDate, CustomerType, IsPolicyHolder, IN_PinCode, MotorPolicyType, TypeOfCoverOpted, Variant, EngineCapacity, VehicleCategory, IsExternalCNGLPGKitFitted, IsNewVehicle, RTOCode, TPTenure, TPStartDate, TPEndDate, CPAOwnerDriverCover, MultipleClaimsInLast5Years, ConsecutiveClaimCountInPast2Years, ProductElementCode, ProductElementCode, RegistrationDate, ManufactureYearInteger, IsCNGLPGKitApplicable, VehicleUsage. Conditional: CPATerm (Yes when CPAOwnerDriverCover is Y); CPAStartDate (Yes when CPAOwnerDriverCover is Y); CPAEndDate (Yes when CPAOwnerDriverCover is Y); CPAExemptionReason (Yes when CPAOwnerDriverCover is N); SumInsured (Yes for PACOD); TPPDLimit (Yes for IMT20); PrePolicyInfoList (Yes when BusinessFrom is Rollover); IN_Insurer (Yes (Rollover)); PrePolNo (Yes (Rollover)); PrePolEffDate (Yes (Rollover)); PrePolExpDate (Yes (Rollover)); MotorPolicyType (Yes (Rollover)); TPEffectiveDate (Yes (Rollover)); TPExpiryDate (Yes (Rollover)); VehiclePurchaseDate (Yes when IsNewVehicle is Y). Field rules are in the Request table of the document.",
       "url": {
        "raw": "{{baseUrl}}/partner/quickQuote",
        "host": [
@@ -2111,7 +2111,7 @@
       },
       "body": {
        "mode": "raw",
-       "raw": "{\n  \"ProductCode\": \"PCAR\",\n  \"InsurerProductCode\": \"1005\",\n  \"ChannelType\": \"AP\",\n  \"BusinessFrom\": \"NewBusiness\",\n  \"AgentCode\": \"{{agentCode}}\",\n  \"OrgCode\": \"90000\",\n  \"ProposalDate\": \"{{proposalDate}}\",\n  \"EffectiveDate\": \"{{effDate}}\",\n  \"PolicyCustomerList\": [\n    {\n      \"CustomerType\": \"IndiCustomer\",\n      \"IsPolicyHolder\": \"Y\",\n      \"IN_PinCode\": \"182311\",\n      \"IN_State\": \"01\"\n    }\n  ],\n  \"PolicyLobList\": [\n    {\n      \"MotorPolicyType\": \"TP\",\n      \"TypeOfCoverOpted\": \"LongTerm\",\n      \"PolicyRiskList\": [\n        {\n          \"Variant\": \"1020032006\",\n          \"VehicleCategory\": \"11\",\n          \"IsNewVehicle\": \"Y\",\n          \"TPTenure\": 3,\n          \"CPATerm\": 3,\n          \"CPAOwnerDriverCover\": \"Y\",\n          \"TPStartDate\": \"{{effDate}}\",\n          \"TPEndDate\": \"{{endDateTime}}\",\n          \"CPAStartDate\": \"{{effDate}}\",\n          \"CPAEndDate\": \"{{endDateTime}}\",\n          \"RTOCode\": \"JK20\",\n          \"MultipleClaimsInLast5Years\": \"N\",\n          \"ConsecutiveClaimCountInPast2Years\": \"N\",\n          \"PolicyCoverageList\": [\n            {\n              \"ProductElementCode\": \"MOTORTP\",\n              \"PolicyBenefitList\": [\n                {\n                  \"ProductElementCode\": \"BASICTP\"\n                },\n                {\n                  \"ProductElementCode\": \"IMT20\",\n                  \"TPPDLimit\": 750000\n                }\n              ]\n            },\n            {\n              \"ProductElementCode\": \"PACOD\",\n              \"SumInsured\": 1500000\n            }\n          ],\n          \"RegistrationDate\": \"{{today}}\",\n          \"VehiclePurchaseDate\": \"{{today}}\",\n          \"ManufactureYearInteger\": 2025,\n          \"IsCNGLPGKitApplicable\": \"N\",\n          \"VehicleUsage\": \"PRIVATE\",\n          \"IsExternalCNGLPGKitFitted\": \"N\"\n        }\n      ]\n    }\n  ],\n  \"ExpiryDate\": \"{{endDateTime}}\"\n}",
+       "raw": "{\n  \"ProductCode\": \"PCAR\",\n  \"InsurerProductCode\": \"1005\",\n  \"ChannelType\": \"AP\",\n  \"BusinessFrom\": \"NewBusiness\",\n  \"AgentCode\": \"{{agentCode}}\",\n  \"OrgCode\": \"90000\",\n  \"ProposalDate\": \"{{proposalDate}}\",\n  \"EffectiveDate\": \"{{effDate}}\",\n  \"PolicyCustomerList\": [\n    {\n      \"CustomerType\": \"IndiCustomer\",\n      \"IsPolicyHolder\": \"Y\",\n      \"IN_PinCode\": \"182311\",\n      \"IN_State\": \"01\"\n    }\n  ],\n  \"PolicyLobList\": [\n    {\n      \"MotorPolicyType\": \"TP\",\n      \"TypeOfCoverOpted\": \"LongTerm\",\n      \"PolicyRiskList\": [\n        {\n          \"Variant\": \"1020032006\",\n          \"VehicleCategory\": \"11\",\n          \"IsNewVehicle\": \"Y\",\n          \"TPTenure\": 3,\n          \"CPATerm\": 3,\n          \"CPAOwnerDriverCover\": \"Y\",\n          \"TPStartDate\": \"{{effDate}}\",\n          \"TPEndDate\": \"{{endDateTime}}\",\n          \"CPAStartDate\": \"{{effDate}}\",\n          \"CPAEndDate\": \"{{endDateTime}}\",\n          \"RTOCode\": \"JK20\",\n          \"MultipleClaimsInLast5Years\": \"N\",\n          \"ConsecutiveClaimCountInPast2Years\": \"N\",\n          \"PolicyCoverageList\": [\n            {\n              \"ProductElementCode\": \"MOTORTP\",\n              \"PolicyBenefitList\": [\n                {\n                  \"ProductElementCode\": \"BASICTP\"\n                },\n                {\n                  \"ProductElementCode\": \"IMT20\",\n                  \"TPPDLimit\": 750000\n                }\n              ]\n            },\n            {\n              \"ProductElementCode\": \"PACOD\",\n              \"SumInsured\": 1500000\n            }\n          ],\n          \"RegistrationDate\": \"{{today}}\",\n          \"VehiclePurchaseDate\": \"{{today}}\",\n          \"ManufactureYearInteger\": 2025,\n          \"IsCNGLPGKitApplicable\": \"N\",\n          \"VehicleUsage\": \"PRIVATE\",\n          \"IsExternalCNGLPGKitFitted\": \"N\",\n          \"EngineCapacity\": 998\n        }\n      ]\n    }\n  ],\n  \"ExpiryDate\": \"{{endDateTime}}\"\n}",
        "options": {
         "raw": {
          "language": "json"
@@ -2164,7 +2164,7 @@
       },
       "body": {
        "mode": "raw",
-       "raw": "{\n  \"ProductCode\": \"PCAR\",\n  \"InsurerProductCode\": \"1005\",\n  \"ChannelType\": \"AP\",\n  \"BusinessFrom\": \"NewBusiness\",\n  \"AgentCode\": \"{{agentCode}}\",\n  \"OrgCode\": \"90000\",\n  \"ProposalDate\": \"{{proposalDate}}\",\n  \"EffectiveDate\": \"{{effDate}}\",\n  \"PolicyCustomerList\": [\n    {\n      \"CustomerType\": \"IndiCustomer\",\n      \"IsPolicyHolder\": \"Y\",\n      \"IN_PinCode\": \"182311\",\n      \"IN_State\": \"01\"\n    }\n  ],\n  \"PolicyLobList\": [\n    {\n      \"MotorPolicyType\": \"TP\",\n      \"TypeOfCoverOpted\": \"LongTerm\",\n      \"PolicyRiskList\": [\n        {\n          \"Variant\": \"1020032006\",\n          \"VehicleCategory\": \"11\",\n          \"IsNewVehicle\": \"Y\",\n          \"TPTenure\": 3,\n          \"CPATerm\": 3,\n          \"CPAOwnerDriverCover\": \"Y\",\n          \"TPStartDate\": \"{{effDate}}\",\n          \"TPEndDate\": \"{{endDateTime}}\",\n          \"CPAStartDate\": \"{{effDate}}\",\n          \"CPAEndDate\": \"{{endDateTime}}\",\n          \"RTOCode\": \"JK20\",\n          \"MultipleClaimsInLast5Years\": \"N\",\n          \"ConsecutiveClaimCountInPast2Years\": \"N\",\n          \"PolicyCoverageList\": [\n            {\n              \"ProductElementCode\": \"MOTORTP\",\n              \"PolicyBenefitList\": [\n                {\n                  \"ProductElementCode\": \"BASICTP\"\n                },\n                {\n                  \"ProductElementCode\": \"IMT20\",\n                  \"TPPDLimit\": 750000\n                }\n              ]\n            },\n            {\n              \"ProductElementCode\": \"PACOD\",\n              \"SumInsured\": 1500000\n            }\n          ],\n          \"RegistrationDate\": \"{{today}}\",\n          \"VehiclePurchaseDate\": \"{{today}}\",\n          \"ManufactureYearInteger\": 2025,\n          \"IsCNGLPGKitApplicable\": \"N\",\n          \"VehicleUsage\": \"PRIVATE\",\n          \"IsExternalCNGLPGKitFitted\": \"N\",\n          \"RegistrationNo\": \"{{regNo}}\",\n          \"EngineNo\": \"{{engineNo}}\",\n          \"ChassisNo\": \"{{chassisNo}}\",\n          \"IsPUCCertificateValid\": \"Y\",\n          \"OwnerSerialNumber\": 1,\n          \"IsFinancedVehicle\": \"N\"\n        }\n      ]\n    }\n  ],\n  \"ExpiryDate\": \"{{endDateTime}}\",\n  \"LocalCurrencyCode\": \"INR\",\n  \"PremiumCurrencyCode\": \"INR\",\n  \"PremiumLocalExchangeRate\": 1\n}",
+       "raw": "{\n  \"ProductCode\": \"PCAR\",\n  \"InsurerProductCode\": \"1005\",\n  \"ChannelType\": \"AP\",\n  \"BusinessFrom\": \"NewBusiness\",\n  \"AgentCode\": \"{{agentCode}}\",\n  \"OrgCode\": \"90000\",\n  \"ProposalDate\": \"{{proposalDate}}\",\n  \"EffectiveDate\": \"{{effDate}}\",\n  \"PolicyCustomerList\": [\n    {\n      \"CustomerType\": \"IndiCustomer\",\n      \"IsPolicyHolder\": \"Y\",\n      \"IN_PinCode\": \"182311\",\n      \"IN_State\": \"01\"\n    }\n  ],\n  \"PolicyLobList\": [\n    {\n      \"MotorPolicyType\": \"TP\",\n      \"TypeOfCoverOpted\": \"LongTerm\",\n      \"PolicyRiskList\": [\n        {\n          \"Variant\": \"1020032006\",\n          \"VehicleCategory\": \"11\",\n          \"IsNewVehicle\": \"Y\",\n          \"TPTenure\": 3,\n          \"CPATerm\": 3,\n          \"CPAOwnerDriverCover\": \"Y\",\n          \"TPStartDate\": \"{{effDate}}\",\n          \"TPEndDate\": \"{{endDateTime}}\",\n          \"CPAStartDate\": \"{{effDate}}\",\n          \"CPAEndDate\": \"{{endDateTime}}\",\n          \"RTOCode\": \"JK20\",\n          \"MultipleClaimsInLast5Years\": \"N\",\n          \"ConsecutiveClaimCountInPast2Years\": \"N\",\n          \"PolicyCoverageList\": [\n            {\n              \"ProductElementCode\": \"MOTORTP\",\n              \"PolicyBenefitList\": [\n                {\n                  \"ProductElementCode\": \"BASICTP\"\n                },\n                {\n                  \"ProductElementCode\": \"IMT20\",\n                  \"TPPDLimit\": 750000\n                }\n              ]\n            },\n            {\n              \"ProductElementCode\": \"PACOD\",\n              \"SumInsured\": 1500000\n            }\n          ],\n          \"RegistrationDate\": \"{{today}}\",\n          \"VehiclePurchaseDate\": \"{{today}}\",\n          \"ManufactureYearInteger\": 2025,\n          \"IsCNGLPGKitApplicable\": \"N\",\n          \"VehicleUsage\": \"PRIVATE\",\n          \"IsExternalCNGLPGKitFitted\": \"N\",\n          \"EngineCapacity\": 998,\n          \"RegistrationNo\": \"{{regNo}}\",\n          \"EngineNo\": \"{{engineNo}}\",\n          \"ChassisNo\": \"{{chassisNo}}\",\n          \"IsPUCCertificateValid\": \"Y\",\n          \"OwnerSerialNumber\": 1,\n          \"IsFinancedVehicle\": \"N\"\n        }\n      ]\n    }\n  ],\n  \"ExpiryDate\": \"{{endDateTime}}\",\n  \"LocalCurrencyCode\": \"INR\",\n  \"PremiumCurrencyCode\": \"INR\",\n  \"PremiumLocalExchangeRate\": 1\n}",
        "options": {
         "raw": {
          "language": "json"
@@ -2210,7 +2210,7 @@
         "value": "Bearer {{token}}"
        }
       ],
-      "description": "",
+      "description": "Checks the KYC status of an existing customer by PAN, date of birth and name. Mandatory: PAN, DateOfBirth, Name. Field rules are in the Request table of the document.",
       "url": {
        "raw": "{{baseUrl}}/partner/kycStatus",
        "host": [
@@ -2271,7 +2271,7 @@
         "value": "Bearer {{token}}"
        }
       ],
-      "description": "",
+      "description": "Submits the proposal with the payment information. Agent float (120) issues the policy; online payment (108) returns the PaymentLink. Mandatory: ProposalNo, AgentCode, CustomerType, IsPolicyHolder, IN_Salutation, CustomerName, FirstName, LastName, GenderCode, DateOfBirth, IdNo, BusinessTel, Email, AddressLine1, AddressLine2, IN_Area, IN_City, IN_District, IN_State, IN_PinCode, Country, IN_Occupation, IN_SourceOfIncome, AnnualIncome, IsPep, TermsAndConditions, DpdaConsent, Telephone, HighRiskCustomer, IsVip, NegativeListMatch, MarketingConsent, DataSharingConsent, PayModeCode, BillingType, InstallmentType, NomineeName, NomineeRelationship, NomineeAge, SharePercentage, CofConsentMode, CofConsentedAt. Conditional: CustomerNo (Existing customer: Yes). Field rules are in the Request table of the document.",
       "url": {
        "raw": "{{baseUrl}}/partner/proposal",
        "host": [
@@ -2398,7 +2398,7 @@
         "value": "Bearer {{token}}"
        }
       ],
-      "description": "",
+      "description": "Returns the proposal and policy status. Mandatory: ProposalNo, AgentCode. Field rules are in the Request table of the document.",
       "url": {
        "raw": "{{baseUrl}}/partner/policyStatus",
        "host": [
@@ -2458,7 +2458,7 @@
         "value": "Bearer {{token}}"
        }
       ],
-      "description": "",
+      "description": "Returns the policy. Mandatory: AgentCode. Conditional: PolicyNo (Conditional); ProposalNo (Conditional). Field rules are in the Request table of the document.",
       "url": {
        "raw": "{{baseUrl}}/partner/loadPolicy",
        "host": [
@@ -2518,7 +2518,7 @@
         "value": "Bearer {{token}}"
        }
       ],
-      "description": "",
+      "description": "Returns the policy schedule (LINK or BASE64). Mandatory: AgentCode. Conditional: ProposalNo (Conditional); PolicyNo (Conditional). Field rules are in the Request table of the document.",
       "url": {
        "raw": "{{baseUrl}}/partner/policyDocument",
        "host": [
@@ -2585,7 +2585,7 @@
         "value": "Bearer {{token}}"
        }
       ],
-      "description": "",
+      "description": "Returns the proposal and policy status. Mandatory: ProposalNo, AgentCode. Field rules are in the Request table of the document.",
       "url": {
        "raw": "{{baseUrl}}/partner/policyStatus",
        "host": [
@@ -2645,7 +2645,7 @@
         "value": "Bearer {{token}}"
        }
       ],
-      "description": "",
+      "description": "Returns the policy. Mandatory: AgentCode. Conditional: PolicyNo (Conditional); ProposalNo (Conditional). Field rules are in the Request table of the document.",
       "url": {
        "raw": "{{baseUrl}}/partner/loadPolicy",
        "host": [
@@ -2705,7 +2705,7 @@
         "value": "Bearer {{token}}"
        }
       ],
-      "description": "",
+      "description": "Returns the policy schedule (LINK or BASE64). Mandatory: AgentCode. Conditional: ProposalNo (Conditional); PolicyNo (Conditional). Field rules are in the Request table of the document.",
       "url": {
        "raw": "{{baseUrl}}/partner/policyDocument",
        "host": [
@@ -2772,7 +2772,7 @@
         "value": "Bearer {{token}}"
        }
       ],
-      "description": "",
+      "description": "Returns the proposal and policy status. Mandatory: ProposalNo, AgentCode. Field rules are in the Request table of the document.",
       "url": {
        "raw": "{{baseUrl}}/partner/policyStatus",
        "host": [
@@ -2832,7 +2832,7 @@
         "value": "Bearer {{token}}"
        }
       ],
-      "description": "",
+      "description": "Returns the policy. Mandatory: AgentCode. Conditional: PolicyNo (Conditional); ProposalNo (Conditional). Field rules are in the Request table of the document.",
       "url": {
        "raw": "{{baseUrl}}/partner/loadPolicy",
        "host": [
@@ -2892,7 +2892,7 @@
         "value": "Bearer {{token}}"
        }
       ],
-      "description": "",
+      "description": "Returns the policy schedule (LINK or BASE64). Mandatory: AgentCode. Conditional: ProposalNo (Conditional); PolicyNo (Conditional). Field rules are in the Request table of the document.",
       "url": {
        "raw": "{{baseUrl}}/partner/policyDocument",
        "host": [

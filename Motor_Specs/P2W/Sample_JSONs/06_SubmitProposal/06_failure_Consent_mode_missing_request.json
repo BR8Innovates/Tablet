@@ -22,7 +22,7 @@
       "IN_Area": "38822",
       "IN_City": "41",
       "IN_District": "7",
-      "Country": "IND",
+      "Country": "7",
       "IN_Occupation": "3",
       "IN_SourceOfIncome": "1",
       "AnnualIncome": 100000,
@@ -33,7 +33,8 @@
       "NegativeListMatch": "N",
       "MarketingConsent": "Y",
       "DataSharingConsent": "Y",
-      "IsVip": "Y"
+      "IsVip": "Y",
+      "Telephone": "020-78787878"
     }
   ],
   "PolicyLobList": [
@@ -60,5 +61,14 @@
       "BillingType": "2"
     }
   ],
-  "CofConsentedAt": "2026-12-12T10:00:00+05:30"
+  "CofConsentedAt": "2026-12-12T10:00:00+05:30",
+  "PolicyNomineeList": [
+    {
+      "NomineeName": "Test Nominee",
+      "NomineeRelationship": "F",
+      "NomineeAge": 62,
+      "SharePercentage": 100,
+      "NomineeMobileNo": "9000000001"
+    }
+  ]
 }

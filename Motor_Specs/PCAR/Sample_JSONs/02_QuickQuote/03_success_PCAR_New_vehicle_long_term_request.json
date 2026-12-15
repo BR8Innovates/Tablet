@@ -57,7 +57,8 @@
           "ManufactureYearInteger": 2025,
           "IsCNGLPGKitApplicable": "N",
           "VehicleUsage": "PRIVATE",
-          "IsExternalCNGLPGKitFitted": "N"
+          "IsExternalCNGLPGKitFitted": "N",
+          "EngineCapacity": 998
         }
       ]
     }

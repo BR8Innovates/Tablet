@@ -26,7 +26,14 @@
       "IN_SourceOfIncome": "1",
       "IsPep": "N",
       "TermsAndConditions": "Y",
-      "IN_Salutation": "1"
+      "IN_Salutation": "1",
+      "AddressLine2": "Address Line 2",
+      "Telephone": "020-78787878",
+      "HighRiskCustomer": "N",
+      "IsVip": "N",
+      "NegativeListMatch": "N",
+      "MarketingConsent": "Y",
+      "DataSharingConsent": "Y"
     }
   ],
   "PolicyPaymentInfoList": [
@@ -37,5 +44,14 @@
     }
   ],
   "CofConsentMode": "online",
-  "CofConsentedAt": "2026-12-12T10:00:00+05:30"
+  "CofConsentedAt": "2026-12-12T10:00:00+05:30",
+  "PolicyNomineeList": [
+    {
+      "NomineeName": "Test Nominee",
+      "NomineeRelationship": "F",
+      "NomineeAge": 62,
+      "SharePercentage": 100,
+      "NomineeMobileNo": "9000000001"
+    }
+  ]
 }
