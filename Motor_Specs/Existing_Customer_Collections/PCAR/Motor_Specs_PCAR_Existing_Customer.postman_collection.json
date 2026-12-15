@@ -1,0 +1,3038 @@
+{
+  "info": {
+    "_postman_id": "0c91d374-196f-5dbd-b41d-e717cafb89dc",
+    "name": "Motor Specs: PCAR: Existing Customer, End to End (UAT)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Existing customer flow. Step 0 is KYC Status for the existing customer (PAN, date of birth, name). It must return KYC Verified; the PartyCode returned is the CustomerNo, and the name, date of birth, gender and address come from the same response. Quick Quote and Create Proposal carry that customer's state and pin code; Create Proposal also carries the CustomerNo. Submit Proposal sends the existing customer record under the same CustomerNo. Float (120) flows issue directly; Payment Gateway (108) flows return a PaymentLink and are completed after the customer pays. Fill username, password and agentCode before running."
+  },
+  "item": [
+    {
+      "name": "00 Setup",
+      "item": [
+        {
+          "name": "Get Token",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"{{username}}\",\n  \"password\": \"{{password}}\",\n  \"tenant_code\": \"{{tenant}}\",\n  \"user_source_id\": \"platform\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{gateway}}/cas/get-token",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "cas",
+                "get-token"
+              ]
+            },
+            "description": "Fill username and password in the collection variables first. Saves the token for every other call."
+          },
+          "response": [
+            {
+              "name": "Get token (success)",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"username\": \"<user name issued by Protec>\",\n  \"password\": \"<password issued by Protec>\",\n  \"tenant_code\": \"proteccodev\",\n  \"user_source_id\": \"platform\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{gateway}}/cas/get-token",
+                  "host": [
+                    "{{gateway}}"
+                  ],
+                  "path": [
+                    "cas",
+                    "get-token"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"access_token\": \"<access_token>\",\n  \"expire_in\": \"86400\",\n  \"authResult\": \"True\",\n  \"err_code\": \"\",\n  \"message\": \"\"\n}"
+            },
+            {
+              "name": "Wrong user name or password (failure)",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"username\": \"<user name>\",\n  \"password\": \"<wrong password>\",\n  \"tenant_code\": \"proteccodev\",\n  \"user_source_id\": \"platform\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{gateway}}/cas/get-token",
+                  "host": [
+                    "{{gateway}}"
+                  ],
+                  "path": [
+                    "cas",
+                    "get-token"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"access_token\": null,\n  \"authResult\": \"False\",\n  \"err_code\": \"<error code>\",\n  \"message\": \"<reason>\"\n}"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"token\", function () { const j = pm.response.json(); pm.expect(j.access_token).to.be.a(\"string\"); pm.collectionVariables.set(\"token\", j.access_token); });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Float (120): New Business, annual",
+      "item": [
+        {
+          "name": "NB 0. KYC Status (existing customer, must be Verified)",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "setTimeout(function(){}, 3000);"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+                  "const j = pm.response.json();",
+                  "pm.test(\"Existing customer found and KYC Verified\", function () { pm.expect(j.KycStatus_CodeDesc).to.eql(\"Verified\"); pm.expect(j.PartyCode).to.be.a(\"string\"); });",
+                  "const a = (j.PartyAddressList||[]).find(x=>x.IsPrimaryAddress===\"Y\") || (j.PartyAddressList||[])[0] || {};",
+                  "const S=(k,v)=>pm.collectionVariables.set(k, v===undefined||v===null?\"\":String(v));",
+                  "S(\"partyCode\",j.PartyCode); S(\"kycFirst\",j.FirstName); S(\"kycLast\",j.LastName); S(\"kycDob\",j.DateOfBirth); S(\"kycGender\",j.Gender);",
+                  "S(\"kycAddr1\",a.AddressLine1); S(\"kycPin\",a.IN_PinCode); S(\"kycState\",a.IN_State); S(\"kycArea\",a.IN_Area); S(\"kycCity\",a.IN_City); S(\"kycDistrict\",a.IN_District); S(\"kycCountry\",a.Country);",
+                  "console.log(\"CustomerNo: \" + j.PartyCode);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "description": "Looks up the existing customer by PAN, date of birth and name. The PartyCode returned is the CustomerNo used in the next steps. Mandatory: PAN, DateOfBirth, Name.",
+            "url": {
+              "raw": "{{baseUrl}}/partner/kycStatus",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "partner",
+                "kycStatus"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"PAN\": \"HQQFR2288U\",\n  \"DateOfBirth\": \"2000-02-02\",\n  \"Name\": \"AITest NUVAYV\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "NB 1. Quick Quote",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// run values: dates in IST, vehicle numbers unique per run",
+                  "const ist = new Date(Date.now() + 5.5*3600*1000);",
+                  "const day = (n) => new Date(Date.UTC(ist.getUTCFullYear(), ist.getUTCMonth(), ist.getUTCDate()+n));",
+                  "const f = (d) => d.toISOString().slice(0,10);",
+                  "const eff = day(3); const end = new Date(eff); end.setUTCFullYear(end.getUTCFullYear()+1); end.setUTCDate(end.getUTCDate()-1);",
+                  "const pe = day(3-1); const ps = new Date(pe); ps.setUTCFullYear(ps.getUTCFullYear()-1); ps.setUTCDate(ps.getUTCDate()+1);",
+                  "const v = (k,x) => pm.collectionVariables.set(k, x);",
+                  "v(\"proposalDate\", f(day(0))); v(\"effDate\", f(eff)); v(\"endDate\", f(end)); v(\"endDateTime\", f(end)+\"T23:59:59\");",
+                  "v(\"prevStart\", f(ps)); v(\"prevEnd\", f(pe)); v(\"today\", f(day(0)));",
+                  "const r = (n) => Math.floor(Math.random()*Math.pow(10,n)).toString().padStart(n,\"0\");",
+                  "v(\"regNo\", \"JK20\"+\"AB\"+r(4)); v(\"chassisNo\", \"MA3\"+r(14)); v(\"engineNo\", \"ENG\"+r(9)); v(\"prePolNo\", \"PREV-POL-\"+r(4));",
+                  "v(\"proposalNo\", \"\"); v(\"policyNo\", \"\"); v(\"paymentLink\", \"\"); v(\"statusTry\", \"0\");"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+                  "const j = pm.response.json();",
+                  "const em = JSON.stringify(j.messages||j.Messages||j.message||j.Message||\"\").slice(0,500); const T = (n,f) => pm.test(n, function(){ try { f(); } catch(e) { e.message += \" | server said: \" + em; throw e; } });",
+                  "T(\"DuePremium is a positive number\", function () { pm.expect(j.DuePremium).to.be.a(\"number\"); pm.expect(j.DuePremium).to.be.above(0); });",
+                  "pm.collectionVariables.set(\"quotePremium\", j.DuePremium);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "description": "Returns the premium for the risk. Mandatory: ProductCode, InsurerProductCode, ChannelType, BusinessFrom, AgentCode, OrgCode, ProposalDate, EffectiveDate, ExpiryDate, CustomerType, IsPolicyHolder, IN_PinCode, MotorPolicyType, TypeOfCoverOpted, Variant, EngineCapacity, VehicleCategory, IsExternalCNGLPGKitFitted, IsNewVehicle, RTOCode, TPTenure, TPStartDate, TPEndDate, CPAOwnerDriverCover, MultipleClaimsInLast5Years, ConsecutiveClaimCountInPast2Years, ProductElementCode, ProductElementCode, RegistrationDate, ManufactureYearInteger, IsCNGLPGKitApplicable, VehicleUsage. Conditional: CPATerm (Yes when CPAOwnerDriverCover is Y); CPAStartDate (Yes when CPAOwnerDriverCover is Y); CPAEndDate (Yes when CPAOwnerDriverCover is Y); CPAExemptionReason (Yes when CPAOwnerDriverCover is N); SumInsured (Yes for PACOD); TPPDLimit (Yes for IMT20); PrePolicyInfoList (Yes when BusinessFrom is Rollover); IN_Insurer (Yes (Rollover)); PrePolNo (Yes (Rollover)); PrePolEffDate (Yes (Rollover)); PrePolExpDate (Yes (Rollover)); MotorPolicyType (Yes (Rollover)); TPEffectiveDate (Yes (Rollover)); TPExpiryDate (Yes (Rollover)); VehiclePurchaseDate (Yes when IsNewVehicle is Y). Field rules are in the Request table of the document.",
+            "url": {
+              "raw": "{{baseUrl}}/partner/quickQuote",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "partner",
+                "quickQuote"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ProductCode\": \"PCAR\",\n  \"InsurerProductCode\": \"1005\",\n  \"ChannelType\": \"AP\",\n  \"BusinessFrom\": \"NewBusiness\",\n  \"AgentCode\": \"{{agentCode}}\",\n  \"OrgCode\": \"90000\",\n  \"ProposalDate\": \"{{proposalDate}}\",\n  \"EffectiveDate\": \"{{effDate}}\",\n  \"PolicyCustomerList\": [\n    {\n      \"CustomerType\": \"IndiCustomer\",\n      \"IsPolicyHolder\": \"Y\",\n      \"IN_PinCode\": \"{{kycPin}}\",\n      \"IN_State\": \"{{kycState}}\"\n    }\n  ],\n  \"PolicyLobList\": [\n    {\n      \"MotorPolicyType\": \"TP\",\n      \"TypeOfCoverOpted\": \"Annual\",\n      \"PolicyRiskList\": [\n        {\n          \"Variant\": \"1020032006\",\n          \"VehicleCategory\": \"11\",\n          \"IsNewVehicle\": \"N\",\n          \"TPTenure\": 1,\n          \"CPATerm\": 1,\n          \"CPAOwnerDriverCover\": \"Y\",\n          \"TPStartDate\": \"{{effDate}}\",\n          \"TPEndDate\": \"{{endDateTime}}\",\n          \"CPAStartDate\": \"{{effDate}}\",\n          \"CPAEndDate\": \"{{endDateTime}}\",\n          \"RTOCode\": \"JK20\",\n          \"MultipleClaimsInLast5Years\": \"N\",\n          \"ConsecutiveClaimCountInPast2Years\": \"N\",\n          \"PolicyCoverageList\": [\n            {\n              \"ProductElementCode\": \"MOTORTP\",\n              \"PolicyBenefitList\": [\n                {\n                  \"ProductElementCode\": \"BASICTP\"\n                },\n                {\n                  \"ProductElementCode\": \"IMT20\",\n                  \"TPPDLimit\": 750000\n                }\n              ]\n            },\n            {\n              \"ProductElementCode\": \"PACOD\",\n              \"SumInsured\": 1500000\n            }\n          ],\n          \"RegistrationDate\": \"2025-06-20\",\n          \"ManufactureYearInteger\": 2025,\n          \"IsCNGLPGKitApplicable\": \"N\",\n          \"VehicleUsage\": \"PRIVATE\",\n          \"IsExternalCNGLPGKitFitted\": \"N\",\n          \"EngineCapacity\": 998\n        }\n      ]\n    }\n  ],\n  \"ExpiryDate\": \"{{endDateTime}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "NB 2. Create Proposal",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+                  "const j = pm.response.json();",
+                  "const em = JSON.stringify(j.messages||j.Messages||j.message||j.Message||\"\").slice(0,500); const T = (n,f) => pm.test(n, function(){ try { f(); } catch(e) { e.message += \" | server said: \" + em; throw e; } });",
+                  "T(\"ProposalNo returned\", function () { pm.expect(j.ProposalNo).to.be.a(\"string\"); });",
+                  "T(\"Premium calculated\", function () { pm.expect(j.DuePremium).to.be.above(0); });",
+                  "if (j.ProposalNo) { console.log(\"ProposalNo: \" + j.ProposalNo + \"  premium: \" + j.DuePremium); pm.collectionVariables.set(\"proposalNo\", j.ProposalNo); pm.collectionVariables.set(\"pn_PG-N\", j.ProposalNo); }",
+                  "pm.collectionVariables.set(\"proposalPremium\", j.DuePremium);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "description": "Same request as Quick Quote, plus the risk details and the currency fields. Minimal customer block (CustomerType, IsPolicyHolder, IN_State, IN_PinCode). Nominee and payment information are not sent here.",
+            "url": {
+              "raw": "{{baseUrl}}/partner/create-proposal",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "partner",
+                "create-proposal"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ProductCode\": \"PCAR\",\n  \"InsurerProductCode\": \"1005\",\n  \"ChannelType\": \"AP\",\n  \"BusinessFrom\": \"NewBusiness\",\n  \"AgentCode\": \"{{agentCode}}\",\n  \"OrgCode\": \"90000\",\n  \"ProposalDate\": \"{{proposalDate}}\",\n  \"EffectiveDate\": \"{{effDate}}\",\n  \"PolicyCustomerList\": [\n    {\n      \"CustomerNo\": \"{{partyCode}}\",\n      \"CustomerType\": \"IndiCustomer\",\n      \"IsPolicyHolder\": \"Y\",\n      \"IN_PinCode\": \"{{kycPin}}\",\n      \"IN_State\": \"{{kycState}}\"\n    }\n  ],\n  \"PolicyLobList\": [\n    {\n      \"MotorPolicyType\": \"TP\",\n      \"TypeOfCoverOpted\": \"Annual\",\n      \"PolicyRiskList\": [\n        {\n          \"Variant\": \"1020032006\",\n          \"VehicleCategory\": \"11\",\n          \"IsNewVehicle\": \"N\",\n          \"TPTenure\": 1,\n          \"CPATerm\": 1,\n          \"CPAOwnerDriverCover\": \"Y\",\n          \"TPStartDate\": \"{{effDate}}\",\n          \"TPEndDate\": \"{{endDateTime}}\",\n          \"CPAStartDate\": \"{{effDate}}\",\n          \"CPAEndDate\": \"{{endDateTime}}\",\n          \"RTOCode\": \"JK20\",\n          \"MultipleClaimsInLast5Years\": \"N\",\n          \"ConsecutiveClaimCountInPast2Years\": \"N\",\n          \"PolicyCoverageList\": [\n            {\n              \"ProductElementCode\": \"MOTORTP\",\n              \"PolicyBenefitList\": [\n                {\n                  \"ProductElementCode\": \"BASICTP\"\n                },\n                {\n                  \"ProductElementCode\": \"IMT20\",\n                  \"TPPDLimit\": 750000\n                }\n              ]\n            },\n            {\n              \"ProductElementCode\": \"PACOD\",\n              \"SumInsured\": 1500000\n            }\n          ],\n          \"RegistrationDate\": \"2025-06-20\",\n          \"ManufactureYearInteger\": 2025,\n          \"IsCNGLPGKitApplicable\": \"N\",\n          \"VehicleUsage\": \"PRIVATE\",\n          \"IsExternalCNGLPGKitFitted\": \"N\",\n          \"EngineCapacity\": 998,\n          \"RegistrationNo\": \"{{regNo}}\",\n          \"EngineNo\": \"{{engineNo}}\",\n          \"ChassisNo\": \"{{chassisNo}}\",\n          \"IsPUCCertificateValid\": \"Y\",\n          \"OwnerSerialNumber\": 1,\n          \"IsFinancedVehicle\": \"N\"\n        }\n      ]\n    }\n  ],\n  \"ExpiryDate\": \"{{endDateTime}}\",\n  \"LocalCurrencyCode\": \"INR\",\n  \"PremiumCurrencyCode\": \"INR\",\n  \"PremiumLocalExchangeRate\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "NB 4. Submit Proposal (agent float 120)",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const ist = new Date(Date.now() + 5.5*3600*1000);",
+                  "pm.collectionVariables.set(\"cofAt\", ist.toISOString().slice(0,19)+\"+05:30\");"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+                  "const j = pm.response.json();",
+                  "const em = JSON.stringify(j.messages||j.Messages||j.message||j.Message||\"\").slice(0,500); const T = (n,f) => pm.test(n, function(){ try { f(); } catch(e) { e.message += \" | server said: \" + em; throw e; } });",
+                  "T(\"Proposal accepted (Bound, Waiting For Payment or Issued)\", function () { pm.expect([\"Waiting For Payment\",\"Bound\",\"Issued\"]).to.include(j.ProposalStatus_CodeDesc); });",
+                  "T(\"Submit has no error message (float balance sufficient)\", function () { pm.expect(j.messages || j.Messages || []).to.have.lengthOf(0); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "description": "Submits the proposal with the payment information. Agent float (120) issues the policy; online payment (108) returns the PaymentLink. Mandatory: ProposalNo, AgentCode, CustomerType, IsPolicyHolder, IN_Salutation, CustomerName, FirstName, LastName, GenderCode, DateOfBirth, IdNo, BusinessTel, Email, AddressLine1, AddressLine2, IN_Area, IN_City, IN_District, IN_State, IN_PinCode, Country, IN_Occupation, IN_SourceOfIncome, AnnualIncome, IsPep, TermsAndConditions, DpdaConsent, Telephone, HighRiskCustomer, IsVip, NegativeListMatch, MarketingConsent, DataSharingConsent, PayModeCode, BillingType, InstallmentType, NomineeName, NomineeRelationship, NomineeAge, SharePercentage, CofConsentMode, CofConsentedAt. Conditional: CustomerNo (Existing customer: Yes). Field rules are in the Request table of the document.",
+            "url": {
+              "raw": "{{baseUrl}}/partner/proposal",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "partner",
+                "proposal"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ProposalNo\": \"{{proposalNo}}\",\n  \"AgentCode\": \"{{agentCode}}\",\n  \"PolicyCustomerList\": [\n    {\n      \"CustomerNo\": \"{{partyCode}}\",\n      \"CustomerType\": \"IndiCustomer\",\n      \"IsPolicyHolder\": \"Y\",\n      \"IN_Salutation\": \"2\",\n      \"CustomerName\": \"{{kycFirst}} {{kycLast}}\",\n      \"FirstName\": \"{{kycFirst}}\",\n      \"LastName\": \"{{kycLast}}\",\n      \"GenderCode\": \"{{kycGender}}\",\n      \"DateOfBirth\": \"{{kycDob}}\",\n      \"IdNo\": \"HQQFR2288U\",\n      \"BusinessTel\": \"9942956918\",\n      \"Email\": \"autotest1796834482883@test.com\",\n      \"AddressLine1\": \"{{kycAddr1}}\",\n      \"AddressLine2\": \"Address Line 2\",\n      \"IN_PinCode\": \"{{kycPin}}\",\n      \"IN_State\": \"{{kycState}}\",\n      \"IN_Area\": \"{{kycArea}}\",\n      \"IN_City\": \"{{kycCity}}\",\n      \"IN_District\": \"{{kycDistrict}}\",\n      \"Country\": \"{{kycCountry}}\",\n      \"IN_Occupation\": \"3\",\n      \"IN_SourceOfIncome\": \"1\",\n      \"AnnualIncome\": 100000,\n      \"IsPep\": \"N\",\n      \"TermsAndConditions\": \"Y\",\n      \"DpdaConsent\": \"Y\",\n      \"HighRiskCustomer\": \"N\",\n      \"NegativeListMatch\": \"N\",\n      \"MarketingConsent\": \"Y\",\n      \"DataSharingConsent\": \"Y\",\n      \"IsVip\": \"Y\",\n      \"Telephone\": \"020-78787878\"\n    }\n  ],\n  \"PolicyPaymentInfoList\": [\n    {\n      \"PayModeCode\": \"120\",\n      \"BillingType\": \"2\",\n      \"InstallmentType\": \"10\"\n    }\n  ],\n  \"PolicyNomineeList\": [\n    {\n      \"NomineeName\": \"Test Nominee\",\n      \"NomineeRelationship\": \"F\",\n      \"NomineeAge\": 62,\n      \"SharePercentage\": 100,\n      \"NomineeMobileNo\": \"9000000001\"\n    }\n  ],\n  \"CofConsentMode\": \"online\",\n  \"CofConsentedAt\": \"{{cofAt}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "NB 5. Policy Status (polls until Issued)",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "setTimeout(function(){}, 4000);"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+                  "const j = pm.response.json();",
+                  "const em = JSON.stringify(j.messages||j.Messages||j.message||j.Message||\"\").slice(0,500); const T = (n,f) => pm.test(n, function(){ try { f(); } catch(e) { e.message += \" | server said: \" + em; throw e; } });",
+                  "const n = parseInt(pm.collectionVariables.get(\"statusTry\")||\"0\");",
+                  "if (j.ProposalStatus_CodeDesc !== \"Issued\" && n < 12) { pm.collectionVariables.set(\"statusTry\", String(n+1)); setTimeout(function(){}, 5000); postman.setNextRequest(pm.info.requestName); }",
+                  "else { T(\"Policy Issued\", function () { pm.expect(j.ProposalStatus_CodeDesc).to.eql(\"Issued\"); pm.expect(j.PolicyNo).to.be.a(\"string\"); }); if (j.PolicyNo) { console.log(\"PolicyNo: \" + j.PolicyNo); pm.collectionVariables.set(\"policyNo\", j.PolicyNo); } }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "description": "Returns the proposal and policy status. Mandatory: ProposalNo, AgentCode. Field rules are in the Request table of the document.",
+            "url": {
+              "raw": "{{baseUrl}}/partner/policyStatus",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "partner",
+                "policyStatus"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ProposalNo\": \"{{proposalNo}}\",\n  \"AgentCode\": \"{{agentCode}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "NB 6. Load Policy",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "setTimeout(function(){}, 4000);"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const j = pm.response.json();",
+                  "const em = JSON.stringify(j.messages||j.Messages||j.message||j.Message||\"\").slice(0,500); const T = (n,f) => pm.test(n, function(){ try { f(); } catch(e) { e.message += \" | server said: \" + em; throw e; } });",
+                  "const n = parseInt(pm.collectionVariables.get(\"lpTry\")||\"0\");",
+                  "if (!j.DuePremium && n < 12) { pm.collectionVariables.set(\"lpTry\", String(n+1)); setTimeout(function(){}, 5000); postman.setNextRequest(pm.info.requestName); }",
+                  "else { pm.collectionVariables.set(\"lpTry\",\"0\"); pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); }); T(\"Policy loaded (retries while the issued policy is still being stored)\", function () { pm.expect(j.DuePremium).to.be.above(0); pm.expect(j.PolicyLobList).to.be.an(\"array\"); }); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "description": "Returns the policy. Mandatory: AgentCode. Conditional: PolicyNo (Conditional); ProposalNo (Conditional). Field rules are in the Request table of the document.",
+            "url": {
+              "raw": "{{baseUrl}}/partner/loadPolicy",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "partner",
+                "loadPolicy"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"PolicyNo\": \"{{policyNo}}\",\n  \"AgentCode\": \"{{agentCode}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "NB 7. Policy Download (BASE64 PDF)",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "setTimeout(function(){}, 4000);"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const j = pm.response.json();",
+                  "const em = JSON.stringify(j.messages||j.Messages||j.message||j.Message||\"\").slice(0,500); const T = (n,f) => pm.test(n, function(){ try { f(); } catch(e) { e.message += \" | server said: \" + em; throw e; } });",
+                  "const n = parseInt(pm.collectionVariables.get(\"dlTry\")||\"0\");",
+                  "if (!j.ContentBase64 && n < 12) { pm.collectionVariables.set(\"dlTry\", String(n+1)); setTimeout(function(){}, 5000); postman.setNextRequest(pm.info.requestName); }",
+                  "else { pm.collectionVariables.set(\"dlTry\",\"0\"); pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); }); T(\"PDF returned (the policy schedule can take a few seconds to be stored; this request retries)\", function () { pm.expect(j.ContentType).to.eql(\"application/pdf\"); pm.expect(j.ContentBase64.length).to.be.above(1000); }); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "description": "Returns the policy schedule (LINK or BASE64). Mandatory: AgentCode. Conditional: ProposalNo (Conditional); PolicyNo (Conditional). Field rules are in the Request table of the document.",
+            "url": {
+              "raw": "{{baseUrl}}/partner/policyDocument",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "partner",
+                "policyDocument"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ProposalNo\": \"{{proposalNo}}\",\n  \"AgentCode\": \"{{agentCode}}\",\n  \"DocumentType\": \"01\",\n  \"Format\": \"BASE64\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Float (120): Rollover, annual",
+      "item": [
+        {
+          "name": "RO 0. KYC Status (existing customer, must be Verified)",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "setTimeout(function(){}, 3000);"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+                  "const j = pm.response.json();",
+                  "pm.test(\"Existing customer found and KYC Verified\", function () { pm.expect(j.KycStatus_CodeDesc).to.eql(\"Verified\"); pm.expect(j.PartyCode).to.be.a(\"string\"); });",
+                  "const a = (j.PartyAddressList||[]).find(x=>x.IsPrimaryAddress===\"Y\") || (j.PartyAddressList||[])[0] || {};",
+                  "const S=(k,v)=>pm.collectionVariables.set(k, v===undefined||v===null?\"\":String(v));",
+                  "S(\"partyCode\",j.PartyCode); S(\"kycFirst\",j.FirstName); S(\"kycLast\",j.LastName); S(\"kycDob\",j.DateOfBirth); S(\"kycGender\",j.Gender);",
+                  "S(\"kycAddr1\",a.AddressLine1); S(\"kycPin\",a.IN_PinCode); S(\"kycState\",a.IN_State); S(\"kycArea\",a.IN_Area); S(\"kycCity\",a.IN_City); S(\"kycDistrict\",a.IN_District); S(\"kycCountry\",a.Country);",
+                  "console.log(\"CustomerNo: \" + j.PartyCode);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "description": "Looks up the existing customer by PAN, date of birth and name. The PartyCode returned is the CustomerNo used in the next steps. Mandatory: PAN, DateOfBirth, Name.",
+            "url": {
+              "raw": "{{baseUrl}}/partner/kycStatus",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "partner",
+                "kycStatus"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"PAN\": \"HQQFR2288U\",\n  \"DateOfBirth\": \"2000-02-02\",\n  \"Name\": \"AITest NUVAYV\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "RO 1. Quick Quote",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// run values: dates in IST, vehicle numbers unique per run",
+                  "const ist = new Date(Date.now() + 5.5*3600*1000);",
+                  "const day = (n) => new Date(Date.UTC(ist.getUTCFullYear(), ist.getUTCMonth(), ist.getUTCDate()+n));",
+                  "const f = (d) => d.toISOString().slice(0,10);",
+                  "const eff = day(3); const end = new Date(eff); end.setUTCFullYear(end.getUTCFullYear()+1); end.setUTCDate(end.getUTCDate()-1);",
+                  "const pe = day(3-1); const ps = new Date(pe); ps.setUTCFullYear(ps.getUTCFullYear()-1); ps.setUTCDate(ps.getUTCDate()+1);",
+                  "const v = (k,x) => pm.collectionVariables.set(k, x);",
+                  "v(\"proposalDate\", f(day(0))); v(\"effDate\", f(eff)); v(\"endDate\", f(end)); v(\"endDateTime\", f(end)+\"T23:59:59\");",
+                  "v(\"prevStart\", f(ps)); v(\"prevEnd\", f(pe)); v(\"today\", f(day(0)));",
+                  "const r = (n) => Math.floor(Math.random()*Math.pow(10,n)).toString().padStart(n,\"0\");",
+                  "v(\"regNo\", \"JK20\"+\"AB\"+r(4)); v(\"chassisNo\", \"MA3\"+r(14)); v(\"engineNo\", \"ENG\"+r(9)); v(\"prePolNo\", \"PREV-POL-\"+r(4));",
+                  "v(\"proposalNo\", \"\"); v(\"policyNo\", \"\"); v(\"paymentLink\", \"\"); v(\"statusTry\", \"0\");"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+                  "const j = pm.response.json();",
+                  "const em = JSON.stringify(j.messages||j.Messages||j.message||j.Message||\"\").slice(0,500); const T = (n,f) => pm.test(n, function(){ try { f(); } catch(e) { e.message += \" | server said: \" + em; throw e; } });",
+                  "T(\"DuePremium is a positive number\", function () { pm.expect(j.DuePremium).to.be.a(\"number\"); pm.expect(j.DuePremium).to.be.above(0); });",
+                  "pm.collectionVariables.set(\"quotePremium\", j.DuePremium);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "description": "Returns the premium for the risk. Mandatory: ProductCode, InsurerProductCode, ChannelType, BusinessFrom, AgentCode, OrgCode, ProposalDate, EffectiveDate, ExpiryDate, CustomerType, IsPolicyHolder, IN_PinCode, MotorPolicyType, TypeOfCoverOpted, Variant, EngineCapacity, VehicleCategory, IsExternalCNGLPGKitFitted, IsNewVehicle, RTOCode, TPTenure, TPStartDate, TPEndDate, CPAOwnerDriverCover, MultipleClaimsInLast5Years, ConsecutiveClaimCountInPast2Years, ProductElementCode, ProductElementCode, RegistrationDate, ManufactureYearInteger, IsCNGLPGKitApplicable, VehicleUsage. Conditional: CPATerm (Yes when CPAOwnerDriverCover is Y); CPAStartDate (Yes when CPAOwnerDriverCover is Y); CPAEndDate (Yes when CPAOwnerDriverCover is Y); CPAExemptionReason (Yes when CPAOwnerDriverCover is N); SumInsured (Yes for PACOD); TPPDLimit (Yes for IMT20); PrePolicyInfoList (Yes when BusinessFrom is Rollover); IN_Insurer (Yes (Rollover)); PrePolNo (Yes (Rollover)); PrePolEffDate (Yes (Rollover)); PrePolExpDate (Yes (Rollover)); MotorPolicyType (Yes (Rollover)); TPEffectiveDate (Yes (Rollover)); TPExpiryDate (Yes (Rollover)); VehiclePurchaseDate (Yes when IsNewVehicle is Y). Field rules are in the Request table of the document.",
+            "url": {
+              "raw": "{{baseUrl}}/partner/quickQuote",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "partner",
+                "quickQuote"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ProductCode\": \"PCAR\",\n  \"InsurerProductCode\": \"1005\",\n  \"ChannelType\": \"AP\",\n  \"BusinessFrom\": \"Rollover\",\n  \"AgentCode\": \"{{agentCode}}\",\n  \"OrgCode\": \"90000\",\n  \"ProposalDate\": \"{{proposalDate}}\",\n  \"EffectiveDate\": \"{{effDate}}\",\n  \"PolicyCustomerList\": [\n    {\n      \"CustomerType\": \"IndiCustomer\",\n      \"IsPolicyHolder\": \"Y\",\n      \"IN_PinCode\": \"{{kycPin}}\",\n      \"IN_State\": \"{{kycState}}\"\n    }\n  ],\n  \"PolicyLobList\": [\n    {\n      \"MotorPolicyType\": \"TP\",\n      \"TypeOfCoverOpted\": \"Annual\",\n      \"PolicyRiskList\": [\n        {\n          \"Variant\": \"1020032006\",\n          \"VehicleCategory\": \"11\",\n          \"IsNewVehicle\": \"N\",\n          \"TPTenure\": 1,\n          \"CPATerm\": 1,\n          \"CPAOwnerDriverCover\": \"Y\",\n          \"TPStartDate\": \"{{effDate}}\",\n          \"TPEndDate\": \"{{endDateTime}}\",\n          \"CPAStartDate\": \"{{effDate}}\",\n          \"CPAEndDate\": \"{{endDateTime}}\",\n          \"RTOCode\": \"JK20\",\n          \"MultipleClaimsInLast5Years\": \"N\",\n          \"ConsecutiveClaimCountInPast2Years\": \"N\",\n          \"PolicyCoverageList\": [\n            {\n              \"ProductElementCode\": \"MOTORTP\",\n              \"PolicyBenefitList\": [\n                {\n                  \"ProductElementCode\": \"BASICTP\"\n                },\n                {\n                  \"ProductElementCode\": \"IMT20\",\n                  \"TPPDLimit\": 750000\n                }\n              ]\n            },\n            {\n              \"ProductElementCode\": \"PACOD\",\n              \"SumInsured\": 1500000\n            }\n          ],\n          \"RegistrationDate\": \"2025-06-20\",\n          \"ManufactureYearInteger\": 2025,\n          \"IsCNGLPGKitApplicable\": \"N\",\n          \"VehicleUsage\": \"PRIVATE\",\n          \"IsExternalCNGLPGKitFitted\": \"N\",\n          \"EngineCapacity\": 998\n        }\n      ]\n    }\n  ],\n  \"PrePolicyInfoList\": [\n    {\n      \"IN_Insurer\": \"ACKO\",\n      \"PrePolNo\": \"{{prePolNo}}\",\n      \"PrePolEffDate\": \"{{prevStart}}\",\n      \"PrePolExpDate\": \"{{prevEnd}}\",\n      \"MotorPolicyType\": \"TP\",\n      \"TPEffectiveDate\": \"{{prevStart}}\",\n      \"TPExpiryDate\": \"{{prevEnd}}\"\n    }\n  ],\n  \"ExpiryDate\": \"{{endDateTime}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "RO 2. Create Proposal",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+                  "const j = pm.response.json();",
+                  "const em = JSON.stringify(j.messages||j.Messages||j.message||j.Message||\"\").slice(0,500); const T = (n,f) => pm.test(n, function(){ try { f(); } catch(e) { e.message += \" | server said: \" + em; throw e; } });",
+                  "T(\"ProposalNo returned\", function () { pm.expect(j.ProposalNo).to.be.a(\"string\"); });",
+                  "T(\"Premium calculated\", function () { pm.expect(j.DuePremium).to.be.above(0); });",
+                  "if (j.ProposalNo) { console.log(\"ProposalNo: \" + j.ProposalNo + \"  premium: \" + j.DuePremium); pm.collectionVariables.set(\"proposalNo\", j.ProposalNo); pm.collectionVariables.set(\"pn_PG-R\", j.ProposalNo); }",
+                  "pm.collectionVariables.set(\"proposalPremium\", j.DuePremium);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "description": "Same request as Quick Quote, plus the risk details and the currency fields. Minimal customer block (CustomerType, IsPolicyHolder, IN_State, IN_PinCode). Nominee and payment information are not sent here.",
+            "url": {
+              "raw": "{{baseUrl}}/partner/create-proposal",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "partner",
+                "create-proposal"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ProductCode\": \"PCAR\",\n  \"InsurerProductCode\": \"1005\",\n  \"ChannelType\": \"AP\",\n  \"BusinessFrom\": \"Rollover\",\n  \"AgentCode\": \"{{agentCode}}\",\n  \"OrgCode\": \"90000\",\n  \"ProposalDate\": \"{{proposalDate}}\",\n  \"EffectiveDate\": \"{{effDate}}\",\n  \"PolicyCustomerList\": [\n    {\n      \"CustomerNo\": \"{{partyCode}}\",\n      \"CustomerType\": \"IndiCustomer\",\n      \"IsPolicyHolder\": \"Y\",\n      \"IN_PinCode\": \"{{kycPin}}\",\n      \"IN_State\": \"{{kycState}}\"\n    }\n  ],\n  \"PolicyLobList\": [\n    {\n      \"MotorPolicyType\": \"TP\",\n      \"TypeOfCoverOpted\": \"Annual\",\n      \"PolicyRiskList\": [\n        {\n          \"Variant\": \"1020032006\",\n          \"VehicleCategory\": \"11\",\n          \"IsNewVehicle\": \"N\",\n          \"TPTenure\": 1,\n          \"CPATerm\": 1,\n          \"CPAOwnerDriverCover\": \"Y\",\n          \"TPStartDate\": \"{{effDate}}\",\n          \"TPEndDate\": \"{{endDateTime}}\",\n          \"CPAStartDate\": \"{{effDate}}\",\n          \"CPAEndDate\": \"{{endDateTime}}\",\n          \"RTOCode\": \"JK20\",\n          \"MultipleClaimsInLast5Years\": \"N\",\n          \"ConsecutiveClaimCountInPast2Years\": \"N\",\n          \"PolicyCoverageList\": [\n            {\n              \"ProductElementCode\": \"MOTORTP\",\n              \"PolicyBenefitList\": [\n                {\n                  \"ProductElementCode\": \"BASICTP\"\n                },\n                {\n                  \"ProductElementCode\": \"IMT20\",\n                  \"TPPDLimit\": 750000\n                }\n              ]\n            },\n            {\n              \"ProductElementCode\": \"PACOD\",\n              \"SumInsured\": 1500000\n            }\n          ],\n          \"RegistrationDate\": \"2025-06-20\",\n          \"ManufactureYearInteger\": 2025,\n          \"IsCNGLPGKitApplicable\": \"N\",\n          \"VehicleUsage\": \"PRIVATE\",\n          \"IsExternalCNGLPGKitFitted\": \"N\",\n          \"EngineCapacity\": 998,\n          \"RegistrationNo\": \"{{regNo}}\",\n          \"EngineNo\": \"{{engineNo}}\",\n          \"ChassisNo\": \"{{chassisNo}}\",\n          \"IsPUCCertificateValid\": \"Y\",\n          \"OwnerSerialNumber\": 1,\n          \"IsFinancedVehicle\": \"N\"\n        }\n      ]\n    }\n  ],\n  \"PrePolicyInfoList\": [\n    {\n      \"IN_Insurer\": \"ACKO\",\n      \"PrePolNo\": \"{{prePolNo}}\",\n      \"PrePolEffDate\": \"{{prevStart}}\",\n      \"PrePolExpDate\": \"{{prevEnd}}\",\n      \"MotorPolicyType\": \"TP\",\n      \"TPEffectiveDate\": \"{{prevStart}}\",\n      \"TPExpiryDate\": \"{{prevEnd}}\",\n      \"PreInsurerName\": \"Test Insurer\"\n    }\n  ],\n  \"ExpiryDate\": \"{{endDateTime}}\",\n  \"LocalCurrencyCode\": \"INR\",\n  \"PremiumCurrencyCode\": \"INR\",\n  \"PremiumLocalExchangeRate\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "RO 4. Submit Proposal (agent float 120)",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const ist = new Date(Date.now() + 5.5*3600*1000);",
+                  "pm.collectionVariables.set(\"cofAt\", ist.toISOString().slice(0,19)+\"+05:30\");"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+                  "const j = pm.response.json();",
+                  "const em = JSON.stringify(j.messages||j.Messages||j.message||j.Message||\"\").slice(0,500); const T = (n,f) => pm.test(n, function(){ try { f(); } catch(e) { e.message += \" | server said: \" + em; throw e; } });",
+                  "T(\"Proposal accepted (Bound, Waiting For Payment or Issued)\", function () { pm.expect([\"Waiting For Payment\",\"Bound\",\"Issued\"]).to.include(j.ProposalStatus_CodeDesc); });",
+                  "T(\"Submit has no error message (float balance sufficient)\", function () { pm.expect(j.messages || j.Messages || []).to.have.lengthOf(0); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "description": "Submits the proposal with the payment information. Agent float (120) issues the policy; online payment (108) returns the PaymentLink. Mandatory: ProposalNo, AgentCode, CustomerType, IsPolicyHolder, IN_Salutation, CustomerName, FirstName, LastName, GenderCode, DateOfBirth, IdNo, BusinessTel, Email, AddressLine1, AddressLine2, IN_Area, IN_City, IN_District, IN_State, IN_PinCode, Country, IN_Occupation, IN_SourceOfIncome, AnnualIncome, IsPep, TermsAndConditions, DpdaConsent, Telephone, HighRiskCustomer, IsVip, NegativeListMatch, MarketingConsent, DataSharingConsent, PayModeCode, BillingType, InstallmentType, NomineeName, NomineeRelationship, NomineeAge, SharePercentage, CofConsentMode, CofConsentedAt. Conditional: CustomerNo (Existing customer: Yes). Field rules are in the Request table of the document.",
+            "url": {
+              "raw": "{{baseUrl}}/partner/proposal",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "partner",
+                "proposal"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ProposalNo\": \"{{proposalNo}}\",\n  \"AgentCode\": \"{{agentCode}}\",\n  \"PolicyCustomerList\": [\n    {\n      \"CustomerNo\": \"{{partyCode}}\",\n      \"CustomerType\": \"IndiCustomer\",\n      \"IsPolicyHolder\": \"Y\",\n      \"IN_Salutation\": \"2\",\n      \"CustomerName\": \"{{kycFirst}} {{kycLast}}\",\n      \"FirstName\": \"{{kycFirst}}\",\n      \"LastName\": \"{{kycLast}}\",\n      \"GenderCode\": \"{{kycGender}}\",\n      \"DateOfBirth\": \"{{kycDob}}\",\n      \"IdNo\": \"HQQFR2288U\",\n      \"BusinessTel\": \"9942956918\",\n      \"Email\": \"autotest1796834482883@test.com\",\n      \"AddressLine1\": \"{{kycAddr1}}\",\n      \"AddressLine2\": \"Address Line 2\",\n      \"IN_PinCode\": \"{{kycPin}}\",\n      \"IN_State\": \"{{kycState}}\",\n      \"IN_Area\": \"{{kycArea}}\",\n      \"IN_City\": \"{{kycCity}}\",\n      \"IN_District\": \"{{kycDistrict}}\",\n      \"Country\": \"{{kycCountry}}\",\n      \"IN_Occupation\": \"3\",\n      \"IN_SourceOfIncome\": \"1\",\n      \"AnnualIncome\": 100000,\n      \"IsPep\": \"N\",\n      \"TermsAndConditions\": \"Y\",\n      \"DpdaConsent\": \"Y\",\n      \"HighRiskCustomer\": \"N\",\n      \"NegativeListMatch\": \"N\",\n      \"MarketingConsent\": \"Y\",\n      \"DataSharingConsent\": \"Y\",\n      \"IsVip\": \"Y\",\n      \"Telephone\": \"020-78787878\"\n    }\n  ],\n  \"PolicyPaymentInfoList\": [\n    {\n      \"PayModeCode\": \"120\",\n      \"BillingType\": \"2\",\n      \"InstallmentType\": \"10\"\n    }\n  ],\n  \"PolicyNomineeList\": [\n    {\n      \"NomineeName\": \"Test Nominee\",\n      \"NomineeRelationship\": \"F\",\n      \"NomineeAge\": 62,\n      \"SharePercentage\": 100,\n      \"NomineeMobileNo\": \"9000000001\"\n    }\n  ],\n  \"CofConsentMode\": \"online\",\n  \"CofConsentedAt\": \"{{cofAt}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "RO 5. Policy Status (polls until Issued)",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "setTimeout(function(){}, 4000);"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+                  "const j = pm.response.json();",
+                  "const em = JSON.stringify(j.messages||j.Messages||j.message||j.Message||\"\").slice(0,500); const T = (n,f) => pm.test(n, function(){ try { f(); } catch(e) { e.message += \" | server said: \" + em; throw e; } });",
+                  "const n = parseInt(pm.collectionVariables.get(\"statusTry\")||\"0\");",
+                  "if (j.ProposalStatus_CodeDesc !== \"Issued\" && n < 12) { pm.collectionVariables.set(\"statusTry\", String(n+1)); setTimeout(function(){}, 5000); postman.setNextRequest(pm.info.requestName); }",
+                  "else { T(\"Policy Issued\", function () { pm.expect(j.ProposalStatus_CodeDesc).to.eql(\"Issued\"); pm.expect(j.PolicyNo).to.be.a(\"string\"); }); if (j.PolicyNo) { console.log(\"PolicyNo: \" + j.PolicyNo); pm.collectionVariables.set(\"policyNo\", j.PolicyNo); } }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "description": "Returns the proposal and policy status. Mandatory: ProposalNo, AgentCode. Field rules are in the Request table of the document.",
+            "url": {
+              "raw": "{{baseUrl}}/partner/policyStatus",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "partner",
+                "policyStatus"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ProposalNo\": \"{{proposalNo}}\",\n  \"AgentCode\": \"{{agentCode}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "RO 6. Load Policy",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "setTimeout(function(){}, 4000);"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const j = pm.response.json();",
+                  "const em = JSON.stringify(j.messages||j.Messages||j.message||j.Message||\"\").slice(0,500); const T = (n,f) => pm.test(n, function(){ try { f(); } catch(e) { e.message += \" | server said: \" + em; throw e; } });",
+                  "const n = parseInt(pm.collectionVariables.get(\"lpTry\")||\"0\");",
+                  "if (!j.DuePremium && n < 12) { pm.collectionVariables.set(\"lpTry\", String(n+1)); setTimeout(function(){}, 5000); postman.setNextRequest(pm.info.requestName); }",
+                  "else { pm.collectionVariables.set(\"lpTry\",\"0\"); pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); }); T(\"Policy loaded (retries while the issued policy is still being stored)\", function () { pm.expect(j.DuePremium).to.be.above(0); pm.expect(j.PolicyLobList).to.be.an(\"array\"); }); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "description": "Returns the policy. Mandatory: AgentCode. Conditional: PolicyNo (Conditional); ProposalNo (Conditional). Field rules are in the Request table of the document.",
+            "url": {
+              "raw": "{{baseUrl}}/partner/loadPolicy",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "partner",
+                "loadPolicy"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"PolicyNo\": \"{{policyNo}}\",\n  \"AgentCode\": \"{{agentCode}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "RO 7. Policy Download (BASE64 PDF)",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "setTimeout(function(){}, 4000);"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const j = pm.response.json();",
+                  "const em = JSON.stringify(j.messages||j.Messages||j.message||j.Message||\"\").slice(0,500); const T = (n,f) => pm.test(n, function(){ try { f(); } catch(e) { e.message += \" | server said: \" + em; throw e; } });",
+                  "const n = parseInt(pm.collectionVariables.get(\"dlTry\")||\"0\");",
+                  "if (!j.ContentBase64 && n < 12) { pm.collectionVariables.set(\"dlTry\", String(n+1)); setTimeout(function(){}, 5000); postman.setNextRequest(pm.info.requestName); }",
+                  "else { pm.collectionVariables.set(\"dlTry\",\"0\"); pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); }); T(\"PDF returned (the policy schedule can take a few seconds to be stored; this request retries)\", function () { pm.expect(j.ContentType).to.eql(\"application/pdf\"); pm.expect(j.ContentBase64.length).to.be.above(1000); }); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "description": "Returns the policy schedule (LINK or BASE64). Mandatory: AgentCode. Conditional: ProposalNo (Conditional); PolicyNo (Conditional). Field rules are in the Request table of the document.",
+            "url": {
+              "raw": "{{baseUrl}}/partner/policyDocument",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "partner",
+                "policyDocument"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ProposalNo\": \"{{proposalNo}}\",\n  \"AgentCode\": \"{{agentCode}}\",\n  \"DocumentType\": \"01\",\n  \"Format\": \"BASE64\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Float (120): New vehicle, long term",
+      "item": [
+        {
+          "name": "LT 0. KYC Status (existing customer, must be Verified)",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "setTimeout(function(){}, 3000);"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+                  "const j = pm.response.json();",
+                  "pm.test(\"Existing customer found and KYC Verified\", function () { pm.expect(j.KycStatus_CodeDesc).to.eql(\"Verified\"); pm.expect(j.PartyCode).to.be.a(\"string\"); });",
+                  "const a = (j.PartyAddressList||[]).find(x=>x.IsPrimaryAddress===\"Y\") || (j.PartyAddressList||[])[0] || {};",
+                  "const S=(k,v)=>pm.collectionVariables.set(k, v===undefined||v===null?\"\":String(v));",
+                  "S(\"partyCode\",j.PartyCode); S(\"kycFirst\",j.FirstName); S(\"kycLast\",j.LastName); S(\"kycDob\",j.DateOfBirth); S(\"kycGender\",j.Gender);",
+                  "S(\"kycAddr1\",a.AddressLine1); S(\"kycPin\",a.IN_PinCode); S(\"kycState\",a.IN_State); S(\"kycArea\",a.IN_Area); S(\"kycCity\",a.IN_City); S(\"kycDistrict\",a.IN_District); S(\"kycCountry\",a.Country);",
+                  "console.log(\"CustomerNo: \" + j.PartyCode);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "description": "Looks up the existing customer by PAN, date of birth and name. The PartyCode returned is the CustomerNo used in the next steps. Mandatory: PAN, DateOfBirth, Name.",
+            "url": {
+              "raw": "{{baseUrl}}/partner/kycStatus",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "partner",
+                "kycStatus"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"PAN\": \"HQQFR2288U\",\n  \"DateOfBirth\": \"2000-02-02\",\n  \"Name\": \"AITest NUVAYV\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "LT 1. Quick Quote",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// run values: dates in IST, vehicle numbers unique per run",
+                  "const ist = new Date(Date.now() + 5.5*3600*1000);",
+                  "const day = (n) => new Date(Date.UTC(ist.getUTCFullYear(), ist.getUTCMonth(), ist.getUTCDate()+n));",
+                  "const f = (d) => d.toISOString().slice(0,10);",
+                  "const eff = day(3); const end = new Date(eff); end.setUTCFullYear(end.getUTCFullYear()+3); end.setUTCDate(end.getUTCDate()-1);",
+                  "const pe = day(3-1); const ps = new Date(pe); ps.setUTCFullYear(ps.getUTCFullYear()-1); ps.setUTCDate(ps.getUTCDate()+1);",
+                  "const v = (k,x) => pm.collectionVariables.set(k, x);",
+                  "v(\"proposalDate\", f(day(0))); v(\"effDate\", f(eff)); v(\"endDate\", f(end)); v(\"endDateTime\", f(end)+\"T23:59:59\");",
+                  "v(\"prevStart\", f(ps)); v(\"prevEnd\", f(pe)); v(\"today\", f(day(0)));",
+                  "const r = (n) => Math.floor(Math.random()*Math.pow(10,n)).toString().padStart(n,\"0\");",
+                  "v(\"regNo\", \"JK20\"+\"AB\"+r(4)); v(\"chassisNo\", \"MA3\"+r(14)); v(\"engineNo\", \"ENG\"+r(9)); v(\"prePolNo\", \"PREV-POL-\"+r(4));",
+                  "v(\"proposalNo\", \"\"); v(\"policyNo\", \"\"); v(\"paymentLink\", \"\"); v(\"statusTry\", \"0\");"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+                  "const j = pm.response.json();",
+                  "const em = JSON.stringify(j.messages||j.Messages||j.message||j.Message||\"\").slice(0,500); const T = (n,f) => pm.test(n, function(){ try { f(); } catch(e) { e.message += \" | server said: \" + em; throw e; } });",
+                  "T(\"DuePremium is a positive number\", function () { pm.expect(j.DuePremium).to.be.a(\"number\"); pm.expect(j.DuePremium).to.be.above(0); });",
+                  "pm.collectionVariables.set(\"quotePremium\", j.DuePremium);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "description": "Returns the premium for the risk. Mandatory: ProductCode, InsurerProductCode, ChannelType, BusinessFrom, AgentCode, OrgCode, ProposalDate, EffectiveDate, ExpiryDate, CustomerType, IsPolicyHolder, IN_PinCode, MotorPolicyType, TypeOfCoverOpted, Variant, EngineCapacity, VehicleCategory, IsExternalCNGLPGKitFitted, IsNewVehicle, RTOCode, TPTenure, TPStartDate, TPEndDate, CPAOwnerDriverCover, MultipleClaimsInLast5Years, ConsecutiveClaimCountInPast2Years, ProductElementCode, ProductElementCode, RegistrationDate, ManufactureYearInteger, IsCNGLPGKitApplicable, VehicleUsage. Conditional: CPATerm (Yes when CPAOwnerDriverCover is Y); CPAStartDate (Yes when CPAOwnerDriverCover is Y); CPAEndDate (Yes when CPAOwnerDriverCover is Y); CPAExemptionReason (Yes when CPAOwnerDriverCover is N); SumInsured (Yes for PACOD); TPPDLimit (Yes for IMT20); PrePolicyInfoList (Yes when BusinessFrom is Rollover); IN_Insurer (Yes (Rollover)); PrePolNo (Yes (Rollover)); PrePolEffDate (Yes (Rollover)); PrePolExpDate (Yes (Rollover)); MotorPolicyType (Yes (Rollover)); TPEffectiveDate (Yes (Rollover)); TPExpiryDate (Yes (Rollover)); VehiclePurchaseDate (Yes when IsNewVehicle is Y). Field rules are in the Request table of the document.",
+            "url": {
+              "raw": "{{baseUrl}}/partner/quickQuote",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "partner",
+                "quickQuote"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ProductCode\": \"PCAR\",\n  \"InsurerProductCode\": \"1005\",\n  \"ChannelType\": \"AP\",\n  \"BusinessFrom\": \"NewBusiness\",\n  \"AgentCode\": \"{{agentCode}}\",\n  \"OrgCode\": \"90000\",\n  \"ProposalDate\": \"{{proposalDate}}\",\n  \"EffectiveDate\": \"{{effDate}}\",\n  \"PolicyCustomerList\": [\n    {\n      \"CustomerType\": \"IndiCustomer\",\n      \"IsPolicyHolder\": \"Y\",\n      \"IN_PinCode\": \"{{kycPin}}\",\n      \"IN_State\": \"{{kycState}}\"\n    }\n  ],\n  \"PolicyLobList\": [\n    {\n      \"MotorPolicyType\": \"TP\",\n      \"TypeOfCoverOpted\": \"LongTerm\",\n      \"PolicyRiskList\": [\n        {\n          \"Variant\": \"1020032006\",\n          \"VehicleCategory\": \"11\",\n          \"IsNewVehicle\": \"Y\",\n          \"TPTenure\": 3,\n          \"CPATerm\": 3,\n          \"CPAOwnerDriverCover\": \"Y\",\n          \"TPStartDate\": \"{{effDate}}\",\n          \"TPEndDate\": \"{{endDateTime}}\",\n          \"CPAStartDate\": \"{{effDate}}\",\n          \"CPAEndDate\": \"{{endDateTime}}\",\n          \"RTOCode\": \"JK20\",\n          \"MultipleClaimsInLast5Years\": \"N\",\n          \"ConsecutiveClaimCountInPast2Years\": \"N\",\n          \"PolicyCoverageList\": [\n            {\n              \"ProductElementCode\": \"MOTORTP\",\n              \"PolicyBenefitList\": [\n                {\n                  \"ProductElementCode\": \"BASICTP\"\n                },\n                {\n                  \"ProductElementCode\": \"IMT20\",\n                  \"TPPDLimit\": 750000\n                }\n              ]\n            },\n            {\n              \"ProductElementCode\": \"PACOD\",\n              \"SumInsured\": 1500000\n            }\n          ],\n          \"RegistrationDate\": \"{{today}}\",\n          \"VehiclePurchaseDate\": \"{{today}}\",\n          \"ManufactureYearInteger\": 2025,\n          \"IsCNGLPGKitApplicable\": \"N\",\n          \"VehicleUsage\": \"PRIVATE\",\n          \"IsExternalCNGLPGKitFitted\": \"N\",\n          \"EngineCapacity\": 998\n        }\n      ]\n    }\n  ],\n  \"ExpiryDate\": \"{{endDateTime}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "LT 2. Create Proposal",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+                  "const j = pm.response.json();",
+                  "const em = JSON.stringify(j.messages||j.Messages||j.message||j.Message||\"\").slice(0,500); const T = (n,f) => pm.test(n, function(){ try { f(); } catch(e) { e.message += \" | server said: \" + em; throw e; } });",
+                  "T(\"ProposalNo returned\", function () { pm.expect(j.ProposalNo).to.be.a(\"string\"); });",
+                  "T(\"Premium calculated\", function () { pm.expect(j.DuePremium).to.be.above(0); });",
+                  "if (j.ProposalNo) { console.log(\"ProposalNo: \" + j.ProposalNo + \"  premium: \" + j.DuePremium); pm.collectionVariables.set(\"proposalNo\", j.ProposalNo); pm.collectionVariables.set(\"pn_PG-L\", j.ProposalNo); }",
+                  "pm.collectionVariables.set(\"proposalPremium\", j.DuePremium);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "description": "Same request as Quick Quote, plus the risk details and the currency fields. Minimal customer block (CustomerType, IsPolicyHolder, IN_State, IN_PinCode). Nominee and payment information are not sent here.",
+            "url": {
+              "raw": "{{baseUrl}}/partner/create-proposal",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "partner",
+                "create-proposal"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ProductCode\": \"PCAR\",\n  \"InsurerProductCode\": \"1005\",\n  \"ChannelType\": \"AP\",\n  \"BusinessFrom\": \"NewBusiness\",\n  \"AgentCode\": \"{{agentCode}}\",\n  \"OrgCode\": \"90000\",\n  \"ProposalDate\": \"{{proposalDate}}\",\n  \"EffectiveDate\": \"{{effDate}}\",\n  \"PolicyCustomerList\": [\n    {\n      \"CustomerNo\": \"{{partyCode}}\",\n      \"CustomerType\": \"IndiCustomer\",\n      \"IsPolicyHolder\": \"Y\",\n      \"IN_PinCode\": \"{{kycPin}}\",\n      \"IN_State\": \"{{kycState}}\"\n    }\n  ],\n  \"PolicyLobList\": [\n    {\n      \"MotorPolicyType\": \"TP\",\n      \"TypeOfCoverOpted\": \"LongTerm\",\n      \"PolicyRiskList\": [\n        {\n          \"Variant\": \"1020032006\",\n          \"VehicleCategory\": \"11\",\n          \"IsNewVehicle\": \"Y\",\n          \"TPTenure\": 3,\n          \"CPATerm\": 3,\n          \"CPAOwnerDriverCover\": \"Y\",\n          \"TPStartDate\": \"{{effDate}}\",\n          \"TPEndDate\": \"{{endDateTime}}\",\n          \"CPAStartDate\": \"{{effDate}}\",\n          \"CPAEndDate\": \"{{endDateTime}}\",\n          \"RTOCode\": \"JK20\",\n          \"MultipleClaimsInLast5Years\": \"N\",\n          \"ConsecutiveClaimCountInPast2Years\": \"N\",\n          \"PolicyCoverageList\": [\n            {\n              \"ProductElementCode\": \"MOTORTP\",\n              \"PolicyBenefitList\": [\n                {\n                  \"ProductElementCode\": \"BASICTP\"\n                },\n                {\n                  \"ProductElementCode\": \"IMT20\",\n                  \"TPPDLimit\": 750000\n                }\n              ]\n            },\n            {\n              \"ProductElementCode\": \"PACOD\",\n              \"SumInsured\": 1500000\n            }\n          ],\n          \"RegistrationDate\": \"{{today}}\",\n          \"VehiclePurchaseDate\": \"{{today}}\",\n          \"ManufactureYearInteger\": 2025,\n          \"IsCNGLPGKitApplicable\": \"N\",\n          \"VehicleUsage\": \"PRIVATE\",\n          \"IsExternalCNGLPGKitFitted\": \"N\",\n          \"EngineCapacity\": 998,\n          \"RegistrationNo\": \"{{regNo}}\",\n          \"EngineNo\": \"{{engineNo}}\",\n          \"ChassisNo\": \"{{chassisNo}}\",\n          \"IsPUCCertificateValid\": \"Y\",\n          \"OwnerSerialNumber\": 1,\n          \"IsFinancedVehicle\": \"N\"\n        }\n      ]\n    }\n  ],\n  \"ExpiryDate\": \"{{endDateTime}}\",\n  \"LocalCurrencyCode\": \"INR\",\n  \"PremiumCurrencyCode\": \"INR\",\n  \"PremiumLocalExchangeRate\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "LT 4. Submit Proposal (agent float 120)",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const ist = new Date(Date.now() + 5.5*3600*1000);",
+                  "pm.collectionVariables.set(\"cofAt\", ist.toISOString().slice(0,19)+\"+05:30\");"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+                  "const j = pm.response.json();",
+                  "const em = JSON.stringify(j.messages||j.Messages||j.message||j.Message||\"\").slice(0,500); const T = (n,f) => pm.test(n, function(){ try { f(); } catch(e) { e.message += \" | server said: \" + em; throw e; } });",
+                  "T(\"Proposal accepted (Bound, Waiting For Payment or Issued)\", function () { pm.expect([\"Waiting For Payment\",\"Bound\",\"Issued\"]).to.include(j.ProposalStatus_CodeDesc); });",
+                  "T(\"Submit has no error message (float balance sufficient)\", function () { pm.expect(j.messages || j.Messages || []).to.have.lengthOf(0); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "description": "Submits the proposal with the payment information. Agent float (120) issues the policy; online payment (108) returns the PaymentLink. Mandatory: ProposalNo, AgentCode, CustomerType, IsPolicyHolder, IN_Salutation, CustomerName, FirstName, LastName, GenderCode, DateOfBirth, IdNo, BusinessTel, Email, AddressLine1, AddressLine2, IN_Area, IN_City, IN_District, IN_State, IN_PinCode, Country, IN_Occupation, IN_SourceOfIncome, AnnualIncome, IsPep, TermsAndConditions, DpdaConsent, Telephone, HighRiskCustomer, IsVip, NegativeListMatch, MarketingConsent, DataSharingConsent, PayModeCode, BillingType, InstallmentType, NomineeName, NomineeRelationship, NomineeAge, SharePercentage, CofConsentMode, CofConsentedAt. Conditional: CustomerNo (Existing customer: Yes). Field rules are in the Request table of the document.",
+            "url": {
+              "raw": "{{baseUrl}}/partner/proposal",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "partner",
+                "proposal"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ProposalNo\": \"{{proposalNo}}\",\n  \"AgentCode\": \"{{agentCode}}\",\n  \"PolicyCustomerList\": [\n    {\n      \"CustomerNo\": \"{{partyCode}}\",\n      \"CustomerType\": \"IndiCustomer\",\n      \"IsPolicyHolder\": \"Y\",\n      \"IN_Salutation\": \"2\",\n      \"CustomerName\": \"{{kycFirst}} {{kycLast}}\",\n      \"FirstName\": \"{{kycFirst}}\",\n      \"LastName\": \"{{kycLast}}\",\n      \"GenderCode\": \"{{kycGender}}\",\n      \"DateOfBirth\": \"{{kycDob}}\",\n      \"IdNo\": \"HQQFR2288U\",\n      \"BusinessTel\": \"9942956918\",\n      \"Email\": \"autotest1796834482883@test.com\",\n      \"AddressLine1\": \"{{kycAddr1}}\",\n      \"AddressLine2\": \"Address Line 2\",\n      \"IN_PinCode\": \"{{kycPin}}\",\n      \"IN_State\": \"{{kycState}}\",\n      \"IN_Area\": \"{{kycArea}}\",\n      \"IN_City\": \"{{kycCity}}\",\n      \"IN_District\": \"{{kycDistrict}}\",\n      \"Country\": \"{{kycCountry}}\",\n      \"IN_Occupation\": \"3\",\n      \"IN_SourceOfIncome\": \"1\",\n      \"AnnualIncome\": 100000,\n      \"IsPep\": \"N\",\n      \"TermsAndConditions\": \"Y\",\n      \"DpdaConsent\": \"Y\",\n      \"HighRiskCustomer\": \"N\",\n      \"NegativeListMatch\": \"N\",\n      \"MarketingConsent\": \"Y\",\n      \"DataSharingConsent\": \"Y\",\n      \"IsVip\": \"Y\",\n      \"Telephone\": \"020-78787878\"\n    }\n  ],\n  \"PolicyPaymentInfoList\": [\n    {\n      \"PayModeCode\": \"120\",\n      \"BillingType\": \"2\",\n      \"InstallmentType\": \"10\"\n    }\n  ],\n  \"PolicyNomineeList\": [\n    {\n      \"NomineeName\": \"Test Nominee\",\n      \"NomineeRelationship\": \"F\",\n      \"NomineeAge\": 62,\n      \"SharePercentage\": 100,\n      \"NomineeMobileNo\": \"9000000001\"\n    }\n  ],\n  \"CofConsentMode\": \"online\",\n  \"CofConsentedAt\": \"{{cofAt}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "LT 5. Policy Status (polls until Issued)",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "setTimeout(function(){}, 4000);"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+                  "const j = pm.response.json();",
+                  "const em = JSON.stringify(j.messages||j.Messages||j.message||j.Message||\"\").slice(0,500); const T = (n,f) => pm.test(n, function(){ try { f(); } catch(e) { e.message += \" | server said: \" + em; throw e; } });",
+                  "const n = parseInt(pm.collectionVariables.get(\"statusTry\")||\"0\");",
+                  "if (j.ProposalStatus_CodeDesc !== \"Issued\" && n < 12) { pm.collectionVariables.set(\"statusTry\", String(n+1)); setTimeout(function(){}, 5000); postman.setNextRequest(pm.info.requestName); }",
+                  "else { T(\"Policy Issued\", function () { pm.expect(j.ProposalStatus_CodeDesc).to.eql(\"Issued\"); pm.expect(j.PolicyNo).to.be.a(\"string\"); }); if (j.PolicyNo) { console.log(\"PolicyNo: \" + j.PolicyNo); pm.collectionVariables.set(\"policyNo\", j.PolicyNo); } }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "description": "Returns the proposal and policy status. Mandatory: ProposalNo, AgentCode. Field rules are in the Request table of the document.",
+            "url": {
+              "raw": "{{baseUrl}}/partner/policyStatus",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "partner",
+                "policyStatus"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ProposalNo\": \"{{proposalNo}}\",\n  \"AgentCode\": \"{{agentCode}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "LT 6. Load Policy",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "setTimeout(function(){}, 4000);"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const j = pm.response.json();",
+                  "const em = JSON.stringify(j.messages||j.Messages||j.message||j.Message||\"\").slice(0,500); const T = (n,f) => pm.test(n, function(){ try { f(); } catch(e) { e.message += \" | server said: \" + em; throw e; } });",
+                  "const n = parseInt(pm.collectionVariables.get(\"lpTry\")||\"0\");",
+                  "if (!j.DuePremium && n < 12) { pm.collectionVariables.set(\"lpTry\", String(n+1)); setTimeout(function(){}, 5000); postman.setNextRequest(pm.info.requestName); }",
+                  "else { pm.collectionVariables.set(\"lpTry\",\"0\"); pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); }); T(\"Policy loaded (retries while the issued policy is still being stored)\", function () { pm.expect(j.DuePremium).to.be.above(0); pm.expect(j.PolicyLobList).to.be.an(\"array\"); }); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "description": "Returns the policy. Mandatory: AgentCode. Conditional: PolicyNo (Conditional); ProposalNo (Conditional). Field rules are in the Request table of the document.",
+            "url": {
+              "raw": "{{baseUrl}}/partner/loadPolicy",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "partner",
+                "loadPolicy"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"PolicyNo\": \"{{policyNo}}\",\n  \"AgentCode\": \"{{agentCode}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "LT 7. Policy Download (BASE64 PDF)",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "setTimeout(function(){}, 4000);"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const j = pm.response.json();",
+                  "const em = JSON.stringify(j.messages||j.Messages||j.message||j.Message||\"\").slice(0,500); const T = (n,f) => pm.test(n, function(){ try { f(); } catch(e) { e.message += \" | server said: \" + em; throw e; } });",
+                  "const n = parseInt(pm.collectionVariables.get(\"dlTry\")||\"0\");",
+                  "if (!j.ContentBase64 && n < 12) { pm.collectionVariables.set(\"dlTry\", String(n+1)); setTimeout(function(){}, 5000); postman.setNextRequest(pm.info.requestName); }",
+                  "else { pm.collectionVariables.set(\"dlTry\",\"0\"); pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); }); T(\"PDF returned (the policy schedule can take a few seconds to be stored; this request retries)\", function () { pm.expect(j.ContentType).to.eql(\"application/pdf\"); pm.expect(j.ContentBase64.length).to.be.above(1000); }); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "description": "Returns the policy schedule (LINK or BASE64). Mandatory: AgentCode. Conditional: ProposalNo (Conditional); PolicyNo (Conditional). Field rules are in the Request table of the document.",
+            "url": {
+              "raw": "{{baseUrl}}/partner/policyDocument",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "partner",
+                "policyDocument"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ProposalNo\": \"{{proposalNo}}\",\n  \"AgentCode\": \"{{agentCode}}\",\n  \"DocumentType\": \"01\",\n  \"Format\": \"BASE64\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Payment Gateway (108): New Business, annual",
+      "item": [
+        {
+          "name": "PG-N 0. KYC Status (existing customer, must be Verified)",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "setTimeout(function(){}, 3000);"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+                  "const j = pm.response.json();",
+                  "pm.test(\"Existing customer found and KYC Verified\", function () { pm.expect(j.KycStatus_CodeDesc).to.eql(\"Verified\"); pm.expect(j.PartyCode).to.be.a(\"string\"); });",
+                  "const a = (j.PartyAddressList||[]).find(x=>x.IsPrimaryAddress===\"Y\") || (j.PartyAddressList||[])[0] || {};",
+                  "const S=(k,v)=>pm.collectionVariables.set(k, v===undefined||v===null?\"\":String(v));",
+                  "S(\"partyCode\",j.PartyCode); S(\"kycFirst\",j.FirstName); S(\"kycLast\",j.LastName); S(\"kycDob\",j.DateOfBirth); S(\"kycGender\",j.Gender);",
+                  "S(\"kycAddr1\",a.AddressLine1); S(\"kycPin\",a.IN_PinCode); S(\"kycState\",a.IN_State); S(\"kycArea\",a.IN_Area); S(\"kycCity\",a.IN_City); S(\"kycDistrict\",a.IN_District); S(\"kycCountry\",a.Country);",
+                  "console.log(\"CustomerNo: \" + j.PartyCode);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "description": "Looks up the existing customer by PAN, date of birth and name. The PartyCode returned is the CustomerNo used in the next steps. Mandatory: PAN, DateOfBirth, Name.",
+            "url": {
+              "raw": "{{baseUrl}}/partner/kycStatus",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "partner",
+                "kycStatus"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"PAN\": \"HQQFR2288U\",\n  \"DateOfBirth\": \"2000-02-02\",\n  \"Name\": \"AITest NUVAYV\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "PG-N 1. Quick Quote",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// run values: dates in IST, vehicle numbers unique per run",
+                  "const ist = new Date(Date.now() + 5.5*3600*1000);",
+                  "const day = (n) => new Date(Date.UTC(ist.getUTCFullYear(), ist.getUTCMonth(), ist.getUTCDate()+n));",
+                  "const f = (d) => d.toISOString().slice(0,10);",
+                  "const eff = day(3); const end = new Date(eff); end.setUTCFullYear(end.getUTCFullYear()+1); end.setUTCDate(end.getUTCDate()-1);",
+                  "const pe = day(3-1); const ps = new Date(pe); ps.setUTCFullYear(ps.getUTCFullYear()-1); ps.setUTCDate(ps.getUTCDate()+1);",
+                  "const v = (k,x) => pm.collectionVariables.set(k, x);",
+                  "v(\"proposalDate\", f(day(0))); v(\"effDate\", f(eff)); v(\"endDate\", f(end)); v(\"endDateTime\", f(end)+\"T23:59:59\");",
+                  "v(\"prevStart\", f(ps)); v(\"prevEnd\", f(pe)); v(\"today\", f(day(0)));",
+                  "const r = (n) => Math.floor(Math.random()*Math.pow(10,n)).toString().padStart(n,\"0\");",
+                  "v(\"regNo\", \"JK20\"+\"AB\"+r(4)); v(\"chassisNo\", \"MA3\"+r(14)); v(\"engineNo\", \"ENG\"+r(9)); v(\"prePolNo\", \"PREV-POL-\"+r(4));",
+                  "v(\"proposalNo\", \"\"); v(\"policyNo\", \"\"); v(\"paymentLink\", \"\"); v(\"statusTry\", \"0\");"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+                  "const j = pm.response.json();",
+                  "const em = JSON.stringify(j.messages||j.Messages||j.message||j.Message||\"\").slice(0,500); const T = (n,f) => pm.test(n, function(){ try { f(); } catch(e) { e.message += \" | server said: \" + em; throw e; } });",
+                  "T(\"DuePremium is a positive number\", function () { pm.expect(j.DuePremium).to.be.a(\"number\"); pm.expect(j.DuePremium).to.be.above(0); });",
+                  "pm.collectionVariables.set(\"quotePremium\", j.DuePremium);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "description": "Returns the premium for the risk. Mandatory: ProductCode, InsurerProductCode, ChannelType, BusinessFrom, AgentCode, OrgCode, ProposalDate, EffectiveDate, ExpiryDate, CustomerType, IsPolicyHolder, IN_PinCode, MotorPolicyType, TypeOfCoverOpted, Variant, EngineCapacity, VehicleCategory, IsExternalCNGLPGKitFitted, IsNewVehicle, RTOCode, TPTenure, TPStartDate, TPEndDate, CPAOwnerDriverCover, MultipleClaimsInLast5Years, ConsecutiveClaimCountInPast2Years, ProductElementCode, ProductElementCode, RegistrationDate, ManufactureYearInteger, IsCNGLPGKitApplicable, VehicleUsage. Conditional: CPATerm (Yes when CPAOwnerDriverCover is Y); CPAStartDate (Yes when CPAOwnerDriverCover is Y); CPAEndDate (Yes when CPAOwnerDriverCover is Y); CPAExemptionReason (Yes when CPAOwnerDriverCover is N); SumInsured (Yes for PACOD); TPPDLimit (Yes for IMT20); PrePolicyInfoList (Yes when BusinessFrom is Rollover); IN_Insurer (Yes (Rollover)); PrePolNo (Yes (Rollover)); PrePolEffDate (Yes (Rollover)); PrePolExpDate (Yes (Rollover)); MotorPolicyType (Yes (Rollover)); TPEffectiveDate (Yes (Rollover)); TPExpiryDate (Yes (Rollover)); VehiclePurchaseDate (Yes when IsNewVehicle is Y). Field rules are in the Request table of the document.",
+            "url": {
+              "raw": "{{baseUrl}}/partner/quickQuote",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "partner",
+                "quickQuote"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ProductCode\": \"PCAR\",\n  \"InsurerProductCode\": \"1005\",\n  \"ChannelType\": \"AP\",\n  \"BusinessFrom\": \"NewBusiness\",\n  \"AgentCode\": \"{{agentCode}}\",\n  \"OrgCode\": \"90000\",\n  \"ProposalDate\": \"{{proposalDate}}\",\n  \"EffectiveDate\": \"{{effDate}}\",\n  \"PolicyCustomerList\": [\n    {\n      \"CustomerType\": \"IndiCustomer\",\n      \"IsPolicyHolder\": \"Y\",\n      \"IN_PinCode\": \"{{kycPin}}\",\n      \"IN_State\": \"{{kycState}}\"\n    }\n  ],\n  \"PolicyLobList\": [\n    {\n      \"MotorPolicyType\": \"TP\",\n      \"TypeOfCoverOpted\": \"Annual\",\n      \"PolicyRiskList\": [\n        {\n          \"Variant\": \"1020032006\",\n          \"VehicleCategory\": \"11\",\n          \"IsNewVehicle\": \"N\",\n          \"TPTenure\": 1,\n          \"CPATerm\": 1,\n          \"CPAOwnerDriverCover\": \"Y\",\n          \"TPStartDate\": \"{{effDate}}\",\n          \"TPEndDate\": \"{{endDateTime}}\",\n          \"CPAStartDate\": \"{{effDate}}\",\n          \"CPAEndDate\": \"{{endDateTime}}\",\n          \"RTOCode\": \"JK20\",\n          \"MultipleClaimsInLast5Years\": \"N\",\n          \"ConsecutiveClaimCountInPast2Years\": \"N\",\n          \"PolicyCoverageList\": [\n            {\n              \"ProductElementCode\": \"MOTORTP\",\n              \"PolicyBenefitList\": [\n                {\n                  \"ProductElementCode\": \"BASICTP\"\n                },\n                {\n                  \"ProductElementCode\": \"IMT20\",\n                  \"TPPDLimit\": 750000\n                }\n              ]\n            },\n            {\n              \"ProductElementCode\": \"PACOD\",\n              \"SumInsured\": 1500000\n            }\n          ],\n          \"RegistrationDate\": \"2025-06-20\",\n          \"ManufactureYearInteger\": 2025,\n          \"IsCNGLPGKitApplicable\": \"N\",\n          \"VehicleUsage\": \"PRIVATE\",\n          \"IsExternalCNGLPGKitFitted\": \"N\",\n          \"EngineCapacity\": 998\n        }\n      ]\n    }\n  ],\n  \"ExpiryDate\": \"{{endDateTime}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "PG-N 2. Create Proposal",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+                  "const j = pm.response.json();",
+                  "const em = JSON.stringify(j.messages||j.Messages||j.message||j.Message||\"\").slice(0,500); const T = (n,f) => pm.test(n, function(){ try { f(); } catch(e) { e.message += \" | server said: \" + em; throw e; } });",
+                  "T(\"ProposalNo returned\", function () { pm.expect(j.ProposalNo).to.be.a(\"string\"); });",
+                  "T(\"Premium calculated\", function () { pm.expect(j.DuePremium).to.be.above(0); });",
+                  "if (j.ProposalNo) { console.log(\"ProposalNo: \" + j.ProposalNo + \"  premium: \" + j.DuePremium); pm.collectionVariables.set(\"proposalNo\", j.ProposalNo); pm.collectionVariables.set(\"pn_PG-N\", j.ProposalNo); }",
+                  "pm.collectionVariables.set(\"proposalPremium\", j.DuePremium);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "description": "Same request as Quick Quote, plus the risk details and the currency fields. Minimal customer block (CustomerType, IsPolicyHolder, IN_State, IN_PinCode). Nominee and payment information are not sent here.",
+            "url": {
+              "raw": "{{baseUrl}}/partner/create-proposal",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "partner",
+                "create-proposal"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ProductCode\": \"PCAR\",\n  \"InsurerProductCode\": \"1005\",\n  \"ChannelType\": \"AP\",\n  \"BusinessFrom\": \"NewBusiness\",\n  \"AgentCode\": \"{{agentCode}}\",\n  \"OrgCode\": \"90000\",\n  \"ProposalDate\": \"{{proposalDate}}\",\n  \"EffectiveDate\": \"{{effDate}}\",\n  \"PolicyCustomerList\": [\n    {\n      \"CustomerNo\": \"{{partyCode}}\",\n      \"CustomerType\": \"IndiCustomer\",\n      \"IsPolicyHolder\": \"Y\",\n      \"IN_PinCode\": \"{{kycPin}}\",\n      \"IN_State\": \"{{kycState}}\"\n    }\n  ],\n  \"PolicyLobList\": [\n    {\n      \"MotorPolicyType\": \"TP\",\n      \"TypeOfCoverOpted\": \"Annual\",\n      \"PolicyRiskList\": [\n        {\n          \"Variant\": \"1020032006\",\n          \"VehicleCategory\": \"11\",\n          \"IsNewVehicle\": \"N\",\n          \"TPTenure\": 1,\n          \"CPATerm\": 1,\n          \"CPAOwnerDriverCover\": \"Y\",\n          \"TPStartDate\": \"{{effDate}}\",\n          \"TPEndDate\": \"{{endDateTime}}\",\n          \"CPAStartDate\": \"{{effDate}}\",\n          \"CPAEndDate\": \"{{endDateTime}}\",\n          \"RTOCode\": \"JK20\",\n          \"MultipleClaimsInLast5Years\": \"N\",\n          \"ConsecutiveClaimCountInPast2Years\": \"N\",\n          \"PolicyCoverageList\": [\n            {\n              \"ProductElementCode\": \"MOTORTP\",\n              \"PolicyBenefitList\": [\n                {\n                  \"ProductElementCode\": \"BASICTP\"\n                },\n                {\n                  \"ProductElementCode\": \"IMT20\",\n                  \"TPPDLimit\": 750000\n                }\n              ]\n            },\n            {\n              \"ProductElementCode\": \"PACOD\",\n              \"SumInsured\": 1500000\n            }\n          ],\n          \"RegistrationDate\": \"2025-06-20\",\n          \"ManufactureYearInteger\": 2025,\n          \"IsCNGLPGKitApplicable\": \"N\",\n          \"VehicleUsage\": \"PRIVATE\",\n          \"IsExternalCNGLPGKitFitted\": \"N\",\n          \"EngineCapacity\": 998,\n          \"RegistrationNo\": \"{{regNo}}\",\n          \"EngineNo\": \"{{engineNo}}\",\n          \"ChassisNo\": \"{{chassisNo}}\",\n          \"IsPUCCertificateValid\": \"Y\",\n          \"OwnerSerialNumber\": 1,\n          \"IsFinancedVehicle\": \"N\"\n        }\n      ]\n    }\n  ],\n  \"ExpiryDate\": \"{{endDateTime}}\",\n  \"LocalCurrencyCode\": \"INR\",\n  \"PremiumCurrencyCode\": \"INR\",\n  \"PremiumLocalExchangeRate\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "PG-N 4. Submit Proposal (online payment 108)",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const ist = new Date(Date.now() + 5.5*3600*1000);",
+                  "pm.collectionVariables.set(\"cofAt\", ist.toISOString().slice(0,19)+\"+05:30\");"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+                  "const j = pm.response.json();",
+                  "const em = JSON.stringify(j.messages||j.Messages||j.message||j.Message||\"\").slice(0,500); const T = (n,f) => pm.test(n, function(){ try { f(); } catch(e) { e.message += \" | server said: \" + em; throw e; } });",
+                  "T(\"Proposal accepted (Bound, Waiting For Payment or Issued)\", function () { pm.expect([\"Waiting For Payment\",\"Bound\",\"Issued\"]).to.include(j.ProposalStatus_CodeDesc); });",
+                  "if (j.PaymentLink) { pm.collectionVariables.set(\"paymentLink\", j.PaymentLink); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "description": "Submits the proposal with the payment information. Agent float (120) issues the policy; online payment (108) returns the PaymentLink. Mandatory: ProposalNo, AgentCode, CustomerType, IsPolicyHolder, IN_Salutation, CustomerName, FirstName, LastName, GenderCode, DateOfBirth, IdNo, BusinessTel, Email, AddressLine1, AddressLine2, IN_Area, IN_City, IN_District, IN_State, IN_PinCode, Country, IN_Occupation, IN_SourceOfIncome, AnnualIncome, IsPep, TermsAndConditions, DpdaConsent, Telephone, HighRiskCustomer, IsVip, NegativeListMatch, MarketingConsent, DataSharingConsent, PayModeCode, BillingType, InstallmentType, NomineeName, NomineeRelationship, NomineeAge, SharePercentage, CofConsentMode, CofConsentedAt. Conditional: CustomerNo (Existing customer: Yes). Field rules are in the Request table of the document.",
+            "url": {
+              "raw": "{{baseUrl}}/partner/proposal",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "partner",
+                "proposal"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ProposalNo\": \"{{proposalNo}}\",\n  \"AgentCode\": \"{{agentCode}}\",\n  \"PolicyCustomerList\": [\n    {\n      \"CustomerNo\": \"{{partyCode}}\",\n      \"CustomerType\": \"IndiCustomer\",\n      \"IsPolicyHolder\": \"Y\",\n      \"IN_Salutation\": \"2\",\n      \"CustomerName\": \"{{kycFirst}} {{kycLast}}\",\n      \"FirstName\": \"{{kycFirst}}\",\n      \"LastName\": \"{{kycLast}}\",\n      \"GenderCode\": \"{{kycGender}}\",\n      \"DateOfBirth\": \"{{kycDob}}\",\n      \"IdNo\": \"HQQFR2288U\",\n      \"BusinessTel\": \"9942956918\",\n      \"Email\": \"autotest1796834482883@test.com\",\n      \"AddressLine1\": \"{{kycAddr1}}\",\n      \"AddressLine2\": \"Address Line 2\",\n      \"IN_PinCode\": \"{{kycPin}}\",\n      \"IN_State\": \"{{kycState}}\",\n      \"IN_Area\": \"{{kycArea}}\",\n      \"IN_City\": \"{{kycCity}}\",\n      \"IN_District\": \"{{kycDistrict}}\",\n      \"Country\": \"{{kycCountry}}\",\n      \"IN_Occupation\": \"3\",\n      \"IN_SourceOfIncome\": \"1\",\n      \"AnnualIncome\": 100000,\n      \"IsPep\": \"N\",\n      \"TermsAndConditions\": \"Y\",\n      \"DpdaConsent\": \"Y\",\n      \"HighRiskCustomer\": \"N\",\n      \"NegativeListMatch\": \"N\",\n      \"MarketingConsent\": \"Y\",\n      \"DataSharingConsent\": \"Y\",\n      \"IsVip\": \"Y\",\n      \"Telephone\": \"020-78787878\"\n    }\n  ],\n  \"PolicyPaymentInfoList\": [\n    {\n      \"PayModeCode\": \"108\",\n      \"BillingType\": \"1\",\n      \"InstallmentType\": \"10\"\n    }\n  ],\n  \"PolicyNomineeList\": [\n    {\n      \"NomineeName\": \"Test Nominee\",\n      \"NomineeRelationship\": \"F\",\n      \"NomineeAge\": 62,\n      \"SharePercentage\": 100,\n      \"NomineeMobileNo\": \"9000000001\"\n    }\n  ],\n  \"CofConsentMode\": \"online\",\n  \"CofConsentedAt\": \"{{cofAt}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "PG-N 5. Payment (get the PaymentLink)",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "setTimeout(function(){}, 3000);"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+                  "const j = pm.response.json();",
+                  "const em = JSON.stringify(j.messages||j.Messages||j.message||j.Message||\"\").slice(0,500); const T = (n,f) => pm.test(n, function(){ try { f(); } catch(e) { e.message += \" | server said: \" + em; throw e; } });",
+                  "T(\"PaymentLink returned\", function () { pm.expect(j.PaymentLink).to.be.a(\"string\"); });",
+                  "if (j.PaymentLink) { pm.collectionVariables.set(\"paymentLink\", j.PaymentLink); console.log(\"PAY HERE: \" + j.PaymentLink); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "description": "Open {{paymentLink}} in a browser and complete the payment. Then run the matching \"After payment\" folder.",
+            "url": {
+              "raw": "{{baseUrl}}/partner/payment",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "partner",
+                "payment"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ProposalNo\": \"{{proposalNo}}\",\n  \"AgentCode\": \"{{agentCode}}\",\n  \"PolicyPaymentInfoList\": [\n    {\n      \"PayModeCode\": \"108\",\n      \"BillingType\": \"1\",\n      \"InstallmentType\": \"10\"\n    }\n  ],\n  \"ReturnUrl\": \"https://partner.example.com/payment/return\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Payment Gateway (108): Rollover, annual",
+      "item": [
+        {
+          "name": "PG-R 0. KYC Status (existing customer, must be Verified)",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "setTimeout(function(){}, 3000);"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+                  "const j = pm.response.json();",
+                  "pm.test(\"Existing customer found and KYC Verified\", function () { pm.expect(j.KycStatus_CodeDesc).to.eql(\"Verified\"); pm.expect(j.PartyCode).to.be.a(\"string\"); });",
+                  "const a = (j.PartyAddressList||[]).find(x=>x.IsPrimaryAddress===\"Y\") || (j.PartyAddressList||[])[0] || {};",
+                  "const S=(k,v)=>pm.collectionVariables.set(k, v===undefined||v===null?\"\":String(v));",
+                  "S(\"partyCode\",j.PartyCode); S(\"kycFirst\",j.FirstName); S(\"kycLast\",j.LastName); S(\"kycDob\",j.DateOfBirth); S(\"kycGender\",j.Gender);",
+                  "S(\"kycAddr1\",a.AddressLine1); S(\"kycPin\",a.IN_PinCode); S(\"kycState\",a.IN_State); S(\"kycArea\",a.IN_Area); S(\"kycCity\",a.IN_City); S(\"kycDistrict\",a.IN_District); S(\"kycCountry\",a.Country);",
+                  "console.log(\"CustomerNo: \" + j.PartyCode);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "description": "Looks up the existing customer by PAN, date of birth and name. The PartyCode returned is the CustomerNo used in the next steps. Mandatory: PAN, DateOfBirth, Name.",
+            "url": {
+              "raw": "{{baseUrl}}/partner/kycStatus",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "partner",
+                "kycStatus"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"PAN\": \"HQQFR2288U\",\n  \"DateOfBirth\": \"2000-02-02\",\n  \"Name\": \"AITest NUVAYV\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "PG-R 1. Quick Quote",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// run values: dates in IST, vehicle numbers unique per run",
+                  "const ist = new Date(Date.now() + 5.5*3600*1000);",
+                  "const day = (n) => new Date(Date.UTC(ist.getUTCFullYear(), ist.getUTCMonth(), ist.getUTCDate()+n));",
+                  "const f = (d) => d.toISOString().slice(0,10);",
+                  "const eff = day(3); const end = new Date(eff); end.setUTCFullYear(end.getUTCFullYear()+1); end.setUTCDate(end.getUTCDate()-1);",
+                  "const pe = day(3-1); const ps = new Date(pe); ps.setUTCFullYear(ps.getUTCFullYear()-1); ps.setUTCDate(ps.getUTCDate()+1);",
+                  "const v = (k,x) => pm.collectionVariables.set(k, x);",
+                  "v(\"proposalDate\", f(day(0))); v(\"effDate\", f(eff)); v(\"endDate\", f(end)); v(\"endDateTime\", f(end)+\"T23:59:59\");",
+                  "v(\"prevStart\", f(ps)); v(\"prevEnd\", f(pe)); v(\"today\", f(day(0)));",
+                  "const r = (n) => Math.floor(Math.random()*Math.pow(10,n)).toString().padStart(n,\"0\");",
+                  "v(\"regNo\", \"JK20\"+\"AB\"+r(4)); v(\"chassisNo\", \"MA3\"+r(14)); v(\"engineNo\", \"ENG\"+r(9)); v(\"prePolNo\", \"PREV-POL-\"+r(4));",
+                  "v(\"proposalNo\", \"\"); v(\"policyNo\", \"\"); v(\"paymentLink\", \"\"); v(\"statusTry\", \"0\");"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+                  "const j = pm.response.json();",
+                  "const em = JSON.stringify(j.messages||j.Messages||j.message||j.Message||\"\").slice(0,500); const T = (n,f) => pm.test(n, function(){ try { f(); } catch(e) { e.message += \" | server said: \" + em; throw e; } });",
+                  "T(\"DuePremium is a positive number\", function () { pm.expect(j.DuePremium).to.be.a(\"number\"); pm.expect(j.DuePremium).to.be.above(0); });",
+                  "pm.collectionVariables.set(\"quotePremium\", j.DuePremium);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "description": "Returns the premium for the risk. Mandatory: ProductCode, InsurerProductCode, ChannelType, BusinessFrom, AgentCode, OrgCode, ProposalDate, EffectiveDate, ExpiryDate, CustomerType, IsPolicyHolder, IN_PinCode, MotorPolicyType, TypeOfCoverOpted, Variant, EngineCapacity, VehicleCategory, IsExternalCNGLPGKitFitted, IsNewVehicle, RTOCode, TPTenure, TPStartDate, TPEndDate, CPAOwnerDriverCover, MultipleClaimsInLast5Years, ConsecutiveClaimCountInPast2Years, ProductElementCode, ProductElementCode, RegistrationDate, ManufactureYearInteger, IsCNGLPGKitApplicable, VehicleUsage. Conditional: CPATerm (Yes when CPAOwnerDriverCover is Y); CPAStartDate (Yes when CPAOwnerDriverCover is Y); CPAEndDate (Yes when CPAOwnerDriverCover is Y); CPAExemptionReason (Yes when CPAOwnerDriverCover is N); SumInsured (Yes for PACOD); TPPDLimit (Yes for IMT20); PrePolicyInfoList (Yes when BusinessFrom is Rollover); IN_Insurer (Yes (Rollover)); PrePolNo (Yes (Rollover)); PrePolEffDate (Yes (Rollover)); PrePolExpDate (Yes (Rollover)); MotorPolicyType (Yes (Rollover)); TPEffectiveDate (Yes (Rollover)); TPExpiryDate (Yes (Rollover)); VehiclePurchaseDate (Yes when IsNewVehicle is Y). Field rules are in the Request table of the document.",
+            "url": {
+              "raw": "{{baseUrl}}/partner/quickQuote",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "partner",
+                "quickQuote"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ProductCode\": \"PCAR\",\n  \"InsurerProductCode\": \"1005\",\n  \"ChannelType\": \"AP\",\n  \"BusinessFrom\": \"Rollover\",\n  \"AgentCode\": \"{{agentCode}}\",\n  \"OrgCode\": \"90000\",\n  \"ProposalDate\": \"{{proposalDate}}\",\n  \"EffectiveDate\": \"{{effDate}}\",\n  \"PolicyCustomerList\": [\n    {\n      \"CustomerType\": \"IndiCustomer\",\n      \"IsPolicyHolder\": \"Y\",\n      \"IN_PinCode\": \"{{kycPin}}\",\n      \"IN_State\": \"{{kycState}}\"\n    }\n  ],\n  \"PolicyLobList\": [\n    {\n      \"MotorPolicyType\": \"TP\",\n      \"TypeOfCoverOpted\": \"Annual\",\n      \"PolicyRiskList\": [\n        {\n          \"Variant\": \"1020032006\",\n          \"VehicleCategory\": \"11\",\n          \"IsNewVehicle\": \"N\",\n          \"TPTenure\": 1,\n          \"CPATerm\": 1,\n          \"CPAOwnerDriverCover\": \"Y\",\n          \"TPStartDate\": \"{{effDate}}\",\n          \"TPEndDate\": \"{{endDateTime}}\",\n          \"CPAStartDate\": \"{{effDate}}\",\n          \"CPAEndDate\": \"{{endDateTime}}\",\n          \"RTOCode\": \"JK20\",\n          \"MultipleClaimsInLast5Years\": \"N\",\n          \"ConsecutiveClaimCountInPast2Years\": \"N\",\n          \"PolicyCoverageList\": [\n            {\n              \"ProductElementCode\": \"MOTORTP\",\n              \"PolicyBenefitList\": [\n                {\n                  \"ProductElementCode\": \"BASICTP\"\n                },\n                {\n                  \"ProductElementCode\": \"IMT20\",\n                  \"TPPDLimit\": 750000\n                }\n              ]\n            },\n            {\n              \"ProductElementCode\": \"PACOD\",\n              \"SumInsured\": 1500000\n            }\n          ],\n          \"RegistrationDate\": \"2025-06-20\",\n          \"ManufactureYearInteger\": 2025,\n          \"IsCNGLPGKitApplicable\": \"N\",\n          \"VehicleUsage\": \"PRIVATE\",\n          \"IsExternalCNGLPGKitFitted\": \"N\",\n          \"EngineCapacity\": 998\n        }\n      ]\n    }\n  ],\n  \"PrePolicyInfoList\": [\n    {\n      \"IN_Insurer\": \"ACKO\",\n      \"PrePolNo\": \"{{prePolNo}}\",\n      \"PrePolEffDate\": \"{{prevStart}}\",\n      \"PrePolExpDate\": \"{{prevEnd}}\",\n      \"MotorPolicyType\": \"TP\",\n      \"TPEffectiveDate\": \"{{prevStart}}\",\n      \"TPExpiryDate\": \"{{prevEnd}}\"\n    }\n  ],\n  \"ExpiryDate\": \"{{endDateTime}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "PG-R 2. Create Proposal",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+                  "const j = pm.response.json();",
+                  "const em = JSON.stringify(j.messages||j.Messages||j.message||j.Message||\"\").slice(0,500); const T = (n,f) => pm.test(n, function(){ try { f(); } catch(e) { e.message += \" | server said: \" + em; throw e; } });",
+                  "T(\"ProposalNo returned\", function () { pm.expect(j.ProposalNo).to.be.a(\"string\"); });",
+                  "T(\"Premium calculated\", function () { pm.expect(j.DuePremium).to.be.above(0); });",
+                  "if (j.ProposalNo) { console.log(\"ProposalNo: \" + j.ProposalNo + \"  premium: \" + j.DuePremium); pm.collectionVariables.set(\"proposalNo\", j.ProposalNo); pm.collectionVariables.set(\"pn_PG-R\", j.ProposalNo); }",
+                  "pm.collectionVariables.set(\"proposalPremium\", j.DuePremium);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "description": "Same request as Quick Quote, plus the risk details and the currency fields. Minimal customer block (CustomerType, IsPolicyHolder, IN_State, IN_PinCode). Nominee and payment information are not sent here.",
+            "url": {
+              "raw": "{{baseUrl}}/partner/create-proposal",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "partner",
+                "create-proposal"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ProductCode\": \"PCAR\",\n  \"InsurerProductCode\": \"1005\",\n  \"ChannelType\": \"AP\",\n  \"BusinessFrom\": \"Rollover\",\n  \"AgentCode\": \"{{agentCode}}\",\n  \"OrgCode\": \"90000\",\n  \"ProposalDate\": \"{{proposalDate}}\",\n  \"EffectiveDate\": \"{{effDate}}\",\n  \"PolicyCustomerList\": [\n    {\n      \"CustomerNo\": \"{{partyCode}}\",\n      \"CustomerType\": \"IndiCustomer\",\n      \"IsPolicyHolder\": \"Y\",\n      \"IN_PinCode\": \"{{kycPin}}\",\n      \"IN_State\": \"{{kycState}}\"\n    }\n  ],\n  \"PolicyLobList\": [\n    {\n      \"MotorPolicyType\": \"TP\",\n      \"TypeOfCoverOpted\": \"Annual\",\n      \"PolicyRiskList\": [\n        {\n          \"Variant\": \"1020032006\",\n          \"VehicleCategory\": \"11\",\n          \"IsNewVehicle\": \"N\",\n          \"TPTenure\": 1,\n          \"CPATerm\": 1,\n          \"CPAOwnerDriverCover\": \"Y\",\n          \"TPStartDate\": \"{{effDate}}\",\n          \"TPEndDate\": \"{{endDateTime}}\",\n          \"CPAStartDate\": \"{{effDate}}\",\n          \"CPAEndDate\": \"{{endDateTime}}\",\n          \"RTOCode\": \"JK20\",\n          \"MultipleClaimsInLast5Years\": \"N\",\n          \"ConsecutiveClaimCountInPast2Years\": \"N\",\n          \"PolicyCoverageList\": [\n            {\n              \"ProductElementCode\": \"MOTORTP\",\n              \"PolicyBenefitList\": [\n                {\n                  \"ProductElementCode\": \"BASICTP\"\n                },\n                {\n                  \"ProductElementCode\": \"IMT20\",\n                  \"TPPDLimit\": 750000\n                }\n              ]\n            },\n            {\n              \"ProductElementCode\": \"PACOD\",\n              \"SumInsured\": 1500000\n            }\n          ],\n          \"RegistrationDate\": \"2025-06-20\",\n          \"ManufactureYearInteger\": 2025,\n          \"IsCNGLPGKitApplicable\": \"N\",\n          \"VehicleUsage\": \"PRIVATE\",\n          \"IsExternalCNGLPGKitFitted\": \"N\",\n          \"EngineCapacity\": 998,\n          \"RegistrationNo\": \"{{regNo}}\",\n          \"EngineNo\": \"{{engineNo}}\",\n          \"ChassisNo\": \"{{chassisNo}}\",\n          \"IsPUCCertificateValid\": \"Y\",\n          \"OwnerSerialNumber\": 1,\n          \"IsFinancedVehicle\": \"N\"\n        }\n      ]\n    }\n  ],\n  \"PrePolicyInfoList\": [\n    {\n      \"IN_Insurer\": \"ACKO\",\n      \"PrePolNo\": \"{{prePolNo}}\",\n      \"PrePolEffDate\": \"{{prevStart}}\",\n      \"PrePolExpDate\": \"{{prevEnd}}\",\n      \"MotorPolicyType\": \"TP\",\n      \"TPEffectiveDate\": \"{{prevStart}}\",\n      \"TPExpiryDate\": \"{{prevEnd}}\",\n      \"PreInsurerName\": \"Test Insurer\"\n    }\n  ],\n  \"ExpiryDate\": \"{{endDateTime}}\",\n  \"LocalCurrencyCode\": \"INR\",\n  \"PremiumCurrencyCode\": \"INR\",\n  \"PremiumLocalExchangeRate\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "PG-R 4. Submit Proposal (online payment 108)",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const ist = new Date(Date.now() + 5.5*3600*1000);",
+                  "pm.collectionVariables.set(\"cofAt\", ist.toISOString().slice(0,19)+\"+05:30\");"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+                  "const j = pm.response.json();",
+                  "const em = JSON.stringify(j.messages||j.Messages||j.message||j.Message||\"\").slice(0,500); const T = (n,f) => pm.test(n, function(){ try { f(); } catch(e) { e.message += \" | server said: \" + em; throw e; } });",
+                  "T(\"Proposal accepted (Bound, Waiting For Payment or Issued)\", function () { pm.expect([\"Waiting For Payment\",\"Bound\",\"Issued\"]).to.include(j.ProposalStatus_CodeDesc); });",
+                  "if (j.PaymentLink) { pm.collectionVariables.set(\"paymentLink\", j.PaymentLink); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "description": "Submits the proposal with the payment information. Agent float (120) issues the policy; online payment (108) returns the PaymentLink. Mandatory: ProposalNo, AgentCode, CustomerType, IsPolicyHolder, IN_Salutation, CustomerName, FirstName, LastName, GenderCode, DateOfBirth, IdNo, BusinessTel, Email, AddressLine1, AddressLine2, IN_Area, IN_City, IN_District, IN_State, IN_PinCode, Country, IN_Occupation, IN_SourceOfIncome, AnnualIncome, IsPep, TermsAndConditions, DpdaConsent, Telephone, HighRiskCustomer, IsVip, NegativeListMatch, MarketingConsent, DataSharingConsent, PayModeCode, BillingType, InstallmentType, NomineeName, NomineeRelationship, NomineeAge, SharePercentage, CofConsentMode, CofConsentedAt. Conditional: CustomerNo (Existing customer: Yes). Field rules are in the Request table of the document.",
+            "url": {
+              "raw": "{{baseUrl}}/partner/proposal",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "partner",
+                "proposal"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ProposalNo\": \"{{proposalNo}}\",\n  \"AgentCode\": \"{{agentCode}}\",\n  \"PolicyCustomerList\": [\n    {\n      \"CustomerNo\": \"{{partyCode}}\",\n      \"CustomerType\": \"IndiCustomer\",\n      \"IsPolicyHolder\": \"Y\",\n      \"IN_Salutation\": \"2\",\n      \"CustomerName\": \"{{kycFirst}} {{kycLast}}\",\n      \"FirstName\": \"{{kycFirst}}\",\n      \"LastName\": \"{{kycLast}}\",\n      \"GenderCode\": \"{{kycGender}}\",\n      \"DateOfBirth\": \"{{kycDob}}\",\n      \"IdNo\": \"HQQFR2288U\",\n      \"BusinessTel\": \"9942956918\",\n      \"Email\": \"autotest1796834482883@test.com\",\n      \"AddressLine1\": \"{{kycAddr1}}\",\n      \"AddressLine2\": \"Address Line 2\",\n      \"IN_PinCode\": \"{{kycPin}}\",\n      \"IN_State\": \"{{kycState}}\",\n      \"IN_Area\": \"{{kycArea}}\",\n      \"IN_City\": \"{{kycCity}}\",\n      \"IN_District\": \"{{kycDistrict}}\",\n      \"Country\": \"{{kycCountry}}\",\n      \"IN_Occupation\": \"3\",\n      \"IN_SourceOfIncome\": \"1\",\n      \"AnnualIncome\": 100000,\n      \"IsPep\": \"N\",\n      \"TermsAndConditions\": \"Y\",\n      \"DpdaConsent\": \"Y\",\n      \"HighRiskCustomer\": \"N\",\n      \"NegativeListMatch\": \"N\",\n      \"MarketingConsent\": \"Y\",\n      \"DataSharingConsent\": \"Y\",\n      \"IsVip\": \"Y\",\n      \"Telephone\": \"020-78787878\"\n    }\n  ],\n  \"PolicyPaymentInfoList\": [\n    {\n      \"PayModeCode\": \"108\",\n      \"BillingType\": \"1\",\n      \"InstallmentType\": \"10\"\n    }\n  ],\n  \"PolicyNomineeList\": [\n    {\n      \"NomineeName\": \"Test Nominee\",\n      \"NomineeRelationship\": \"F\",\n      \"NomineeAge\": 62,\n      \"SharePercentage\": 100,\n      \"NomineeMobileNo\": \"9000000001\"\n    }\n  ],\n  \"CofConsentMode\": \"online\",\n  \"CofConsentedAt\": \"{{cofAt}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "PG-R 5. Payment (get the PaymentLink)",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "setTimeout(function(){}, 3000);"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+                  "const j = pm.response.json();",
+                  "const em = JSON.stringify(j.messages||j.Messages||j.message||j.Message||\"\").slice(0,500); const T = (n,f) => pm.test(n, function(){ try { f(); } catch(e) { e.message += \" | server said: \" + em; throw e; } });",
+                  "T(\"PaymentLink returned\", function () { pm.expect(j.PaymentLink).to.be.a(\"string\"); });",
+                  "if (j.PaymentLink) { pm.collectionVariables.set(\"paymentLink\", j.PaymentLink); console.log(\"PAY HERE: \" + j.PaymentLink); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "description": "Open {{paymentLink}} in a browser and complete the payment. Then run the matching \"After payment\" folder.",
+            "url": {
+              "raw": "{{baseUrl}}/partner/payment",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "partner",
+                "payment"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ProposalNo\": \"{{proposalNo}}\",\n  \"AgentCode\": \"{{agentCode}}\",\n  \"PolicyPaymentInfoList\": [\n    {\n      \"PayModeCode\": \"108\",\n      \"BillingType\": \"1\",\n      \"InstallmentType\": \"10\"\n    }\n  ],\n  \"ReturnUrl\": \"https://partner.example.com/payment/return\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Payment Gateway (108): New vehicle, long term",
+      "item": [
+        {
+          "name": "PG-L 0. KYC Status (existing customer, must be Verified)",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "setTimeout(function(){}, 3000);"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+                  "const j = pm.response.json();",
+                  "pm.test(\"Existing customer found and KYC Verified\", function () { pm.expect(j.KycStatus_CodeDesc).to.eql(\"Verified\"); pm.expect(j.PartyCode).to.be.a(\"string\"); });",
+                  "const a = (j.PartyAddressList||[]).find(x=>x.IsPrimaryAddress===\"Y\") || (j.PartyAddressList||[])[0] || {};",
+                  "const S=(k,v)=>pm.collectionVariables.set(k, v===undefined||v===null?\"\":String(v));",
+                  "S(\"partyCode\",j.PartyCode); S(\"kycFirst\",j.FirstName); S(\"kycLast\",j.LastName); S(\"kycDob\",j.DateOfBirth); S(\"kycGender\",j.Gender);",
+                  "S(\"kycAddr1\",a.AddressLine1); S(\"kycPin\",a.IN_PinCode); S(\"kycState\",a.IN_State); S(\"kycArea\",a.IN_Area); S(\"kycCity\",a.IN_City); S(\"kycDistrict\",a.IN_District); S(\"kycCountry\",a.Country);",
+                  "console.log(\"CustomerNo: \" + j.PartyCode);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "description": "Looks up the existing customer by PAN, date of birth and name. The PartyCode returned is the CustomerNo used in the next steps. Mandatory: PAN, DateOfBirth, Name.",
+            "url": {
+              "raw": "{{baseUrl}}/partner/kycStatus",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "partner",
+                "kycStatus"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"PAN\": \"HQQFR2288U\",\n  \"DateOfBirth\": \"2000-02-02\",\n  \"Name\": \"AITest NUVAYV\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "PG-L 1. Quick Quote",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// run values: dates in IST, vehicle numbers unique per run",
+                  "const ist = new Date(Date.now() + 5.5*3600*1000);",
+                  "const day = (n) => new Date(Date.UTC(ist.getUTCFullYear(), ist.getUTCMonth(), ist.getUTCDate()+n));",
+                  "const f = (d) => d.toISOString().slice(0,10);",
+                  "const eff = day(3); const end = new Date(eff); end.setUTCFullYear(end.getUTCFullYear()+3); end.setUTCDate(end.getUTCDate()-1);",
+                  "const pe = day(3-1); const ps = new Date(pe); ps.setUTCFullYear(ps.getUTCFullYear()-1); ps.setUTCDate(ps.getUTCDate()+1);",
+                  "const v = (k,x) => pm.collectionVariables.set(k, x);",
+                  "v(\"proposalDate\", f(day(0))); v(\"effDate\", f(eff)); v(\"endDate\", f(end)); v(\"endDateTime\", f(end)+\"T23:59:59\");",
+                  "v(\"prevStart\", f(ps)); v(\"prevEnd\", f(pe)); v(\"today\", f(day(0)));",
+                  "const r = (n) => Math.floor(Math.random()*Math.pow(10,n)).toString().padStart(n,\"0\");",
+                  "v(\"regNo\", \"JK20\"+\"AB\"+r(4)); v(\"chassisNo\", \"MA3\"+r(14)); v(\"engineNo\", \"ENG\"+r(9)); v(\"prePolNo\", \"PREV-POL-\"+r(4));",
+                  "v(\"proposalNo\", \"\"); v(\"policyNo\", \"\"); v(\"paymentLink\", \"\"); v(\"statusTry\", \"0\");"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+                  "const j = pm.response.json();",
+                  "const em = JSON.stringify(j.messages||j.Messages||j.message||j.Message||\"\").slice(0,500); const T = (n,f) => pm.test(n, function(){ try { f(); } catch(e) { e.message += \" | server said: \" + em; throw e; } });",
+                  "T(\"DuePremium is a positive number\", function () { pm.expect(j.DuePremium).to.be.a(\"number\"); pm.expect(j.DuePremium).to.be.above(0); });",
+                  "pm.collectionVariables.set(\"quotePremium\", j.DuePremium);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "description": "Returns the premium for the risk. Mandatory: ProductCode, InsurerProductCode, ChannelType, BusinessFrom, AgentCode, OrgCode, ProposalDate, EffectiveDate, ExpiryDate, CustomerType, IsPolicyHolder, IN_PinCode, MotorPolicyType, TypeOfCoverOpted, Variant, EngineCapacity, VehicleCategory, IsExternalCNGLPGKitFitted, IsNewVehicle, RTOCode, TPTenure, TPStartDate, TPEndDate, CPAOwnerDriverCover, MultipleClaimsInLast5Years, ConsecutiveClaimCountInPast2Years, ProductElementCode, ProductElementCode, RegistrationDate, ManufactureYearInteger, IsCNGLPGKitApplicable, VehicleUsage. Conditional: CPATerm (Yes when CPAOwnerDriverCover is Y); CPAStartDate (Yes when CPAOwnerDriverCover is Y); CPAEndDate (Yes when CPAOwnerDriverCover is Y); CPAExemptionReason (Yes when CPAOwnerDriverCover is N); SumInsured (Yes for PACOD); TPPDLimit (Yes for IMT20); PrePolicyInfoList (Yes when BusinessFrom is Rollover); IN_Insurer (Yes (Rollover)); PrePolNo (Yes (Rollover)); PrePolEffDate (Yes (Rollover)); PrePolExpDate (Yes (Rollover)); MotorPolicyType (Yes (Rollover)); TPEffectiveDate (Yes (Rollover)); TPExpiryDate (Yes (Rollover)); VehiclePurchaseDate (Yes when IsNewVehicle is Y). Field rules are in the Request table of the document.",
+            "url": {
+              "raw": "{{baseUrl}}/partner/quickQuote",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "partner",
+                "quickQuote"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ProductCode\": \"PCAR\",\n  \"InsurerProductCode\": \"1005\",\n  \"ChannelType\": \"AP\",\n  \"BusinessFrom\": \"NewBusiness\",\n  \"AgentCode\": \"{{agentCode}}\",\n  \"OrgCode\": \"90000\",\n  \"ProposalDate\": \"{{proposalDate}}\",\n  \"EffectiveDate\": \"{{effDate}}\",\n  \"PolicyCustomerList\": [\n    {\n      \"CustomerType\": \"IndiCustomer\",\n      \"IsPolicyHolder\": \"Y\",\n      \"IN_PinCode\": \"{{kycPin}}\",\n      \"IN_State\": \"{{kycState}}\"\n    }\n  ],\n  \"PolicyLobList\": [\n    {\n      \"MotorPolicyType\": \"TP\",\n      \"TypeOfCoverOpted\": \"LongTerm\",\n      \"PolicyRiskList\": [\n        {\n          \"Variant\": \"1020032006\",\n          \"VehicleCategory\": \"11\",\n          \"IsNewVehicle\": \"Y\",\n          \"TPTenure\": 3,\n          \"CPATerm\": 3,\n          \"CPAOwnerDriverCover\": \"Y\",\n          \"TPStartDate\": \"{{effDate}}\",\n          \"TPEndDate\": \"{{endDateTime}}\",\n          \"CPAStartDate\": \"{{effDate}}\",\n          \"CPAEndDate\": \"{{endDateTime}}\",\n          \"RTOCode\": \"JK20\",\n          \"MultipleClaimsInLast5Years\": \"N\",\n          \"ConsecutiveClaimCountInPast2Years\": \"N\",\n          \"PolicyCoverageList\": [\n            {\n              \"ProductElementCode\": \"MOTORTP\",\n              \"PolicyBenefitList\": [\n                {\n                  \"ProductElementCode\": \"BASICTP\"\n                },\n                {\n                  \"ProductElementCode\": \"IMT20\",\n                  \"TPPDLimit\": 750000\n                }\n              ]\n            },\n            {\n              \"ProductElementCode\": \"PACOD\",\n              \"SumInsured\": 1500000\n            }\n          ],\n          \"RegistrationDate\": \"{{today}}\",\n          \"VehiclePurchaseDate\": \"{{today}}\",\n          \"ManufactureYearInteger\": 2025,\n          \"IsCNGLPGKitApplicable\": \"N\",\n          \"VehicleUsage\": \"PRIVATE\",\n          \"IsExternalCNGLPGKitFitted\": \"N\",\n          \"EngineCapacity\": 998\n        }\n      ]\n    }\n  ],\n  \"ExpiryDate\": \"{{endDateTime}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "PG-L 2. Create Proposal",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+                  "const j = pm.response.json();",
+                  "const em = JSON.stringify(j.messages||j.Messages||j.message||j.Message||\"\").slice(0,500); const T = (n,f) => pm.test(n, function(){ try { f(); } catch(e) { e.message += \" | server said: \" + em; throw e; } });",
+                  "T(\"ProposalNo returned\", function () { pm.expect(j.ProposalNo).to.be.a(\"string\"); });",
+                  "T(\"Premium calculated\", function () { pm.expect(j.DuePremium).to.be.above(0); });",
+                  "if (j.ProposalNo) { console.log(\"ProposalNo: \" + j.ProposalNo + \"  premium: \" + j.DuePremium); pm.collectionVariables.set(\"proposalNo\", j.ProposalNo); pm.collectionVariables.set(\"pn_PG-L\", j.ProposalNo); }",
+                  "pm.collectionVariables.set(\"proposalPremium\", j.DuePremium);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "description": "Same request as Quick Quote, plus the risk details and the currency fields. Minimal customer block (CustomerType, IsPolicyHolder, IN_State, IN_PinCode). Nominee and payment information are not sent here.",
+            "url": {
+              "raw": "{{baseUrl}}/partner/create-proposal",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "partner",
+                "create-proposal"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ProductCode\": \"PCAR\",\n  \"InsurerProductCode\": \"1005\",\n  \"ChannelType\": \"AP\",\n  \"BusinessFrom\": \"NewBusiness\",\n  \"AgentCode\": \"{{agentCode}}\",\n  \"OrgCode\": \"90000\",\n  \"ProposalDate\": \"{{proposalDate}}\",\n  \"EffectiveDate\": \"{{effDate}}\",\n  \"PolicyCustomerList\": [\n    {\n      \"CustomerNo\": \"{{partyCode}}\",\n      \"CustomerType\": \"IndiCustomer\",\n      \"IsPolicyHolder\": \"Y\",\n      \"IN_PinCode\": \"{{kycPin}}\",\n      \"IN_State\": \"{{kycState}}\"\n    }\n  ],\n  \"PolicyLobList\": [\n    {\n      \"MotorPolicyType\": \"TP\",\n      \"TypeOfCoverOpted\": \"LongTerm\",\n      \"PolicyRiskList\": [\n        {\n          \"Variant\": \"1020032006\",\n          \"VehicleCategory\": \"11\",\n          \"IsNewVehicle\": \"Y\",\n          \"TPTenure\": 3,\n          \"CPATerm\": 3,\n          \"CPAOwnerDriverCover\": \"Y\",\n          \"TPStartDate\": \"{{effDate}}\",\n          \"TPEndDate\": \"{{endDateTime}}\",\n          \"CPAStartDate\": \"{{effDate}}\",\n          \"CPAEndDate\": \"{{endDateTime}}\",\n          \"RTOCode\": \"JK20\",\n          \"MultipleClaimsInLast5Years\": \"N\",\n          \"ConsecutiveClaimCountInPast2Years\": \"N\",\n          \"PolicyCoverageList\": [\n            {\n              \"ProductElementCode\": \"MOTORTP\",\n              \"PolicyBenefitList\": [\n                {\n                  \"ProductElementCode\": \"BASICTP\"\n                },\n                {\n                  \"ProductElementCode\": \"IMT20\",\n                  \"TPPDLimit\": 750000\n                }\n              ]\n            },\n            {\n              \"ProductElementCode\": \"PACOD\",\n              \"SumInsured\": 1500000\n            }\n          ],\n          \"RegistrationDate\": \"{{today}}\",\n          \"VehiclePurchaseDate\": \"{{today}}\",\n          \"ManufactureYearInteger\": 2025,\n          \"IsCNGLPGKitApplicable\": \"N\",\n          \"VehicleUsage\": \"PRIVATE\",\n          \"IsExternalCNGLPGKitFitted\": \"N\",\n          \"EngineCapacity\": 998,\n          \"RegistrationNo\": \"{{regNo}}\",\n          \"EngineNo\": \"{{engineNo}}\",\n          \"ChassisNo\": \"{{chassisNo}}\",\n          \"IsPUCCertificateValid\": \"Y\",\n          \"OwnerSerialNumber\": 1,\n          \"IsFinancedVehicle\": \"N\"\n        }\n      ]\n    }\n  ],\n  \"ExpiryDate\": \"{{endDateTime}}\",\n  \"LocalCurrencyCode\": \"INR\",\n  \"PremiumCurrencyCode\": \"INR\",\n  \"PremiumLocalExchangeRate\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "PG-L 4. Submit Proposal (online payment 108)",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const ist = new Date(Date.now() + 5.5*3600*1000);",
+                  "pm.collectionVariables.set(\"cofAt\", ist.toISOString().slice(0,19)+\"+05:30\");"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+                  "const j = pm.response.json();",
+                  "const em = JSON.stringify(j.messages||j.Messages||j.message||j.Message||\"\").slice(0,500); const T = (n,f) => pm.test(n, function(){ try { f(); } catch(e) { e.message += \" | server said: \" + em; throw e; } });",
+                  "T(\"Proposal accepted (Bound, Waiting For Payment or Issued)\", function () { pm.expect([\"Waiting For Payment\",\"Bound\",\"Issued\"]).to.include(j.ProposalStatus_CodeDesc); });",
+                  "if (j.PaymentLink) { pm.collectionVariables.set(\"paymentLink\", j.PaymentLink); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "description": "Submits the proposal with the payment information. Agent float (120) issues the policy; online payment (108) returns the PaymentLink. Mandatory: ProposalNo, AgentCode, CustomerType, IsPolicyHolder, IN_Salutation, CustomerName, FirstName, LastName, GenderCode, DateOfBirth, IdNo, BusinessTel, Email, AddressLine1, AddressLine2, IN_Area, IN_City, IN_District, IN_State, IN_PinCode, Country, IN_Occupation, IN_SourceOfIncome, AnnualIncome, IsPep, TermsAndConditions, DpdaConsent, Telephone, HighRiskCustomer, IsVip, NegativeListMatch, MarketingConsent, DataSharingConsent, PayModeCode, BillingType, InstallmentType, NomineeName, NomineeRelationship, NomineeAge, SharePercentage, CofConsentMode, CofConsentedAt. Conditional: CustomerNo (Existing customer: Yes). Field rules are in the Request table of the document.",
+            "url": {
+              "raw": "{{baseUrl}}/partner/proposal",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "partner",
+                "proposal"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ProposalNo\": \"{{proposalNo}}\",\n  \"AgentCode\": \"{{agentCode}}\",\n  \"PolicyCustomerList\": [\n    {\n      \"CustomerNo\": \"{{partyCode}}\",\n      \"CustomerType\": \"IndiCustomer\",\n      \"IsPolicyHolder\": \"Y\",\n      \"IN_Salutation\": \"2\",\n      \"CustomerName\": \"{{kycFirst}} {{kycLast}}\",\n      \"FirstName\": \"{{kycFirst}}\",\n      \"LastName\": \"{{kycLast}}\",\n      \"GenderCode\": \"{{kycGender}}\",\n      \"DateOfBirth\": \"{{kycDob}}\",\n      \"IdNo\": \"HQQFR2288U\",\n      \"BusinessTel\": \"9942956918\",\n      \"Email\": \"autotest1796834482883@test.com\",\n      \"AddressLine1\": \"{{kycAddr1}}\",\n      \"AddressLine2\": \"Address Line 2\",\n      \"IN_PinCode\": \"{{kycPin}}\",\n      \"IN_State\": \"{{kycState}}\",\n      \"IN_Area\": \"{{kycArea}}\",\n      \"IN_City\": \"{{kycCity}}\",\n      \"IN_District\": \"{{kycDistrict}}\",\n      \"Country\": \"{{kycCountry}}\",\n      \"IN_Occupation\": \"3\",\n      \"IN_SourceOfIncome\": \"1\",\n      \"AnnualIncome\": 100000,\n      \"IsPep\": \"N\",\n      \"TermsAndConditions\": \"Y\",\n      \"DpdaConsent\": \"Y\",\n      \"HighRiskCustomer\": \"N\",\n      \"NegativeListMatch\": \"N\",\n      \"MarketingConsent\": \"Y\",\n      \"DataSharingConsent\": \"Y\",\n      \"IsVip\": \"Y\",\n      \"Telephone\": \"020-78787878\"\n    }\n  ],\n  \"PolicyPaymentInfoList\": [\n    {\n      \"PayModeCode\": \"108\",\n      \"BillingType\": \"1\",\n      \"InstallmentType\": \"10\"\n    }\n  ],\n  \"PolicyNomineeList\": [\n    {\n      \"NomineeName\": \"Test Nominee\",\n      \"NomineeRelationship\": \"F\",\n      \"NomineeAge\": 62,\n      \"SharePercentage\": 100,\n      \"NomineeMobileNo\": \"9000000001\"\n    }\n  ],\n  \"CofConsentMode\": \"online\",\n  \"CofConsentedAt\": \"{{cofAt}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "PG-L 5. Payment (get the PaymentLink)",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "setTimeout(function(){}, 3000);"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+                  "const j = pm.response.json();",
+                  "const em = JSON.stringify(j.messages||j.Messages||j.message||j.Message||\"\").slice(0,500); const T = (n,f) => pm.test(n, function(){ try { f(); } catch(e) { e.message += \" | server said: \" + em; throw e; } });",
+                  "T(\"PaymentLink returned\", function () { pm.expect(j.PaymentLink).to.be.a(\"string\"); });",
+                  "if (j.PaymentLink) { pm.collectionVariables.set(\"paymentLink\", j.PaymentLink); console.log(\"PAY HERE: \" + j.PaymentLink); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "description": "Open {{paymentLink}} in a browser and complete the payment. Then run the matching \"After payment\" folder.",
+            "url": {
+              "raw": "{{baseUrl}}/partner/payment",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "partner",
+                "payment"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ProposalNo\": \"{{proposalNo}}\",\n  \"AgentCode\": \"{{agentCode}}\",\n  \"PolicyPaymentInfoList\": [\n    {\n      \"PayModeCode\": \"108\",\n      \"BillingType\": \"1\",\n      \"InstallmentType\": \"10\"\n    }\n  ],\n  \"ReturnUrl\": \"https://partner.example.com/payment/return\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Payment Gateway (108): After payment: New Business, annual",
+      "item": [
+        {
+          "name": "PG-N-after 1. Policy Status (polls until Issued)",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.collectionVariables.set(\"statusTry\",\"0\");",
+                  "setTimeout(function(){}, 4000);"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+                  "const j = pm.response.json();",
+                  "const em = JSON.stringify(j.messages||j.Messages||j.message||j.Message||\"\").slice(0,500); const T = (n,f) => pm.test(n, function(){ try { f(); } catch(e) { e.message += \" | server said: \" + em; throw e; } });",
+                  "const n = parseInt(pm.collectionVariables.get(\"statusTry\")||\"0\");",
+                  "if (j.ProposalStatus_CodeDesc !== \"Issued\" && n < 12) { pm.collectionVariables.set(\"statusTry\", String(n+1)); setTimeout(function(){}, 5000); postman.setNextRequest(pm.info.requestName); }",
+                  "else { T(\"Policy Issued after payment\", function () { pm.expect(j.ProposalStatus_CodeDesc).to.eql(\"Issued\"); }); if (j.PolicyNo) { console.log(\"PolicyNo: \" + j.PolicyNo); pm.collectionVariables.set(\"policyNo\", j.PolicyNo); } }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "description": "Returns the proposal and policy status. Mandatory: ProposalNo, AgentCode. Field rules are in the Request table of the document.",
+            "url": {
+              "raw": "{{baseUrl}}/partner/policyStatus",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "partner",
+                "policyStatus"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ProposalNo\": \"{{pn_PG-N}}\",\n  \"AgentCode\": \"{{agentCode}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "PG-N-after 2. Load Policy",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "setTimeout(function(){}, 4000);"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const j = pm.response.json();",
+                  "const em = JSON.stringify(j.messages||j.Messages||j.message||j.Message||\"\").slice(0,500); const T = (n,f) => pm.test(n, function(){ try { f(); } catch(e) { e.message += \" | server said: \" + em; throw e; } });",
+                  "const n = parseInt(pm.collectionVariables.get(\"lpTry\")||\"0\");",
+                  "if (!j.DuePremium && n < 12) { pm.collectionVariables.set(\"lpTry\", String(n+1)); setTimeout(function(){}, 5000); postman.setNextRequest(pm.info.requestName); }",
+                  "else { pm.collectionVariables.set(\"lpTry\",\"0\"); pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); }); T(\"Policy loaded (retries while the issued policy is still being stored)\", function () { pm.expect(j.DuePremium).to.be.above(0); pm.expect(j.PolicyLobList).to.be.an(\"array\"); }); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "description": "Returns the policy. Mandatory: AgentCode. Conditional: PolicyNo (Conditional); ProposalNo (Conditional). Field rules are in the Request table of the document.",
+            "url": {
+              "raw": "{{baseUrl}}/partner/loadPolicy",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "partner",
+                "loadPolicy"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"PolicyNo\": \"{{policyNo}}\",\n  \"AgentCode\": \"{{agentCode}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "PG-N-after 3. Policy Download (BASE64 PDF)",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "setTimeout(function(){}, 4000);"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const j = pm.response.json();",
+                  "const em = JSON.stringify(j.messages||j.Messages||j.message||j.Message||\"\").slice(0,500); const T = (n,f) => pm.test(n, function(){ try { f(); } catch(e) { e.message += \" | server said: \" + em; throw e; } });",
+                  "const n = parseInt(pm.collectionVariables.get(\"dlTry\")||\"0\");",
+                  "if (!j.ContentBase64 && n < 12) { pm.collectionVariables.set(\"dlTry\", String(n+1)); setTimeout(function(){}, 5000); postman.setNextRequest(pm.info.requestName); }",
+                  "else { pm.collectionVariables.set(\"dlTry\",\"0\"); pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); }); T(\"PDF returned (the policy schedule can take a few seconds to be stored; this request retries)\", function () { pm.expect(j.ContentType).to.eql(\"application/pdf\"); pm.expect(j.ContentBase64.length).to.be.above(1000); }); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "description": "Returns the policy schedule (LINK or BASE64). Mandatory: AgentCode. Conditional: ProposalNo (Conditional); PolicyNo (Conditional). Field rules are in the Request table of the document.",
+            "url": {
+              "raw": "{{baseUrl}}/partner/policyDocument",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "partner",
+                "policyDocument"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ProposalNo\": \"{{pn_PG-N}}\",\n  \"AgentCode\": \"{{agentCode}}\",\n  \"DocumentType\": \"01\",\n  \"Format\": \"BASE64\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Payment Gateway (108): After payment: Rollover, annual",
+      "item": [
+        {
+          "name": "PG-R-after 1. Policy Status (polls until Issued)",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.collectionVariables.set(\"statusTry\",\"0\");",
+                  "setTimeout(function(){}, 4000);"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+                  "const j = pm.response.json();",
+                  "const em = JSON.stringify(j.messages||j.Messages||j.message||j.Message||\"\").slice(0,500); const T = (n,f) => pm.test(n, function(){ try { f(); } catch(e) { e.message += \" | server said: \" + em; throw e; } });",
+                  "const n = parseInt(pm.collectionVariables.get(\"statusTry\")||\"0\");",
+                  "if (j.ProposalStatus_CodeDesc !== \"Issued\" && n < 12) { pm.collectionVariables.set(\"statusTry\", String(n+1)); setTimeout(function(){}, 5000); postman.setNextRequest(pm.info.requestName); }",
+                  "else { T(\"Policy Issued after payment\", function () { pm.expect(j.ProposalStatus_CodeDesc).to.eql(\"Issued\"); }); if (j.PolicyNo) { console.log(\"PolicyNo: \" + j.PolicyNo); pm.collectionVariables.set(\"policyNo\", j.PolicyNo); } }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "description": "Returns the proposal and policy status. Mandatory: ProposalNo, AgentCode. Field rules are in the Request table of the document.",
+            "url": {
+              "raw": "{{baseUrl}}/partner/policyStatus",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "partner",
+                "policyStatus"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ProposalNo\": \"{{pn_PG-R}}\",\n  \"AgentCode\": \"{{agentCode}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "PG-R-after 2. Load Policy",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "setTimeout(function(){}, 4000);"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const j = pm.response.json();",
+                  "const em = JSON.stringify(j.messages||j.Messages||j.message||j.Message||\"\").slice(0,500); const T = (n,f) => pm.test(n, function(){ try { f(); } catch(e) { e.message += \" | server said: \" + em; throw e; } });",
+                  "const n = parseInt(pm.collectionVariables.get(\"lpTry\")||\"0\");",
+                  "if (!j.DuePremium && n < 12) { pm.collectionVariables.set(\"lpTry\", String(n+1)); setTimeout(function(){}, 5000); postman.setNextRequest(pm.info.requestName); }",
+                  "else { pm.collectionVariables.set(\"lpTry\",\"0\"); pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); }); T(\"Policy loaded (retries while the issued policy is still being stored)\", function () { pm.expect(j.DuePremium).to.be.above(0); pm.expect(j.PolicyLobList).to.be.an(\"array\"); }); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "description": "Returns the policy. Mandatory: AgentCode. Conditional: PolicyNo (Conditional); ProposalNo (Conditional). Field rules are in the Request table of the document.",
+            "url": {
+              "raw": "{{baseUrl}}/partner/loadPolicy",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "partner",
+                "loadPolicy"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"PolicyNo\": \"{{policyNo}}\",\n  \"AgentCode\": \"{{agentCode}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "PG-R-after 3. Policy Download (BASE64 PDF)",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "setTimeout(function(){}, 4000);"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const j = pm.response.json();",
+                  "const em = JSON.stringify(j.messages||j.Messages||j.message||j.Message||\"\").slice(0,500); const T = (n,f) => pm.test(n, function(){ try { f(); } catch(e) { e.message += \" | server said: \" + em; throw e; } });",
+                  "const n = parseInt(pm.collectionVariables.get(\"dlTry\")||\"0\");",
+                  "if (!j.ContentBase64 && n < 12) { pm.collectionVariables.set(\"dlTry\", String(n+1)); setTimeout(function(){}, 5000); postman.setNextRequest(pm.info.requestName); }",
+                  "else { pm.collectionVariables.set(\"dlTry\",\"0\"); pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); }); T(\"PDF returned (the policy schedule can take a few seconds to be stored; this request retries)\", function () { pm.expect(j.ContentType).to.eql(\"application/pdf\"); pm.expect(j.ContentBase64.length).to.be.above(1000); }); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "description": "Returns the policy schedule (LINK or BASE64). Mandatory: AgentCode. Conditional: ProposalNo (Conditional); PolicyNo (Conditional). Field rules are in the Request table of the document.",
+            "url": {
+              "raw": "{{baseUrl}}/partner/policyDocument",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "partner",
+                "policyDocument"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ProposalNo\": \"{{pn_PG-R}}\",\n  \"AgentCode\": \"{{agentCode}}\",\n  \"DocumentType\": \"01\",\n  \"Format\": \"BASE64\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Payment Gateway (108): After payment: New vehicle, long term",
+      "item": [
+        {
+          "name": "PG-L-after 1. Policy Status (polls until Issued)",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.collectionVariables.set(\"statusTry\",\"0\");",
+                  "setTimeout(function(){}, 4000);"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+                  "const j = pm.response.json();",
+                  "const em = JSON.stringify(j.messages||j.Messages||j.message||j.Message||\"\").slice(0,500); const T = (n,f) => pm.test(n, function(){ try { f(); } catch(e) { e.message += \" | server said: \" + em; throw e; } });",
+                  "const n = parseInt(pm.collectionVariables.get(\"statusTry\")||\"0\");",
+                  "if (j.ProposalStatus_CodeDesc !== \"Issued\" && n < 12) { pm.collectionVariables.set(\"statusTry\", String(n+1)); setTimeout(function(){}, 5000); postman.setNextRequest(pm.info.requestName); }",
+                  "else { T(\"Policy Issued after payment\", function () { pm.expect(j.ProposalStatus_CodeDesc).to.eql(\"Issued\"); }); if (j.PolicyNo) { console.log(\"PolicyNo: \" + j.PolicyNo); pm.collectionVariables.set(\"policyNo\", j.PolicyNo); } }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "description": "Returns the proposal and policy status. Mandatory: ProposalNo, AgentCode. Field rules are in the Request table of the document.",
+            "url": {
+              "raw": "{{baseUrl}}/partner/policyStatus",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "partner",
+                "policyStatus"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ProposalNo\": \"{{pn_PG-L}}\",\n  \"AgentCode\": \"{{agentCode}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "PG-L-after 2. Load Policy",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "setTimeout(function(){}, 4000);"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const j = pm.response.json();",
+                  "const em = JSON.stringify(j.messages||j.Messages||j.message||j.Message||\"\").slice(0,500); const T = (n,f) => pm.test(n, function(){ try { f(); } catch(e) { e.message += \" | server said: \" + em; throw e; } });",
+                  "const n = parseInt(pm.collectionVariables.get(\"lpTry\")||\"0\");",
+                  "if (!j.DuePremium && n < 12) { pm.collectionVariables.set(\"lpTry\", String(n+1)); setTimeout(function(){}, 5000); postman.setNextRequest(pm.info.requestName); }",
+                  "else { pm.collectionVariables.set(\"lpTry\",\"0\"); pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); }); T(\"Policy loaded (retries while the issued policy is still being stored)\", function () { pm.expect(j.DuePremium).to.be.above(0); pm.expect(j.PolicyLobList).to.be.an(\"array\"); }); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "description": "Returns the policy. Mandatory: AgentCode. Conditional: PolicyNo (Conditional); ProposalNo (Conditional). Field rules are in the Request table of the document.",
+            "url": {
+              "raw": "{{baseUrl}}/partner/loadPolicy",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "partner",
+                "loadPolicy"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"PolicyNo\": \"{{policyNo}}\",\n  \"AgentCode\": \"{{agentCode}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "PG-L-after 3. Policy Download (BASE64 PDF)",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "setTimeout(function(){}, 4000);"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const j = pm.response.json();",
+                  "const em = JSON.stringify(j.messages||j.Messages||j.message||j.Message||\"\").slice(0,500); const T = (n,f) => pm.test(n, function(){ try { f(); } catch(e) { e.message += \" | server said: \" + em; throw e; } });",
+                  "const n = parseInt(pm.collectionVariables.get(\"dlTry\")||\"0\");",
+                  "if (!j.ContentBase64 && n < 12) { pm.collectionVariables.set(\"dlTry\", String(n+1)); setTimeout(function(){}, 5000); postman.setNextRequest(pm.info.requestName); }",
+                  "else { pm.collectionVariables.set(\"dlTry\",\"0\"); pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); }); T(\"PDF returned (the policy schedule can take a few seconds to be stored; this request retries)\", function () { pm.expect(j.ContentType).to.eql(\"application/pdf\"); pm.expect(j.ContentBase64.length).to.be.above(1000); }); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "description": "Returns the policy schedule (LINK or BASE64). Mandatory: AgentCode. Conditional: ProposalNo (Conditional); PolicyNo (Conditional). Field rules are in the Request table of the document.",
+            "url": {
+              "raw": "{{baseUrl}}/partner/policyDocument",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "partner",
+                "policyDocument"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ProposalNo\": \"{{pn_PG-L}}\",\n  \"AgentCode\": \"{{agentCode}}\",\n  \"DocumentType\": \"01\",\n  \"Format\": \"BASE64\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "gateway",
+      "value": "https://codev-in-gw.insuremo.com"
+    },
+    {
+      "key": "tenant",
+      "value": "proteccodev"
+    },
+    {
+      "key": "baseUrl",
+      "value": "https://codev-in-gw.insuremo.com/proteccodev/api-orchestration/v1/flow"
+    },
+    {
+      "key": "username",
+      "value": ""
+    },
+    {
+      "key": "password",
+      "value": ""
+    },
+    {
+      "key": "token",
+      "value": ""
+    },
+    {
+      "key": "agentCode",
+      "value": "PTY00000000000006"
+    },
+    {
+      "key": "orgCode",
+      "value": "90000"
+    },
+    {
+      "key": "proposalNo",
+      "value": ""
+    },
+    {
+      "key": "policyNo",
+      "value": ""
+    },
+    {
+      "key": "partyCode",
+      "value": ""
+    },
+    {
+      "key": "paymentLink",
+      "value": ""
+    },
+    {
+      "key": "kycFirst",
+      "value": ""
+    },
+    {
+      "key": "kycLast",
+      "value": ""
+    },
+    {
+      "key": "kycDob",
+      "value": ""
+    },
+    {
+      "key": "kycGender",
+      "value": ""
+    },
+    {
+      "key": "kycAddr1",
+      "value": ""
+    },
+    {
+      "key": "kycPin",
+      "value": ""
+    },
+    {
+      "key": "kycState",
+      "value": ""
+    },
+    {
+      "key": "kycArea",
+      "value": ""
+    },
+    {
+      "key": "kycCity",
+      "value": ""
+    },
+    {
+      "key": "kycDistrict",
+      "value": ""
+    },
+    {
+      "key": "kycCountry",
+      "value": ""
+    }
+  ]
+}
