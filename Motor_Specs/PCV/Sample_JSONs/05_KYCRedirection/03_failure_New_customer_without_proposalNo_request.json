@@ -4,5 +4,6 @@
   "partyType": "IND",
   "partyName": "Test Customer",
   "panNumber": "ABCDE1234F",
-  "returnUrl": "https://partner.example.com/kyc-return"
+  "redirectUrl": "https://partner.example.com/kyc-return",
+  "gstin": "27ABCDE1234F1Z5"
 }
