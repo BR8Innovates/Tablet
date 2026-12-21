@@ -234,6 +234,146 @@
       ]
     },
     {
+      "name": "3. KYC Redirection (new customer only; skip for the test customer)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"sourceType\": \"AP\",\n  \"partyIndicator\": \"N\",\n  \"partyType\": \"IND\",\n  \"proposalNo\": \"{{proposalNo}}\",\n  \"partyName\": \"AITest NUVAYV\",\n  \"panNumber\": \"HQQFR2288U\",\n  \"redirectUrl\": \"https://partner.example.com/kyc-return\",\n  \"gstin\": \"27ABCDE1234F1Z5\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/partner/KycInitiate",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "partner",
+            "KycInitiate"
+          ]
+        }
+      }
+    },
+    {
+      "name": "4. Submit Proposal: Payment Gateway 108",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"AgentCode\": \"{{agentCode}}\",\n  \"ProposalNo\": \"{{proposalNo}}\",\n  \"PolicyCustomerList\": [\n    {\n      \"CustomerType\": \"IndiCustomer\",\n      \"IN_Salutation\": \"2\",\n      \"FirstName\": \"AITest\",\n      \"MiddleName\": \"\",\n      \"LastName\": \"NUVAYV\",\n      \"GenderCode\": \"M\",\n      \"DateOfBirth\": \"2000-02-02\",\n      \"IdNo\": \"HQQFR2288U\",\n      \"Email\": \"autotest1796834482883@test.com\",\n      \"AddressLine1\": \"Address Line 1\",\n      \"AddressLine2\": \"Address Line 2\",\n      \"IN_PinCode\": \"502102\",\n      \"IN_Occupation\": \"3\",\n      \"IN_SourceOfIncome\": \"1\",\n      \"AnnualIncome\": 100000,\n      \"IsPep\": \"N\",\n      \"TermsAndConditions\": \"Y\",\n      \"DpdaConsent\": \"Y\",\n      \"HighRiskCustomer\": \"N\",\n      \"NegativeListMatch\": \"N\",\n      \"MarketingConsent\": \"Y\",\n      \"DataSharingConsent\": \"Y\",\n      \"IsVip\": \"Y\",\n      \"Telephone\": \"020-78787878\",\n      \"BusinessTel\": \"9942956918\",\n      \"IN_Area\": \"38822\",\n      \"IN_District\": \"7\"\n    }\n  ],\n  \"PolicyPaymentInfoList\": [\n    {\n      \"PayModeCode\": \"108\",\n      \"BillingType\": \"1\"\n    }\n  ],\n  \"CofConsentMode\": \"online\",\n  \"CofConsentedAt\": \"{{cofAt}}\",\n  \"PolicyNomineeList\": [\n    {\n      \"NomineeName\": \"Test Nominee\",\n      \"NomineeRelationship\": \"F\",\n      \"NomineeAge\": 62,\n      \"SharePercentage\": 100\n    }\n  ]\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/partner/proposal",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "partner",
+            "proposal"
+          ]
+        }
+      }
+    },
+    {
+      "name": "5. Payment (payment link)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"ProposalNo\": \"{{proposalNo}}\",\n  \"AgentCode\": \"{{agentCode}}\",\n  \"PolicyPaymentInfoList\": [\n    {\n      \"PayModeCode\": \"108\",\n      \"BillingType\": \"1\"\n    }\n  ],\n  \"ReturnUrl\": \"https://partner.example.com/payment/return\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/partner/payment",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "partner",
+            "payment"
+          ]
+        }
+      }
+    },
+    {
+      "name": "6. Policy Status",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"ProposalNo\": \"{{proposalNo}}\",\n  \"AgentCode\": \"{{agentCode}}\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/partner/policyStatus",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "partner",
+            "policyStatus"
+          ]
+        }
+      }
+    },
+    {
       "name": "2b. Create Proposal: CPAOwnerDriverCover N",
       "request": {
         "method": "POST",
@@ -326,76 +466,6 @@
       ]
     },
     {
-      "name": "KYC Redirection (new customer only)",
-      "request": {
-        "method": "POST",
-        "header": [
-          {
-            "key": "Content-Type",
-            "value": "application/json"
-          },
-          {
-            "key": "Authorization",
-            "value": "Bearer {{token}}"
-          }
-        ],
-        "body": {
-          "mode": "raw",
-          "raw": "{\n  \"sourceType\": \"AP\",\n  \"partyIndicator\": \"N\",\n  \"partyType\": \"IND\",\n  \"proposalNo\": \"{{proposalNo}}\",\n  \"partyName\": \"AITest NUVAYV\",\n  \"panNumber\": \"HQQFR2288U\",\n  \"redirectUrl\": \"https://partner.example.com/kyc-return\",\n  \"gstin\": \"27ABCDE1234F1Z5\"\n}",
-          "options": {
-            "raw": {
-              "language": "json"
-            }
-          }
-        },
-        "url": {
-          "raw": "{{baseUrl}}/partner/KycInitiate",
-          "host": [
-            "{{baseUrl}}"
-          ],
-          "path": [
-            "partner",
-            "KycInitiate"
-          ]
-        }
-      }
-    },
-    {
-      "name": "4. Submit Proposal: Payment Gateway 108",
-      "request": {
-        "method": "POST",
-        "header": [
-          {
-            "key": "Content-Type",
-            "value": "application/json"
-          },
-          {
-            "key": "Authorization",
-            "value": "Bearer {{token}}"
-          }
-        ],
-        "body": {
-          "mode": "raw",
-          "raw": "{\n  \"AgentCode\": \"{{agentCode}}\",\n  \"ProposalNo\": \"{{proposalNo}}\",\n  \"PolicyCustomerList\": [\n    {\n      \"CustomerType\": \"IndiCustomer\",\n      \"IN_Salutation\": \"2\",\n      \"FirstName\": \"AITest\",\n      \"MiddleName\": \"\",\n      \"LastName\": \"NUVAYV\",\n      \"GenderCode\": \"M\",\n      \"DateOfBirth\": \"2000-02-02\",\n      \"IdNo\": \"HQQFR2288U\",\n      \"Email\": \"autotest1796834482883@test.com\",\n      \"AddressLine1\": \"Address Line 1\",\n      \"AddressLine2\": \"Address Line 2\",\n      \"IN_PinCode\": \"502102\",\n      \"IN_Occupation\": \"3\",\n      \"IN_SourceOfIncome\": \"1\",\n      \"AnnualIncome\": 100000,\n      \"IsPep\": \"N\",\n      \"TermsAndConditions\": \"Y\",\n      \"DpdaConsent\": \"Y\",\n      \"HighRiskCustomer\": \"N\",\n      \"NegativeListMatch\": \"N\",\n      \"MarketingConsent\": \"Y\",\n      \"DataSharingConsent\": \"Y\",\n      \"IsVip\": \"Y\",\n      \"Telephone\": \"020-78787878\",\n      \"BusinessTel\": \"9942956918\",\n      \"IN_State\": \"36\",\n      \"IN_City\": \"41\",\n      \"IN_District\": \"7\",\n      \"IN_Area\": \"38822\",\n      \"Country\": \"7\"\n    }\n  ],\n  \"PolicyPaymentInfoList\": [\n    {\n      \"PayModeCode\": \"108\",\n      \"BillingType\": \"1\"\n    }\n  ],\n  \"CofConsentMode\": \"online\",\n  \"CofConsentedAt\": \"{{cofAt}}\",\n  \"PolicyNomineeList\": [\n    {\n      \"NomineeName\": \"Test Nominee\",\n      \"NomineeRelationship\": \"F\",\n      \"NomineeAge\": 62,\n      \"SharePercentage\": 100\n    }\n  ]\n}",
-          "options": {
-            "raw": {
-              "language": "json"
-            }
-          }
-        },
-        "url": {
-          "raw": "{{baseUrl}}/partner/proposal",
-          "host": [
-            "{{baseUrl}}"
-          ],
-          "path": [
-            "partner",
-            "proposal"
-          ]
-        }
-      }
-    },
-    {
       "name": "4b. Submit Proposal: Payment Gateway 108, financed vehicle",
       "request": {
         "method": "POST",
@@ -411,7 +481,7 @@
         ],
         "body": {
           "mode": "raw",
-          "raw": "{\n  \"AgentCode\": \"{{agentCode}}\",\n  \"ProposalNo\": \"{{proposalNo}}\",\n  \"PolicyCustomerList\": [\n    {\n      \"CustomerType\": \"IndiCustomer\",\n      \"IN_Salutation\": \"2\",\n      \"FirstName\": \"AITest\",\n      \"MiddleName\": \"\",\n      \"LastName\": \"NUVAYV\",\n      \"GenderCode\": \"M\",\n      \"DateOfBirth\": \"2000-02-02\",\n      \"IdNo\": \"HQQFR2288U\",\n      \"Email\": \"autotest1796834482883@test.com\",\n      \"AddressLine1\": \"Address Line 1\",\n      \"AddressLine2\": \"Address Line 2\",\n      \"IN_PinCode\": \"502102\",\n      \"IN_Occupation\": \"3\",\n      \"IN_SourceOfIncome\": \"1\",\n      \"AnnualIncome\": 100000,\n      \"IsPep\": \"N\",\n      \"TermsAndConditions\": \"Y\",\n      \"DpdaConsent\": \"Y\",\n      \"HighRiskCustomer\": \"N\",\n      \"NegativeListMatch\": \"N\",\n      \"MarketingConsent\": \"Y\",\n      \"DataSharingConsent\": \"Y\",\n      \"IsVip\": \"Y\",\n      \"Telephone\": \"020-78787878\",\n      \"BusinessTel\": \"9942956918\",\n      \"IN_State\": \"36\",\n      \"IN_City\": \"41\",\n      \"IN_District\": \"7\",\n      \"IN_Area\": \"38822\",\n      \"Country\": \"7\"\n    }\n  ],\n  \"PolicyFinancierList\": [\n    {\n      \"SequenceNumber\": 1,\n      \"FinancierAgreementType\": \"Hypothecation\",\n      \"FinancierName\": \"HDFC Bank Ltd\",\n      \"FinancierAddress\": \"Baner Road, Pune 411045\"\n    }\n  ],\n  \"PolicyPaymentInfoList\": [\n    {\n      \"PayModeCode\": \"108\",\n      \"BillingType\": \"1\"\n    }\n  ],\n  \"CofConsentMode\": \"online\",\n  \"CofConsentedAt\": \"{{cofAt}}\",\n  \"PolicyNomineeList\": [\n    {\n      \"NomineeName\": \"Test Nominee\",\n      \"NomineeRelationship\": \"F\",\n      \"NomineeAge\": 62,\n      \"SharePercentage\": 100\n    }\n  ]\n}",
+          "raw": "{\n  \"AgentCode\": \"{{agentCode}}\",\n  \"ProposalNo\": \"{{proposalNo}}\",\n  \"PolicyCustomerList\": [\n    {\n      \"CustomerType\": \"IndiCustomer\",\n      \"IN_Salutation\": \"2\",\n      \"FirstName\": \"AITest\",\n      \"MiddleName\": \"\",\n      \"LastName\": \"NUVAYV\",\n      \"GenderCode\": \"M\",\n      \"DateOfBirth\": \"2000-02-02\",\n      \"IdNo\": \"HQQFR2288U\",\n      \"Email\": \"autotest1796834482883@test.com\",\n      \"AddressLine1\": \"Address Line 1\",\n      \"AddressLine2\": \"Address Line 2\",\n      \"IN_PinCode\": \"502102\",\n      \"IN_Occupation\": \"3\",\n      \"IN_SourceOfIncome\": \"1\",\n      \"AnnualIncome\": 100000,\n      \"IsPep\": \"N\",\n      \"TermsAndConditions\": \"Y\",\n      \"DpdaConsent\": \"Y\",\n      \"HighRiskCustomer\": \"N\",\n      \"NegativeListMatch\": \"N\",\n      \"MarketingConsent\": \"Y\",\n      \"DataSharingConsent\": \"Y\",\n      \"IsVip\": \"Y\",\n      \"Telephone\": \"020-78787878\",\n      \"BusinessTel\": \"9942956918\",\n      \"IN_Area\": \"38822\",\n      \"IN_District\": \"7\"\n    }\n  ],\n  \"PolicyFinancierList\": [\n    {\n      \"SequenceNumber\": 1,\n      \"FinancierAgreementType\": \"Hypothecation\",\n      \"FinancierName\": \"HDFC Bank Ltd\",\n      \"FinancierAddress\": \"Baner Road, Pune 411045\"\n    }\n  ],\n  \"PolicyPaymentInfoList\": [\n    {\n      \"PayModeCode\": \"108\",\n      \"BillingType\": \"1\"\n    }\n  ],\n  \"CofConsentMode\": \"online\",\n  \"CofConsentedAt\": \"{{cofAt}}\",\n  \"PolicyNomineeList\": [\n    {\n      \"NomineeName\": \"Test Nominee\",\n      \"NomineeRelationship\": \"F\",\n      \"NomineeAge\": 62,\n      \"SharePercentage\": 100\n    }\n  ]\n}",
           "options": {
             "raw": {
               "language": "json"
@@ -429,6 +499,52 @@
           ]
         }
       }
+    },
+    {
+      "name": "2d. Create Proposal: for the float run",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"ProductCode\": \"P2W\",\n  \"InsurerProductCode\": \"1106\",\n  \"BusinessFrom\": \"Rollover\",\n  \"AgentCode\": \"IA000017\",\n  \"PolicyCustomerList\": [\n    {\n      \"CustomerType\": \"IndiCustomer\",\n      \"IsPolicyHolder\": \"Y\",\n      \"IN_PinCode\": \"502102\"\n    }\n  ],\n  \"PolicyLobList\": [\n    {\n      \"MotorPolicyType\": \"TP\",\n      \"TypeOfCoverOpted\": \"Annual\",\n      \"PolicyRiskList\": [\n        {\n          \"Variant\": \"2162025012\",\n          \"VehicleCategory\": \"21\",\n          \"TPTenure\": 1,\n          \"CPATerm\": 1,\n          \"CPAOwnerDriverCover\": \"Y\",\n          \"TPStartDate\": \"{{tpStart}}\",\n          \"TPEndDate\": \"{{tpEnd}}\",\n          \"CPAStartDate\": \"{{tpStart}}\",\n          \"CPAEndDate\": \"{{tpEnd}}\",\n          \"RTOCode\": \"PB36\",\n          \"PolicyCoverageList\": [\n            {\n              \"ProductElementCode\": \"MOTORTP\",\n              \"PolicyBenefitList\": [\n                {\n                  \"ProductElementCode\": \"BASICTP\"\n                }\n              ]\n            },\n            {\n              \"ProductElementCode\": \"PACOD\",\n              \"SumInsured\": 1500000\n            }\n          ],\n          \"RegistrationDate\": \"2025-06-20\",\n          \"ManufactureYearInteger\": 2025,\n          \"VehicleUsage\": \"PRIVATE\",\n          \"ChassisNo\": \"{{chassisNo}}\",\n          \"RegistrationNo\": \"{{regNo}}\",\n          \"EngineNo\": \"{{engineNo}}\",\n          \"OwnerSerialNumber\": 1,\n          \"ClaimInPreviousPolicy\": \"N\",\n          \"IsCNGLPGKitApplicable\": \"N\"\n        }\n      ]\n    }\n  ],\n  \"PrePolicyInfoList\": [\n    {\n      \"PrePolExpDate\": \"{{prevExp}}\",\n      \"MotorPolicyType\": \"TP\"\n    }\n  ]\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/partner/create-proposal",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "partner",
+            "create-proposal"
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "var j=pm.response.json();if(j.ProposalNo){pm.environment.set('proposalNo',j.ProposalNo);}"
+            ]
+          }
+        }
+      ]
     },
     {
       "name": "4c. Submit Proposal: Agent Float 120 (issues the policy, uses agent float)",
@@ -446,7 +562,7 @@
         ],
         "body": {
           "mode": "raw",
-          "raw": "{\n  \"AgentCode\": \"{{agentCode}}\",\n  \"ProposalNo\": \"{{proposalNo}}\",\n  \"PolicyCustomerList\": [\n    {\n      \"CustomerType\": \"IndiCustomer\",\n      \"IN_Salutation\": \"2\",\n      \"FirstName\": \"AITest\",\n      \"MiddleName\": \"\",\n      \"LastName\": \"NUVAYV\",\n      \"GenderCode\": \"M\",\n      \"DateOfBirth\": \"2000-02-02\",\n      \"IdNo\": \"HQQFR2288U\",\n      \"Email\": \"autotest1796834482883@test.com\",\n      \"AddressLine1\": \"Address Line 1\",\n      \"AddressLine2\": \"Address Line 2\",\n      \"IN_PinCode\": \"502102\",\n      \"IN_Occupation\": \"3\",\n      \"IN_SourceOfIncome\": \"1\",\n      \"AnnualIncome\": 100000,\n      \"IsPep\": \"N\",\n      \"TermsAndConditions\": \"Y\",\n      \"DpdaConsent\": \"Y\",\n      \"HighRiskCustomer\": \"N\",\n      \"NegativeListMatch\": \"N\",\n      \"MarketingConsent\": \"Y\",\n      \"DataSharingConsent\": \"Y\",\n      \"IsVip\": \"Y\",\n      \"Telephone\": \"020-78787878\",\n      \"BusinessTel\": \"9942956918\",\n      \"IN_State\": \"36\",\n      \"IN_City\": \"41\",\n      \"IN_District\": \"7\",\n      \"IN_Area\": \"38822\",\n      \"Country\": \"7\"\n    }\n  ],\n  \"PolicyPaymentInfoList\": [\n    {\n      \"PayModeCode\": \"120\",\n      \"BillingType\": \"2\"\n    }\n  ],\n  \"CofConsentMode\": \"online\",\n  \"CofConsentedAt\": \"{{cofAt}}\",\n  \"PolicyNomineeList\": [\n    {\n      \"NomineeName\": \"Test Nominee\",\n      \"NomineeRelationship\": \"F\",\n      \"NomineeAge\": 62,\n      \"SharePercentage\": 100\n    }\n  ]\n}",
+          "raw": "{\n  \"AgentCode\": \"{{agentCode}}\",\n  \"ProposalNo\": \"{{proposalNo}}\",\n  \"PolicyCustomerList\": [\n    {\n      \"CustomerType\": \"IndiCustomer\",\n      \"IN_Salutation\": \"2\",\n      \"FirstName\": \"AITest\",\n      \"MiddleName\": \"\",\n      \"LastName\": \"NUVAYV\",\n      \"GenderCode\": \"M\",\n      \"DateOfBirth\": \"2000-02-02\",\n      \"IdNo\": \"HQQFR2288U\",\n      \"Email\": \"autotest1796834482883@test.com\",\n      \"AddressLine1\": \"Address Line 1\",\n      \"AddressLine2\": \"Address Line 2\",\n      \"IN_PinCode\": \"502102\",\n      \"IN_Occupation\": \"3\",\n      \"IN_SourceOfIncome\": \"1\",\n      \"AnnualIncome\": 100000,\n      \"IsPep\": \"N\",\n      \"TermsAndConditions\": \"Y\",\n      \"DpdaConsent\": \"Y\",\n      \"HighRiskCustomer\": \"N\",\n      \"NegativeListMatch\": \"N\",\n      \"MarketingConsent\": \"Y\",\n      \"DataSharingConsent\": \"Y\",\n      \"IsVip\": \"Y\",\n      \"Telephone\": \"020-78787878\",\n      \"BusinessTel\": \"9942956918\",\n      \"IN_Area\": \"38822\",\n      \"IN_District\": \"7\"\n    }\n  ],\n  \"PolicyPaymentInfoList\": [\n    {\n      \"PayModeCode\": \"120\",\n      \"BillingType\": \"2\"\n    }\n  ],\n  \"CofConsentMode\": \"online\",\n  \"CofConsentedAt\": \"{{cofAt}}\",\n  \"PolicyNomineeList\": [\n    {\n      \"NomineeName\": \"Test Nominee\",\n      \"NomineeRelationship\": \"F\",\n      \"NomineeAge\": 62,\n      \"SharePercentage\": 100\n    }\n  ]\n}",
           "options": {
             "raw": {
               "language": "json"
@@ -466,42 +582,7 @@
       }
     },
     {
-      "name": "5. Payment (payment link)",
-      "request": {
-        "method": "POST",
-        "header": [
-          {
-            "key": "Content-Type",
-            "value": "application/json"
-          },
-          {
-            "key": "Authorization",
-            "value": "Bearer {{token}}"
-          }
-        ],
-        "body": {
-          "mode": "raw",
-          "raw": "{\n  \"ProposalNo\": \"{{proposalNo}}\",\n  \"AgentCode\": \"{{agentCode}}\",\n  \"PolicyPaymentInfoList\": [\n    {\n      \"PayModeCode\": \"108\",\n      \"BillingType\": \"1\"\n    }\n  ],\n  \"ReturnUrl\": \"https://partner.example.com/payment/return\"\n}",
-          "options": {
-            "raw": {
-              "language": "json"
-            }
-          }
-        },
-        "url": {
-          "raw": "{{baseUrl}}/partner/payment",
-          "host": [
-            "{{baseUrl}}"
-          ],
-          "path": [
-            "partner",
-            "payment"
-          ]
-        }
-      }
-    },
-    {
-      "name": "6. Policy Status",
+      "name": "6b. Policy Status: after issue",
       "request": {
         "method": "POST",
         "header": [
@@ -629,7 +710,6 @@
           "var ist=new Date(Date.now()+19800000).toISOString().slice(0,19)+'+05:30';cv.set('cofAt',ist);",
           "var r=function(n){var s='';for(var i=0;i<n;i++)s+=Math.floor(Math.random()*10);return s;};",
           "if(pm.info.requestName==='Get Token'||/Create Proposal/.test(pm.info.requestName)&&pm.info.requestName.indexOf('(new vehicle)')<0||!cv.get('regNo')){cv.set('regNo','JK20AB'+r(4));cv.set('engineNo','K12MN'+r(7));cv.set('chassisNo','MA3EWDE1G'+r(8));}",
-          "cv.set('today',d(0));",
           "cv.set('today',d(0));"
         ]
       }
