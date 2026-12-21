@@ -1,0 +1,117 @@
+{
+  "ProductCode": "PCAR",
+  "InsurerProductCode": "1005",
+  "BusinessFrom": "Rollover",
+  "AgentCode": "<agent code>",
+  "PolicyCustomerList": [
+    {
+      "CustomerType": "IndiCustomer",
+      "IsPolicyHolder": "Y",
+      "IN_Salutation": "2",
+      "FirstName": "Test",
+      "LastName": "Customer",
+      "GenderCode": "M",
+      "DateOfBirth": "1990-01-15",
+      "IdNo": "ABCDE1234F",
+      "BusinessTel": "9876543210",
+      "Email": "test.customer@example.com",
+      "AddressLine1": "Test Address Line 1",
+      "AddressLine2": "Test Address Line 2",
+      "IN_PinCode": "411033",
+      "IN_State": "27",
+      "IN_City": "6079",
+      "IN_District": "433",
+      "IN_Area": "15320",
+      "Country": "7",
+      "IN_Occupation": "3",
+      "AnnualIncome": 500000,
+      "IN_SourceOfIncome": "1",
+      "IsPep": "N",
+      "TermsAndConditions": "Y",
+      "DpdaConsent": "Y"
+    }
+  ],
+  "PolicyLobList": [
+    {
+      "MotorPolicyType": "TP",
+      "TypeOfCoverOpted": "Annual",
+      "PolicyRiskList": [
+        {
+          "Variant": "1020032006",
+          "VehicleCategory": "11",
+          "TPTenure": 1,
+          "CPATerm": 1,
+          "CPAOwnerDriverCover": "Y",
+          "TPStartDate": "2026-12-24",
+          "TPEndDate": "2027-12-23T23:59:59",
+          "CPAStartDate": "2026-12-24",
+          "CPAEndDate": "2027-12-23T23:59:59",
+          "RTOCode": "JK20",
+          "PolicyCoverageList": [
+            {
+              "ProductElementCode": "MOTORTP",
+              "PolicyBenefitList": [
+                {
+                  "ProductElementCode": "BASICTP"
+                },
+                {
+                  "ProductElementCode": "IMT20",
+                  "TPPDLimit": 750000
+                }
+              ]
+            },
+            {
+              "ProductElementCode": "PACOD",
+              "SumInsured": 1500000
+            }
+          ],
+          "RegistrationDate": "2025-06-20",
+          "ManufactureYearInteger": 2025,
+          "IsCNGLPGKitApplicable": "N",
+          "VehicleUsage": "PRIVATE",
+          "IsExternalCNGLPGKitFitted": "N",
+          "RegistrationNo": "<registration number>",
+          "EngineNo": "<engine no>",
+          "ChassisNo": "<chassis no>",
+          "OwnerSerialNumber": 1,
+          "IsFinancedVehicle": "N",
+          "IsNewVehicle": "N",
+          "MultipleClaimsInLast5Years": "N",
+          "ConsecutiveClaimCountInPast2Years": "N",
+          "IsPUCCertificateValid": "Y",
+          "VehicleMake": "1020",
+          "VehicleModel": "1020032",
+          "FuelType": "PETROL",
+          "VehicleBodyType": "HATCHBACK",
+          "EngineCapacity": 998,
+          "SeatingCapacity": 5,
+          "RTOZone": "ZoneB"
+        }
+      ]
+    }
+  ],
+  "PrePolicyInfoList": [
+    {
+      "IN_Insurer": "ACKO",
+      "PrePolNo": "PREV-POL-0001",
+      "PrePolEffDate": "2025-12-23",
+      "PrePolExpDate": "2026-12-23",
+      "MotorPolicyType": "TP",
+      "TPEffectiveDate": "2025-12-23",
+      "TPExpiryDate": "2026-12-23"
+    }
+  ],
+  "PolicyNomineeList": [
+    {
+      "SharePercentage": 100
+    }
+  ],
+  "OrgCode": "41000",
+  "ProposalDate": "2026-12-21",
+  "EffectiveDate": "2026-12-24",
+  "ExpiryDate": "2027-12-23T23:59:59",
+  "LocalCurrencyCode": "INR",
+  "PremiumCurrencyCode": "INR",
+  "PremiumLocalExchangeRate": 1,
+  "ProductVersion": "1.0"
+}
