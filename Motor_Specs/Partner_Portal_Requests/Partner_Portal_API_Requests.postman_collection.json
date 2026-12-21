@@ -25,7 +25,14 @@
           }
         },
         "url": {
-          "raw": "{{gateway}}/cas/get-token"
+          "raw": "{{gateway}}/cas/get-token",
+          "host": [
+            "{{gateway}}"
+          ],
+          "path": [
+            "cas",
+            "get-token"
+          ]
         }
       },
       "event": [
@@ -64,7 +71,14 @@
           }
         },
         "url": {
-          "raw": "{{baseUrl}}/partner/kycStatus"
+          "raw": "{{baseUrl}}/partner/kycStatus",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "partner",
+            "kycStatus"
+          ]
         }
       }
     },
@@ -92,7 +106,14 @@
           }
         },
         "url": {
-          "raw": "{{baseUrl}}/partner/quickQuote"
+          "raw": "{{baseUrl}}/partner/quickQuote",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "partner",
+            "quickQuote"
+          ]
         }
       }
     },
@@ -120,7 +141,14 @@
           }
         },
         "url": {
-          "raw": "{{baseUrl}}/partner/create-proposal"
+          "raw": "{{baseUrl}}/partner/create-proposal",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "partner",
+            "create-proposal"
+          ]
         }
       },
       "event": [
@@ -159,7 +187,14 @@
           }
         },
         "url": {
-          "raw": "{{baseUrl}}/partner/KycInitiate"
+          "raw": "{{baseUrl}}/partner/KycInitiate",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "partner",
+            "KycInitiate"
+          ]
         }
       }
     },
@@ -187,7 +222,14 @@
           }
         },
         "url": {
-          "raw": "{{baseUrl}}/partner/proposal"
+          "raw": "{{baseUrl}}/partner/proposal",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "partner",
+            "proposal"
+          ]
         }
       },
       "event": [
@@ -226,7 +268,14 @@
           }
         },
         "url": {
-          "raw": "{{baseUrl}}/partner/payment"
+          "raw": "{{baseUrl}}/partner/payment",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "partner",
+            "payment"
+          ]
         }
       }
     },
@@ -254,7 +303,14 @@
           }
         },
         "url": {
-          "raw": "{{baseUrl}}/partner/proposal"
+          "raw": "{{baseUrl}}/partner/proposal",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "partner",
+            "proposal"
+          ]
         }
       },
       "event": [
@@ -293,7 +349,14 @@
           }
         },
         "url": {
-          "raw": "{{baseUrl}}/partner/policyStatus"
+          "raw": "{{baseUrl}}/partner/policyStatus",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "partner",
+            "policyStatus"
+          ]
         }
       },
       "event": [
@@ -332,7 +395,14 @@
           }
         },
         "url": {
-          "raw": "{{baseUrl}}/partner/loadPolicy"
+          "raw": "{{baseUrl}}/partner/loadPolicy",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "partner",
+            "loadPolicy"
+          ]
         }
       }
     },
@@ -360,7 +430,14 @@
           }
         },
         "url": {
-          "raw": "{{baseUrl}}/partner/policyDocument"
+          "raw": "{{baseUrl}}/partner/policyDocument",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "partner",
+            "policyDocument"
+          ]
         }
       }
     }
@@ -420,6 +497,30 @@
     },
     {
       "key": "chassisNo",
+      "value": ""
+    },
+    {
+      "key": "gateway",
+      "value": "https://codev-in-gw.insuremo.com"
+    },
+    {
+      "key": "tenant",
+      "value": "proteccodev"
+    },
+    {
+      "key": "baseUrl",
+      "value": "https://codev-in-gw.insuremo.com/proteccodev/api-orchestration/v1/flow"
+    },
+    {
+      "key": "agentCode",
+      "value": "IA000017"
+    },
+    {
+      "key": "username",
+      "value": ""
+    },
+    {
+      "key": "password",
       "value": ""
     }
   ]
