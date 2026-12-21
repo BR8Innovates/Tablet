@@ -84,7 +84,11 @@ PCAR sample data. Dates: `tpStart` = T+3, `tpEnd` = tpStart + 1 year - 1 day at 
           "ManufactureYearInteger": 2025,
           "IsCNGLPGKitApplicable": "N",
           "VehicleUsage": "PRIVATE",
-          "IsExternalCNGLPGKitFitted": "N"
+          "IsExternalCNGLPGKitFitted": "N",
+          "RegistrationNo": "{{regNo}}",
+          "EngineNo": "{{engineNo}}",
+          "ChassisNo": "{{chassisNo}}",
+          "OwnerSerialNumber": 1
         }
       ]
     }
@@ -147,7 +151,11 @@ PCAR sample data. Dates: `tpStart` = T+3, `tpEnd` = tpStart + 1 year - 1 day at 
           "ManufactureYearInteger": 2025,
           "IsCNGLPGKitApplicable": "N",
           "VehicleUsage": "PRIVATE",
-          "IsExternalCNGLPGKitFitted": "N"
+          "IsExternalCNGLPGKitFitted": "N",
+          "RegistrationNo": "{{regNo}}",
+          "EngineNo": "{{engineNo}}",
+          "ChassisNo": "{{chassisNo}}",
+          "OwnerSerialNumber": 1
         }
       ]
     }
