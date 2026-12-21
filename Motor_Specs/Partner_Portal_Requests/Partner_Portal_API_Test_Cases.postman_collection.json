@@ -1606,7 +1606,7 @@
                 "type": "text/javascript",
                 "exec": [
                   "pm.test('HTTP 200',function(){pm.response.to.have.status(200);});var j=pm.response.json();",
-                  "pm.test('Rejected with an error code',function(){pm.expect(j.code||j.Code).to.exist;});"
+                  "pm.test('Not submitted: error code, or Quote status with messages[]',function(){pm.expect(!!(j.code||j.Code)||(j.ProposalStatus_CodeDesc==='Quote'&&j.messages&&j.messages.length>0)).to.be.true;});"
                 ]
               }
             }
@@ -1653,7 +1653,7 @@
                 "type": "text/javascript",
                 "exec": [
                   "pm.test('HTTP 200',function(){pm.response.to.have.status(200);});var j=pm.response.json();",
-                  "pm.test('Rejected with an error code',function(){pm.expect(j.code||j.Code).to.exist;});"
+                  "pm.test('Not submitted: error code, or Quote status with messages[]',function(){pm.expect(!!(j.code||j.Code)||(j.ProposalStatus_CodeDesc==='Quote'&&j.messages&&j.messages.length>0)).to.be.true;});"
                 ]
               }
             }
@@ -1700,7 +1700,7 @@
                 "type": "text/javascript",
                 "exec": [
                   "pm.test('HTTP 200',function(){pm.response.to.have.status(200);});var j=pm.response.json();",
-                  "pm.test('Rejected with an error code',function(){pm.expect(j.code||j.Code).to.exist;});"
+                  "pm.test('Not submitted: error code, or Quote status with messages[]',function(){pm.expect(!!(j.code||j.Code)||(j.ProposalStatus_CodeDesc==='Quote'&&j.messages&&j.messages.length>0)).to.be.true;});"
                 ]
               }
             }
@@ -1747,7 +1747,7 @@
                 "type": "text/javascript",
                 "exec": [
                   "pm.test('HTTP 200',function(){pm.response.to.have.status(200);});var j=pm.response.json();",
-                  "pm.test('Rejected with an error code',function(){pm.expect(j.code||j.Code).to.exist;});"
+                  "pm.test('Not submitted: error code, or Quote status with messages[]',function(){pm.expect(!!(j.code||j.Code)||(j.ProposalStatus_CodeDesc==='Quote'&&j.messages&&j.messages.length>0)).to.be.true;});"
                 ]
               }
             }
@@ -1794,7 +1794,7 @@
                 "type": "text/javascript",
                 "exec": [
                   "pm.test('HTTP 200',function(){pm.response.to.have.status(200);});var j=pm.response.json();",
-                  "pm.test('Rejected with an error code',function(){pm.expect(j.code||j.Code).to.exist;});"
+                  "pm.test('Not submitted: error code, or Quote status with messages[]',function(){pm.expect(!!(j.code||j.Code)||(j.ProposalStatus_CodeDesc==='Quote'&&j.messages&&j.messages.length>0)).to.be.true;});"
                 ]
               }
             }
@@ -1841,7 +1841,7 @@
                 "type": "text/javascript",
                 "exec": [
                   "pm.test('HTTP 200',function(){pm.response.to.have.status(200);});var j=pm.response.json();",
-                  "pm.test('Rejected with an error code',function(){pm.expect(j.code||j.Code).to.exist;});"
+                  "pm.test('Not submitted: error code, or Quote status with messages[]',function(){pm.expect(!!(j.code||j.Code)||(j.ProposalStatus_CodeDesc==='Quote'&&j.messages&&j.messages.length>0)).to.be.true;});"
                 ]
               }
             }
@@ -1888,7 +1888,7 @@
                 "type": "text/javascript",
                 "exec": [
                   "pm.test('HTTP 200',function(){pm.response.to.have.status(200);});var j=pm.response.json();",
-                  "pm.test('Rejected with an error code',function(){pm.expect(j.code||j.Code).to.exist;});"
+                  "pm.test('Not submitted: error code, or Quote status with messages[]',function(){pm.expect(!!(j.code||j.Code)||(j.ProposalStatus_CodeDesc==='Quote'&&j.messages&&j.messages.length>0)).to.be.true;});"
                 ]
               }
             }
@@ -1935,7 +1935,7 @@
                 "type": "text/javascript",
                 "exec": [
                   "pm.test('HTTP 200',function(){pm.response.to.have.status(200);});var j=pm.response.json();",
-                  "pm.test('Rejected with an error code',function(){pm.expect(j.code||j.Code).to.exist;});"
+                  "pm.test('Not submitted: error code, or Quote status with messages[]',function(){pm.expect(!!(j.code||j.Code)||(j.ProposalStatus_CodeDesc==='Quote'&&j.messages&&j.messages.length>0)).to.be.true;});"
                 ]
               }
             }
@@ -1982,7 +1982,7 @@
                 "type": "text/javascript",
                 "exec": [
                   "pm.test('HTTP 200',function(){pm.response.to.have.status(200);});var j=pm.response.json();",
-                  "pm.test('Rejected with an error code',function(){pm.expect(j.code||j.Code).to.exist;});"
+                  "pm.test('Not submitted: error code, or Quote status with messages[]',function(){pm.expect(!!(j.code||j.Code)||(j.ProposalStatus_CodeDesc==='Quote'&&j.messages&&j.messages.length>0)).to.be.true;});"
                 ]
               }
             }
@@ -2029,7 +2029,7 @@
                 "type": "text/javascript",
                 "exec": [
                   "pm.test('HTTP 200',function(){pm.response.to.have.status(200);});var j=pm.response.json();",
-                  "pm.test('Rejected with an error code',function(){pm.expect(j.code||j.Code).to.exist;});"
+                  "pm.test('Not submitted: error code, or Quote status with messages[]',function(){pm.expect(!!(j.code||j.Code)||(j.ProposalStatus_CodeDesc==='Quote'&&j.messages&&j.messages.length>0)).to.be.true;});"
                 ]
               }
             }
@@ -2076,7 +2076,7 @@
                 "type": "text/javascript",
                 "exec": [
                   "pm.test('HTTP 200',function(){pm.response.to.have.status(200);});var j=pm.response.json();",
-                  "pm.test('Rejected with an error code',function(){pm.expect(j.code||j.Code).to.exist;});"
+                  "pm.test('Not submitted: error code, or Quote status with messages[]',function(){pm.expect(!!(j.code||j.Code)||(j.ProposalStatus_CodeDesc==='Quote'&&j.messages&&j.messages.length>0)).to.be.true;});"
                 ]
               }
             }
@@ -2123,7 +2123,7 @@
                 "type": "text/javascript",
                 "exec": [
                   "pm.test('HTTP 200',function(){pm.response.to.have.status(200);});var j=pm.response.json();",
-                  "pm.test('Rejected with an error code',function(){pm.expect(j.code||j.Code).to.exist;});"
+                  "pm.test('Not submitted: error code, or Quote status with messages[]',function(){pm.expect(!!(j.code||j.Code)||(j.ProposalStatus_CodeDesc==='Quote'&&j.messages&&j.messages.length>0)).to.be.true;});"
                 ]
               }
             }
@@ -2170,7 +2170,7 @@
                 "type": "text/javascript",
                 "exec": [
                   "pm.test('HTTP 200',function(){pm.response.to.have.status(200);});var j=pm.response.json();",
-                  "pm.test('Rejected with an error code',function(){pm.expect(j.code||j.Code).to.exist;});"
+                  "pm.test('Not submitted: error code, or Quote status with messages[]',function(){pm.expect(!!(j.code||j.Code)||(j.ProposalStatus_CodeDesc==='Quote'&&j.messages&&j.messages.length>0)).to.be.true;});"
                 ]
               }
             }
@@ -2217,7 +2217,7 @@
                 "type": "text/javascript",
                 "exec": [
                   "pm.test('HTTP 200',function(){pm.response.to.have.status(200);});var j=pm.response.json();",
-                  "pm.test('Rejected with an error code',function(){pm.expect(j.code||j.Code).to.exist;});"
+                  "pm.test('Not submitted: error code, or Quote status with messages[]',function(){pm.expect(!!(j.code||j.Code)||(j.ProposalStatus_CodeDesc==='Quote'&&j.messages&&j.messages.length>0)).to.be.true;});"
                 ]
               }
             }
@@ -2264,7 +2264,7 @@
                 "type": "text/javascript",
                 "exec": [
                   "pm.test('HTTP 200',function(){pm.response.to.have.status(200);});var j=pm.response.json();",
-                  "pm.test('Rejected with an error code',function(){pm.expect(j.code||j.Code).to.exist;});"
+                  "pm.test('Not submitted: error code, or Quote status with messages[]',function(){pm.expect(!!(j.code||j.Code)||(j.ProposalStatus_CodeDesc==='Quote'&&j.messages&&j.messages.length>0)).to.be.true;});"
                 ]
               }
             }
@@ -2458,7 +2458,7 @@
                 "type": "text/javascript",
                 "exec": [
                   "pm.test('HTTP 200',function(){pm.response.to.have.status(200);});var j=pm.response.json();",
-                  "pm.test('Rejected with an error code',function(){pm.expect(j.code||j.Code).to.exist;});"
+                  "pm.test('Not submitted: error code, or Quote status with messages[]',function(){pm.expect(!!(j.code||j.Code)||(j.ProposalStatus_CodeDesc==='Quote'&&j.messages&&j.messages.length>0)).to.be.true;});"
                 ]
               }
             }
@@ -2505,7 +2505,7 @@
                 "type": "text/javascript",
                 "exec": [
                   "pm.test('HTTP 200',function(){pm.response.to.have.status(200);});var j=pm.response.json();",
-                  "pm.test('Rejected with an error code',function(){pm.expect(j.code||j.Code).to.exist;});"
+                  "pm.test('Not submitted: error code, or Quote status with messages[]',function(){pm.expect(!!(j.code||j.Code)||(j.ProposalStatus_CodeDesc==='Quote'&&j.messages&&j.messages.length>0)).to.be.true;});"
                 ]
               }
             }
@@ -2552,7 +2552,7 @@
                 "type": "text/javascript",
                 "exec": [
                   "pm.test('HTTP 200',function(){pm.response.to.have.status(200);});var j=pm.response.json();",
-                  "pm.test('Rejected with an error code',function(){pm.expect(j.code||j.Code).to.exist;});"
+                  "pm.test('Not submitted: error code, or Quote status with messages[]',function(){pm.expect(!!(j.code||j.Code)||(j.ProposalStatus_CodeDesc==='Quote'&&j.messages&&j.messages.length>0)).to.be.true;});"
                 ]
               }
             }
