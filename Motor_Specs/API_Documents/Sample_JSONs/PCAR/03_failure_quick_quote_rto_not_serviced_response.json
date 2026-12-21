@@ -1,0 +1,11 @@
+{
+  "code": "MO-PA-Validation-B4000",
+  "message": "Policy Validation Error",
+  "messages": [
+    {
+      "code": "MO-PA-Validation-B4000",
+      "message": "validation failed: [ Field RTO Zone / Rating Zone is mandatory.]"
+    }
+  ],
+  "status": 400
+}

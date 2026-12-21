@@ -1,0 +1,50 @@
+{
+  "ProductCode": "PCAR",
+  "InsurerProductCode": "1005",
+  "BusinessFrom": "Rollover",
+  "AgentCode": "IA000017",
+  "PolicyCustomerList": [
+    {
+      "CustomerType": "IndiCustomer",
+      "IsPolicyHolder": "Y",
+      "IN_PinCode": "502102"
+    }
+  ],
+  "PolicyLobList": [
+    {
+      "MotorPolicyType": "TP",
+      "TypeOfCoverOpted": "Annual",
+      "PolicyRiskList": [
+        {
+          "VehicleCategory": "11",
+          "TPTenure": 1,
+          "CPATerm": 1,
+          "CPAOwnerDriverCover": "Y",
+          "TPStartDate": "2026-12-23",
+          "TPEndDate": "2027-12-22T23:59:59",
+          "CPAStartDate": "2026-12-23",
+          "CPAEndDate": "2027-12-22T23:59:59",
+          "RTOCode": "JK20",
+          "PolicyCoverageList": [
+            {
+              "ProductElementCode": "MOTORTP",
+              "PolicyBenefitList": [
+                {
+                  "ProductElementCode": "BASICTP"
+                }
+              ]
+            },
+            {
+              "ProductElementCode": "PACOD",
+              "SumInsured": 1500000
+            }
+          ],
+          "RegistrationDate": "2025-06-20",
+          "ManufactureYearInteger": 2025,
+          "VehicleUsage": "PRIVATE",
+          "ChassisNo": "MA3EWDE1G73656100"
+        }
+      ]
+    }
+  ]
+}

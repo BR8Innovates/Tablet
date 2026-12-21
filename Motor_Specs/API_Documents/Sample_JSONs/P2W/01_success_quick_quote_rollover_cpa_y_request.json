@@ -1,0 +1,63 @@
+{
+  "ProductCode": "P2W",
+  "InsurerProductCode": "1106",
+  "BusinessFrom": "Rollover",
+  "AgentCode": "IA000017",
+  "PolicyCustomerList": [
+    {
+      "CustomerType": "IndiCustomer",
+      "IsPolicyHolder": "Y",
+      "IN_PinCode": "502102"
+    }
+  ],
+  "PolicyLobList": [
+    {
+      "MotorPolicyType": "TP",
+      "TypeOfCoverOpted": "Annual",
+      "PolicyRiskList": [
+        {
+          "Variant": "2162025012",
+          "VehicleCategory": "21",
+          "TPTenure": 1,
+          "CPATerm": 1,
+          "CPAOwnerDriverCover": "Y",
+          "TPStartDate": "2026-12-23",
+          "TPEndDate": "2027-12-22T23:59:59",
+          "CPAStartDate": "2026-12-23",
+          "CPAEndDate": "2027-12-22T23:59:59",
+          "RTOCode": "PB36",
+          "PolicyCoverageList": [
+            {
+              "ProductElementCode": "MOTORTP",
+              "PolicyBenefitList": [
+                {
+                  "ProductElementCode": "BASICTP"
+                },
+                {
+                  "ProductElementCode": "IMT20",
+                  "TPPDLimit": 100000
+                }
+              ]
+            },
+            {
+              "ProductElementCode": "PACOD",
+              "SumInsured": 1500000
+            }
+          ],
+          "RegistrationDate": "2025-06-20",
+          "ManufactureYearInteger": 2025,
+          "VehicleUsage": "PRIVATE",
+          "ChassisNo": "MA3EWDE1G68938303",
+          "IsCNGLPGKitApplicable": "N",
+          "IsExternalCNGLPGKitFitted": "N"
+        }
+      ]
+    }
+  ],
+  "PrePolicyInfoList": [
+    {
+      "PrePolExpDate": "2026-12-22",
+      "MotorPolicyType": "TP"
+    }
+  ]
+}

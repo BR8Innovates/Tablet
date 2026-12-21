@@ -1,0 +1,65 @@
+{
+  "AgentCode": "IA000017",
+  "BeforeVatPremium": 714,
+  "BusinessFrom": "Rollover",
+  "CGST": 0,
+  "ChannelType": "PAPI",
+  "DuePremium": 843,
+  "EffectiveDate": "2026-12-23",
+  "ExpiryDate": "2027-12-22T23:59:59",
+  "IGST": 129,
+  "IN_StateOfficeCode": "33",
+  "InsurerProductCode": "1106",
+  "IsPremiumCalcSuccess": "Y",
+  "OrgCode": "41000",
+  "PolicyCustomerList": [
+    {
+      "IN_PinCode": "502102",
+      "IN_State": "TELANGANA"
+    }
+  ],
+  "PolicyLobList": [
+    {
+      "MotorPolicyType": "TP",
+      "PolicyRiskList": [
+        {
+          "CPAOwnerDriverCover": "N",
+          "EngineCapacity": 109,
+          "FuelType": "PETROL",
+          "IsNewVehicle": "N",
+          "PolicyCoverageList": [
+            {
+              "BeforeVatPremium": 714,
+              "CoverageName": "Liability to Third Parties",
+              "DuePremium": 843,
+              "PolicyBenefitList": [
+                {
+                  "BeforeVatPremium": 714,
+                  "CoverageName": "Third Party Bodily Injury",
+                  "ProductElementCode": "BASICTP",
+                  "SumInsured": 9999999999
+                }
+              ],
+              "ProductElementCode": "MOTORTP",
+              "SumInsured": 9999999999
+            }
+          ],
+          "SeatingCapacity": 2,
+          "TPEndDate": "2027-12-22T23:59:59",
+          "TPStartDate": "2026-12-23",
+          "TPTenure": 1,
+          "Variant": "2162025012",
+          "VehicleBodyType": "STREET",
+          "VehicleCategory": "21",
+          "VehicleMake": "2162",
+          "VehicleModel": "2162025"
+        }
+      ],
+      "TypeOfCoverOpted": "Annual"
+    }
+  ],
+  "PremiumCurrencyCode": "INR",
+  "ProductCode": "P2W",
+  "SGST": 0,
+  "StampDuty": 0.5
+}

@@ -1,0 +1,75 @@
+{
+  "AgentCode": "IA000017",
+  "BeforeVatPremium": 16424,
+  "BusinessFrom": "Rollover",
+  "CGST": 0,
+  "ChannelType": "PAPI",
+  "DuePremium": 17294,
+  "EffectiveDate": "2026-12-23",
+  "ExpiryDate": "2027-12-22T23:59:59",
+  "IGST": 870,
+  "IN_StateOfficeCode": "33",
+  "InsurerProductCode": "1204",
+  "IsPremiumCalcSuccess": "Y",
+  "OrgCode": "41000",
+  "PolicyCustomerList": [
+    {
+      "IN_PinCode": "502102",
+      "IN_State": "TELANGANA"
+    }
+  ],
+  "PolicyLobList": [
+    {
+      "MotorPolicyType": "TP",
+      "PolicyRiskList": [
+        {
+          "CPAEndDate": "2027-12-22T23:59:59",
+          "CPAOwnerDriverCover": "Y",
+          "CPAStartDate": "2026-12-23",
+          "CPATerm": 1,
+          "EngineCapacity": 999,
+          "FuelType": "DIESEL",
+          "IsNewVehicle": "N",
+          "PolicyCoverageList": [
+            {
+              "BeforeVatPremium": 16049,
+              "CoverageName": "Liability to Third Parties",
+              "DuePremium": 16851,
+              "PolicyBenefitList": [
+                {
+                  "BeforeVatPremium": 16049,
+                  "CoverageName": "Third Party Bodily Injury",
+                  "ProductElementCode": "BASICTP",
+                  "SumInsured": 9999999999
+                }
+              ],
+              "ProductElementCode": "MOTORTP",
+              "SumInsured": 9999999999
+            },
+            {
+              "BeforeVatPremium": 375,
+              "CoverageName": "Personal Accident Cover for Owner Driver",
+              "DuePremium": 443,
+              "ProductElementCode": "PACOD",
+              "SumInsured": 1500000
+            }
+          ],
+          "SeatingCapacity": 2,
+          "TPEndDate": "2027-12-22T23:59:59",
+          "TPStartDate": "2026-12-23",
+          "TPTenure": 1,
+          "Variant": "4097276019",
+          "VehicleBodyType": "VAN",
+          "VehicleCategory": "31",
+          "VehicleMake": "4097",
+          "VehicleModel": "4097276"
+        }
+      ],
+      "TypeOfCoverOpted": "Annual"
+    }
+  ],
+  "PremiumCurrencyCode": "INR",
+  "ProductCode": "GCV",
+  "SGST": 0,
+  "StampDuty": 0.5
+}
