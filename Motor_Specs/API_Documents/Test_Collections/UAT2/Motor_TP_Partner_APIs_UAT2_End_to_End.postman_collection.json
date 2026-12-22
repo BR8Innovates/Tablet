@@ -1,6 +1,6 @@
 {
  "info": {
-  "name": "Motor TP Partner APIs UAT2 - End to end (Rollover)",
+  "name": "Protec Motor TP UAT2",
   "description": "One agent, one customer, fixed values. Set username and password in the environment. Vehicle numbers and dates are fixed: change them before each new run. Policy Status, Load Policy and Policy Download show the issued policy only after the customer pays the link.",
   "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
  },
@@ -30,7 +30,7 @@
  ],
  "item": [
   {
-   "name": "0 Get Token",
+   "name": "00 Get Token",
    "request": {
     "method": "POST",
     "header": [
@@ -79,7 +79,7 @@
    "response": []
   },
   {
-   "name": "1 Master Data (code table Gender)",
+   "name": "01 Master Data",
    "request": {
     "method": "POST",
     "header": [
@@ -133,7 +133,7 @@
    "name": "PCAR",
    "item": [
     {
-     "name": "PCAR - 2 Quick Quote (agent issue on this environment: saved failed response)",
+     "name": "PCAR 02 Quick Quote",
      "request": {
       "method": "POST",
       "header": [
@@ -144,7 +144,7 @@
       ],
       "body": {
        "mode": "raw",
-       "raw": "{\n  \"ProductCode\": \"PCAR\",\n  \"InsurerProductCode\": \"1005\",\n  \"BusinessFrom\": \"Rollover\",\n  \"AgentCode\": \"IA000001\",\n  \"PolicyCustomerList\": [\n    {\n      \"CustomerType\": \"IndiCustomer\",\n      \"IsPolicyHolder\": \"Y\",\n      \"IN_PinCode\": \"502102\"\n    }\n  ],\n  \"PolicyLobList\": [\n    {\n      \"MotorPolicyType\": \"TP\",\n      \"TypeOfCoverOpted\": \"Annual\",\n      \"PolicyRiskList\": [\n        {\n          \"Variant\": \"1020032006\",\n          \"VehicleCategory\": \"11\",\n          \"TPTenure\": 1,\n          \"CPATerm\": 1,\n          \"CPAOwnerDriverCover\": \"Y\",\n          \"TPStartDate\": \"2026-12-23\",\n          \"TPEndDate\": \"2027-12-22T23:59:59\",\n          \"CPAStartDate\": \"2026-12-23\",\n          \"CPAEndDate\": \"2027-12-22T23:59:59\",\n          \"RTOCode\": \"DL01\",\n          \"PolicyCoverageList\": [\n            {\n              \"ProductElementCode\": \"MOTORTP\",\n              \"PolicyBenefitList\": [\n                {\n                  \"ProductElementCode\": \"BASICTP\"\n                }\n              ]\n            },\n            {\n              \"ProductElementCode\": \"PACOD\",\n              \"SumInsured\": 1500000\n            }\n          ],\n          \"RegistrationDate\": \"2025-06-20\",\n          \"ManufactureYearInteger\": 2025,\n          \"VehicleUsage\": \"PRIVATE\"\n        }\n      ]\n    }\n  ]\n}",
+       "raw": "{\n  \"ProductCode\": \"PCAR\",\n  \"InsurerProductCode\": \"1005\",\n  \"BusinessFrom\": \"Rollover\",\n  \"AgentCode\": \"IA000001\",\n  \"PolicyCustomerList\": [\n    {\n      \"CustomerType\": \"IndiCustomer\",\n      \"IsPolicyHolder\": \"Y\",\n      \"IN_PinCode\": \"502102\"\n    }\n  ],\n  \"PolicyLobList\": [\n    {\n      \"MotorPolicyType\": \"TP\",\n      \"TypeOfCoverOpted\": \"Annual\",\n      \"PolicyRiskList\": [\n        {\n          \"Variant\": \"1020032006\",\n          \"VehicleCategory\": \"11\",\n          \"TPTenure\": 1,\n          \"CPATerm\": 1,\n          \"CPAOwnerDriverCover\": \"Y\",\n          \"TPStartDate\": \"2026-12-23\",\n          \"TPEndDate\": \"2027-12-22T23:59:59\",\n          \"CPAStartDate\": \"2026-12-23\",\n          \"CPAEndDate\": \"2027-12-22T23:59:59\",\n          \"RTOCode\": \"DL01\",\n          \"PolicyCoverageList\": [\n            {\n              \"ProductElementCode\": \"MOTORTP\",\n              \"PolicyBenefitList\": [\n                {\n                  \"ProductElementCode\": \"BASICTP\"\n                }\n              ]\n            },\n            {\n              \"ProductElementCode\": \"PACOD\",\n              \"SumInsured\": 1500000\n            }\n          ],\n          \"RegistrationDate\": \"2025-06-20\",\n          \"ManufactureYearInteger\": 2025,\n          \"VehicleUsage\": \"PRIVATE\",\n          \"IsCNGLPGKitApplicable\": \"N\",\n          \"IsExternalCNGLPGKitFitted\": \"N\"\n        }\n      ]\n    }\n  ]\n}",
        "options": {
         "raw": {
          "language": "json"
@@ -167,7 +167,7 @@
         "quickQuote"
        ]
       },
-      "description": ""
+      "description": "Known issue on this environment: the agent is not resolved from the login, so Quick Quote returns the saved failed response (MO-PA-Validation-B4000)."
      },
      "event": [
       {
@@ -194,7 +194,7 @@
         ],
         "body": {
          "mode": "raw",
-         "raw": "{\n  \"ProductCode\": \"PCAR\",\n  \"InsurerProductCode\": \"1005\",\n  \"BusinessFrom\": \"Rollover\",\n  \"AgentCode\": \"IA000001\",\n  \"PolicyCustomerList\": [\n    {\n      \"CustomerType\": \"IndiCustomer\",\n      \"IsPolicyHolder\": \"Y\",\n      \"IN_PinCode\": \"502102\"\n    }\n  ],\n  \"PolicyLobList\": [\n    {\n      \"MotorPolicyType\": \"TP\",\n      \"TypeOfCoverOpted\": \"Annual\",\n      \"PolicyRiskList\": [\n        {\n          \"Variant\": \"1020032006\",\n          \"VehicleCategory\": \"11\",\n          \"TPTenure\": 1,\n          \"CPATerm\": 1,\n          \"CPAOwnerDriverCover\": \"Y\",\n          \"TPStartDate\": \"2026-12-23\",\n          \"TPEndDate\": \"2027-12-22T23:59:59\",\n          \"CPAStartDate\": \"2026-12-23\",\n          \"CPAEndDate\": \"2027-12-22T23:59:59\",\n          \"RTOCode\": \"DL01\",\n          \"PolicyCoverageList\": [\n            {\n              \"ProductElementCode\": \"MOTORTP\",\n              \"PolicyBenefitList\": [\n                {\n                  \"ProductElementCode\": \"BASICTP\"\n                }\n              ]\n            },\n            {\n              \"ProductElementCode\": \"PACOD\",\n              \"SumInsured\": 1500000\n            }\n          ],\n          \"RegistrationDate\": \"2025-06-20\",\n          \"ManufactureYearInteger\": 2025,\n          \"VehicleUsage\": \"PRIVATE\"\n        }\n      ]\n    }\n  ]\n}",
+         "raw": "{\n  \"ProductCode\": \"PCAR\",\n  \"InsurerProductCode\": \"1005\",\n  \"BusinessFrom\": \"Rollover\",\n  \"AgentCode\": \"IA000001\",\n  \"PolicyCustomerList\": [\n    {\n      \"CustomerType\": \"IndiCustomer\",\n      \"IsPolicyHolder\": \"Y\",\n      \"IN_PinCode\": \"502102\"\n    }\n  ],\n  \"PolicyLobList\": [\n    {\n      \"MotorPolicyType\": \"TP\",\n      \"TypeOfCoverOpted\": \"Annual\",\n      \"PolicyRiskList\": [\n        {\n          \"Variant\": \"1020032006\",\n          \"VehicleCategory\": \"11\",\n          \"TPTenure\": 1,\n          \"CPATerm\": 1,\n          \"CPAOwnerDriverCover\": \"Y\",\n          \"TPStartDate\": \"2026-12-23\",\n          \"TPEndDate\": \"2027-12-22T23:59:59\",\n          \"CPAStartDate\": \"2026-12-23\",\n          \"CPAEndDate\": \"2027-12-22T23:59:59\",\n          \"RTOCode\": \"DL01\",\n          \"PolicyCoverageList\": [\n            {\n              \"ProductElementCode\": \"MOTORTP\",\n              \"PolicyBenefitList\": [\n                {\n                  \"ProductElementCode\": \"BASICTP\"\n                }\n              ]\n            },\n            {\n              \"ProductElementCode\": \"PACOD\",\n              \"SumInsured\": 1500000\n            }\n          ],\n          \"RegistrationDate\": \"2025-06-20\",\n          \"ManufactureYearInteger\": 2025,\n          \"VehicleUsage\": \"PRIVATE\",\n          \"IsCNGLPGKitApplicable\": \"N\",\n          \"IsExternalCNGLPGKitFitted\": \"N\"\n        }\n      ]\n    }\n  ]\n}",
          "options": {
           "raw": {
            "language": "json"
@@ -217,7 +217,7 @@
           "quickQuote"
          ]
         },
-        "description": ""
+        "description": "Known issue on this environment: the agent is not resolved from the login, so Quick Quote returns the saved failed response (MO-PA-Validation-B4000)."
        },
        "status": "OK",
        "code": 200,
@@ -233,7 +233,7 @@
      ]
     },
     {
-     "name": "PCAR - 3 Create Proposal",
+     "name": "PCAR 03 Create Proposal",
      "request": {
       "method": "POST",
       "header": [
@@ -244,7 +244,7 @@
       ],
       "body": {
        "mode": "raw",
-       "raw": "{\n  \"ProductCode\": \"PCAR\",\n  \"InsurerProductCode\": \"1005\",\n  \"BusinessFrom\": \"Rollover\",\n  \"AgentCode\": \"IA000001\",\n  \"PolicyCustomerList\": [\n    {\n      \"CustomerType\": \"IndiCustomer\",\n      \"IsPolicyHolder\": \"Y\",\n      \"IN_PinCode\": \"502102\"\n    }\n  ],\n  \"PolicyLobList\": [\n    {\n      \"MotorPolicyType\": \"TP\",\n      \"TypeOfCoverOpted\": \"Annual\",\n      \"PolicyRiskList\": [\n        {\n          \"Variant\": \"1020032006\",\n          \"VehicleCategory\": \"11\",\n          \"TPTenure\": 1,\n          \"CPATerm\": 1,\n          \"CPAOwnerDriverCover\": \"Y\",\n          \"TPStartDate\": \"2026-12-23\",\n          \"TPEndDate\": \"2027-12-22T23:59:59\",\n          \"CPAStartDate\": \"2026-12-23\",\n          \"CPAEndDate\": \"2027-12-22T23:59:59\",\n          \"RTOCode\": \"DL01\",\n          \"PolicyCoverageList\": [\n            {\n              \"ProductElementCode\": \"MOTORTP\",\n              \"PolicyBenefitList\": [\n                {\n                  \"ProductElementCode\": \"BASICTP\"\n                }\n              ]\n            },\n            {\n              \"ProductElementCode\": \"PACOD\",\n              \"SumInsured\": 1500000\n            }\n          ],\n          \"RegistrationDate\": \"2025-06-20\",\n          \"ManufactureYearInteger\": 2025,\n          \"VehicleUsage\": \"PRIVATE\",\n          \"ChassisNo\": \"MA3EWDE1G19252915\",\n          \"RegistrationNo\": \"JK20AB4953\",\n          \"EngineNo\": \"K12MN3131439\",\n          \"OwnerSerialNumber\": 1,\n          \"ClaimInPreviousPolicy\": \"N\",\n          \"IsCNGLPGKitApplicable\": \"N\"\n        }\n      ]\n    }\n  ],\n  \"PrePolicyInfoList\": [\n    {\n      \"PrePolExpDate\": \"2026-12-22\",\n      \"MotorPolicyType\": \"TP\"\n    }\n  ]\n}",
+       "raw": "{\n  \"ProductCode\": \"PCAR\",\n  \"InsurerProductCode\": \"1005\",\n  \"BusinessFrom\": \"Rollover\",\n  \"AgentCode\": \"IA000001\",\n  \"PolicyCustomerList\": [\n    {\n      \"CustomerType\": \"IndiCustomer\",\n      \"IsPolicyHolder\": \"Y\",\n      \"IN_PinCode\": \"502102\"\n    }\n  ],\n  \"PolicyLobList\": [\n    {\n      \"MotorPolicyType\": \"TP\",\n      \"TypeOfCoverOpted\": \"Annual\",\n      \"PolicyRiskList\": [\n        {\n          \"Variant\": \"1020032006\",\n          \"VehicleCategory\": \"11\",\n          \"TPTenure\": 1,\n          \"CPATerm\": 1,\n          \"CPAOwnerDriverCover\": \"Y\",\n          \"TPStartDate\": \"2026-12-23\",\n          \"TPEndDate\": \"2027-12-22T23:59:59\",\n          \"CPAStartDate\": \"2026-12-23\",\n          \"CPAEndDate\": \"2027-12-22T23:59:59\",\n          \"RTOCode\": \"DL01\",\n          \"PolicyCoverageList\": [\n            {\n              \"ProductElementCode\": \"MOTORTP\",\n              \"PolicyBenefitList\": [\n                {\n                  \"ProductElementCode\": \"BASICTP\"\n                }\n              ]\n            },\n            {\n              \"ProductElementCode\": \"PACOD\",\n              \"SumInsured\": 1500000\n            }\n          ],\n          \"RegistrationDate\": \"2025-06-20\",\n          \"ManufactureYearInteger\": 2025,\n          \"VehicleUsage\": \"PRIVATE\",\n          \"ChassisNo\": \"MA3EWDE1G83518365\",\n          \"RegistrationNo\": \"JK20AB7930\",\n          \"EngineNo\": \"K12MN6149314\",\n          \"OwnerSerialNumber\": 1,\n          \"ClaimInPreviousPolicy\": \"N\",\n          \"IsCNGLPGKitApplicable\": \"N\",\n          \"IsExternalCNGLPGKitFitted\": \"N\"\n        }\n      ]\n    }\n  ],\n  \"PrePolicyInfoList\": [\n    {\n      \"PrePolExpDate\": \"2026-12-22\",\n      \"MotorPolicyType\": \"TP\"\n    }\n  ]\n}",
        "options": {
         "raw": {
          "language": "json"
@@ -267,7 +267,7 @@
         "create-proposal"
        ]
       },
-      "description": "Vehicle numbers must be new for every run; change RegistrationNo, EngineNo and ChassisNo and the dates before sending again."
+      "description": "IsCNGLPGKitApplicable and IsExternalCNGLPGKitFitted are sent in PolicyRiskList (N here; send Y for a CNG/LPG kit). Vehicle numbers must be new for every run; change RegistrationNo, EngineNo and ChassisNo and the dates before sending again."
      },
      "event": [
       {
@@ -284,7 +284,7 @@
      "response": []
     },
     {
-     "name": "PCAR - 4 KYC Redirection",
+     "name": "PCAR 04 KYC Redirection",
      "request": {
       "method": "POST",
       "header": [
@@ -335,7 +335,7 @@
      "response": []
     },
     {
-     "name": "PCAR - 5 KYC Status",
+     "name": "PCAR 05 KYC Status",
      "request": {
       "method": "POST",
       "header": [
@@ -386,7 +386,7 @@
      "response": []
     },
     {
-     "name": "PCAR - 6 Submit Proposal (Payment Gateway 108)",
+     "name": "PCAR 06 Submit Proposal",
      "request": {
       "method": "POST",
       "header": [
@@ -397,7 +397,7 @@
       ],
       "body": {
        "mode": "raw",
-       "raw": "{\n  \"AgentCode\": \"IA000001\",\n  \"ProposalNo\": \"{{proposalNo}}\",\n  \"PolicyCustomerList\": [\n    {\n      \"CustomerType\": \"IndiCustomer\",\n      \"IN_Salutation\": \"2\",\n      \"FirstName\": \"Auto\",\n      \"MiddleName\": \"\",\n      \"LastName\": \"PYHFDJ\",\n      \"GenderCode\": \"M\",\n      \"DateOfBirth\": \"2000-02-02\",\n      \"IdNo\": \"UEBAP3453F\",\n      \"Email\": \"katalon1_UIAuto@ebaotech.com\",\n      \"AddressLine1\": \"Address Line 1\",\n      \"AddressLine2\": \"Address Line 2\",\n      \"IN_PinCode\": \"502102\",\n      \"IN_Occupation\": \"3\",\n      \"IN_SourceOfIncome\": \"1\",\n      \"AnnualIncome\": 100000,\n      \"IsPep\": \"N\",\n      \"TermsAndConditions\": \"Y\",\n      \"DpdaConsent\": \"Y\",\n      \"HighRiskCustomer\": \"N\",\n      \"NegativeListMatch\": \"N\",\n      \"MarketingConsent\": \"Y\",\n      \"DataSharingConsent\": \"Y\",\n      \"IsVip\": \"Y\",\n      \"Telephone\": \"9016724880\",\n      \"IN_State\": \"36\",\n      \"IN_City\": \"41\",\n      \"IN_District\": \"7\",\n      \"IN_Area\": \"38822\",\n      \"Country\": \"7\"\n    }\n  ],\n  \"PolicyPaymentInfoList\": [\n    {\n      \"PayModeCode\": \"108\",\n      \"BillingType\": \"1\"\n    }\n  ],\n  \"CofConsentMode\": \"online\",\n  \"CofConsentedAt\": \"2026-12-22T16:02:54+05:30\",\n  \"PolicyNomineeList\": [\n    {\n      \"NomineeName\": \"Test Nominee\",\n      \"NomineeRelationship\": \"F\",\n      \"NomineeAge\": 62,\n      \"SharePercentage\": 100\n    }\n  ],\n  \"PolicyLobList\": [\n    {\n      \"PolicyRiskList\": [\n        {\n          \"IsFinancedVehicle\": \"N\"\n        }\n      ]\n    }\n  ]\n}",
+       "raw": "{\n  \"AgentCode\": \"IA000001\",\n  \"ProposalNo\": \"{{proposalNo}}\",\n  \"PolicyCustomerList\": [\n    {\n      \"CustomerType\": \"IndiCustomer\",\n      \"IN_Salutation\": \"2\",\n      \"FirstName\": \"Auto\",\n      \"MiddleName\": \"\",\n      \"LastName\": \"PYHFDJ\",\n      \"GenderCode\": \"M\",\n      \"DateOfBirth\": \"2000-02-02\",\n      \"IdNo\": \"UEBAP3453F\",\n      \"Email\": \"katalon1_UIAuto@ebaotech.com\",\n      \"AddressLine1\": \"Address Line 1\",\n      \"AddressLine2\": \"Address Line 2\",\n      \"IN_PinCode\": \"502102\",\n      \"IN_Occupation\": \"3\",\n      \"IN_SourceOfIncome\": \"1\",\n      \"AnnualIncome\": 100000,\n      \"IsPep\": \"N\",\n      \"TermsAndConditions\": \"Y\",\n      \"DpdaConsent\": \"Y\",\n      \"HighRiskCustomer\": \"N\",\n      \"NegativeListMatch\": \"N\",\n      \"MarketingConsent\": \"Y\",\n      \"DataSharingConsent\": \"Y\",\n      \"IsVip\": \"Y\",\n      \"Telephone\": \"9016724880\",\n      \"IN_State\": \"36\",\n      \"IN_City\": \"41\",\n      \"IN_District\": \"7\",\n      \"IN_Area\": \"38822\",\n      \"Country\": \"7\"\n    }\n  ],\n  \"PolicyPaymentInfoList\": [\n    {\n      \"PayModeCode\": \"108\",\n      \"BillingType\": \"1\"\n    }\n  ],\n  \"CofConsentMode\": \"online\",\n  \"CofConsentedAt\": \"2026-12-22T16:05:37+05:30\",\n  \"PolicyNomineeList\": [\n    {\n      \"NomineeName\": \"Test Nominee\",\n      \"NomineeRelationship\": \"F\",\n      \"NomineeAge\": 62,\n      \"SharePercentage\": 100\n    }\n  ],\n  \"PolicyLobList\": [\n    {\n      \"PolicyRiskList\": [\n        {\n          \"IsFinancedVehicle\": \"N\"\n        }\n      ]\n    }\n  ]\n}",
        "options": {
         "raw": {
          "language": "json"
@@ -437,7 +437,7 @@
      "response": []
     },
     {
-     "name": "PCAR - 7 Payment (link)",
+     "name": "PCAR 07 Payment",
      "request": {
       "method": "POST",
       "header": [
@@ -488,7 +488,7 @@
      "response": []
     },
     {
-     "name": "PCAR - 8 Policy Status (Issued after the link is paid)",
+     "name": "PCAR 08 Policy Status",
      "request": {
       "method": "POST",
       "header": [
@@ -539,7 +539,7 @@
      "response": []
     },
     {
-     "name": "PCAR - 9 Load Policy (after payment)",
+     "name": "PCAR 09 Load Policy",
      "request": {
       "method": "POST",
       "header": [
@@ -590,7 +590,7 @@
      "response": []
     },
     {
-     "name": "PCAR - 10 Policy Download (after payment)",
+     "name": "PCAR 10 Policy Download",
      "request": {
       "method": "POST",
       "header": [
@@ -646,7 +646,7 @@
    "name": "P2W",
    "item": [
     {
-     "name": "P2W - 2 Quick Quote (agent issue on this environment: saved failed response)",
+     "name": "P2W 02 Quick Quote",
      "request": {
       "method": "POST",
       "header": [
@@ -657,7 +657,7 @@
       ],
       "body": {
        "mode": "raw",
-       "raw": "{\n  \"ProductCode\": \"P2W\",\n  \"InsurerProductCode\": \"1106\",\n  \"BusinessFrom\": \"Rollover\",\n  \"AgentCode\": \"IA000001\",\n  \"PolicyCustomerList\": [\n    {\n      \"CustomerType\": \"IndiCustomer\",\n      \"IsPolicyHolder\": \"Y\",\n      \"IN_PinCode\": \"502102\"\n    }\n  ],\n  \"PolicyLobList\": [\n    {\n      \"MotorPolicyType\": \"TP\",\n      \"TypeOfCoverOpted\": \"Annual\",\n      \"PolicyRiskList\": [\n        {\n          \"Variant\": \"2162025012\",\n          \"VehicleCategory\": \"21\",\n          \"TPTenure\": 1,\n          \"CPATerm\": 1,\n          \"CPAOwnerDriverCover\": \"Y\",\n          \"TPStartDate\": \"2026-12-23\",\n          \"TPEndDate\": \"2027-12-22T23:59:59\",\n          \"CPAStartDate\": \"2026-12-23\",\n          \"CPAEndDate\": \"2027-12-22T23:59:59\",\n          \"RTOCode\": \"PB36\",\n          \"PolicyCoverageList\": [\n            {\n              \"ProductElementCode\": \"MOTORTP\",\n              \"PolicyBenefitList\": [\n                {\n                  \"ProductElementCode\": \"BASICTP\"\n                }\n              ]\n            },\n            {\n              \"ProductElementCode\": \"PACOD\",\n              \"SumInsured\": 1500000\n            }\n          ],\n          \"RegistrationDate\": \"2025-06-20\",\n          \"ManufactureYearInteger\": 2025,\n          \"VehicleUsage\": \"PRIVATE\"\n        }\n      ]\n    }\n  ]\n}",
+       "raw": "{\n  \"ProductCode\": \"P2W\",\n  \"InsurerProductCode\": \"1106\",\n  \"BusinessFrom\": \"Rollover\",\n  \"AgentCode\": \"IA000001\",\n  \"PolicyCustomerList\": [\n    {\n      \"CustomerType\": \"IndiCustomer\",\n      \"IsPolicyHolder\": \"Y\",\n      \"IN_PinCode\": \"502102\"\n    }\n  ],\n  \"PolicyLobList\": [\n    {\n      \"MotorPolicyType\": \"TP\",\n      \"TypeOfCoverOpted\": \"Annual\",\n      \"PolicyRiskList\": [\n        {\n          \"Variant\": \"2162025012\",\n          \"VehicleCategory\": \"21\",\n          \"TPTenure\": 1,\n          \"CPATerm\": 1,\n          \"CPAOwnerDriverCover\": \"Y\",\n          \"TPStartDate\": \"2026-12-23\",\n          \"TPEndDate\": \"2027-12-22T23:59:59\",\n          \"CPAStartDate\": \"2026-12-23\",\n          \"CPAEndDate\": \"2027-12-22T23:59:59\",\n          \"RTOCode\": \"PB36\",\n          \"PolicyCoverageList\": [\n            {\n              \"ProductElementCode\": \"MOTORTP\",\n              \"PolicyBenefitList\": [\n                {\n                  \"ProductElementCode\": \"BASICTP\"\n                }\n              ]\n            },\n            {\n              \"ProductElementCode\": \"PACOD\",\n              \"SumInsured\": 1500000\n            }\n          ],\n          \"RegistrationDate\": \"2025-06-20\",\n          \"ManufactureYearInteger\": 2025,\n          \"VehicleUsage\": \"PRIVATE\",\n          \"IsCNGLPGKitApplicable\": \"N\",\n          \"IsExternalCNGLPGKitFitted\": \"N\"\n        }\n      ]\n    }\n  ]\n}",
        "options": {
         "raw": {
          "language": "json"
@@ -680,7 +680,7 @@
         "quickQuote"
        ]
       },
-      "description": ""
+      "description": "Known issue on this environment: the agent is not resolved from the login, so Quick Quote returns the saved failed response (MO-PA-Validation-B4000)."
      },
      "event": [
       {
@@ -707,7 +707,7 @@
         ],
         "body": {
          "mode": "raw",
-         "raw": "{\n  \"ProductCode\": \"P2W\",\n  \"InsurerProductCode\": \"1106\",\n  \"BusinessFrom\": \"Rollover\",\n  \"AgentCode\": \"IA000001\",\n  \"PolicyCustomerList\": [\n    {\n      \"CustomerType\": \"IndiCustomer\",\n      \"IsPolicyHolder\": \"Y\",\n      \"IN_PinCode\": \"502102\"\n    }\n  ],\n  \"PolicyLobList\": [\n    {\n      \"MotorPolicyType\": \"TP\",\n      \"TypeOfCoverOpted\": \"Annual\",\n      \"PolicyRiskList\": [\n        {\n          \"Variant\": \"2162025012\",\n          \"VehicleCategory\": \"21\",\n          \"TPTenure\": 1,\n          \"CPATerm\": 1,\n          \"CPAOwnerDriverCover\": \"Y\",\n          \"TPStartDate\": \"2026-12-23\",\n          \"TPEndDate\": \"2027-12-22T23:59:59\",\n          \"CPAStartDate\": \"2026-12-23\",\n          \"CPAEndDate\": \"2027-12-22T23:59:59\",\n          \"RTOCode\": \"PB36\",\n          \"PolicyCoverageList\": [\n            {\n              \"ProductElementCode\": \"MOTORTP\",\n              \"PolicyBenefitList\": [\n                {\n                  \"ProductElementCode\": \"BASICTP\"\n                }\n              ]\n            },\n            {\n              \"ProductElementCode\": \"PACOD\",\n              \"SumInsured\": 1500000\n            }\n          ],\n          \"RegistrationDate\": \"2025-06-20\",\n          \"ManufactureYearInteger\": 2025,\n          \"VehicleUsage\": \"PRIVATE\"\n        }\n      ]\n    }\n  ]\n}",
+         "raw": "{\n  \"ProductCode\": \"P2W\",\n  \"InsurerProductCode\": \"1106\",\n  \"BusinessFrom\": \"Rollover\",\n  \"AgentCode\": \"IA000001\",\n  \"PolicyCustomerList\": [\n    {\n      \"CustomerType\": \"IndiCustomer\",\n      \"IsPolicyHolder\": \"Y\",\n      \"IN_PinCode\": \"502102\"\n    }\n  ],\n  \"PolicyLobList\": [\n    {\n      \"MotorPolicyType\": \"TP\",\n      \"TypeOfCoverOpted\": \"Annual\",\n      \"PolicyRiskList\": [\n        {\n          \"Variant\": \"2162025012\",\n          \"VehicleCategory\": \"21\",\n          \"TPTenure\": 1,\n          \"CPATerm\": 1,\n          \"CPAOwnerDriverCover\": \"Y\",\n          \"TPStartDate\": \"2026-12-23\",\n          \"TPEndDate\": \"2027-12-22T23:59:59\",\n          \"CPAStartDate\": \"2026-12-23\",\n          \"CPAEndDate\": \"2027-12-22T23:59:59\",\n          \"RTOCode\": \"PB36\",\n          \"PolicyCoverageList\": [\n            {\n              \"ProductElementCode\": \"MOTORTP\",\n              \"PolicyBenefitList\": [\n                {\n                  \"ProductElementCode\": \"BASICTP\"\n                }\n              ]\n            },\n            {\n              \"ProductElementCode\": \"PACOD\",\n              \"SumInsured\": 1500000\n            }\n          ],\n          \"RegistrationDate\": \"2025-06-20\",\n          \"ManufactureYearInteger\": 2025,\n          \"VehicleUsage\": \"PRIVATE\",\n          \"IsCNGLPGKitApplicable\": \"N\",\n          \"IsExternalCNGLPGKitFitted\": \"N\"\n        }\n      ]\n    }\n  ]\n}",
          "options": {
           "raw": {
            "language": "json"
@@ -730,7 +730,7 @@
           "quickQuote"
          ]
         },
-        "description": ""
+        "description": "Known issue on this environment: the agent is not resolved from the login, so Quick Quote returns the saved failed response (MO-PA-Validation-B4000)."
        },
        "status": "OK",
        "code": 200,
@@ -746,7 +746,7 @@
      ]
     },
     {
-     "name": "P2W - 3 Create Proposal",
+     "name": "P2W 03 Create Proposal",
      "request": {
       "method": "POST",
       "header": [
@@ -757,7 +757,7 @@
       ],
       "body": {
        "mode": "raw",
-       "raw": "{\n  \"ProductCode\": \"P2W\",\n  \"InsurerProductCode\": \"1106\",\n  \"BusinessFrom\": \"Rollover\",\n  \"AgentCode\": \"IA000001\",\n  \"PolicyCustomerList\": [\n    {\n      \"CustomerType\": \"IndiCustomer\",\n      \"IsPolicyHolder\": \"Y\",\n      \"IN_PinCode\": \"502102\"\n    }\n  ],\n  \"PolicyLobList\": [\n    {\n      \"MotorPolicyType\": \"TP\",\n      \"TypeOfCoverOpted\": \"Annual\",\n      \"PolicyRiskList\": [\n        {\n          \"Variant\": \"2162025012\",\n          \"VehicleCategory\": \"21\",\n          \"TPTenure\": 1,\n          \"CPATerm\": 1,\n          \"CPAOwnerDriverCover\": \"Y\",\n          \"TPStartDate\": \"2026-12-23\",\n          \"TPEndDate\": \"2027-12-22T23:59:59\",\n          \"CPAStartDate\": \"2026-12-23\",\n          \"CPAEndDate\": \"2027-12-22T23:59:59\",\n          \"RTOCode\": \"PB36\",\n          \"PolicyCoverageList\": [\n            {\n              \"ProductElementCode\": \"MOTORTP\",\n              \"PolicyBenefitList\": [\n                {\n                  \"ProductElementCode\": \"BASICTP\"\n                }\n              ]\n            },\n            {\n              \"ProductElementCode\": \"PACOD\",\n              \"SumInsured\": 1500000\n            }\n          ],\n          \"RegistrationDate\": \"2025-06-20\",\n          \"ManufactureYearInteger\": 2025,\n          \"VehicleUsage\": \"PRIVATE\",\n          \"ChassisNo\": \"MA3EWDE1G42261668\",\n          \"RegistrationNo\": \"JK20AB6209\",\n          \"EngineNo\": \"K12MN6108770\",\n          \"OwnerSerialNumber\": 1,\n          \"ClaimInPreviousPolicy\": \"N\",\n          \"IsCNGLPGKitApplicable\": \"N\"\n        }\n      ]\n    }\n  ],\n  \"PrePolicyInfoList\": [\n    {\n      \"PrePolExpDate\": \"2026-12-22\",\n      \"MotorPolicyType\": \"TP\"\n    }\n  ]\n}",
+       "raw": "{\n  \"ProductCode\": \"P2W\",\n  \"InsurerProductCode\": \"1106\",\n  \"BusinessFrom\": \"Rollover\",\n  \"AgentCode\": \"IA000001\",\n  \"PolicyCustomerList\": [\n    {\n      \"CustomerType\": \"IndiCustomer\",\n      \"IsPolicyHolder\": \"Y\",\n      \"IN_PinCode\": \"502102\"\n    }\n  ],\n  \"PolicyLobList\": [\n    {\n      \"MotorPolicyType\": \"TP\",\n      \"TypeOfCoverOpted\": \"Annual\",\n      \"PolicyRiskList\": [\n        {\n          \"Variant\": \"2162025012\",\n          \"VehicleCategory\": \"21\",\n          \"TPTenure\": 1,\n          \"CPATerm\": 1,\n          \"CPAOwnerDriverCover\": \"Y\",\n          \"TPStartDate\": \"2026-12-23\",\n          \"TPEndDate\": \"2027-12-22T23:59:59\",\n          \"CPAStartDate\": \"2026-12-23\",\n          \"CPAEndDate\": \"2027-12-22T23:59:59\",\n          \"RTOCode\": \"PB36\",\n          \"PolicyCoverageList\": [\n            {\n              \"ProductElementCode\": \"MOTORTP\",\n              \"PolicyBenefitList\": [\n                {\n                  \"ProductElementCode\": \"BASICTP\"\n                }\n              ]\n            },\n            {\n              \"ProductElementCode\": \"PACOD\",\n              \"SumInsured\": 1500000\n            }\n          ],\n          \"RegistrationDate\": \"2025-06-20\",\n          \"ManufactureYearInteger\": 2025,\n          \"VehicleUsage\": \"PRIVATE\",\n          \"ChassisNo\": \"MA3EWDE1G77214393\",\n          \"RegistrationNo\": \"JK20AB9271\",\n          \"EngineNo\": \"K12MN9077196\",\n          \"OwnerSerialNumber\": 1,\n          \"ClaimInPreviousPolicy\": \"N\",\n          \"IsCNGLPGKitApplicable\": \"N\",\n          \"IsExternalCNGLPGKitFitted\": \"N\"\n        }\n      ]\n    }\n  ],\n  \"PrePolicyInfoList\": [\n    {\n      \"PrePolExpDate\": \"2026-12-22\",\n      \"MotorPolicyType\": \"TP\"\n    }\n  ]\n}",
        "options": {
         "raw": {
          "language": "json"
@@ -780,7 +780,7 @@
         "create-proposal"
        ]
       },
-      "description": "Vehicle numbers must be new for every run; change RegistrationNo, EngineNo and ChassisNo and the dates before sending again."
+      "description": "IsCNGLPGKitApplicable and IsExternalCNGLPGKitFitted are sent in PolicyRiskList (N here; send Y for a CNG/LPG kit). Vehicle numbers must be new for every run; change RegistrationNo, EngineNo and ChassisNo and the dates before sending again."
      },
      "event": [
       {
@@ -797,7 +797,7 @@
      "response": []
     },
     {
-     "name": "P2W - 4 KYC Redirection",
+     "name": "P2W 04 KYC Redirection",
      "request": {
       "method": "POST",
       "header": [
@@ -848,7 +848,7 @@
      "response": []
     },
     {
-     "name": "P2W - 5 KYC Status",
+     "name": "P2W 05 KYC Status",
      "request": {
       "method": "POST",
       "header": [
@@ -899,7 +899,7 @@
      "response": []
     },
     {
-     "name": "P2W - 6 Submit Proposal (Payment Gateway 108)",
+     "name": "P2W 06 Submit Proposal",
      "request": {
       "method": "POST",
       "header": [
@@ -910,7 +910,7 @@
       ],
       "body": {
        "mode": "raw",
-       "raw": "{\n  \"AgentCode\": \"IA000001\",\n  \"ProposalNo\": \"{{proposalNo}}\",\n  \"PolicyCustomerList\": [\n    {\n      \"CustomerType\": \"IndiCustomer\",\n      \"IN_Salutation\": \"2\",\n      \"FirstName\": \"Auto\",\n      \"MiddleName\": \"\",\n      \"LastName\": \"PYHFDJ\",\n      \"GenderCode\": \"M\",\n      \"DateOfBirth\": \"2000-02-02\",\n      \"IdNo\": \"UEBAP3453F\",\n      \"Email\": \"katalon1_UIAuto@ebaotech.com\",\n      \"AddressLine1\": \"Address Line 1\",\n      \"AddressLine2\": \"Address Line 2\",\n      \"IN_PinCode\": \"502102\",\n      \"IN_Occupation\": \"3\",\n      \"IN_SourceOfIncome\": \"1\",\n      \"AnnualIncome\": 100000,\n      \"IsPep\": \"N\",\n      \"TermsAndConditions\": \"Y\",\n      \"DpdaConsent\": \"Y\",\n      \"HighRiskCustomer\": \"N\",\n      \"NegativeListMatch\": \"N\",\n      \"MarketingConsent\": \"Y\",\n      \"DataSharingConsent\": \"Y\",\n      \"IsVip\": \"Y\",\n      \"Telephone\": \"9016724880\",\n      \"IN_State\": \"36\",\n      \"IN_City\": \"41\",\n      \"IN_District\": \"7\",\n      \"IN_Area\": \"38822\",\n      \"Country\": \"7\"\n    }\n  ],\n  \"PolicyPaymentInfoList\": [\n    {\n      \"PayModeCode\": \"108\",\n      \"BillingType\": \"1\"\n    }\n  ],\n  \"CofConsentMode\": \"online\",\n  \"CofConsentedAt\": \"2026-12-22T16:02:54+05:30\",\n  \"PolicyNomineeList\": [\n    {\n      \"NomineeName\": \"Test Nominee\",\n      \"NomineeRelationship\": \"F\",\n      \"NomineeAge\": 62,\n      \"SharePercentage\": 100\n    }\n  ],\n  \"PolicyLobList\": [\n    {\n      \"PolicyRiskList\": [\n        {\n          \"IsFinancedVehicle\": \"N\"\n        }\n      ]\n    }\n  ]\n}",
+       "raw": "{\n  \"AgentCode\": \"IA000001\",\n  \"ProposalNo\": \"{{proposalNo}}\",\n  \"PolicyCustomerList\": [\n    {\n      \"CustomerType\": \"IndiCustomer\",\n      \"IN_Salutation\": \"2\",\n      \"FirstName\": \"Auto\",\n      \"MiddleName\": \"\",\n      \"LastName\": \"PYHFDJ\",\n      \"GenderCode\": \"M\",\n      \"DateOfBirth\": \"2000-02-02\",\n      \"IdNo\": \"UEBAP3453F\",\n      \"Email\": \"katalon1_UIAuto@ebaotech.com\",\n      \"AddressLine1\": \"Address Line 1\",\n      \"AddressLine2\": \"Address Line 2\",\n      \"IN_PinCode\": \"502102\",\n      \"IN_Occupation\": \"3\",\n      \"IN_SourceOfIncome\": \"1\",\n      \"AnnualIncome\": 100000,\n      \"IsPep\": \"N\",\n      \"TermsAndConditions\": \"Y\",\n      \"DpdaConsent\": \"Y\",\n      \"HighRiskCustomer\": \"N\",\n      \"NegativeListMatch\": \"N\",\n      \"MarketingConsent\": \"Y\",\n      \"DataSharingConsent\": \"Y\",\n      \"IsVip\": \"Y\",\n      \"Telephone\": \"9016724880\",\n      \"IN_State\": \"36\",\n      \"IN_City\": \"41\",\n      \"IN_District\": \"7\",\n      \"IN_Area\": \"38822\",\n      \"Country\": \"7\"\n    }\n  ],\n  \"PolicyPaymentInfoList\": [\n    {\n      \"PayModeCode\": \"108\",\n      \"BillingType\": \"1\"\n    }\n  ],\n  \"CofConsentMode\": \"online\",\n  \"CofConsentedAt\": \"2026-12-22T16:05:37+05:30\",\n  \"PolicyNomineeList\": [\n    {\n      \"NomineeName\": \"Test Nominee\",\n      \"NomineeRelationship\": \"F\",\n      \"NomineeAge\": 62,\n      \"SharePercentage\": 100\n    }\n  ],\n  \"PolicyLobList\": [\n    {\n      \"PolicyRiskList\": [\n        {\n          \"IsFinancedVehicle\": \"N\"\n        }\n      ]\n    }\n  ]\n}",
        "options": {
         "raw": {
          "language": "json"
@@ -950,7 +950,7 @@
      "response": []
     },
     {
-     "name": "P2W - 7 Payment (link)",
+     "name": "P2W 07 Payment",
      "request": {
       "method": "POST",
       "header": [
@@ -1001,7 +1001,7 @@
      "response": []
     },
     {
-     "name": "P2W - 8 Policy Status (Issued after the link is paid)",
+     "name": "P2W 08 Policy Status",
      "request": {
       "method": "POST",
       "header": [
@@ -1052,7 +1052,7 @@
      "response": []
     },
     {
-     "name": "P2W - 9 Load Policy (after payment)",
+     "name": "P2W 09 Load Policy",
      "request": {
       "method": "POST",
       "header": [
@@ -1103,7 +1103,7 @@
      "response": []
     },
     {
-     "name": "P2W - 10 Policy Download (after payment)",
+     "name": "P2W 10 Policy Download",
      "request": {
       "method": "POST",
       "header": [
@@ -1159,7 +1159,7 @@
    "name": "PCV",
    "item": [
     {
-     "name": "PCV - 2 Quick Quote (agent issue on this environment: saved failed response)",
+     "name": "PCV 02 Quick Quote",
      "request": {
       "method": "POST",
       "header": [
@@ -1170,7 +1170,7 @@
       ],
       "body": {
        "mode": "raw",
-       "raw": "{\n  \"ProductCode\": \"PCV\",\n  \"InsurerProductCode\": \"1202\",\n  \"BusinessFrom\": \"Rollover\",\n  \"AgentCode\": \"IA000001\",\n  \"PolicyCustomerList\": [\n    {\n      \"CustomerType\": \"IndiCustomer\",\n      \"IsPolicyHolder\": \"Y\",\n      \"IN_PinCode\": \"502102\"\n    }\n  ],\n  \"PolicyLobList\": [\n    {\n      \"MotorPolicyType\": \"TP\",\n      \"TypeOfCoverOpted\": \"Annual\",\n      \"PolicyRiskList\": [\n        {\n          \"Variant\": \"3296044059\",\n          \"VehicleCategory\": \"41\",\n          \"TPTenure\": 1,\n          \"CPATerm\": 1,\n          \"CPAOwnerDriverCover\": \"Y\",\n          \"TPStartDate\": \"2026-12-23\",\n          \"TPEndDate\": \"2027-12-22T23:59:59\",\n          \"CPAStartDate\": \"2026-12-23\",\n          \"CPAEndDate\": \"2027-12-22T23:59:59\",\n          \"RTOCode\": \"JK22\",\n          \"PolicyCoverageList\": [\n            {\n              \"ProductElementCode\": \"MOTORTP\",\n              \"PolicyBenefitList\": [\n                {\n                  \"ProductElementCode\": \"BASICTP\"\n                }\n              ]\n            },\n            {\n              \"ProductElementCode\": \"PACOD\",\n              \"SumInsured\": 1500000\n            }\n          ],\n          \"RegistrationDate\": \"2025-06-20\",\n          \"ManufactureYearInteger\": 2025,\n          \"VehicleUsage\": \"PASSENGERS\",\n          \"VehicleSubType\": \"TAXI\",\n          \"PermitType\": \"PUBLIC\",\n          \"IsPermitTypeValid\": \"Y\",\n          \"IsExternalCNGLPGKitFitted\": \"N\"\n        }\n      ]\n    }\n  ]\n}",
+       "raw": "{\n  \"ProductCode\": \"PCV\",\n  \"InsurerProductCode\": \"1202\",\n  \"BusinessFrom\": \"Rollover\",\n  \"AgentCode\": \"IA000001\",\n  \"PolicyCustomerList\": [\n    {\n      \"CustomerType\": \"IndiCustomer\",\n      \"IsPolicyHolder\": \"Y\",\n      \"IN_PinCode\": \"502102\"\n    }\n  ],\n  \"PolicyLobList\": [\n    {\n      \"MotorPolicyType\": \"TP\",\n      \"TypeOfCoverOpted\": \"Annual\",\n      \"PolicyRiskList\": [\n        {\n          \"Variant\": \"3296044059\",\n          \"VehicleCategory\": \"41\",\n          \"TPTenure\": 1,\n          \"CPATerm\": 1,\n          \"CPAOwnerDriverCover\": \"Y\",\n          \"TPStartDate\": \"2026-12-23\",\n          \"TPEndDate\": \"2027-12-22T23:59:59\",\n          \"CPAStartDate\": \"2026-12-23\",\n          \"CPAEndDate\": \"2027-12-22T23:59:59\",\n          \"RTOCode\": \"JK22\",\n          \"PolicyCoverageList\": [\n            {\n              \"ProductElementCode\": \"MOTORTP\",\n              \"PolicyBenefitList\": [\n                {\n                  \"ProductElementCode\": \"BASICTP\"\n                }\n              ]\n            },\n            {\n              \"ProductElementCode\": \"PACOD\",\n              \"SumInsured\": 1500000\n            }\n          ],\n          \"RegistrationDate\": \"2025-06-20\",\n          \"ManufactureYearInteger\": 2025,\n          \"VehicleUsage\": \"PASSENGERS\",\n          \"VehicleSubType\": \"TAXI\",\n          \"PermitType\": \"PUBLIC\",\n          \"IsPermitTypeValid\": \"Y\",\n          \"IsExternalCNGLPGKitFitted\": \"N\",\n          \"IsCNGLPGKitApplicable\": \"N\"\n        }\n      ]\n    }\n  ]\n}",
        "options": {
         "raw": {
          "language": "json"
@@ -1193,7 +1193,7 @@
         "quickQuote"
        ]
       },
-      "description": ""
+      "description": "Known issue on this environment: the agent is not resolved from the login, so Quick Quote returns the saved failed response (MO-PA-Validation-B4000)."
      },
      "event": [
       {
@@ -1220,7 +1220,7 @@
         ],
         "body": {
          "mode": "raw",
-         "raw": "{\n  \"ProductCode\": \"PCV\",\n  \"InsurerProductCode\": \"1202\",\n  \"BusinessFrom\": \"Rollover\",\n  \"AgentCode\": \"IA000001\",\n  \"PolicyCustomerList\": [\n    {\n      \"CustomerType\": \"IndiCustomer\",\n      \"IsPolicyHolder\": \"Y\",\n      \"IN_PinCode\": \"502102\"\n    }\n  ],\n  \"PolicyLobList\": [\n    {\n      \"MotorPolicyType\": \"TP\",\n      \"TypeOfCoverOpted\": \"Annual\",\n      \"PolicyRiskList\": [\n        {\n          \"Variant\": \"3296044059\",\n          \"VehicleCategory\": \"41\",\n          \"TPTenure\": 1,\n          \"CPATerm\": 1,\n          \"CPAOwnerDriverCover\": \"Y\",\n          \"TPStartDate\": \"2026-12-23\",\n          \"TPEndDate\": \"2027-12-22T23:59:59\",\n          \"CPAStartDate\": \"2026-12-23\",\n          \"CPAEndDate\": \"2027-12-22T23:59:59\",\n          \"RTOCode\": \"JK22\",\n          \"PolicyCoverageList\": [\n            {\n              \"ProductElementCode\": \"MOTORTP\",\n              \"PolicyBenefitList\": [\n                {\n                  \"ProductElementCode\": \"BASICTP\"\n                }\n              ]\n            },\n            {\n              \"ProductElementCode\": \"PACOD\",\n              \"SumInsured\": 1500000\n            }\n          ],\n          \"RegistrationDate\": \"2025-06-20\",\n          \"ManufactureYearInteger\": 2025,\n          \"VehicleUsage\": \"PASSENGERS\",\n          \"VehicleSubType\": \"TAXI\",\n          \"PermitType\": \"PUBLIC\",\n          \"IsPermitTypeValid\": \"Y\",\n          \"IsExternalCNGLPGKitFitted\": \"N\"\n        }\n      ]\n    }\n  ]\n}",
+         "raw": "{\n  \"ProductCode\": \"PCV\",\n  \"InsurerProductCode\": \"1202\",\n  \"BusinessFrom\": \"Rollover\",\n  \"AgentCode\": \"IA000001\",\n  \"PolicyCustomerList\": [\n    {\n      \"CustomerType\": \"IndiCustomer\",\n      \"IsPolicyHolder\": \"Y\",\n      \"IN_PinCode\": \"502102\"\n    }\n  ],\n  \"PolicyLobList\": [\n    {\n      \"MotorPolicyType\": \"TP\",\n      \"TypeOfCoverOpted\": \"Annual\",\n      \"PolicyRiskList\": [\n        {\n          \"Variant\": \"3296044059\",\n          \"VehicleCategory\": \"41\",\n          \"TPTenure\": 1,\n          \"CPATerm\": 1,\n          \"CPAOwnerDriverCover\": \"Y\",\n          \"TPStartDate\": \"2026-12-23\",\n          \"TPEndDate\": \"2027-12-22T23:59:59\",\n          \"CPAStartDate\": \"2026-12-23\",\n          \"CPAEndDate\": \"2027-12-22T23:59:59\",\n          \"RTOCode\": \"JK22\",\n          \"PolicyCoverageList\": [\n            {\n              \"ProductElementCode\": \"MOTORTP\",\n              \"PolicyBenefitList\": [\n                {\n                  \"ProductElementCode\": \"BASICTP\"\n                }\n              ]\n            },\n            {\n              \"ProductElementCode\": \"PACOD\",\n              \"SumInsured\": 1500000\n            }\n          ],\n          \"RegistrationDate\": \"2025-06-20\",\n          \"ManufactureYearInteger\": 2025,\n          \"VehicleUsage\": \"PASSENGERS\",\n          \"VehicleSubType\": \"TAXI\",\n          \"PermitType\": \"PUBLIC\",\n          \"IsPermitTypeValid\": \"Y\",\n          \"IsExternalCNGLPGKitFitted\": \"N\",\n          \"IsCNGLPGKitApplicable\": \"N\"\n        }\n      ]\n    }\n  ]\n}",
          "options": {
           "raw": {
            "language": "json"
@@ -1243,7 +1243,7 @@
           "quickQuote"
          ]
         },
-        "description": ""
+        "description": "Known issue on this environment: the agent is not resolved from the login, so Quick Quote returns the saved failed response (MO-PA-Validation-B4000)."
        },
        "status": "OK",
        "code": 200,
@@ -1259,7 +1259,7 @@
      ]
     },
     {
-     "name": "PCV - 3 Create Proposal",
+     "name": "PCV 03 Create Proposal",
      "request": {
       "method": "POST",
       "header": [
@@ -1270,7 +1270,7 @@
       ],
       "body": {
        "mode": "raw",
-       "raw": "{\n  \"ProductCode\": \"PCV\",\n  \"InsurerProductCode\": \"1202\",\n  \"BusinessFrom\": \"Rollover\",\n  \"AgentCode\": \"IA000001\",\n  \"PolicyCustomerList\": [\n    {\n      \"CustomerType\": \"IndiCustomer\",\n      \"IsPolicyHolder\": \"Y\",\n      \"IN_PinCode\": \"502102\"\n    }\n  ],\n  \"PolicyLobList\": [\n    {\n      \"MotorPolicyType\": \"TP\",\n      \"TypeOfCoverOpted\": \"Annual\",\n      \"PolicyRiskList\": [\n        {\n          \"Variant\": \"3296044059\",\n          \"VehicleCategory\": \"41\",\n          \"TPTenure\": 1,\n          \"CPATerm\": 1,\n          \"CPAOwnerDriverCover\": \"Y\",\n          \"TPStartDate\": \"2026-12-23\",\n          \"TPEndDate\": \"2027-12-22T23:59:59\",\n          \"CPAStartDate\": \"2026-12-23\",\n          \"CPAEndDate\": \"2027-12-22T23:59:59\",\n          \"RTOCode\": \"JK22\",\n          \"PolicyCoverageList\": [\n            {\n              \"ProductElementCode\": \"MOTORTP\",\n              \"PolicyBenefitList\": [\n                {\n                  \"ProductElementCode\": \"BASICTP\"\n                }\n              ]\n            },\n            {\n              \"ProductElementCode\": \"PACOD\",\n              \"SumInsured\": 1500000\n            }\n          ],\n          \"RegistrationDate\": \"2025-06-20\",\n          \"ManufactureYearInteger\": 2025,\n          \"VehicleUsage\": \"PASSENGERS\",\n          \"ChassisNo\": \"MA3EWDE1G74125875\",\n          \"VehicleSubType\": \"TAXI\",\n          \"PermitType\": \"PUBLIC\",\n          \"IsPermitTypeValid\": \"Y\",\n          \"IsExternalCNGLPGKitFitted\": \"N\",\n          \"RegistrationNo\": \"JK20AB0923\",\n          \"EngineNo\": \"K12MN4961777\",\n          \"OwnerSerialNumber\": 1,\n          \"ClaimInPreviousPolicy\": \"N\",\n          \"IsCNGLPGKitApplicable\": \"N\"\n        }\n      ]\n    }\n  ],\n  \"PrePolicyInfoList\": [\n    {\n      \"PrePolExpDate\": \"2026-12-22\",\n      \"MotorPolicyType\": \"TP\"\n    }\n  ]\n}",
+       "raw": "{\n  \"ProductCode\": \"PCV\",\n  \"InsurerProductCode\": \"1202\",\n  \"BusinessFrom\": \"Rollover\",\n  \"AgentCode\": \"IA000001\",\n  \"PolicyCustomerList\": [\n    {\n      \"CustomerType\": \"IndiCustomer\",\n      \"IsPolicyHolder\": \"Y\",\n      \"IN_PinCode\": \"502102\"\n    }\n  ],\n  \"PolicyLobList\": [\n    {\n      \"MotorPolicyType\": \"TP\",\n      \"TypeOfCoverOpted\": \"Annual\",\n      \"PolicyRiskList\": [\n        {\n          \"Variant\": \"3296044059\",\n          \"VehicleCategory\": \"41\",\n          \"TPTenure\": 1,\n          \"CPATerm\": 1,\n          \"CPAOwnerDriverCover\": \"Y\",\n          \"TPStartDate\": \"2026-12-23\",\n          \"TPEndDate\": \"2027-12-22T23:59:59\",\n          \"CPAStartDate\": \"2026-12-23\",\n          \"CPAEndDate\": \"2027-12-22T23:59:59\",\n          \"RTOCode\": \"JK22\",\n          \"PolicyCoverageList\": [\n            {\n              \"ProductElementCode\": \"MOTORTP\",\n              \"PolicyBenefitList\": [\n                {\n                  \"ProductElementCode\": \"BASICTP\"\n                }\n              ]\n            },\n            {\n              \"ProductElementCode\": \"PACOD\",\n              \"SumInsured\": 1500000\n            }\n          ],\n          \"RegistrationDate\": \"2025-06-20\",\n          \"ManufactureYearInteger\": 2025,\n          \"VehicleUsage\": \"PASSENGERS\",\n          \"ChassisNo\": \"MA3EWDE1G12252671\",\n          \"VehicleSubType\": \"TAXI\",\n          \"PermitType\": \"PUBLIC\",\n          \"IsPermitTypeValid\": \"Y\",\n          \"IsExternalCNGLPGKitFitted\": \"N\",\n          \"RegistrationNo\": \"JK20AB8498\",\n          \"EngineNo\": \"K12MN6891288\",\n          \"OwnerSerialNumber\": 1,\n          \"ClaimInPreviousPolicy\": \"N\",\n          \"IsCNGLPGKitApplicable\": \"N\"\n        }\n      ]\n    }\n  ],\n  \"PrePolicyInfoList\": [\n    {\n      \"PrePolExpDate\": \"2026-12-22\",\n      \"MotorPolicyType\": \"TP\"\n    }\n  ]\n}",
        "options": {
         "raw": {
          "language": "json"
@@ -1293,7 +1293,7 @@
         "create-proposal"
        ]
       },
-      "description": "Vehicle numbers must be new for every run; change RegistrationNo, EngineNo and ChassisNo and the dates before sending again."
+      "description": "IsCNGLPGKitApplicable and IsExternalCNGLPGKitFitted are sent in PolicyRiskList (N here; send Y for a CNG/LPG kit). Vehicle numbers must be new for every run; change RegistrationNo, EngineNo and ChassisNo and the dates before sending again."
      },
      "event": [
       {
@@ -1310,7 +1310,7 @@
      "response": []
     },
     {
-     "name": "PCV - 4 KYC Redirection",
+     "name": "PCV 04 KYC Redirection",
      "request": {
       "method": "POST",
       "header": [
@@ -1361,7 +1361,7 @@
      "response": []
     },
     {
-     "name": "PCV - 5 KYC Status",
+     "name": "PCV 05 KYC Status",
      "request": {
       "method": "POST",
       "header": [
@@ -1412,7 +1412,7 @@
      "response": []
     },
     {
-     "name": "PCV - 6 Submit Proposal (Payment Gateway 108)",
+     "name": "PCV 06 Submit Proposal",
      "request": {
       "method": "POST",
       "header": [
@@ -1423,7 +1423,7 @@
       ],
       "body": {
        "mode": "raw",
-       "raw": "{\n  \"AgentCode\": \"IA000001\",\n  \"ProposalNo\": \"{{proposalNo}}\",\n  \"PolicyCustomerList\": [\n    {\n      \"CustomerType\": \"IndiCustomer\",\n      \"IN_Salutation\": \"2\",\n      \"FirstName\": \"Auto\",\n      \"MiddleName\": \"\",\n      \"LastName\": \"PYHFDJ\",\n      \"GenderCode\": \"M\",\n      \"DateOfBirth\": \"2000-02-02\",\n      \"IdNo\": \"UEBAP3453F\",\n      \"Email\": \"katalon1_UIAuto@ebaotech.com\",\n      \"AddressLine1\": \"Address Line 1\",\n      \"AddressLine2\": \"Address Line 2\",\n      \"IN_PinCode\": \"502102\",\n      \"IN_Occupation\": \"3\",\n      \"IN_SourceOfIncome\": \"1\",\n      \"AnnualIncome\": 100000,\n      \"IsPep\": \"N\",\n      \"TermsAndConditions\": \"Y\",\n      \"DpdaConsent\": \"Y\",\n      \"HighRiskCustomer\": \"N\",\n      \"NegativeListMatch\": \"N\",\n      \"MarketingConsent\": \"Y\",\n      \"DataSharingConsent\": \"Y\",\n      \"IsVip\": \"Y\",\n      \"Telephone\": \"9016724880\",\n      \"IN_State\": \"36\",\n      \"IN_City\": \"41\",\n      \"IN_District\": \"7\",\n      \"IN_Area\": \"38822\",\n      \"Country\": \"7\"\n    }\n  ],\n  \"PolicyPaymentInfoList\": [\n    {\n      \"PayModeCode\": \"108\",\n      \"BillingType\": \"1\"\n    }\n  ],\n  \"CofConsentMode\": \"online\",\n  \"CofConsentedAt\": \"2026-12-22T16:02:54+05:30\",\n  \"PolicyNomineeList\": [\n    {\n      \"NomineeName\": \"Test Nominee\",\n      \"NomineeRelationship\": \"F\",\n      \"NomineeAge\": 62,\n      \"SharePercentage\": 100\n    }\n  ],\n  \"PolicyLobList\": [\n    {\n      \"PolicyRiskList\": [\n        {\n          \"IsFinancedVehicle\": \"N\"\n        }\n      ]\n    }\n  ]\n}",
+       "raw": "{\n  \"AgentCode\": \"IA000001\",\n  \"ProposalNo\": \"{{proposalNo}}\",\n  \"PolicyCustomerList\": [\n    {\n      \"CustomerType\": \"IndiCustomer\",\n      \"IN_Salutation\": \"2\",\n      \"FirstName\": \"Auto\",\n      \"MiddleName\": \"\",\n      \"LastName\": \"PYHFDJ\",\n      \"GenderCode\": \"M\",\n      \"DateOfBirth\": \"2000-02-02\",\n      \"IdNo\": \"UEBAP3453F\",\n      \"Email\": \"katalon1_UIAuto@ebaotech.com\",\n      \"AddressLine1\": \"Address Line 1\",\n      \"AddressLine2\": \"Address Line 2\",\n      \"IN_PinCode\": \"502102\",\n      \"IN_Occupation\": \"3\",\n      \"IN_SourceOfIncome\": \"1\",\n      \"AnnualIncome\": 100000,\n      \"IsPep\": \"N\",\n      \"TermsAndConditions\": \"Y\",\n      \"DpdaConsent\": \"Y\",\n      \"HighRiskCustomer\": \"N\",\n      \"NegativeListMatch\": \"N\",\n      \"MarketingConsent\": \"Y\",\n      \"DataSharingConsent\": \"Y\",\n      \"IsVip\": \"Y\",\n      \"Telephone\": \"9016724880\",\n      \"IN_State\": \"36\",\n      \"IN_City\": \"41\",\n      \"IN_District\": \"7\",\n      \"IN_Area\": \"38822\",\n      \"Country\": \"7\"\n    }\n  ],\n  \"PolicyPaymentInfoList\": [\n    {\n      \"PayModeCode\": \"108\",\n      \"BillingType\": \"1\"\n    }\n  ],\n  \"CofConsentMode\": \"online\",\n  \"CofConsentedAt\": \"2026-12-22T16:05:37+05:30\",\n  \"PolicyNomineeList\": [\n    {\n      \"NomineeName\": \"Test Nominee\",\n      \"NomineeRelationship\": \"F\",\n      \"NomineeAge\": 62,\n      \"SharePercentage\": 100\n    }\n  ],\n  \"PolicyLobList\": [\n    {\n      \"PolicyRiskList\": [\n        {\n          \"IsFinancedVehicle\": \"N\"\n        }\n      ]\n    }\n  ]\n}",
        "options": {
         "raw": {
          "language": "json"
@@ -1463,7 +1463,7 @@
      "response": []
     },
     {
-     "name": "PCV - 7 Payment (link)",
+     "name": "PCV 07 Payment",
      "request": {
       "method": "POST",
       "header": [
@@ -1514,7 +1514,7 @@
      "response": []
     },
     {
-     "name": "PCV - 8 Policy Status (Issued after the link is paid)",
+     "name": "PCV 08 Policy Status",
      "request": {
       "method": "POST",
       "header": [
@@ -1565,7 +1565,7 @@
      "response": []
     },
     {
-     "name": "PCV - 9 Load Policy (after payment)",
+     "name": "PCV 09 Load Policy",
      "request": {
       "method": "POST",
       "header": [
@@ -1616,7 +1616,7 @@
      "response": []
     },
     {
-     "name": "PCV - 10 Policy Download (after payment)",
+     "name": "PCV 10 Policy Download",
      "request": {
       "method": "POST",
       "header": [
@@ -1672,7 +1672,7 @@
    "name": "GCV",
    "item": [
     {
-     "name": "GCV - 2 Quick Quote (agent issue on this environment: saved failed response)",
+     "name": "GCV 02 Quick Quote",
      "request": {
       "method": "POST",
       "header": [
@@ -1683,7 +1683,7 @@
       ],
       "body": {
        "mode": "raw",
-       "raw": "{\n  \"ProductCode\": \"GCV\",\n  \"InsurerProductCode\": \"1204\",\n  \"BusinessFrom\": \"Rollover\",\n  \"AgentCode\": \"IA000001\",\n  \"PolicyCustomerList\": [\n    {\n      \"CustomerType\": \"IndiCustomer\",\n      \"IsPolicyHolder\": \"Y\",\n      \"IN_PinCode\": \"502102\"\n    }\n  ],\n  \"PolicyLobList\": [\n    {\n      \"MotorPolicyType\": \"TP\",\n      \"TypeOfCoverOpted\": \"Annual\",\n      \"PolicyRiskList\": [\n        {\n          \"Variant\": \"4097276019\",\n          \"VehicleCategory\": \"31\",\n          \"TPTenure\": 1,\n          \"CPATerm\": 1,\n          \"CPAOwnerDriverCover\": \"Y\",\n          \"TPStartDate\": \"2026-12-23\",\n          \"TPEndDate\": \"2027-12-22T23:59:59\",\n          \"CPAStartDate\": \"2026-12-23\",\n          \"CPAEndDate\": \"2027-12-22T23:59:59\",\n          \"RTOCode\": \"JK21\",\n          \"PolicyCoverageList\": [\n            {\n              \"ProductElementCode\": \"MOTORTP\",\n              \"PolicyBenefitList\": [\n                {\n                  \"ProductElementCode\": \"BASICTP\"\n                }\n              ]\n            },\n            {\n              \"ProductElementCode\": \"PACOD\",\n              \"SumInsured\": 1500000\n            }\n          ],\n          \"RegistrationDate\": \"2025-06-20\",\n          \"ManufactureYearInteger\": 2025,\n          \"VehicleUsage\": \"GOODS\",\n          \"VehicleSubType\": \"TRUCK\",\n          \"PermitType\": \"PUBLIC\",\n          \"IsPermitTypeValid\": \"Y\",\n          \"IsExternalCNGLPGKitFitted\": \"N\"\n        }\n      ]\n    }\n  ]\n}",
+       "raw": "{\n  \"ProductCode\": \"GCV\",\n  \"InsurerProductCode\": \"1204\",\n  \"BusinessFrom\": \"Rollover\",\n  \"AgentCode\": \"IA000001\",\n  \"PolicyCustomerList\": [\n    {\n      \"CustomerType\": \"IndiCustomer\",\n      \"IsPolicyHolder\": \"Y\",\n      \"IN_PinCode\": \"502102\"\n    }\n  ],\n  \"PolicyLobList\": [\n    {\n      \"MotorPolicyType\": \"TP\",\n      \"TypeOfCoverOpted\": \"Annual\",\n      \"PolicyRiskList\": [\n        {\n          \"Variant\": \"4097276019\",\n          \"VehicleCategory\": \"31\",\n          \"TPTenure\": 1,\n          \"CPATerm\": 1,\n          \"CPAOwnerDriverCover\": \"Y\",\n          \"TPStartDate\": \"2026-12-23\",\n          \"TPEndDate\": \"2027-12-22T23:59:59\",\n          \"CPAStartDate\": \"2026-12-23\",\n          \"CPAEndDate\": \"2027-12-22T23:59:59\",\n          \"RTOCode\": \"JK21\",\n          \"PolicyCoverageList\": [\n            {\n              \"ProductElementCode\": \"MOTORTP\",\n              \"PolicyBenefitList\": [\n                {\n                  \"ProductElementCode\": \"BASICTP\"\n                }\n              ]\n            },\n            {\n              \"ProductElementCode\": \"PACOD\",\n              \"SumInsured\": 1500000\n            }\n          ],\n          \"RegistrationDate\": \"2025-06-20\",\n          \"ManufactureYearInteger\": 2025,\n          \"VehicleUsage\": \"GOODS\",\n          \"VehicleSubType\": \"TRUCK\",\n          \"PermitType\": \"PUBLIC\",\n          \"IsPermitTypeValid\": \"Y\",\n          \"IsExternalCNGLPGKitFitted\": \"N\",\n          \"IsCNGLPGKitApplicable\": \"N\"\n        }\n      ]\n    }\n  ]\n}",
        "options": {
         "raw": {
          "language": "json"
@@ -1706,7 +1706,7 @@
         "quickQuote"
        ]
       },
-      "description": ""
+      "description": "Known issue on this environment: the agent is not resolved from the login, so Quick Quote returns the saved failed response (MO-PA-Validation-B4000)."
      },
      "event": [
       {
@@ -1733,7 +1733,7 @@
         ],
         "body": {
          "mode": "raw",
-         "raw": "{\n  \"ProductCode\": \"GCV\",\n  \"InsurerProductCode\": \"1204\",\n  \"BusinessFrom\": \"Rollover\",\n  \"AgentCode\": \"IA000001\",\n  \"PolicyCustomerList\": [\n    {\n      \"CustomerType\": \"IndiCustomer\",\n      \"IsPolicyHolder\": \"Y\",\n      \"IN_PinCode\": \"502102\"\n    }\n  ],\n  \"PolicyLobList\": [\n    {\n      \"MotorPolicyType\": \"TP\",\n      \"TypeOfCoverOpted\": \"Annual\",\n      \"PolicyRiskList\": [\n        {\n          \"Variant\": \"4097276019\",\n          \"VehicleCategory\": \"31\",\n          \"TPTenure\": 1,\n          \"CPATerm\": 1,\n          \"CPAOwnerDriverCover\": \"Y\",\n          \"TPStartDate\": \"2026-12-23\",\n          \"TPEndDate\": \"2027-12-22T23:59:59\",\n          \"CPAStartDate\": \"2026-12-23\",\n          \"CPAEndDate\": \"2027-12-22T23:59:59\",\n          \"RTOCode\": \"JK21\",\n          \"PolicyCoverageList\": [\n            {\n              \"ProductElementCode\": \"MOTORTP\",\n              \"PolicyBenefitList\": [\n                {\n                  \"ProductElementCode\": \"BASICTP\"\n                }\n              ]\n            },\n            {\n              \"ProductElementCode\": \"PACOD\",\n              \"SumInsured\": 1500000\n            }\n          ],\n          \"RegistrationDate\": \"2025-06-20\",\n          \"ManufactureYearInteger\": 2025,\n          \"VehicleUsage\": \"GOODS\",\n          \"VehicleSubType\": \"TRUCK\",\n          \"PermitType\": \"PUBLIC\",\n          \"IsPermitTypeValid\": \"Y\",\n          \"IsExternalCNGLPGKitFitted\": \"N\"\n        }\n      ]\n    }\n  ]\n}",
+         "raw": "{\n  \"ProductCode\": \"GCV\",\n  \"InsurerProductCode\": \"1204\",\n  \"BusinessFrom\": \"Rollover\",\n  \"AgentCode\": \"IA000001\",\n  \"PolicyCustomerList\": [\n    {\n      \"CustomerType\": \"IndiCustomer\",\n      \"IsPolicyHolder\": \"Y\",\n      \"IN_PinCode\": \"502102\"\n    }\n  ],\n  \"PolicyLobList\": [\n    {\n      \"MotorPolicyType\": \"TP\",\n      \"TypeOfCoverOpted\": \"Annual\",\n      \"PolicyRiskList\": [\n        {\n          \"Variant\": \"4097276019\",\n          \"VehicleCategory\": \"31\",\n          \"TPTenure\": 1,\n          \"CPATerm\": 1,\n          \"CPAOwnerDriverCover\": \"Y\",\n          \"TPStartDate\": \"2026-12-23\",\n          \"TPEndDate\": \"2027-12-22T23:59:59\",\n          \"CPAStartDate\": \"2026-12-23\",\n          \"CPAEndDate\": \"2027-12-22T23:59:59\",\n          \"RTOCode\": \"JK21\",\n          \"PolicyCoverageList\": [\n            {\n              \"ProductElementCode\": \"MOTORTP\",\n              \"PolicyBenefitList\": [\n                {\n                  \"ProductElementCode\": \"BASICTP\"\n                }\n              ]\n            },\n            {\n              \"ProductElementCode\": \"PACOD\",\n              \"SumInsured\": 1500000\n            }\n          ],\n          \"RegistrationDate\": \"2025-06-20\",\n          \"ManufactureYearInteger\": 2025,\n          \"VehicleUsage\": \"GOODS\",\n          \"VehicleSubType\": \"TRUCK\",\n          \"PermitType\": \"PUBLIC\",\n          \"IsPermitTypeValid\": \"Y\",\n          \"IsExternalCNGLPGKitFitted\": \"N\",\n          \"IsCNGLPGKitApplicable\": \"N\"\n        }\n      ]\n    }\n  ]\n}",
          "options": {
           "raw": {
            "language": "json"
@@ -1756,7 +1756,7 @@
           "quickQuote"
          ]
         },
-        "description": ""
+        "description": "Known issue on this environment: the agent is not resolved from the login, so Quick Quote returns the saved failed response (MO-PA-Validation-B4000)."
        },
        "status": "OK",
        "code": 200,
@@ -1772,7 +1772,7 @@
      ]
     },
     {
-     "name": "GCV - 3 Create Proposal",
+     "name": "GCV 03 Create Proposal",
      "request": {
       "method": "POST",
       "header": [
@@ -1783,7 +1783,7 @@
       ],
       "body": {
        "mode": "raw",
-       "raw": "{\n  \"ProductCode\": \"GCV\",\n  \"InsurerProductCode\": \"1204\",\n  \"BusinessFrom\": \"Rollover\",\n  \"AgentCode\": \"IA000001\",\n  \"PolicyCustomerList\": [\n    {\n      \"CustomerType\": \"IndiCustomer\",\n      \"IsPolicyHolder\": \"Y\",\n      \"IN_PinCode\": \"502102\"\n    }\n  ],\n  \"PolicyLobList\": [\n    {\n      \"MotorPolicyType\": \"TP\",\n      \"TypeOfCoverOpted\": \"Annual\",\n      \"PolicyRiskList\": [\n        {\n          \"Variant\": \"4097276019\",\n          \"VehicleCategory\": \"31\",\n          \"TPTenure\": 1,\n          \"CPATerm\": 1,\n          \"CPAOwnerDriverCover\": \"Y\",\n          \"TPStartDate\": \"2026-12-23\",\n          \"TPEndDate\": \"2027-12-22T23:59:59\",\n          \"CPAStartDate\": \"2026-12-23\",\n          \"CPAEndDate\": \"2027-12-22T23:59:59\",\n          \"RTOCode\": \"JK21\",\n          \"PolicyCoverageList\": [\n            {\n              \"ProductElementCode\": \"MOTORTP\",\n              \"PolicyBenefitList\": [\n                {\n                  \"ProductElementCode\": \"BASICTP\"\n                }\n              ]\n            },\n            {\n              \"ProductElementCode\": \"PACOD\",\n              \"SumInsured\": 1500000\n            }\n          ],\n          \"RegistrationDate\": \"2025-06-20\",\n          \"ManufactureYearInteger\": 2025,\n          \"VehicleUsage\": \"GOODS\",\n          \"ChassisNo\": \"MA3EWDE1G31511210\",\n          \"VehicleSubType\": \"TRUCK\",\n          \"PermitType\": \"PUBLIC\",\n          \"IsPermitTypeValid\": \"Y\",\n          \"IsExternalCNGLPGKitFitted\": \"N\",\n          \"RegistrationNo\": \"JK20AB9506\",\n          \"EngineNo\": \"K12MN7924579\",\n          \"OwnerSerialNumber\": 1,\n          \"ClaimInPreviousPolicy\": \"N\",\n          \"IsCNGLPGKitApplicable\": \"N\"\n        }\n      ]\n    }\n  ],\n  \"PrePolicyInfoList\": [\n    {\n      \"PrePolExpDate\": \"2026-12-22\",\n      \"MotorPolicyType\": \"TP\"\n    }\n  ]\n}",
+       "raw": "{\n  \"ProductCode\": \"GCV\",\n  \"InsurerProductCode\": \"1204\",\n  \"BusinessFrom\": \"Rollover\",\n  \"AgentCode\": \"IA000001\",\n  \"PolicyCustomerList\": [\n    {\n      \"CustomerType\": \"IndiCustomer\",\n      \"IsPolicyHolder\": \"Y\",\n      \"IN_PinCode\": \"502102\"\n    }\n  ],\n  \"PolicyLobList\": [\n    {\n      \"MotorPolicyType\": \"TP\",\n      \"TypeOfCoverOpted\": \"Annual\",\n      \"PolicyRiskList\": [\n        {\n          \"Variant\": \"4097276019\",\n          \"VehicleCategory\": \"31\",\n          \"TPTenure\": 1,\n          \"CPATerm\": 1,\n          \"CPAOwnerDriverCover\": \"Y\",\n          \"TPStartDate\": \"2026-12-23\",\n          \"TPEndDate\": \"2027-12-22T23:59:59\",\n          \"CPAStartDate\": \"2026-12-23\",\n          \"CPAEndDate\": \"2027-12-22T23:59:59\",\n          \"RTOCode\": \"JK21\",\n          \"PolicyCoverageList\": [\n            {\n              \"ProductElementCode\": \"MOTORTP\",\n              \"PolicyBenefitList\": [\n                {\n                  \"ProductElementCode\": \"BASICTP\"\n                }\n              ]\n            },\n            {\n              \"ProductElementCode\": \"PACOD\",\n              \"SumInsured\": 1500000\n            }\n          ],\n          \"RegistrationDate\": \"2025-06-20\",\n          \"ManufactureYearInteger\": 2025,\n          \"VehicleUsage\": \"GOODS\",\n          \"ChassisNo\": \"MA3EWDE1G89014319\",\n          \"VehicleSubType\": \"TRUCK\",\n          \"PermitType\": \"PUBLIC\",\n          \"IsPermitTypeValid\": \"Y\",\n          \"IsExternalCNGLPGKitFitted\": \"N\",\n          \"RegistrationNo\": \"JK20AB6509\",\n          \"EngineNo\": \"K12MN2390374\",\n          \"OwnerSerialNumber\": 1,\n          \"ClaimInPreviousPolicy\": \"N\",\n          \"IsCNGLPGKitApplicable\": \"N\"\n        }\n      ]\n    }\n  ],\n  \"PrePolicyInfoList\": [\n    {\n      \"PrePolExpDate\": \"2026-12-22\",\n      \"MotorPolicyType\": \"TP\"\n    }\n  ]\n}",
        "options": {
         "raw": {
          "language": "json"
@@ -1806,7 +1806,7 @@
         "create-proposal"
        ]
       },
-      "description": "Vehicle numbers must be new for every run; change RegistrationNo, EngineNo and ChassisNo and the dates before sending again."
+      "description": "IsCNGLPGKitApplicable and IsExternalCNGLPGKitFitted are sent in PolicyRiskList (N here; send Y for a CNG/LPG kit). Vehicle numbers must be new for every run; change RegistrationNo, EngineNo and ChassisNo and the dates before sending again."
      },
      "event": [
       {
@@ -1823,7 +1823,7 @@
      "response": []
     },
     {
-     "name": "GCV - 4 KYC Redirection",
+     "name": "GCV 04 KYC Redirection",
      "request": {
       "method": "POST",
       "header": [
@@ -1874,7 +1874,7 @@
      "response": []
     },
     {
-     "name": "GCV - 5 KYC Status",
+     "name": "GCV 05 KYC Status",
      "request": {
       "method": "POST",
       "header": [
@@ -1925,7 +1925,7 @@
      "response": []
     },
     {
-     "name": "GCV - 6 Submit Proposal (Payment Gateway 108)",
+     "name": "GCV 06 Submit Proposal",
      "request": {
       "method": "POST",
       "header": [
@@ -1936,7 +1936,7 @@
       ],
       "body": {
        "mode": "raw",
-       "raw": "{\n  \"AgentCode\": \"IA000001\",\n  \"ProposalNo\": \"{{proposalNo}}\",\n  \"PolicyCustomerList\": [\n    {\n      \"CustomerType\": \"IndiCustomer\",\n      \"IN_Salutation\": \"2\",\n      \"FirstName\": \"Auto\",\n      \"MiddleName\": \"\",\n      \"LastName\": \"PYHFDJ\",\n      \"GenderCode\": \"M\",\n      \"DateOfBirth\": \"2000-02-02\",\n      \"IdNo\": \"UEBAP3453F\",\n      \"Email\": \"katalon1_UIAuto@ebaotech.com\",\n      \"AddressLine1\": \"Address Line 1\",\n      \"AddressLine2\": \"Address Line 2\",\n      \"IN_PinCode\": \"502102\",\n      \"IN_Occupation\": \"3\",\n      \"IN_SourceOfIncome\": \"1\",\n      \"AnnualIncome\": 100000,\n      \"IsPep\": \"N\",\n      \"TermsAndConditions\": \"Y\",\n      \"DpdaConsent\": \"Y\",\n      \"HighRiskCustomer\": \"N\",\n      \"NegativeListMatch\": \"N\",\n      \"MarketingConsent\": \"Y\",\n      \"DataSharingConsent\": \"Y\",\n      \"IsVip\": \"Y\",\n      \"Telephone\": \"9016724880\",\n      \"IN_State\": \"36\",\n      \"IN_City\": \"41\",\n      \"IN_District\": \"7\",\n      \"IN_Area\": \"38822\",\n      \"Country\": \"7\"\n    }\n  ],\n  \"PolicyPaymentInfoList\": [\n    {\n      \"PayModeCode\": \"108\",\n      \"BillingType\": \"1\"\n    }\n  ],\n  \"CofConsentMode\": \"online\",\n  \"CofConsentedAt\": \"2026-12-22T16:02:54+05:30\",\n  \"PolicyNomineeList\": [\n    {\n      \"NomineeName\": \"Test Nominee\",\n      \"NomineeRelationship\": \"F\",\n      \"NomineeAge\": 62,\n      \"SharePercentage\": 100\n    }\n  ],\n  \"PolicyLobList\": [\n    {\n      \"PolicyRiskList\": [\n        {\n          \"IsFinancedVehicle\": \"N\"\n        }\n      ]\n    }\n  ]\n}",
+       "raw": "{\n  \"AgentCode\": \"IA000001\",\n  \"ProposalNo\": \"{{proposalNo}}\",\n  \"PolicyCustomerList\": [\n    {\n      \"CustomerType\": \"IndiCustomer\",\n      \"IN_Salutation\": \"2\",\n      \"FirstName\": \"Auto\",\n      \"MiddleName\": \"\",\n      \"LastName\": \"PYHFDJ\",\n      \"GenderCode\": \"M\",\n      \"DateOfBirth\": \"2000-02-02\",\n      \"IdNo\": \"UEBAP3453F\",\n      \"Email\": \"katalon1_UIAuto@ebaotech.com\",\n      \"AddressLine1\": \"Address Line 1\",\n      \"AddressLine2\": \"Address Line 2\",\n      \"IN_PinCode\": \"502102\",\n      \"IN_Occupation\": \"3\",\n      \"IN_SourceOfIncome\": \"1\",\n      \"AnnualIncome\": 100000,\n      \"IsPep\": \"N\",\n      \"TermsAndConditions\": \"Y\",\n      \"DpdaConsent\": \"Y\",\n      \"HighRiskCustomer\": \"N\",\n      \"NegativeListMatch\": \"N\",\n      \"MarketingConsent\": \"Y\",\n      \"DataSharingConsent\": \"Y\",\n      \"IsVip\": \"Y\",\n      \"Telephone\": \"9016724880\",\n      \"IN_State\": \"36\",\n      \"IN_City\": \"41\",\n      \"IN_District\": \"7\",\n      \"IN_Area\": \"38822\",\n      \"Country\": \"7\"\n    }\n  ],\n  \"PolicyPaymentInfoList\": [\n    {\n      \"PayModeCode\": \"108\",\n      \"BillingType\": \"1\"\n    }\n  ],\n  \"CofConsentMode\": \"online\",\n  \"CofConsentedAt\": \"2026-12-22T16:05:37+05:30\",\n  \"PolicyNomineeList\": [\n    {\n      \"NomineeName\": \"Test Nominee\",\n      \"NomineeRelationship\": \"F\",\n      \"NomineeAge\": 62,\n      \"SharePercentage\": 100\n    }\n  ],\n  \"PolicyLobList\": [\n    {\n      \"PolicyRiskList\": [\n        {\n          \"IsFinancedVehicle\": \"N\"\n        }\n      ]\n    }\n  ]\n}",
        "options": {
         "raw": {
          "language": "json"
@@ -1976,7 +1976,7 @@
      "response": []
     },
     {
-     "name": "GCV - 7 Payment (link)",
+     "name": "GCV 07 Payment",
      "request": {
       "method": "POST",
       "header": [
@@ -2027,7 +2027,7 @@
      "response": []
     },
     {
-     "name": "GCV - 8 Policy Status (Issued after the link is paid)",
+     "name": "GCV 08 Policy Status",
      "request": {
       "method": "POST",
       "header": [
@@ -2078,7 +2078,7 @@
      "response": []
     },
     {
-     "name": "GCV - 9 Load Policy (after payment)",
+     "name": "GCV 09 Load Policy",
      "request": {
       "method": "POST",
       "header": [
@@ -2129,7 +2129,7 @@
      "response": []
     },
     {
-     "name": "GCV - 10 Policy Download (after payment)",
+     "name": "GCV 10 Policy Download",
      "request": {
       "method": "POST",
       "header": [
