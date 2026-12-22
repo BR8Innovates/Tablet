@@ -44,8 +44,7 @@
           "IsCNGLPGKitApplicable": "N",
           "CPAExemptionReason": "2",
           "CPAPolicyNumber": "1234568188",
-          "IsExternalCNGLPGKitFitted": "N",
-          "IsFinancedVehicle": "N"
+          "IsExternalCNGLPGKitFitted": "N"
         }
       ]
     }
