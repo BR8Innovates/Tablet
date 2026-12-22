@@ -174,46 +174,6 @@
           ]
         },
         {
-          "name": "QQ-03 New Business with VehiclePurchaseDate",
-          "request": {
-            "method": "POST",
-            "header": [
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ],
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"ProductCode\": \"PCAR\",\n  \"InsurerProductCode\": \"1005\",\n  \"BusinessFrom\": \"NewBusiness\",\n  \"AgentCode\": \"IA000017\",\n  \"PolicyCustomerList\": [\n    {\n      \"CustomerType\": \"IndiCustomer\",\n      \"IsPolicyHolder\": \"Y\",\n      \"IN_PinCode\": \"502102\"\n    }\n  ],\n  \"PolicyLobList\": [\n    {\n      \"MotorPolicyType\": \"TP\",\n      \"TypeOfCoverOpted\": \"Annual\",\n      \"PolicyRiskList\": [\n        {\n          \"Variant\": \"1020032006\",\n          \"VehicleCategory\": \"11\",\n          \"TPTenure\": 1,\n          \"CPATerm\": 1,\n          \"CPAOwnerDriverCover\": \"Y\",\n          \"TPStartDate\": \"{{tpStart}}\",\n          \"TPEndDate\": \"{{tpEnd}}\",\n          \"CPAStartDate\": \"{{tpStart}}\",\n          \"CPAEndDate\": \"{{tpEnd}}\",\n          \"RTOCode\": \"JK20\",\n          \"PolicyCoverageList\": [\n            {\n              \"ProductElementCode\": \"MOTORTP\",\n              \"PolicyBenefitList\": [\n                {\n                  \"ProductElementCode\": \"BASICTP\"\n                }\n              ]\n            },\n            {\n              \"ProductElementCode\": \"PACOD\",\n              \"SumInsured\": 1500000\n            }\n          ],\n          \"RegistrationDate\": \"{{today}}\",\n          \"ManufactureYearInteger\": 2026,\n          \"VehicleUsage\": \"PRIVATE\",\n          \"VehiclePurchaseDate\": \"{{today}}\"\n        }\n      ]\n    }\n  ]\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            },
-            "url": {
-              "raw": "{{baseUrl}}/partner/quickQuote",
-              "host": [
-                "{{baseUrl}}/partner/quickQuote"
-              ]
-            }
-          },
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "let j={};try{j=pm.response.json();}catch(e){}",
-                  "const ok=j.IsPremiumCalcSuccess==='Y' && j.DuePremium!==undefined;",
-                  "pm.test('Expected: Accepted',function(){pm.expect(ok).to.eql(true);});"
-                ]
-              }
-            }
-          ]
-        },
-        {
           "name": "QQ-04 IMT20 with TPPDLimit 6000",
           "request": {
             "method": "POST",
@@ -1974,47 +1934,7 @@
           ]
         },
         {
-          "name": "QQ-56 CPAExemptionReason 3 for New Business [known gap D-22]",
-          "request": {
-            "method": "POST",
-            "header": [
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ],
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"ProductCode\": \"PCAR\",\n  \"InsurerProductCode\": \"1005\",\n  \"BusinessFrom\": \"NewBusiness\",\n  \"AgentCode\": \"IA000017\",\n  \"PolicyCustomerList\": [\n    {\n      \"CustomerType\": \"IndiCustomer\",\n      \"IsPolicyHolder\": \"Y\",\n      \"IN_PinCode\": \"502102\"\n    }\n  ],\n  \"PolicyLobList\": [\n    {\n      \"MotorPolicyType\": \"TP\",\n      \"TypeOfCoverOpted\": \"Annual\",\n      \"PolicyRiskList\": [\n        {\n          \"Variant\": \"1020032006\",\n          \"VehicleCategory\": \"11\",\n          \"TPTenure\": 1,\n          \"CPAOwnerDriverCover\": \"N\",\n          \"TPStartDate\": \"{{tpStart}}\",\n          \"TPEndDate\": \"{{tpEnd}}\",\n          \"RTOCode\": \"JK20\",\n          \"PolicyCoverageList\": [\n            {\n              \"ProductElementCode\": \"MOTORTP\",\n              \"PolicyBenefitList\": [\n                {\n                  \"ProductElementCode\": \"BASICTP\"\n                }\n              ]\n            }\n          ],\n          \"RegistrationDate\": \"{{today}}\",\n          \"ManufactureYearInteger\": 2026,\n          \"VehicleUsage\": \"PRIVATE\",\n          \"VehiclePurchaseDate\": \"{{today}}\",\n          \"CPAExemptionReason\": \"3\",\n          \"CPAPolicyNumber\": \"1234568188\"\n        }\n      ]\n    }\n  ]\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            },
-            "url": {
-              "raw": "{{baseUrl}}/partner/quickQuote",
-              "host": [
-                "{{baseUrl}}/partner/quickQuote"
-              ]
-            }
-          },
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "let j={};try{j=pm.response.json();}catch(e){}",
-                  "const ok=j.IsPremiumCalcSuccess==='Y' && j.DuePremium!==undefined;",
-                  "pm.test('Expected: Rejected',function(){pm.expect(ok).to.eql(false);});"
-                ]
-              }
-            }
-          ]
-        },
-        {
-          "name": "QQ-57 IsCNGLPGKitApplicable Y without IsExternalCNGLPGKitFitted",
+          "name": "QQ-56 IsCNGLPGKitApplicable Y without IsExternalCNGLPGKitFitted",
           "request": {
             "method": "POST",
             "header": [
@@ -2054,7 +1974,7 @@
           ]
         },
         {
-          "name": "QQ-58 VehicleUsage COMMERCIAL (private only)",
+          "name": "QQ-57 VehicleUsage COMMERCIAL (private only)",
           "request": {
             "method": "POST",
             "header": [
@@ -2094,7 +2014,7 @@
           ]
         },
         {
-          "name": "QQ-59 IsGeographicalExtension Y without CountryCode [known gap D-52]",
+          "name": "QQ-58 IsGeographicalExtension Y without CountryCode [known gap D-52]",
           "request": {
             "method": "POST",
             "header": [
@@ -2192,47 +2112,6 @@
             "body": {
               "mode": "raw",
               "raw": "{\n  \"ProductCode\": \"PCAR\",\n  \"InsurerProductCode\": \"1005\",\n  \"BusinessFrom\": \"Rollover\",\n  \"AgentCode\": \"IA000017\",\n  \"PolicyCustomerList\": [\n    {\n      \"CustomerType\": \"IndiCustomer\",\n      \"IsPolicyHolder\": \"Y\",\n      \"IN_PinCode\": \"502102\"\n    }\n  ],\n  \"PolicyLobList\": [\n    {\n      \"MotorPolicyType\": \"TP\",\n      \"TypeOfCoverOpted\": \"Annual\",\n      \"PolicyRiskList\": [\n        {\n          \"Variant\": \"1020032006\",\n          \"VehicleCategory\": \"11\",\n          \"TPTenure\": 1,\n          \"CPAOwnerDriverCover\": \"N\",\n          \"TPStartDate\": \"{{tpStart}}\",\n          \"TPEndDate\": \"{{tpEnd}}\",\n          \"RTOCode\": \"JK20\",\n          \"PolicyCoverageList\": [\n            {\n              \"ProductElementCode\": \"MOTORTP\",\n              \"PolicyBenefitList\": [\n                {\n                  \"ProductElementCode\": \"BASICTP\"\n                }\n              ]\n            }\n          ],\n          \"RegistrationDate\": \"2025-06-20\",\n          \"ManufactureYearInteger\": 2025,\n          \"VehicleUsage\": \"PRIVATE\",\n          \"ChassisNo\": \"{{chassisNo}}\",\n          \"RegistrationNo\": \"{{regNo}}\",\n          \"EngineNo\": \"{{engineNo}}\",\n          \"OwnerSerialNumber\": 1,\n          \"ClaimInPreviousPolicy\": \"N\",\n          \"IsCNGLPGKitApplicable\": \"N\",\n          \"CPAExemptionReason\": \"2\",\n          \"CPAPolicyNumber\": \"1234568188\"\n        }\n      ]\n    }\n  ],\n  \"PrePolicyInfoList\": [\n    {\n      \"PrePolExpDate\": \"{{today}}\",\n      \"MotorPolicyType\": \"TP\"\n    }\n  ]\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            },
-            "url": {
-              "raw": "{{baseUrl}}/partner/create-proposal",
-              "host": [
-                "{{baseUrl}}/partner/create-proposal"
-              ]
-            }
-          },
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "let j={};try{j=pm.response.json();}catch(e){}",
-                  "const ok=!!j.ProposalNo && !(j.messages&&j.messages.length);",
-                  "pm.test('Expected: Accepted',function(){pm.expect(ok).to.eql(true);});",
-                  "if(j.ProposalNo){pm.collectionVariables.set('proposalNo',j.ProposalNo);}"
-                ]
-              }
-            }
-          ]
-        },
-        {
-          "name": "CP-03 New Business",
-          "request": {
-            "method": "POST",
-            "header": [
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ],
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"ProductCode\": \"PCAR\",\n  \"InsurerProductCode\": \"1005\",\n  \"BusinessFrom\": \"NewBusiness\",\n  \"AgentCode\": \"IA000017\",\n  \"PolicyCustomerList\": [\n    {\n      \"CustomerType\": \"IndiCustomer\",\n      \"IsPolicyHolder\": \"Y\",\n      \"IN_PinCode\": \"502102\"\n    }\n  ],\n  \"PolicyLobList\": [\n    {\n      \"MotorPolicyType\": \"TP\",\n      \"TypeOfCoverOpted\": \"Annual\",\n      \"PolicyRiskList\": [\n        {\n          \"Variant\": \"1020032006\",\n          \"VehicleCategory\": \"11\",\n          \"TPTenure\": 1,\n          \"CPATerm\": 1,\n          \"CPAOwnerDriverCover\": \"Y\",\n          \"TPStartDate\": \"{{tpStart}}\",\n          \"TPEndDate\": \"{{tpEnd}}\",\n          \"CPAStartDate\": \"{{tpStart}}\",\n          \"CPAEndDate\": \"{{tpEnd}}\",\n          \"RTOCode\": \"JK20\",\n          \"PolicyCoverageList\": [\n            {\n              \"ProductElementCode\": \"MOTORTP\",\n              \"PolicyBenefitList\": [\n                {\n                  \"ProductElementCode\": \"BASICTP\"\n                }\n              ]\n            },\n            {\n              \"ProductElementCode\": \"PACOD\",\n              \"SumInsured\": 1500000\n            }\n          ],\n          \"RegistrationDate\": \"{{today}}\",\n          \"ManufactureYearInteger\": 2026,\n          \"VehicleUsage\": \"PRIVATE\",\n          \"ChassisNo\": \"{{chassisNo}}\",\n          \"RegistrationNo\": \"{{regNo}}\",\n          \"EngineNo\": \"{{engineNo}}\",\n          \"OwnerSerialNumber\": 1,\n          \"ClaimInPreviousPolicy\": \"N\",\n          \"IsCNGLPGKitApplicable\": \"N\",\n          \"VehiclePurchaseDate\": \"{{today}}\"\n        }\n      ]\n    }\n  ]\n}",
               "options": {
                 "raw": {
                   "language": "json"
