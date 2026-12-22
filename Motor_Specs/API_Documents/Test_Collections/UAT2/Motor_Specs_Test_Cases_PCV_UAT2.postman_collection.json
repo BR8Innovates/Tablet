@@ -113,9 +113,9 @@
        }
       },
       "url": {
-       "raw": "{{baseUrl}}/api-orchestration/v1/flow/partner/quickQuote",
+       "raw": "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/quickQuote",
        "host": [
-        "{{baseUrl}}/api-orchestration/v1/flow/partner/quickQuote"
+        "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/quickQuote"
        ]
       }
      },
@@ -153,9 +153,9 @@
        }
       },
       "url": {
-       "raw": "{{baseUrl}}/api-orchestration/v1/flow/partner/quickQuote",
+       "raw": "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/quickQuote",
        "host": [
-        "{{baseUrl}}/api-orchestration/v1/flow/partner/quickQuote"
+        "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/quickQuote"
        ]
       }
      },
@@ -193,9 +193,9 @@
        }
       },
       "url": {
-       "raw": "{{baseUrl}}/api-orchestration/v1/flow/partner/quickQuote",
+       "raw": "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/quickQuote",
        "host": [
-        "{{baseUrl}}/api-orchestration/v1/flow/partner/quickQuote"
+        "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/quickQuote"
        ]
       }
      },
@@ -233,9 +233,9 @@
        }
       },
       "url": {
-       "raw": "{{baseUrl}}/api-orchestration/v1/flow/partner/quickQuote",
+       "raw": "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/quickQuote",
        "host": [
-        "{{baseUrl}}/api-orchestration/v1/flow/partner/quickQuote"
+        "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/quickQuote"
        ]
       }
      },
@@ -273,9 +273,9 @@
        }
       },
       "url": {
-       "raw": "{{baseUrl}}/api-orchestration/v1/flow/partner/quickQuote",
+       "raw": "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/quickQuote",
        "host": [
-        "{{baseUrl}}/api-orchestration/v1/flow/partner/quickQuote"
+        "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/quickQuote"
        ]
       }
      },
@@ -313,9 +313,9 @@
        }
       },
       "url": {
-       "raw": "{{baseUrl}}/api-orchestration/v1/flow/partner/quickQuote",
+       "raw": "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/quickQuote",
        "host": [
-        "{{baseUrl}}/api-orchestration/v1/flow/partner/quickQuote"
+        "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/quickQuote"
        ]
       }
      },
@@ -353,9 +353,9 @@
        }
       },
       "url": {
-       "raw": "{{baseUrl}}/api-orchestration/v1/flow/partner/quickQuote",
+       "raw": "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/quickQuote",
        "host": [
-        "{{baseUrl}}/api-orchestration/v1/flow/partner/quickQuote"
+        "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/quickQuote"
        ]
       }
      },
@@ -393,9 +393,9 @@
        }
       },
       "url": {
-       "raw": "{{baseUrl}}/api-orchestration/v1/flow/partner/quickQuote",
+       "raw": "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/quickQuote",
        "host": [
-        "{{baseUrl}}/api-orchestration/v1/flow/partner/quickQuote"
+        "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/quickQuote"
        ]
       }
      },
@@ -433,9 +433,9 @@
        }
       },
       "url": {
-       "raw": "{{baseUrl}}/api-orchestration/v1/flow/partner/quickQuote",
+       "raw": "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/quickQuote",
        "host": [
-        "{{baseUrl}}/api-orchestration/v1/flow/partner/quickQuote"
+        "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/quickQuote"
        ]
       }
      },
@@ -473,9 +473,9 @@
        }
       },
       "url": {
-       "raw": "{{baseUrl}}/api-orchestration/v1/flow/partner/quickQuote",
+       "raw": "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/quickQuote",
        "host": [
-        "{{baseUrl}}/api-orchestration/v1/flow/partner/quickQuote"
+        "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/quickQuote"
        ]
       }
      },
@@ -513,9 +513,9 @@
        }
       },
       "url": {
-       "raw": "{{baseUrl}}/api-orchestration/v1/flow/partner/quickQuote",
+       "raw": "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/quickQuote",
        "host": [
-        "{{baseUrl}}/api-orchestration/v1/flow/partner/quickQuote"
+        "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/quickQuote"
        ]
       }
      },
@@ -553,9 +553,9 @@
        }
       },
       "url": {
-       "raw": "{{baseUrl}}/api-orchestration/v1/flow/partner/quickQuote",
+       "raw": "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/quickQuote",
        "host": [
-        "{{baseUrl}}/api-orchestration/v1/flow/partner/quickQuote"
+        "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/quickQuote"
        ]
       }
      },
@@ -593,9 +593,9 @@
        }
       },
       "url": {
-       "raw": "{{baseUrl}}/api-orchestration/v1/flow/partner/quickQuote",
+       "raw": "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/quickQuote",
        "host": [
-        "{{baseUrl}}/api-orchestration/v1/flow/partner/quickQuote"
+        "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/quickQuote"
        ]
       }
      },
@@ -633,9 +633,9 @@
        }
       },
       "url": {
-       "raw": "{{baseUrl}}/api-orchestration/v1/flow/partner/quickQuote",
+       "raw": "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/quickQuote",
        "host": [
-        "{{baseUrl}}/api-orchestration/v1/flow/partner/quickQuote"
+        "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/quickQuote"
        ]
       }
      },
@@ -673,9 +673,9 @@
        }
       },
       "url": {
-       "raw": "{{baseUrl}}/api-orchestration/v1/flow/partner/quickQuote",
+       "raw": "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/quickQuote",
        "host": [
-        "{{baseUrl}}/api-orchestration/v1/flow/partner/quickQuote"
+        "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/quickQuote"
        ]
       }
      },
@@ -713,9 +713,9 @@
        }
       },
       "url": {
-       "raw": "{{baseUrl}}/api-orchestration/v1/flow/partner/quickQuote",
+       "raw": "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/quickQuote",
        "host": [
-        "{{baseUrl}}/api-orchestration/v1/flow/partner/quickQuote"
+        "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/quickQuote"
        ]
       }
      },
@@ -753,9 +753,9 @@
        }
       },
       "url": {
-       "raw": "{{baseUrl}}/api-orchestration/v1/flow/partner/quickQuote",
+       "raw": "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/quickQuote",
        "host": [
-        "{{baseUrl}}/api-orchestration/v1/flow/partner/quickQuote"
+        "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/quickQuote"
        ]
       }
      },
@@ -793,9 +793,9 @@
        }
       },
       "url": {
-       "raw": "{{baseUrl}}/api-orchestration/v1/flow/partner/quickQuote",
+       "raw": "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/quickQuote",
        "host": [
-        "{{baseUrl}}/api-orchestration/v1/flow/partner/quickQuote"
+        "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/quickQuote"
        ]
       }
      },
@@ -833,9 +833,9 @@
        }
       },
       "url": {
-       "raw": "{{baseUrl}}/api-orchestration/v1/flow/partner/quickQuote",
+       "raw": "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/quickQuote",
        "host": [
-        "{{baseUrl}}/api-orchestration/v1/flow/partner/quickQuote"
+        "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/quickQuote"
        ]
       }
      },
@@ -873,9 +873,9 @@
        }
       },
       "url": {
-       "raw": "{{baseUrl}}/api-orchestration/v1/flow/partner/quickQuote",
+       "raw": "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/quickQuote",
        "host": [
-        "{{baseUrl}}/api-orchestration/v1/flow/partner/quickQuote"
+        "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/quickQuote"
        ]
       }
      },
@@ -913,9 +913,9 @@
        }
       },
       "url": {
-       "raw": "{{baseUrl}}/api-orchestration/v1/flow/partner/quickQuote",
+       "raw": "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/quickQuote",
        "host": [
-        "{{baseUrl}}/api-orchestration/v1/flow/partner/quickQuote"
+        "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/quickQuote"
        ]
       }
      },
@@ -953,9 +953,9 @@
        }
       },
       "url": {
-       "raw": "{{baseUrl}}/api-orchestration/v1/flow/partner/quickQuote",
+       "raw": "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/quickQuote",
        "host": [
-        "{{baseUrl}}/api-orchestration/v1/flow/partner/quickQuote"
+        "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/quickQuote"
        ]
       }
      },
@@ -993,9 +993,9 @@
        }
       },
       "url": {
-       "raw": "{{baseUrl}}/api-orchestration/v1/flow/partner/quickQuote",
+       "raw": "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/quickQuote",
        "host": [
-        "{{baseUrl}}/api-orchestration/v1/flow/partner/quickQuote"
+        "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/quickQuote"
        ]
       }
      },
@@ -1033,9 +1033,9 @@
        }
       },
       "url": {
-       "raw": "{{baseUrl}}/api-orchestration/v1/flow/partner/quickQuote",
+       "raw": "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/quickQuote",
        "host": [
-        "{{baseUrl}}/api-orchestration/v1/flow/partner/quickQuote"
+        "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/quickQuote"
        ]
       }
      },
@@ -1073,9 +1073,9 @@
        }
       },
       "url": {
-       "raw": "{{baseUrl}}/api-orchestration/v1/flow/partner/quickQuote",
+       "raw": "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/quickQuote",
        "host": [
-        "{{baseUrl}}/api-orchestration/v1/flow/partner/quickQuote"
+        "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/quickQuote"
        ]
       }
      },
@@ -1113,9 +1113,9 @@
        }
       },
       "url": {
-       "raw": "{{baseUrl}}/api-orchestration/v1/flow/partner/quickQuote",
+       "raw": "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/quickQuote",
        "host": [
-        "{{baseUrl}}/api-orchestration/v1/flow/partner/quickQuote"
+        "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/quickQuote"
        ]
       }
      },
@@ -1153,9 +1153,9 @@
        }
       },
       "url": {
-       "raw": "{{baseUrl}}/api-orchestration/v1/flow/partner/quickQuote",
+       "raw": "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/quickQuote",
        "host": [
-        "{{baseUrl}}/api-orchestration/v1/flow/partner/quickQuote"
+        "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/quickQuote"
        ]
       }
      },
@@ -1193,9 +1193,9 @@
        }
       },
       "url": {
-       "raw": "{{baseUrl}}/api-orchestration/v1/flow/partner/quickQuote",
+       "raw": "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/quickQuote",
        "host": [
-        "{{baseUrl}}/api-orchestration/v1/flow/partner/quickQuote"
+        "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/quickQuote"
        ]
       }
      },
@@ -1233,9 +1233,9 @@
        }
       },
       "url": {
-       "raw": "{{baseUrl}}/api-orchestration/v1/flow/partner/quickQuote",
+       "raw": "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/quickQuote",
        "host": [
-        "{{baseUrl}}/api-orchestration/v1/flow/partner/quickQuote"
+        "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/quickQuote"
        ]
       }
      },
@@ -1273,9 +1273,9 @@
        }
       },
       "url": {
-       "raw": "{{baseUrl}}/api-orchestration/v1/flow/partner/quickQuote",
+       "raw": "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/quickQuote",
        "host": [
-        "{{baseUrl}}/api-orchestration/v1/flow/partner/quickQuote"
+        "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/quickQuote"
        ]
       }
      },
@@ -1313,9 +1313,9 @@
        }
       },
       "url": {
-       "raw": "{{baseUrl}}/api-orchestration/v1/flow/partner/quickQuote",
+       "raw": "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/quickQuote",
        "host": [
-        "{{baseUrl}}/api-orchestration/v1/flow/partner/quickQuote"
+        "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/quickQuote"
        ]
       }
      },
@@ -1353,9 +1353,9 @@
        }
       },
       "url": {
-       "raw": "{{baseUrl}}/api-orchestration/v1/flow/partner/quickQuote",
+       "raw": "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/quickQuote",
        "host": [
-        "{{baseUrl}}/api-orchestration/v1/flow/partner/quickQuote"
+        "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/quickQuote"
        ]
       }
      },
@@ -1393,9 +1393,9 @@
        }
       },
       "url": {
-       "raw": "{{baseUrl}}/api-orchestration/v1/flow/partner/quickQuote",
+       "raw": "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/quickQuote",
        "host": [
-        "{{baseUrl}}/api-orchestration/v1/flow/partner/quickQuote"
+        "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/quickQuote"
        ]
       }
      },
@@ -1433,9 +1433,9 @@
        }
       },
       "url": {
-       "raw": "{{baseUrl}}/api-orchestration/v1/flow/partner/quickQuote",
+       "raw": "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/quickQuote",
        "host": [
-        "{{baseUrl}}/api-orchestration/v1/flow/partner/quickQuote"
+        "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/quickQuote"
        ]
       }
      },
@@ -1473,9 +1473,9 @@
        }
       },
       "url": {
-       "raw": "{{baseUrl}}/api-orchestration/v1/flow/partner/quickQuote",
+       "raw": "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/quickQuote",
        "host": [
-        "{{baseUrl}}/api-orchestration/v1/flow/partner/quickQuote"
+        "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/quickQuote"
        ]
       }
      },
@@ -1513,9 +1513,9 @@
        }
       },
       "url": {
-       "raw": "{{baseUrl}}/api-orchestration/v1/flow/partner/quickQuote",
+       "raw": "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/quickQuote",
        "host": [
-        "{{baseUrl}}/api-orchestration/v1/flow/partner/quickQuote"
+        "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/quickQuote"
        ]
       }
      },
@@ -1553,9 +1553,9 @@
        }
       },
       "url": {
-       "raw": "{{baseUrl}}/api-orchestration/v1/flow/partner/quickQuote",
+       "raw": "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/quickQuote",
        "host": [
-        "{{baseUrl}}/api-orchestration/v1/flow/partner/quickQuote"
+        "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/quickQuote"
        ]
       }
      },
@@ -1593,9 +1593,9 @@
        }
       },
       "url": {
-       "raw": "{{baseUrl}}/api-orchestration/v1/flow/partner/quickQuote",
+       "raw": "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/quickQuote",
        "host": [
-        "{{baseUrl}}/api-orchestration/v1/flow/partner/quickQuote"
+        "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/quickQuote"
        ]
       }
      },
@@ -1633,9 +1633,9 @@
        }
       },
       "url": {
-       "raw": "{{baseUrl}}/api-orchestration/v1/flow/partner/quickQuote",
+       "raw": "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/quickQuote",
        "host": [
-        "{{baseUrl}}/api-orchestration/v1/flow/partner/quickQuote"
+        "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/quickQuote"
        ]
       }
      },
@@ -1673,9 +1673,9 @@
        }
       },
       "url": {
-       "raw": "{{baseUrl}}/api-orchestration/v1/flow/partner/quickQuote",
+       "raw": "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/quickQuote",
        "host": [
-        "{{baseUrl}}/api-orchestration/v1/flow/partner/quickQuote"
+        "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/quickQuote"
        ]
       }
      },
@@ -1713,9 +1713,9 @@
        }
       },
       "url": {
-       "raw": "{{baseUrl}}/api-orchestration/v1/flow/partner/quickQuote",
+       "raw": "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/quickQuote",
        "host": [
-        "{{baseUrl}}/api-orchestration/v1/flow/partner/quickQuote"
+        "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/quickQuote"
        ]
       }
      },
@@ -1753,9 +1753,9 @@
        }
       },
       "url": {
-       "raw": "{{baseUrl}}/api-orchestration/v1/flow/partner/quickQuote",
+       "raw": "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/quickQuote",
        "host": [
-        "{{baseUrl}}/api-orchestration/v1/flow/partner/quickQuote"
+        "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/quickQuote"
        ]
       }
      },
@@ -1793,9 +1793,9 @@
        }
       },
       "url": {
-       "raw": "{{baseUrl}}/api-orchestration/v1/flow/partner/quickQuote",
+       "raw": "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/quickQuote",
        "host": [
-        "{{baseUrl}}/api-orchestration/v1/flow/partner/quickQuote"
+        "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/quickQuote"
        ]
       }
      },
@@ -1833,9 +1833,9 @@
        }
       },
       "url": {
-       "raw": "{{baseUrl}}/api-orchestration/v1/flow/partner/quickQuote",
+       "raw": "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/quickQuote",
        "host": [
-        "{{baseUrl}}/api-orchestration/v1/flow/partner/quickQuote"
+        "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/quickQuote"
        ]
       }
      },
@@ -1873,9 +1873,9 @@
        }
       },
       "url": {
-       "raw": "{{baseUrl}}/api-orchestration/v1/flow/partner/quickQuote",
+       "raw": "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/quickQuote",
        "host": [
-        "{{baseUrl}}/api-orchestration/v1/flow/partner/quickQuote"
+        "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/quickQuote"
        ]
       }
      },
@@ -1913,9 +1913,9 @@
        }
       },
       "url": {
-       "raw": "{{baseUrl}}/api-orchestration/v1/flow/partner/quickQuote",
+       "raw": "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/quickQuote",
        "host": [
-        "{{baseUrl}}/api-orchestration/v1/flow/partner/quickQuote"
+        "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/quickQuote"
        ]
       }
      },
@@ -1953,9 +1953,9 @@
        }
       },
       "url": {
-       "raw": "{{baseUrl}}/api-orchestration/v1/flow/partner/quickQuote",
+       "raw": "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/quickQuote",
        "host": [
-        "{{baseUrl}}/api-orchestration/v1/flow/partner/quickQuote"
+        "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/quickQuote"
        ]
       }
      },
@@ -1993,9 +1993,9 @@
        }
       },
       "url": {
-       "raw": "{{baseUrl}}/api-orchestration/v1/flow/partner/quickQuote",
+       "raw": "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/quickQuote",
        "host": [
-        "{{baseUrl}}/api-orchestration/v1/flow/partner/quickQuote"
+        "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/quickQuote"
        ]
       }
      },
@@ -2033,9 +2033,9 @@
        }
       },
       "url": {
-       "raw": "{{baseUrl}}/api-orchestration/v1/flow/partner/quickQuote",
+       "raw": "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/quickQuote",
        "host": [
-        "{{baseUrl}}/api-orchestration/v1/flow/partner/quickQuote"
+        "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/quickQuote"
        ]
       }
      },
@@ -2073,9 +2073,9 @@
        }
       },
       "url": {
-       "raw": "{{baseUrl}}/api-orchestration/v1/flow/partner/quickQuote",
+       "raw": "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/quickQuote",
        "host": [
-        "{{baseUrl}}/api-orchestration/v1/flow/partner/quickQuote"
+        "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/quickQuote"
        ]
       }
      },
@@ -2113,9 +2113,9 @@
        }
       },
       "url": {
-       "raw": "{{baseUrl}}/api-orchestration/v1/flow/partner/quickQuote",
+       "raw": "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/quickQuote",
        "host": [
-        "{{baseUrl}}/api-orchestration/v1/flow/partner/quickQuote"
+        "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/quickQuote"
        ]
       }
      },
@@ -2153,9 +2153,9 @@
        }
       },
       "url": {
-       "raw": "{{baseUrl}}/api-orchestration/v1/flow/partner/quickQuote",
+       "raw": "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/quickQuote",
        "host": [
-        "{{baseUrl}}/api-orchestration/v1/flow/partner/quickQuote"
+        "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/quickQuote"
        ]
       }
      },
@@ -2193,9 +2193,9 @@
        }
       },
       "url": {
-       "raw": "{{baseUrl}}/api-orchestration/v1/flow/partner/quickQuote",
+       "raw": "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/quickQuote",
        "host": [
-        "{{baseUrl}}/api-orchestration/v1/flow/partner/quickQuote"
+        "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/quickQuote"
        ]
       }
      },
@@ -2233,9 +2233,9 @@
        }
       },
       "url": {
-       "raw": "{{baseUrl}}/api-orchestration/v1/flow/partner/quickQuote",
+       "raw": "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/quickQuote",
        "host": [
-        "{{baseUrl}}/api-orchestration/v1/flow/partner/quickQuote"
+        "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/quickQuote"
        ]
       }
      },
@@ -2278,9 +2278,9 @@
        }
       },
       "url": {
-       "raw": "{{baseUrl}}/api-orchestration/v1/flow/partner/create-proposal",
+       "raw": "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/create-proposal",
        "host": [
-        "{{baseUrl}}/api-orchestration/v1/flow/partner/create-proposal"
+        "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/create-proposal"
        ]
       }
      },
@@ -2319,9 +2319,9 @@
        }
       },
       "url": {
-       "raw": "{{baseUrl}}/api-orchestration/v1/flow/partner/create-proposal",
+       "raw": "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/create-proposal",
        "host": [
-        "{{baseUrl}}/api-orchestration/v1/flow/partner/create-proposal"
+        "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/create-proposal"
        ]
       }
      },
@@ -2360,9 +2360,9 @@
        }
       },
       "url": {
-       "raw": "{{baseUrl}}/api-orchestration/v1/flow/partner/create-proposal",
+       "raw": "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/create-proposal",
        "host": [
-        "{{baseUrl}}/api-orchestration/v1/flow/partner/create-proposal"
+        "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/create-proposal"
        ]
       }
      },
@@ -2401,9 +2401,9 @@
        }
       },
       "url": {
-       "raw": "{{baseUrl}}/api-orchestration/v1/flow/partner/create-proposal",
+       "raw": "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/create-proposal",
        "host": [
-        "{{baseUrl}}/api-orchestration/v1/flow/partner/create-proposal"
+        "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/create-proposal"
        ]
       }
      },
@@ -2442,9 +2442,9 @@
        }
       },
       "url": {
-       "raw": "{{baseUrl}}/api-orchestration/v1/flow/partner/create-proposal",
+       "raw": "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/create-proposal",
        "host": [
-        "{{baseUrl}}/api-orchestration/v1/flow/partner/create-proposal"
+        "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/create-proposal"
        ]
       }
      },
@@ -2483,9 +2483,9 @@
        }
       },
       "url": {
-       "raw": "{{baseUrl}}/api-orchestration/v1/flow/partner/create-proposal",
+       "raw": "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/create-proposal",
        "host": [
-        "{{baseUrl}}/api-orchestration/v1/flow/partner/create-proposal"
+        "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/create-proposal"
        ]
       }
      },
@@ -2524,9 +2524,9 @@
        }
       },
       "url": {
-       "raw": "{{baseUrl}}/api-orchestration/v1/flow/partner/create-proposal",
+       "raw": "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/create-proposal",
        "host": [
-        "{{baseUrl}}/api-orchestration/v1/flow/partner/create-proposal"
+        "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/create-proposal"
        ]
       }
      },
@@ -2565,9 +2565,9 @@
        }
       },
       "url": {
-       "raw": "{{baseUrl}}/api-orchestration/v1/flow/partner/create-proposal",
+       "raw": "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/create-proposal",
        "host": [
-        "{{baseUrl}}/api-orchestration/v1/flow/partner/create-proposal"
+        "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/create-proposal"
        ]
       }
      },
@@ -2606,9 +2606,9 @@
        }
       },
       "url": {
-       "raw": "{{baseUrl}}/api-orchestration/v1/flow/partner/create-proposal",
+       "raw": "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/create-proposal",
        "host": [
-        "{{baseUrl}}/api-orchestration/v1/flow/partner/create-proposal"
+        "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/create-proposal"
        ]
       }
      },
@@ -2647,9 +2647,9 @@
        }
       },
       "url": {
-       "raw": "{{baseUrl}}/api-orchestration/v1/flow/partner/create-proposal",
+       "raw": "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/create-proposal",
        "host": [
-        "{{baseUrl}}/api-orchestration/v1/flow/partner/create-proposal"
+        "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/create-proposal"
        ]
       }
      },
@@ -2688,9 +2688,9 @@
        }
       },
       "url": {
-       "raw": "{{baseUrl}}/api-orchestration/v1/flow/partner/create-proposal",
+       "raw": "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/create-proposal",
        "host": [
-        "{{baseUrl}}/api-orchestration/v1/flow/partner/create-proposal"
+        "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/create-proposal"
        ]
       }
      },
@@ -2729,9 +2729,9 @@
        }
       },
       "url": {
-       "raw": "{{baseUrl}}/api-orchestration/v1/flow/partner/create-proposal",
+       "raw": "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/create-proposal",
        "host": [
-        "{{baseUrl}}/api-orchestration/v1/flow/partner/create-proposal"
+        "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/create-proposal"
        ]
       }
      },
@@ -2770,9 +2770,9 @@
        }
       },
       "url": {
-       "raw": "{{baseUrl}}/api-orchestration/v1/flow/partner/create-proposal",
+       "raw": "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/create-proposal",
        "host": [
-        "{{baseUrl}}/api-orchestration/v1/flow/partner/create-proposal"
+        "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/create-proposal"
        ]
       }
      },
@@ -2811,9 +2811,9 @@
        }
       },
       "url": {
-       "raw": "{{baseUrl}}/api-orchestration/v1/flow/partner/create-proposal",
+       "raw": "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/create-proposal",
        "host": [
-        "{{baseUrl}}/api-orchestration/v1/flow/partner/create-proposal"
+        "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/create-proposal"
        ]
       }
      },
@@ -2852,9 +2852,9 @@
        }
       },
       "url": {
-       "raw": "{{baseUrl}}/api-orchestration/v1/flow/partner/create-proposal",
+       "raw": "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/create-proposal",
        "host": [
-        "{{baseUrl}}/api-orchestration/v1/flow/partner/create-proposal"
+        "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/create-proposal"
        ]
       }
      },
@@ -2898,9 +2898,9 @@
        }
       },
       "url": {
-       "raw": "{{baseUrl}}/api-orchestration/v1/flow/partner/create-proposal",
+       "raw": "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/create-proposal",
        "host": [
-        "{{baseUrl}}/api-orchestration/v1/flow/partner/create-proposal"
+        "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/create-proposal"
        ]
       }
      },
@@ -2939,9 +2939,9 @@
        }
       },
       "url": {
-       "raw": "{{baseUrl}}/api-orchestration/v1/flow/partner/proposal",
+       "raw": "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/proposal",
        "host": [
-        "{{baseUrl}}/api-orchestration/v1/flow/partner/proposal"
+        "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/proposal"
        ]
       }
      },
@@ -2979,9 +2979,9 @@
        }
       },
       "url": {
-       "raw": "{{baseUrl}}/api-orchestration/v1/flow/partner/payment",
+       "raw": "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/payment",
        "host": [
-        "{{baseUrl}}/api-orchestration/v1/flow/partner/payment"
+        "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/payment"
        ]
       }
      },
@@ -3019,9 +3019,9 @@
        }
       },
       "url": {
-       "raw": "{{baseUrl}}/api-orchestration/v1/flow/partner/policyStatus",
+       "raw": "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/policyStatus",
        "host": [
-        "{{baseUrl}}/api-orchestration/v1/flow/partner/policyStatus"
+        "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/policyStatus"
        ]
       }
      },
@@ -3060,9 +3060,9 @@
        }
       },
       "url": {
-       "raw": "{{baseUrl}}/api-orchestration/v1/flow/partner/loadPolicy",
+       "raw": "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/loadPolicy",
        "host": [
-        "{{baseUrl}}/api-orchestration/v1/flow/partner/loadPolicy"
+        "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/loadPolicy"
        ]
       }
      },
@@ -3100,9 +3100,9 @@
        }
       },
       "url": {
-       "raw": "{{baseUrl}}/api-orchestration/v1/flow/partner/policyDocument",
+       "raw": "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/policyDocument",
        "host": [
-        "{{baseUrl}}/api-orchestration/v1/flow/partner/policyDocument"
+        "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/policyDocument"
        ]
       }
      },
@@ -3140,9 +3140,9 @@
        }
       },
       "url": {
-       "raw": "{{baseUrl}}/api-orchestration/v1/flow/partner/policyDocument",
+       "raw": "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/policyDocument",
        "host": [
-        "{{baseUrl}}/api-orchestration/v1/flow/partner/policyDocument"
+        "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/policyDocument"
        ]
       }
      },
@@ -3180,9 +3180,9 @@
        }
       },
       "url": {
-       "raw": "{{baseUrl}}/api-orchestration/v1/flow/partner/create-proposal",
+       "raw": "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/create-proposal",
        "host": [
-        "{{baseUrl}}/api-orchestration/v1/flow/partner/create-proposal"
+        "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/create-proposal"
        ]
       }
      },
@@ -3221,9 +3221,9 @@
        }
       },
       "url": {
-       "raw": "{{baseUrl}}/api-orchestration/v1/flow/partner/proposal",
+       "raw": "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/proposal",
        "host": [
-        "{{baseUrl}}/api-orchestration/v1/flow/partner/proposal"
+        "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/proposal"
        ]
       }
      },
@@ -3261,9 +3261,9 @@
        }
       },
       "url": {
-       "raw": "{{baseUrl}}/api-orchestration/v1/flow/partner/create-proposal",
+       "raw": "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/create-proposal",
        "host": [
-        "{{baseUrl}}/api-orchestration/v1/flow/partner/create-proposal"
+        "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/create-proposal"
        ]
       }
      },
@@ -3302,9 +3302,9 @@
        }
       },
       "url": {
-       "raw": "{{baseUrl}}/api-orchestration/v1/flow/partner/proposal",
+       "raw": "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/proposal",
        "host": [
-        "{{baseUrl}}/api-orchestration/v1/flow/partner/proposal"
+        "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/proposal"
        ]
       }
      },
@@ -3342,9 +3342,9 @@
        }
       },
       "url": {
-       "raw": "{{baseUrl}}/api-orchestration/v1/flow/partner/create-proposal",
+       "raw": "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/create-proposal",
        "host": [
-        "{{baseUrl}}/api-orchestration/v1/flow/partner/create-proposal"
+        "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/create-proposal"
        ]
       }
      },
@@ -3383,9 +3383,9 @@
        }
       },
       "url": {
-       "raw": "{{baseUrl}}/api-orchestration/v1/flow/partner/proposal",
+       "raw": "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/proposal",
        "host": [
-        "{{baseUrl}}/api-orchestration/v1/flow/partner/proposal"
+        "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/proposal"
        ]
       }
      },
@@ -3423,9 +3423,9 @@
        }
       },
       "url": {
-       "raw": "{{baseUrl}}/api-orchestration/v1/flow/partner/create-proposal",
+       "raw": "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/create-proposal",
        "host": [
-        "{{baseUrl}}/api-orchestration/v1/flow/partner/create-proposal"
+        "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/create-proposal"
        ]
       }
      },
@@ -3464,9 +3464,9 @@
        }
       },
       "url": {
-       "raw": "{{baseUrl}}/api-orchestration/v1/flow/partner/proposal",
+       "raw": "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/proposal",
        "host": [
-        "{{baseUrl}}/api-orchestration/v1/flow/partner/proposal"
+        "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/proposal"
        ]
       }
      },
@@ -3504,9 +3504,9 @@
        }
       },
       "url": {
-       "raw": "{{baseUrl}}/api-orchestration/v1/flow/partner/create-proposal",
+       "raw": "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/create-proposal",
        "host": [
-        "{{baseUrl}}/api-orchestration/v1/flow/partner/create-proposal"
+        "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/create-proposal"
        ]
       }
      },
@@ -3545,9 +3545,9 @@
        }
       },
       "url": {
-       "raw": "{{baseUrl}}/api-orchestration/v1/flow/partner/proposal",
+       "raw": "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/proposal",
        "host": [
-        "{{baseUrl}}/api-orchestration/v1/flow/partner/proposal"
+        "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/proposal"
        ]
       }
      },
@@ -3585,9 +3585,9 @@
        }
       },
       "url": {
-       "raw": "{{baseUrl}}/api-orchestration/v1/flow/partner/create-proposal",
+       "raw": "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/create-proposal",
        "host": [
-        "{{baseUrl}}/api-orchestration/v1/flow/partner/create-proposal"
+        "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/create-proposal"
        ]
       }
      },
@@ -3626,9 +3626,9 @@
        }
       },
       "url": {
-       "raw": "{{baseUrl}}/api-orchestration/v1/flow/partner/proposal",
+       "raw": "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/proposal",
        "host": [
-        "{{baseUrl}}/api-orchestration/v1/flow/partner/proposal"
+        "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/proposal"
        ]
       }
      },
@@ -3666,9 +3666,9 @@
        }
       },
       "url": {
-       "raw": "{{baseUrl}}/api-orchestration/v1/flow/partner/create-proposal",
+       "raw": "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/create-proposal",
        "host": [
-        "{{baseUrl}}/api-orchestration/v1/flow/partner/create-proposal"
+        "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/create-proposal"
        ]
       }
      },
@@ -3707,9 +3707,9 @@
        }
       },
       "url": {
-       "raw": "{{baseUrl}}/api-orchestration/v1/flow/partner/proposal",
+       "raw": "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/proposal",
        "host": [
-        "{{baseUrl}}/api-orchestration/v1/flow/partner/proposal"
+        "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/proposal"
        ]
       }
      },
@@ -3747,9 +3747,9 @@
        }
       },
       "url": {
-       "raw": "{{baseUrl}}/api-orchestration/v1/flow/partner/create-proposal",
+       "raw": "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/create-proposal",
        "host": [
-        "{{baseUrl}}/api-orchestration/v1/flow/partner/create-proposal"
+        "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/create-proposal"
        ]
       }
      },
@@ -3788,9 +3788,9 @@
        }
       },
       "url": {
-       "raw": "{{baseUrl}}/api-orchestration/v1/flow/partner/proposal",
+       "raw": "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/proposal",
        "host": [
-        "{{baseUrl}}/api-orchestration/v1/flow/partner/proposal"
+        "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/proposal"
        ]
       }
      },
@@ -3828,9 +3828,9 @@
        }
       },
       "url": {
-       "raw": "{{baseUrl}}/api-orchestration/v1/flow/partner/create-proposal",
+       "raw": "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/create-proposal",
        "host": [
-        "{{baseUrl}}/api-orchestration/v1/flow/partner/create-proposal"
+        "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/create-proposal"
        ]
       }
      },
@@ -3869,9 +3869,9 @@
        }
       },
       "url": {
-       "raw": "{{baseUrl}}/api-orchestration/v1/flow/partner/proposal",
+       "raw": "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/proposal",
        "host": [
-        "{{baseUrl}}/api-orchestration/v1/flow/partner/proposal"
+        "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/proposal"
        ]
       }
      },
@@ -3909,9 +3909,9 @@
        }
       },
       "url": {
-       "raw": "{{baseUrl}}/api-orchestration/v1/flow/partner/create-proposal",
+       "raw": "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/create-proposal",
        "host": [
-        "{{baseUrl}}/api-orchestration/v1/flow/partner/create-proposal"
+        "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/create-proposal"
        ]
       }
      },
@@ -3950,9 +3950,9 @@
        }
       },
       "url": {
-       "raw": "{{baseUrl}}/api-orchestration/v1/flow/partner/proposal",
+       "raw": "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/proposal",
        "host": [
-        "{{baseUrl}}/api-orchestration/v1/flow/partner/proposal"
+        "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/proposal"
        ]
       }
      },
@@ -3990,9 +3990,9 @@
        }
       },
       "url": {
-       "raw": "{{baseUrl}}/api-orchestration/v1/flow/partner/create-proposal",
+       "raw": "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/create-proposal",
        "host": [
-        "{{baseUrl}}/api-orchestration/v1/flow/partner/create-proposal"
+        "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/create-proposal"
        ]
       }
      },
@@ -4031,9 +4031,9 @@
        }
       },
       "url": {
-       "raw": "{{baseUrl}}/api-orchestration/v1/flow/partner/proposal",
+       "raw": "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/proposal",
        "host": [
-        "{{baseUrl}}/api-orchestration/v1/flow/partner/proposal"
+        "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/proposal"
        ]
       }
      },
@@ -4071,9 +4071,9 @@
        }
       },
       "url": {
-       "raw": "{{baseUrl}}/api-orchestration/v1/flow/partner/create-proposal",
+       "raw": "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/create-proposal",
        "host": [
-        "{{baseUrl}}/api-orchestration/v1/flow/partner/create-proposal"
+        "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/create-proposal"
        ]
       }
      },
@@ -4112,9 +4112,9 @@
        }
       },
       "url": {
-       "raw": "{{baseUrl}}/api-orchestration/v1/flow/partner/proposal",
+       "raw": "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/proposal",
        "host": [
-        "{{baseUrl}}/api-orchestration/v1/flow/partner/proposal"
+        "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/proposal"
        ]
       }
      },
@@ -4152,9 +4152,9 @@
        }
       },
       "url": {
-       "raw": "{{baseUrl}}/api-orchestration/v1/flow/partner/create-proposal",
+       "raw": "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/create-proposal",
        "host": [
-        "{{baseUrl}}/api-orchestration/v1/flow/partner/create-proposal"
+        "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/create-proposal"
        ]
       }
      },
@@ -4193,9 +4193,9 @@
        }
       },
       "url": {
-       "raw": "{{baseUrl}}/api-orchestration/v1/flow/partner/proposal",
+       "raw": "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/proposal",
        "host": [
-        "{{baseUrl}}/api-orchestration/v1/flow/partner/proposal"
+        "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/proposal"
        ]
       }
      },
@@ -4233,9 +4233,9 @@
        }
       },
       "url": {
-       "raw": "{{baseUrl}}/api-orchestration/v1/flow/partner/create-proposal",
+       "raw": "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/create-proposal",
        "host": [
-        "{{baseUrl}}/api-orchestration/v1/flow/partner/create-proposal"
+        "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/create-proposal"
        ]
       }
      },
@@ -4274,9 +4274,9 @@
        }
       },
       "url": {
-       "raw": "{{baseUrl}}/api-orchestration/v1/flow/partner/proposal",
+       "raw": "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/proposal",
        "host": [
-        "{{baseUrl}}/api-orchestration/v1/flow/partner/proposal"
+        "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/proposal"
        ]
       }
      },
@@ -4314,9 +4314,9 @@
        }
       },
       "url": {
-       "raw": "{{baseUrl}}/api-orchestration/v1/flow/partner/create-proposal",
+       "raw": "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/create-proposal",
        "host": [
-        "{{baseUrl}}/api-orchestration/v1/flow/partner/create-proposal"
+        "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/create-proposal"
        ]
       }
      },
@@ -4355,9 +4355,9 @@
        }
       },
       "url": {
-       "raw": "{{baseUrl}}/api-orchestration/v1/flow/partner/proposal",
+       "raw": "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/proposal",
        "host": [
-        "{{baseUrl}}/api-orchestration/v1/flow/partner/proposal"
+        "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/proposal"
        ]
       }
      },
@@ -4395,9 +4395,9 @@
        }
       },
       "url": {
-       "raw": "{{baseUrl}}/api-orchestration/v1/flow/partner/create-proposal",
+       "raw": "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/create-proposal",
        "host": [
-        "{{baseUrl}}/api-orchestration/v1/flow/partner/create-proposal"
+        "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/create-proposal"
        ]
       }
      },
@@ -4436,9 +4436,9 @@
        }
       },
       "url": {
-       "raw": "{{baseUrl}}/api-orchestration/v1/flow/partner/proposal",
+       "raw": "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/proposal",
        "host": [
-        "{{baseUrl}}/api-orchestration/v1/flow/partner/proposal"
+        "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/proposal"
        ]
       }
      },
@@ -4476,9 +4476,9 @@
        }
       },
       "url": {
-       "raw": "{{baseUrl}}/api-orchestration/v1/flow/partner/create-proposal",
+       "raw": "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/create-proposal",
        "host": [
-        "{{baseUrl}}/api-orchestration/v1/flow/partner/create-proposal"
+        "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/create-proposal"
        ]
       }
      },
@@ -4517,9 +4517,9 @@
        }
       },
       "url": {
-       "raw": "{{baseUrl}}/api-orchestration/v1/flow/partner/proposal",
+       "raw": "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/proposal",
        "host": [
-        "{{baseUrl}}/api-orchestration/v1/flow/partner/proposal"
+        "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/proposal"
        ]
       }
      },
@@ -4557,9 +4557,9 @@
        }
       },
       "url": {
-       "raw": "{{baseUrl}}/api-orchestration/v1/flow/partner/create-proposal",
+       "raw": "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/create-proposal",
        "host": [
-        "{{baseUrl}}/api-orchestration/v1/flow/partner/create-proposal"
+        "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/create-proposal"
        ]
       }
      },
@@ -4598,9 +4598,9 @@
        }
       },
       "url": {
-       "raw": "{{baseUrl}}/api-orchestration/v1/flow/partner/proposal",
+       "raw": "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/proposal",
        "host": [
-        "{{baseUrl}}/api-orchestration/v1/flow/partner/proposal"
+        "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/proposal"
        ]
       }
      },
@@ -4638,9 +4638,9 @@
        }
       },
       "url": {
-       "raw": "{{baseUrl}}/api-orchestration/v1/flow/partner/create-proposal",
+       "raw": "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/create-proposal",
        "host": [
-        "{{baseUrl}}/api-orchestration/v1/flow/partner/create-proposal"
+        "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/create-proposal"
        ]
       }
      },
@@ -4679,9 +4679,9 @@
        }
       },
       "url": {
-       "raw": "{{baseUrl}}/api-orchestration/v1/flow/partner/proposal",
+       "raw": "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/proposal",
        "host": [
-        "{{baseUrl}}/api-orchestration/v1/flow/partner/proposal"
+        "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/proposal"
        ]
       }
      },
@@ -4719,9 +4719,9 @@
        }
       },
       "url": {
-       "raw": "{{baseUrl}}/api-orchestration/v1/flow/partner/create-proposal",
+       "raw": "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/create-proposal",
        "host": [
-        "{{baseUrl}}/api-orchestration/v1/flow/partner/create-proposal"
+        "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/create-proposal"
        ]
       }
      },
@@ -4760,9 +4760,9 @@
        }
       },
       "url": {
-       "raw": "{{baseUrl}}/api-orchestration/v1/flow/partner/proposal",
+       "raw": "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/proposal",
        "host": [
-        "{{baseUrl}}/api-orchestration/v1/flow/partner/proposal"
+        "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/proposal"
        ]
       }
      },
@@ -4800,9 +4800,9 @@
        }
       },
       "url": {
-       "raw": "{{baseUrl}}/api-orchestration/v1/flow/partner/create-proposal",
+       "raw": "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/create-proposal",
        "host": [
-        "{{baseUrl}}/api-orchestration/v1/flow/partner/create-proposal"
+        "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/create-proposal"
        ]
       }
      },
@@ -4841,9 +4841,9 @@
        }
       },
       "url": {
-       "raw": "{{baseUrl}}/api-orchestration/v1/flow/partner/proposal",
+       "raw": "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/proposal",
        "host": [
-        "{{baseUrl}}/api-orchestration/v1/flow/partner/proposal"
+        "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/proposal"
        ]
       }
      },
@@ -4881,9 +4881,9 @@
        }
       },
       "url": {
-       "raw": "{{baseUrl}}/api-orchestration/v1/flow/partner/create-proposal",
+       "raw": "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/create-proposal",
        "host": [
-        "{{baseUrl}}/api-orchestration/v1/flow/partner/create-proposal"
+        "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/create-proposal"
        ]
       }
      },
@@ -4922,9 +4922,9 @@
        }
       },
       "url": {
-       "raw": "{{baseUrl}}/api-orchestration/v1/flow/partner/proposal",
+       "raw": "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/proposal",
        "host": [
-        "{{baseUrl}}/api-orchestration/v1/flow/partner/proposal"
+        "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/proposal"
        ]
       }
      },
@@ -4962,9 +4962,9 @@
        }
       },
       "url": {
-       "raw": "{{baseUrl}}/api-orchestration/v1/flow/partner/create-proposal",
+       "raw": "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/create-proposal",
        "host": [
-        "{{baseUrl}}/api-orchestration/v1/flow/partner/create-proposal"
+        "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/create-proposal"
        ]
       }
      },
@@ -5003,9 +5003,9 @@
        }
       },
       "url": {
-       "raw": "{{baseUrl}}/api-orchestration/v1/flow/partner/proposal",
+       "raw": "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/proposal",
        "host": [
-        "{{baseUrl}}/api-orchestration/v1/flow/partner/proposal"
+        "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/proposal"
        ]
       }
      },
@@ -5043,9 +5043,9 @@
        }
       },
       "url": {
-       "raw": "{{baseUrl}}/api-orchestration/v1/flow/partner/create-proposal",
+       "raw": "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/create-proposal",
        "host": [
-        "{{baseUrl}}/api-orchestration/v1/flow/partner/create-proposal"
+        "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/create-proposal"
        ]
       }
      },
@@ -5084,9 +5084,9 @@
        }
       },
       "url": {
-       "raw": "{{baseUrl}}/api-orchestration/v1/flow/partner/proposal",
+       "raw": "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/proposal",
        "host": [
-        "{{baseUrl}}/api-orchestration/v1/flow/partner/proposal"
+        "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/proposal"
        ]
       }
      },
@@ -5124,9 +5124,9 @@
        }
       },
       "url": {
-       "raw": "{{baseUrl}}/api-orchestration/v1/flow/partner/create-proposal",
+       "raw": "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/create-proposal",
        "host": [
-        "{{baseUrl}}/api-orchestration/v1/flow/partner/create-proposal"
+        "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/create-proposal"
        ]
       }
      },
@@ -5165,9 +5165,9 @@
        }
       },
       "url": {
-       "raw": "{{baseUrl}}/api-orchestration/v1/flow/partner/proposal",
+       "raw": "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/proposal",
        "host": [
-        "{{baseUrl}}/api-orchestration/v1/flow/partner/proposal"
+        "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/proposal"
        ]
       }
      },
@@ -5205,9 +5205,9 @@
        }
       },
       "url": {
-       "raw": "{{baseUrl}}/api-orchestration/v1/flow/partner/create-proposal",
+       "raw": "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/create-proposal",
        "host": [
-        "{{baseUrl}}/api-orchestration/v1/flow/partner/create-proposal"
+        "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/create-proposal"
        ]
       }
      },
@@ -5246,9 +5246,9 @@
        }
       },
       "url": {
-       "raw": "{{baseUrl}}/api-orchestration/v1/flow/partner/proposal",
+       "raw": "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/proposal",
        "host": [
-        "{{baseUrl}}/api-orchestration/v1/flow/partner/proposal"
+        "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/proposal"
        ]
       }
      },
@@ -5286,9 +5286,9 @@
        }
       },
       "url": {
-       "raw": "{{baseUrl}}/api-orchestration/v1/flow/partner/create-proposal",
+       "raw": "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/create-proposal",
        "host": [
-        "{{baseUrl}}/api-orchestration/v1/flow/partner/create-proposal"
+        "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/create-proposal"
        ]
       }
      },
@@ -5327,9 +5327,9 @@
        }
       },
       "url": {
-       "raw": "{{baseUrl}}/api-orchestration/v1/flow/partner/proposal",
+       "raw": "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/proposal",
        "host": [
-        "{{baseUrl}}/api-orchestration/v1/flow/partner/proposal"
+        "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/proposal"
        ]
       }
      },
@@ -5367,9 +5367,9 @@
        }
       },
       "url": {
-       "raw": "{{baseUrl}}/api-orchestration/v1/flow/partner/create-proposal",
+       "raw": "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/create-proposal",
        "host": [
-        "{{baseUrl}}/api-orchestration/v1/flow/partner/create-proposal"
+        "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/create-proposal"
        ]
       }
      },
@@ -5408,9 +5408,9 @@
        }
       },
       "url": {
-       "raw": "{{baseUrl}}/api-orchestration/v1/flow/partner/proposal",
+       "raw": "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/proposal",
        "host": [
-        "{{baseUrl}}/api-orchestration/v1/flow/partner/proposal"
+        "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/proposal"
        ]
       }
      },
@@ -5448,9 +5448,9 @@
        }
       },
       "url": {
-       "raw": "{{baseUrl}}/api-orchestration/v1/flow/partner/create-proposal",
+       "raw": "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/create-proposal",
        "host": [
-        "{{baseUrl}}/api-orchestration/v1/flow/partner/create-proposal"
+        "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/create-proposal"
        ]
       }
      },
@@ -5489,9 +5489,9 @@
        }
       },
       "url": {
-       "raw": "{{baseUrl}}/api-orchestration/v1/flow/partner/proposal",
+       "raw": "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/proposal",
        "host": [
-        "{{baseUrl}}/api-orchestration/v1/flow/partner/proposal"
+        "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/proposal"
        ]
       }
      },
@@ -5529,9 +5529,9 @@
        }
       },
       "url": {
-       "raw": "{{baseUrl}}/api-orchestration/v1/flow/partner/create-proposal",
+       "raw": "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/create-proposal",
        "host": [
-        "{{baseUrl}}/api-orchestration/v1/flow/partner/create-proposal"
+        "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/create-proposal"
        ]
       }
      },
@@ -5570,9 +5570,9 @@
        }
       },
       "url": {
-       "raw": "{{baseUrl}}/api-orchestration/v1/flow/partner/proposal",
+       "raw": "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/proposal",
        "host": [
-        "{{baseUrl}}/api-orchestration/v1/flow/partner/proposal"
+        "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/proposal"
        ]
       }
      },
@@ -5610,9 +5610,9 @@
        }
       },
       "url": {
-       "raw": "{{baseUrl}}/api-orchestration/v1/flow/partner/create-proposal",
+       "raw": "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/create-proposal",
        "host": [
-        "{{baseUrl}}/api-orchestration/v1/flow/partner/create-proposal"
+        "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/create-proposal"
        ]
       }
      },
@@ -5651,9 +5651,9 @@
        }
       },
       "url": {
-       "raw": "{{baseUrl}}/api-orchestration/v1/flow/partner/proposal",
+       "raw": "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/proposal",
        "host": [
-        "{{baseUrl}}/api-orchestration/v1/flow/partner/proposal"
+        "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/proposal"
        ]
       }
      },
@@ -5696,9 +5696,9 @@
        }
       },
       "url": {
-       "raw": "{{baseUrl}}/api-orchestration/v1/flow/partner/create-proposal",
+       "raw": "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/create-proposal",
        "host": [
-        "{{baseUrl}}/api-orchestration/v1/flow/partner/create-proposal"
+        "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/create-proposal"
        ]
       }
      },
@@ -5737,9 +5737,9 @@
        }
       },
       "url": {
-       "raw": "{{baseUrl}}/api-orchestration/v1/flow/partner/proposal",
+       "raw": "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/proposal",
        "host": [
-        "{{baseUrl}}/api-orchestration/v1/flow/partner/proposal"
+        "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/proposal"
        ]
       }
      },
@@ -5777,9 +5777,9 @@
        }
       },
       "url": {
-       "raw": "{{baseUrl}}/api-orchestration/v1/flow/partner/policyStatus",
+       "raw": "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/policyStatus",
        "host": [
-        "{{baseUrl}}/api-orchestration/v1/flow/partner/policyStatus"
+        "{{baseUrl}}/api/{{tenantCode}}/api-orchestration/v1/flow/partner/policyStatus"
        ]
       }
      },
