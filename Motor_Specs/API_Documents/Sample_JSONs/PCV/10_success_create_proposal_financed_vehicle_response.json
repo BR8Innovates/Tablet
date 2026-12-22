@@ -1,21 +1,19 @@
 {
   "AgentCode": "IA000017",
-  "BeforeVatPremium": 16424,
+  "BeforeVatPremium": 15366,
   "BusinessFrom": "Rollover",
   "CGST": 0,
   "ChannelType": "PAPI",
-  "CofRequestId": "COFP-20261222-000423",
-  "DuePremium": 17294,
-  "EffectiveDate": "2026-12-25",
-  "ExpiryDate": "2027-12-24T23:59:59",
-  "IGST": 870,
+  "DuePremium": 18132,
+  "EffectiveDate": "2026-12-23",
+  "ExpiryDate": "2027-12-22T23:59:59",
+  "IGST": 2766,
   "IN_StateOfficeCode": "33",
-  "InsurerProductCode": "1204",
+  "InsurerProductCode": "1202",
   "IsPremiumCalcSuccess": "Y",
   "OrgCode": "41000",
   "PolicyCustomerList": [
     {
-      "CustomerName": "AITest NUVAYV",
       "IN_PinCode": "502102",
       "IN_State": "36",
       "IN_State_CodeDesc": "Telangana"
@@ -26,35 +24,34 @@
       "MotorPolicyType": "TP",
       "PolicyRiskList": [
         {
-          "CPAEndDate": "2027-12-24T23:59:59",
+          "CPAEndDate": "2027-12-22T23:59:59",
           "CPAOwnerDriverCover": "Y",
-          "CPAStartDate": "2026-12-25",
+          "CPAStartDate": "2026-12-23",
           "CPATerm": 1,
-          "ChassisNo": "MA3EWDE1G92960435",
-          "ConsecutiveClaimCountInPast2Years": "N",
-          "EngineCapacity": 999,
-          "EngineNo": "K12MN7445390",
+          "ChassisNo": "MA3EWDE1G55705921",
+          "EngineCapacity": 1956,
+          "EngineNo": "K12MN4017183",
           "FuelType": "DIESEL",
           "IsFinancedVehicle": "Y",
           "IsNewVehicle": "N",
           "IsPUCCertificateValid": "Y",
           "ManufactureYearInteger": 2025,
-          "MultipleClaimsInLast5Years": "N",
           "OwnerSerialNumber": 1,
           "PolicyCoverageList": [
             {
-              "BeforeVatPremium": 16049,
+              "BeforeVatPremium": 14991,
               "CoverageName": "Liability to Third Parties",
-              "DuePremium": 16851,
+              "DuePremium": 17689,
               "PolicyBenefitList": [
                 {
-                  "BeforeVatPremium": 16049,
+                  "BeforeVatPremium": 14991,
                   "CoverageName": "Third Party Bodily Injury",
                   "ProductElementCode": "BASICTP",
                   "SumInsured": 9999999999
                 }
               ],
-              "ProductElementCode": "MOTORTP"
+              "ProductElementCode": "MOTORTP",
+              "SumInsured": 9999999999
             },
             {
               "BeforeVatPremium": 375,
@@ -64,43 +61,39 @@
               "SumInsured": 1500000
             }
           ],
-          "RTOCode": "JK21",
+          "RTOCode": "JK22",
           "RTOZone": "ZoneB",
           "RegistrationDate": "2025-06-20",
-          "RegistrationNo": "JK20AB8717",
-          "SeatingCapacity": 2,
-          "TPEndDate": "2027-12-24T23:59:59",
-          "TPStartDate": "2026-12-25",
+          "RegistrationNo": "JK20AB2131",
+          "SeatingCapacity": 5,
+          "TPEndDate": "2027-12-22T23:59:59",
+          "TPStartDate": "2026-12-23",
           "TPTenure": 1,
-          "Variant": "4097276019",
-          "VehicleBodyType": "VAN",
-          "VehicleCategory": "31",
-          "VehicleMake": "4097",
-          "VehicleModel": "4097276",
-          "VehicleUsage": "GOODS"
+          "Variant": "3296044059",
+          "VehicleAgeInteger": 1,
+          "VehicleBodyType": "SUV",
+          "VehicleCategory": "41",
+          "VehicleMake": "3296",
+          "VehicleModel": "3296044",
+          "VehicleUsage": "PASSENGERS"
         }
       ],
       "TypeOfCoverOpted": "Annual"
     }
   ],
-  "PolicyPaymentInfoList": [
+  "PrePolicyInfoList": [
     {
-      "BillingType": "1",
-      "BillingType_CodeDesc": "Direct Billing",
-      "InstallmentPeriodCount": 1,
-      "InstallmentType": "10",
-      "InstallmentType_CodeDesc": "No Installment",
-      "IsInstallment": "N",
-      "PayModeCode": "108",
-      "PayModeCode_CodeDesc": "Online Pay"
+      "MotorPolicyType": "TP",
+      "PrePolExpDate": "2026-12-22"
     }
   ],
   "PremiumCurrencyCode": "INR",
-  "ProductCode": "GCV",
+  "PremiumLocalExchangeRate": 1,
+  "ProductCode": "PCV",
   "ProposalDate": "2026-12-22",
-  "ProposalNo": "PQ-1204-26-00038418",
-  "ProposalStatus": "2",
-  "ProposalStatus_CodeDesc": "Bound",
+  "ProposalNo": "PQ-1202-26-00040074",
+  "ProposalStatus": "1",
+  "ProposalStatus_CodeDesc": "Quote",
   "SGST": 0,
   "StampDuty": 0.5
 }

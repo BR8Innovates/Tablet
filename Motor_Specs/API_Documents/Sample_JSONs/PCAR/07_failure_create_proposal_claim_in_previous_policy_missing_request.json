@@ -47,7 +47,8 @@
           "RegistrationNo": "JK20AB4779",
           "EngineNo": "K12MN8818990",
           "OwnerSerialNumber": 1,
-          "IsCNGLPGKitApplicable": "N"
+          "IsCNGLPGKitApplicable": "N",
+          "IsFinancedVehicle": "N"
         }
       ]
     }

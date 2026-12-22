@@ -48,7 +48,8 @@
           "EngineNo": "K12MN2707579",
           "OwnerSerialNumber": 1,
           "ClaimInPreviousPolicy": "N",
-          "IsCNGLPGKitApplicable": "N"
+          "IsCNGLPGKitApplicable": "N",
+          "IsFinancedVehicle": "N"
         }
       ]
     }

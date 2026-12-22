@@ -1,15 +1,6 @@
 {
   "AgentCode": "IA000017",
   "ProposalNo": "PQ-1106-26-00048842",
-  "PolicyLobList": [
-    {
-      "PolicyRiskList": [
-        {
-          "IsFinancedVehicle": "N"
-        }
-      ]
-    }
-  ],
   "PolicyCustomerList": [
     {
       "CustomerType": "IndiCustomer",
@@ -37,7 +28,6 @@
       "DataSharingConsent": "Y",
       "IsVip": "Y",
       "Telephone": "9876543210",
-      "BusinessTel": "9876543210",
       "IN_Area": "38822",
       "IN_District": "7"
     }

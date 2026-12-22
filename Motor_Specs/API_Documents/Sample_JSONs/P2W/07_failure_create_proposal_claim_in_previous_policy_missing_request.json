@@ -47,7 +47,8 @@
           "RegistrationNo": "JK20AB7454",
           "EngineNo": "K12MN5494601",
           "OwnerSerialNumber": 1,
-          "IsCNGLPGKitApplicable": "N"
+          "IsCNGLPGKitApplicable": "N",
+          "IsFinancedVehicle": "N"
         }
       ]
     }

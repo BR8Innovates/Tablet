@@ -53,7 +53,8 @@
           "OwnerSerialNumber": 1,
           "ClaimInPreviousPolicy": "N",
           "IsCNGLPGKitApplicable": "N",
-          "IsExternalCNGLPGKitFitted": "N"
+          "IsExternalCNGLPGKitFitted": "N",
+          "IsFinancedVehicle": "N"
         }
       ]
     }

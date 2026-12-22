@@ -51,7 +51,8 @@
           "RegistrationNo": "JK20AB8660",
           "EngineNo": "K12MN9367509",
           "OwnerSerialNumber": 1,
-          "IsCNGLPGKitApplicable": "N"
+          "IsCNGLPGKitApplicable": "N",
+          "IsFinancedVehicle": "N"
         }
       ]
     }
