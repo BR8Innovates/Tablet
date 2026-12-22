@@ -1,6 +1,15 @@
 {
   "AgentCode": "IA000017",
   "ProposalNo": "PQ-1005-26-00058725",
+  "PolicyLobList": [
+    {
+      "PolicyRiskList": [
+        {
+          "IsFinancedVehicle": "Y"
+        }
+      ]
+    }
+  ],
   "PolicyCustomerList": [
     {
       "CustomerType": "IndiCustomer",

@@ -48,5 +48,14 @@
       "NomineeAge": 62,
       "SharePercentage": 100
     }
+  ],
+  "PolicyLobList": [
+    {
+      "PolicyRiskList": [
+        {
+          "IsFinancedVehicle": "N"
+        }
+      ]
+    }
   ]
 }
