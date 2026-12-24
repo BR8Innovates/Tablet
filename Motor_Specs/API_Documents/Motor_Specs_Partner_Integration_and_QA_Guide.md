@@ -55,8 +55,6 @@ You will also receive this kit:
 | File | Use |
 |---|---|
 | `Motor_Specs_API_Document_<PRODUCT>` (Word, PDF, HTML) | Full API reference per product |
-| `Motor_Specs_APIs_and_Fields_Required_<PRODUCT>` | The short list of APIs and the fields to send |
-| `Motor_Specs_Defaulted_Derived_Fields_<PRODUCT>` | Fields the system fills in for you |
 | `Sample_JSONs/<PRODUCT>/` | Request and response samples for every API and add-on |
 | `Collection/` | Postman collection with all products, add-ons and variations, and an environment file |
 | `Motor_Specs_Test_Data.xlsx` | Vehicles, RTOs, covers, customers and field-level test cases you can reuse |
@@ -114,7 +112,13 @@ Use `Authorization: Bearer <access_token>` on every API call. Refresh the token 
 
 ### 6.2 Request rules that matter
 
-- **Dates:** `YYYY-MM-DD`. The policy starts on the day after the quote date. The end date is the start plus the term in years, minus one day, at 23:59:59. Send the previous policy expiry date in `PrePolicyInfoList`.
+- **Dates:** `YYYY-MM-DD`. The end date is the start plus the term in years, minus one day, at 23:59:59. The start date depends on the previous policy (`PrePolExpDate`):
+
+  | Previous policy | TPStartDate, CPAStartDate and EffectiveDate |
+  |---|---|
+  | Expired (expiry date is before today) | Current date + the days in the product rule: P2W 2 days, PCAR, PCV and GCV 3 days |
+  | Live (expiry date is today or later) | Previous policy expiry date + 1 day |
+
 - **Variant:** `Variant` is the `VariantCode` from the variant master, filtered by product and make.
 - **Vehicle numbers:** registration, engine and chassis numbers are required at Create Proposal and must be new for each proposal. Quick Quote does not take engine and chassis numbers.
 - **Masters:** send codes exactly as returned by `masterData` (case sensitive).
