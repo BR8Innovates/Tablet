@@ -1,0 +1,25 @@
+{
+  "records": [
+    {
+      "BodyType": "HATCHBACK",
+      "BodyTypeCode": "HATCHBACK",
+      "CarryingCapacity": 4,
+      "CubicCapacity": 998,
+      "FuelType": "PETROL",
+      "GVW": 0,
+      "HP": 0,
+      "MakeCode": "1020",
+      "MaxPower": 118,
+      "ModelCode": "1020032",
+      "MotorProductCode": "PCAR",
+      "SeatingCapacity": 5,
+      "Variant": "N6 1.0 TURBO MT DUAL TONE",
+      "VariantCode": "1020032006",
+      "VehicleMake": "HYUNDAI",
+      "VehicleModel": "I20 N LINE",
+      "manfutureperiod": "2023..2099"
+    }
+  ],
+  "tableName": "PCAR_TECH_VariantMaster",
+  "type": "dataTable"
+}

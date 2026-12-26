@@ -1,0 +1,17 @@
+{
+  "_format": "multipart/form-data",
+  "text fields": {
+    "sourceType": "AP",
+    "partyIndicator": "N",
+    "partyType": "IND",
+    "proposalNo": "PQ-1204-26-00038410",
+    "partyName": "Unknown Person",
+    "DateOfBirth": "02-02-2000",
+    "panNumber": "HQQFR2288U",
+    "POADocType": "<IN_KycDocType code>"
+  },
+  "file fields": {
+    "POADocFront": "Proof of Address front image or PDF, maximum 6 MB",
+    "POADocBack": "Proof of Address back image or PDF, maximum 6 MB"
+  }
+}

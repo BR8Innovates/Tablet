@@ -1,0 +1,6 @@
+{
+  "code": "KS-VAL-001",
+  "message": "PAN, DateOfBirth or Name is missing.",
+  "status": 400,
+  "traceId": "1b7f0c2a94d54e3c8a6d5f10e2c7b3a9"
+}

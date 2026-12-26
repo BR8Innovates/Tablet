@@ -1,0 +1,12 @@
+{
+  "records": [
+    {
+      "RTOAddress": "Regional Transport Office, Mall Road, New Delhi, Delhi - 110054",
+      "RTOCode": "DL01",
+      "RTOName": "DL01-Mall Road",
+      "RTOState": "DL"
+    }
+  ],
+  "tableName": "PCAR_TECH_RTOMaster",
+  "type": "dataTable"
+}

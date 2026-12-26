@@ -1,0 +1,56 @@
+{
+  "ProductCode": "P2W",
+  "InsurerProductCode": "1106",
+  "BusinessFrom": "Rollover",
+  "AgentCode": "IA000017",
+  "ChannelType": "PAPI",
+  "PolicyCustomerList": [
+    {
+      "CustomerType": "IndiCustomer",
+      "IsPolicyHolder": "Y",
+      "IN_PinCode": "502102"
+    }
+  ],
+  "PolicyLobList": [
+    {
+      "MotorPolicyType": "TP",
+      "TypeOfCoverOpted": "Annual",
+      "PolicyRiskList": [
+        {
+          "Variant": "2162025012",
+          "VehicleCategory": "21",
+          "TPTenure": 1,
+          "CPAOwnerDriverCover": "N",
+          "TPStartDate": "2026-12-23",
+          "TPEndDate": "2027-12-22T23:59:59",
+          "RTOCode": "PB36",
+          "PolicyCoverageList": [
+            {
+              "ProductElementCode": "MOTORTP",
+              "PolicyBenefitList": [
+                {
+                  "ProductElementCode": "BASICTP"
+                }
+              ]
+            }
+          ],
+          "RegistrationDate": "2025-06-20",
+          "ManufactureYearInteger": 2025,
+          "VehicleUsage": "PRIVATE",
+          "RegistrationNo": "JK20AB9088",
+          "OwnerSerialNumber": 1,
+          "CPAExemptionReason": "2",
+          "CPAPolicyNumber": "1234568188",
+          "IsCNGLPGKitApplicable": "N",
+          "IsExternalCNGLPGKitFitted": "N"
+        }
+      ]
+    }
+  ],
+  "PrePolicyInfoList": [
+    {
+      "PrePolExpDate": "2026-12-22",
+      "MotorPolicyType": "TP"
+    }
+  ]
+}

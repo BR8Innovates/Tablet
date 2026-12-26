@@ -1,0 +1,106 @@
+{
+  "AgentCode": "IA000017",
+  "BeforeVatPremium": 2469,
+  "BusinessFrom": "Rollover",
+  "CGST": 0,
+  "ChannelType": "PAPI",
+  "CofRequestId": "COFP-20261222-000425",
+  "DuePremium": 2913,
+  "EffectiveDate": "2026-12-25",
+  "ExpiryDate": "2027-12-24T23:59:59",
+  "IGST": 444,
+  "IN_StateOfficeCode": "33",
+  "InsurerProductCode": "1005",
+  "IsPremiumCalcSuccess": "Y",
+  "OrgCode": "41000",
+  "PolicyCustomerList": [
+    {
+      "CustomerName": "AITest NUVAYV",
+      "IN_PinCode": "502102",
+      "IN_State": "36",
+      "IN_State_CodeDesc": "Telangana"
+    }
+  ],
+  "PolicyLobList": [
+    {
+      "MotorPolicyType": "TP",
+      "PolicyRiskList": [
+        {
+          "CPAEndDate": "2027-12-24T23:59:59",
+          "CPAOwnerDriverCover": "Y",
+          "CPAStartDate": "2026-12-25",
+          "CPATerm": 1,
+          "ChassisNo": "MA3EWDE1G55392410",
+          "ConsecutiveClaimCountInPast2Years": "N",
+          "EngineCapacity": 998,
+          "EngineNo": "K12MN8180753",
+          "FuelType": "PETROL",
+          "IsFinancedVehicle": "Y",
+          "IsNewVehicle": "N",
+          "IsPUCCertificateValid": "Y",
+          "ManufactureYearInteger": 2025,
+          "MultipleClaimsInLast5Years": "N",
+          "OwnerSerialNumber": 1,
+          "PolicyCoverageList": [
+            {
+              "BeforeVatPremium": 2094,
+              "CoverageName": "Liability to Third Parties",
+              "DuePremium": 2471,
+              "PolicyBenefitList": [
+                {
+                  "BeforeVatPremium": 2094,
+                  "CoverageName": "Third Party Bodily Injury",
+                  "ProductElementCode": "BASICTP",
+                  "SumInsured": 9999999999
+                }
+              ],
+              "ProductElementCode": "MOTORTP"
+            },
+            {
+              "BeforeVatPremium": 375,
+              "CoverageName": "Personal Accident Cover for Owner Driver",
+              "DuePremium": 442,
+              "ProductElementCode": "PACOD",
+              "SumInsured": 1500000
+            }
+          ],
+          "RTOCode": "JK20",
+          "RTOZone": "ZoneB",
+          "RegistrationDate": "2025-06-20",
+          "RegistrationNo": "JK20AB1204",
+          "SeatingCapacity": 5,
+          "TPEndDate": "2027-12-24T23:59:59",
+          "TPStartDate": "2026-12-25",
+          "TPTenure": 1,
+          "Variant": "1020032006",
+          "VehicleBodyType": "HATCHBACK",
+          "VehicleCategory": "11",
+          "VehicleMake": "1020",
+          "VehicleModel": "1020032",
+          "VehicleUsage": "PRIVATE"
+        }
+      ],
+      "TypeOfCoverOpted": "Annual"
+    }
+  ],
+  "PolicyPaymentInfoList": [
+    {
+      "BillingType": "2",
+      "BillingType_CodeDesc": "Agent Billing",
+      "InstallmentPeriodCount": 1,
+      "InstallmentType": "10",
+      "InstallmentType_CodeDesc": "No Installment",
+      "IsInstallment": "N",
+      "PayModeCode": "120",
+      "PayModeCode_CodeDesc": "Float"
+    }
+  ],
+  "PremiumCurrencyCode": "INR",
+  "ProductCode": "PCAR",
+  "ProposalDate": "2026-12-22",
+  "ProposalNo": "PQ-1005-26-00058731",
+  "ProposalStatus": "6",
+  "ProposalStatus_CodeDesc": "Waiting For Payment",
+  "SGST": 0,
+  "StampDuty": 0.5
+}

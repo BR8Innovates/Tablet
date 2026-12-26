@@ -1,0 +1,19 @@
+{
+  "AgentCode": "IA000017",
+  "OrgCode": "41000",
+  "OrgCode_CodeDesc": "Tamil Nadu",
+  "PolicyCustomerList": [
+    {
+      "CustomerName": "AITest NUVAYV",
+      "IN_State": "36",
+      "IN_State_CodeDesc": "Telangana"
+    }
+  ],
+  "PolicyStatus": 1,
+  "PolicyStatus_CodeDesc": "Not Effective",
+  "ProductCode": "P2W",
+  "ProposalDate": "2026-12-22",
+  "ProposalNo": "PQ-1106-26-00048842",
+  "ProposalStatus": "6",
+  "ProposalStatus_CodeDesc": "Waiting For Payment"
+}

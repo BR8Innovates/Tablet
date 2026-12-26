@@ -1,0 +1,6 @@
+{
+  "traceId": "a32d93075eab5caf1f973a31a88d45c5",
+  "status": 500,
+  "code": "INTERNAL_ERROR",
+  "message": "Internal Server Error, Trace id: a32d93075eab5caf1f973a31a88d45c5"
+}

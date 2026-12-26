@@ -1,0 +1,17 @@
+{
+  "_format": "multipart/form-data",
+  "text fields": {
+    "sourceType": "AP",
+    "partyIndicator": "N",
+    "partyType": "IND",
+    "proposalNo": "PQ-1005-26-00058727",
+    "partyName": "AITest NUVAYV",
+    "DateOfBirth": "02-02-2000",
+    "POADocType": "<IN_KycDocType code>"
+  },
+  "file fields": {
+    "Form97": "Form 97 file",
+    "POADocFront": "Proof of Address front image or PDF, maximum 6 MB",
+    "POADocBack": "Proof of Address back image or PDF, maximum 6 MB"
+  }
+}

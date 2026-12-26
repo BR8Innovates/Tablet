@@ -1,0 +1,9 @@
+{
+  "requestId": "1798278645839-998ff3fa-b14a-491d-b7bf-18b4fe904570",
+  "result": {
+    "startKycUrl": "https://link-kyc.idv.hyperverge.co/?identifier=<identifier>"
+  },
+  "status": "success",
+  "statusCode": 200,
+  "transactionId": "UAT2-NAP_PQ-1005-26-00004093_20261226152045"
+}

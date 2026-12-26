@@ -1,0 +1,11 @@
+{
+  "code": "MO-PA-Validation-B4000",
+  "message": "Policy Validation Error",
+  "messages": [
+    {
+      "code": "MO-PA-Validation-B4000",
+      "message": "validation failed: [ Field Seating Capacity is mandatory.,Field Make is mandatory.,Field Fuel Type is mandatory.,Field Model is mandatory.,Field Variant is mandatory.,Field Vehicle BodyType is mandatory.,Field Cubic Capacity (CC)/ KW is mandatory.]"
+    }
+  ],
+  "status": 400
+}

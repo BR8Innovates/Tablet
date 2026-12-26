@@ -1,0 +1,66 @@
+{
+  "ProductCode": "GCV",
+  "InsurerProductCode": "1204",
+  "BusinessFrom": "Rollover",
+  "AgentCode": "IA000017",
+  "ChannelType": "PAPI",
+  "PolicyCustomerList": [
+    {
+      "CustomerType": "IndiCustomer",
+      "IsPolicyHolder": "Y",
+      "IN_PinCode": "502102"
+    }
+  ],
+  "PolicyLobList": [
+    {
+      "MotorPolicyType": "TP",
+      "TypeOfCoverOpted": "Annual",
+      "PolicyRiskList": [
+        {
+          "Variant": "4097276019",
+          "VehicleCategory": "31",
+          "TPTenure": 1,
+          "CPATerm": 1,
+          "CPAOwnerDriverCover": "Y",
+          "TPStartDate": "2026-12-23",
+          "TPEndDate": "2027-12-22T23:59:59",
+          "CPAStartDate": "2026-12-23",
+          "CPAEndDate": "2027-12-22T23:59:59",
+          "RTOCode": "JK21",
+          "PolicyCoverageList": [
+            {
+              "ProductElementCode": "MOTORTP",
+              "PolicyBenefitList": [
+                {
+                  "ProductElementCode": "BASICTP"
+                }
+              ]
+            },
+            {
+              "ProductElementCode": "PACOD",
+              "SumInsured": 1500000
+            }
+          ],
+          "RegistrationDate": "2025-06-20",
+          "ManufactureYearInteger": 2025,
+          "VehicleUsage": "GOODS",
+          "ChassisNo": "MA3EWDE1G79029401",
+          "VehicleSubType": "TRUCK",
+          "PermitType": "PUBLIC",
+          "IsPermitTypeValid": "Y",
+          "IsExternalCNGLPGKitFitted": "N",
+          "RegistrationNo": "JK20AB1444",
+          "EngineNo": "K12MN9742980",
+          "OwnerSerialNumber": 1,
+          "IsCNGLPGKitApplicable": "N"
+        }
+      ]
+    }
+  ],
+  "PrePolicyInfoList": [
+    {
+      "PrePolExpDate": "2026-12-22",
+      "MotorPolicyType": "TP"
+    }
+  ]
+}

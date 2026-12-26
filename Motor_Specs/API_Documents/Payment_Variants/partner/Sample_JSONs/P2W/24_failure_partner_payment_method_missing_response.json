@@ -1,0 +1,5 @@
+{
+  "code": "MO-PLATFORM-COMMON-B0001",
+  "message": "PaymentMethodId is mandatory.",
+  "status": 400
+}

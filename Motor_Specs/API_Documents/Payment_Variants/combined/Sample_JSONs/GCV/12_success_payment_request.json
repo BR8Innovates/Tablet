@@ -1,0 +1,11 @@
+{
+  "ProposalNo": "PQ-1204-26-00038409",
+  "AgentCode": "IA000017",
+  "PolicyPaymentInfoList": [
+    {
+      "PayModeCode": "108",
+      "BillingType": "1"
+    }
+  ],
+  "ReturnUrl": "https://partner.example.com/payment/return"
+}

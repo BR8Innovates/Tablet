@@ -1,0 +1,7 @@
+{
+  "type": "dataTable",
+  "name": "P2W_TECH_RTOMaster",
+  "filter": {
+    "RTOCode": "PB36"
+  }
+}

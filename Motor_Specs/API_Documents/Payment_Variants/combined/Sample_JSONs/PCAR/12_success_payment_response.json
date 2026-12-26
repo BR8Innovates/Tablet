@@ -1,0 +1,17 @@
+{
+  "AgentCode": "IA000017",
+  "DuePremium": 2913,
+  "OrgCode": "41000",
+  "PaymentLink": "https://paymentdev.protecins.com/pay/?t=<token>",
+  "PaymentLinkExpiry": "2026-12-22T23:59:59.999+05:30",
+  "PolicyCustomerList": [
+    {
+      "CustomerName": "AITest NUVAYV"
+    }
+  ],
+  "ProductCode": "PCAR",
+  "ProposalDate": "2026-12-22",
+  "ProposalNo": "PQ-1005-26-00058725",
+  "ProposalStatus": "6",
+  "ProposalStatus_CodeDesc": "Waiting For Payment"
+}

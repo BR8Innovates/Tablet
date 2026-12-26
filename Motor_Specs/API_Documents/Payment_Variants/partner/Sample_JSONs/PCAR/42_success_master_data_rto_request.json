@@ -1,0 +1,7 @@
+{
+  "type": "dataTable",
+  "name": "PCAR_TECH_RTOMaster",
+  "filter": {
+    "RTOCode": "DL01"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "type": "dataTable",
+  "name": "GCV_TECH_RTOMaster",
+  "filter": {
+    "RTOCode": "JK21"
+  }
+}

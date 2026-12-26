@@ -1,0 +1,8 @@
+{
+  "KycStatus": "2",
+  "KycStatus_CodeDesc": "Verified",
+  "PartyStatus": "1",
+  "PartyStatus_CodeDesc": "Valid",
+  "PartyType": "1",
+  "PartyType_CodeDesc": "Individual"
+}

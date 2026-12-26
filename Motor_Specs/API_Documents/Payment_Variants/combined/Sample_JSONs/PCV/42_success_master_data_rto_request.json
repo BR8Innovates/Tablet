@@ -1,0 +1,7 @@
+{
+  "type": "dataTable",
+  "name": "PCV_TECH_RTOMaster",
+  "filter": {
+    "RTOCode": "JK22"
+  }
+}

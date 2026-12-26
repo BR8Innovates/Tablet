@@ -1,0 +1,6 @@
+{
+  "username": "<username>",
+  "password": "<password>",
+  "tenant_code": "<tenant>",
+  "user_source_id": "platform"
+}

@@ -1,0 +1,8 @@
+{
+  "type": "dataTable",
+  "name": "PCV_TECH_VariantMaster",
+  "filter": {
+    "MotorProductCode": "PCV",
+    "ModelCode": "3296044"
+  }
+}

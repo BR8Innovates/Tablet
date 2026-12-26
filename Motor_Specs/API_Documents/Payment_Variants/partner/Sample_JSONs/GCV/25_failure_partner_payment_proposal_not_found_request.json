@@ -1,0 +1,16 @@
+{
+  "AgentCode": "IA000017",
+  "ProposalNo": "PQ-0000-00-00000000",
+  "PolicyPaymentInfoList": [
+    {
+      "PayModeCode": "140",
+      "BillingType": "1",
+      "InstallmentType": "10",
+      "Amount": 17294.0,
+      "TransactionNo": "TXN7010673BC3EA",
+      "TransactionDate": "2026-12-22T17:18:33+05:30",
+      "TransactionStatus": "SUCCESS",
+      "PaymentMethodId": "PG0001"
+    }
+  ]
+}

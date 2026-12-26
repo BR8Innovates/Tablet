@@ -1,0 +1,6 @@
+{
+  "code": "KS-NF-001",
+  "message": "No party matches the PAN, date of birth and name.",
+  "status": 404,
+  "traceId": "e2b6362f6b28b733ee6f2f210bdadc0d"
+}

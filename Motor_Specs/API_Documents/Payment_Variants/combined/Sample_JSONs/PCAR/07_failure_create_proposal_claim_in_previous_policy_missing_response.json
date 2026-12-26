@@ -1,0 +1,10 @@
+{
+  "Code": "MO-PLATFORM-Rule-B4000",
+  "Messages": [
+    {
+      "Code": "EA-PA-Validation-B6135",
+      "Message": "Field Claim In Previous Policy is mandatory."
+    }
+  ],
+  "status": 400
+}

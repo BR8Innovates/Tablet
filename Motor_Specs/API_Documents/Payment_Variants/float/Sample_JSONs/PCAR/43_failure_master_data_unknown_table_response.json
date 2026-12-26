@@ -1,0 +1,6 @@
+{
+  "traceId": "87147d40e62b3a0ed54381d61e5ce16e",
+  "status": 500,
+  "code": "INTERNAL_ERROR",
+  "message": "Internal Server Error, Trace id: 87147d40e62b3a0ed54381d61e5ce16e"
+}
