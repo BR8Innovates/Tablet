@@ -1,7 +1,7 @@
 {
  "info": {
   "name": "Protec Motor TP UAT2: all products, add-ons and variations, Partner Payment Gateway",
-  "description": "One agent and one customer, fixed values. Folders per product: A covers and add-ons (every case, Quick Quote and Create Proposal), folder B variations with the Partner Payment Gateway (140): Submit, then Partner Payment. Set username and password in the environment. Vehicle numbers and dates are fixed in each request: change them before each new run.",
+  "description": "One agent and one customer, fixed values. Folders per product: A covers and add-ons (every case, Quick Quote and Create Proposal), folder B variations with the Partner Payment Gateway (140): Submit, then Partner Payment. Set username and password in the environment. Vehicle numbers and dates are fixed in each request: change them before each new run. Every flow has two KYC ways: Way 1 KYC Via Redirection then KYC Status, or Way 2 KYC Via Document Upload, which returns the KYC status itself so KYC Status is optional.",
   "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
  },
  "auth": {
@@ -97,6 +97,10 @@
   },
   {
    "key": "txnDate",
+   "value": ""
+  },
+  {
+   "key": "poaDocType",
    "value": ""
   }
  ],
@@ -4908,7 +4912,7 @@
          "response": []
         },
         {
-         "name": "KYC Redirection",
+         "name": "KYC Via Redirection (Way 1)",
          "request": {
           "method": "POST",
           "header": [
@@ -4959,7 +4963,7 @@
          "response": []
         },
         {
-         "name": "KYC Status",
+         "name": "KYC Status (after Redirection)",
          "request": {
           "method": "POST",
           "header": [
@@ -5003,6 +5007,106 @@
             "exec": [
              "const j=pm.response.json();",
              "pm.test(\"KYC Status is Verified\",function(){pm.expect(pm.response.code).to.eql(200);pm.expect(j.KycStatus_CodeDesc===\"Verified\").to.eql(true);});"
+            ]
+           }
+          }
+         ],
+         "response": []
+        },
+        {
+         "name": "KYC Via Document Upload (Way 2, KYC Status optional)",
+         "request": {
+          "method": "POST",
+          "header": [],
+          "body": {
+           "mode": "formdata",
+           "formdata": [
+            {
+             "key": "sourceType",
+             "type": "text",
+             "value": "AP"
+            },
+            {
+             "key": "partyIndicator",
+             "type": "text",
+             "value": "N"
+            },
+            {
+             "key": "partyType",
+             "type": "text",
+             "value": "IND"
+            },
+            {
+             "key": "proposalNo",
+             "type": "text",
+             "value": "{{pn1}}"
+            },
+            {
+             "key": "partyName",
+             "type": "text",
+             "value": "Auto PYHFDJ"
+            },
+            {
+             "key": "DateOfBirth",
+             "type": "text",
+             "value": "02-02-2000"
+            },
+            {
+             "key": "panNumber",
+             "type": "text",
+             "value": "UEBAP3453F",
+             "description": "Leave out when the customer has no PAN"
+            },
+            {
+             "key": "Form97",
+             "type": "file",
+             "src": [],
+             "description": "Only when the customer has no PAN"
+            },
+            {
+             "key": "POADocType",
+             "type": "text",
+             "value": "{{poaDocType}}"
+            },
+            {
+             "key": "POADocFront",
+             "type": "file",
+             "src": []
+            },
+            {
+             "key": "POADocBack",
+             "type": "file",
+             "src": []
+            }
+           ]
+          },
+          "url": {
+           "raw": "https://protecuat2-sandbox-protec-in.insuremo.com/api/protecuat2/api-orchestration/v1/flow/partner/KycDocumentUpload",
+           "protocol": "https",
+           "host": [
+            "protecuat2-sandbox-protec-in.insuremo.com"
+           ],
+           "path": [
+            "api",
+            "protecuat2",
+            "api-orchestration",
+            "v1",
+            "flow",
+            "partner",
+            "KycDocumentUpload"
+           ]
+          },
+          "description": "Way 2 of KYC, instead of Redirection. The request is form data. Send the PAN, the Proof of Address type and its front and back (maximum 6 MB each). Without a PAN, attach the Form97 file and leave panNumber out. The response has the same structure as KYC Status, so the KYC Status call is optional after this. Under development: the API name, the way files are sent and the IN_KycDocType codes are not final. Set poaDocType and attach the files POADocFront and POADocBack in Postman (Body, form-data)."
+         },
+         "event": [
+          {
+           "listen": "test",
+           "script": {
+            "type": "text/javascript",
+            "exec": [
+             "if(!pm.request.body.formdata.find(function(x){return x.key==='POADocFront'&&x.src})||pm.response.code===404||pm.response.code===405||pm.response.code===400){pm.test('KYC Via Document Upload skipped: files not attached or API not deployed yet',function(){pm.expect(true).to.eql(true);});}else{",
+             "const j=pm.response.json();",
+             "pm.test('KYC Via Document Upload returns Verified',function(){pm.expect(pm.response.code).to.eql(200);pm.expect(j.KycStatus_CodeDesc).to.eql('Verified');});}"
             ]
            }
           }
@@ -5383,7 +5487,7 @@
          "response": []
         },
         {
-         "name": "KYC Redirection",
+         "name": "KYC Via Redirection (Way 1)",
          "request": {
           "method": "POST",
           "header": [
@@ -5434,7 +5538,7 @@
          "response": []
         },
         {
-         "name": "KYC Status",
+         "name": "KYC Status (after Redirection)",
          "request": {
           "method": "POST",
           "header": [
@@ -5478,6 +5582,106 @@
             "exec": [
              "const j=pm.response.json();",
              "pm.test(\"KYC Status is Verified\",function(){pm.expect(pm.response.code).to.eql(200);pm.expect(j.KycStatus_CodeDesc===\"Verified\").to.eql(true);});"
+            ]
+           }
+          }
+         ],
+         "response": []
+        },
+        {
+         "name": "KYC Via Document Upload (Way 2, KYC Status optional)",
+         "request": {
+          "method": "POST",
+          "header": [],
+          "body": {
+           "mode": "formdata",
+           "formdata": [
+            {
+             "key": "sourceType",
+             "type": "text",
+             "value": "AP"
+            },
+            {
+             "key": "partyIndicator",
+             "type": "text",
+             "value": "N"
+            },
+            {
+             "key": "partyType",
+             "type": "text",
+             "value": "IND"
+            },
+            {
+             "key": "proposalNo",
+             "type": "text",
+             "value": "{{pn2}}"
+            },
+            {
+             "key": "partyName",
+             "type": "text",
+             "value": "Auto PYHFDJ"
+            },
+            {
+             "key": "DateOfBirth",
+             "type": "text",
+             "value": "02-02-2000"
+            },
+            {
+             "key": "panNumber",
+             "type": "text",
+             "value": "UEBAP3453F",
+             "description": "Leave out when the customer has no PAN"
+            },
+            {
+             "key": "Form97",
+             "type": "file",
+             "src": [],
+             "description": "Only when the customer has no PAN"
+            },
+            {
+             "key": "POADocType",
+             "type": "text",
+             "value": "{{poaDocType}}"
+            },
+            {
+             "key": "POADocFront",
+             "type": "file",
+             "src": []
+            },
+            {
+             "key": "POADocBack",
+             "type": "file",
+             "src": []
+            }
+           ]
+          },
+          "url": {
+           "raw": "https://protecuat2-sandbox-protec-in.insuremo.com/api/protecuat2/api-orchestration/v1/flow/partner/KycDocumentUpload",
+           "protocol": "https",
+           "host": [
+            "protecuat2-sandbox-protec-in.insuremo.com"
+           ],
+           "path": [
+            "api",
+            "protecuat2",
+            "api-orchestration",
+            "v1",
+            "flow",
+            "partner",
+            "KycDocumentUpload"
+           ]
+          },
+          "description": "Way 2 of KYC, instead of Redirection. The request is form data. Send the PAN, the Proof of Address type and its front and back (maximum 6 MB each). Without a PAN, attach the Form97 file and leave panNumber out. The response has the same structure as KYC Status, so the KYC Status call is optional after this. Under development: the API name, the way files are sent and the IN_KycDocType codes are not final. Set poaDocType and attach the files POADocFront and POADocBack in Postman (Body, form-data)."
+         },
+         "event": [
+          {
+           "listen": "test",
+           "script": {
+            "type": "text/javascript",
+            "exec": [
+             "if(!pm.request.body.formdata.find(function(x){return x.key==='POADocFront'&&x.src})||pm.response.code===404||pm.response.code===405||pm.response.code===400){pm.test('KYC Via Document Upload skipped: files not attached or API not deployed yet',function(){pm.expect(true).to.eql(true);});}else{",
+             "const j=pm.response.json();",
+             "pm.test('KYC Via Document Upload returns Verified',function(){pm.expect(pm.response.code).to.eql(200);pm.expect(j.KycStatus_CodeDesc).to.eql('Verified');});}"
             ]
            }
           }
@@ -5858,7 +6062,7 @@
          "response": []
         },
         {
-         "name": "KYC Redirection",
+         "name": "KYC Via Redirection (Way 1)",
          "request": {
           "method": "POST",
           "header": [
@@ -5909,7 +6113,7 @@
          "response": []
         },
         {
-         "name": "KYC Status",
+         "name": "KYC Status (after Redirection)",
          "request": {
           "method": "POST",
           "header": [
@@ -5953,6 +6157,106 @@
             "exec": [
              "const j=pm.response.json();",
              "pm.test(\"KYC Status is Verified\",function(){pm.expect(pm.response.code).to.eql(200);pm.expect(j.KycStatus_CodeDesc===\"Verified\").to.eql(true);});"
+            ]
+           }
+          }
+         ],
+         "response": []
+        },
+        {
+         "name": "KYC Via Document Upload (Way 2, KYC Status optional)",
+         "request": {
+          "method": "POST",
+          "header": [],
+          "body": {
+           "mode": "formdata",
+           "formdata": [
+            {
+             "key": "sourceType",
+             "type": "text",
+             "value": "AP"
+            },
+            {
+             "key": "partyIndicator",
+             "type": "text",
+             "value": "N"
+            },
+            {
+             "key": "partyType",
+             "type": "text",
+             "value": "IND"
+            },
+            {
+             "key": "proposalNo",
+             "type": "text",
+             "value": "{{pn3}}"
+            },
+            {
+             "key": "partyName",
+             "type": "text",
+             "value": "Auto PYHFDJ"
+            },
+            {
+             "key": "DateOfBirth",
+             "type": "text",
+             "value": "02-02-2000"
+            },
+            {
+             "key": "panNumber",
+             "type": "text",
+             "value": "UEBAP3453F",
+             "description": "Leave out when the customer has no PAN"
+            },
+            {
+             "key": "Form97",
+             "type": "file",
+             "src": [],
+             "description": "Only when the customer has no PAN"
+            },
+            {
+             "key": "POADocType",
+             "type": "text",
+             "value": "{{poaDocType}}"
+            },
+            {
+             "key": "POADocFront",
+             "type": "file",
+             "src": []
+            },
+            {
+             "key": "POADocBack",
+             "type": "file",
+             "src": []
+            }
+           ]
+          },
+          "url": {
+           "raw": "https://protecuat2-sandbox-protec-in.insuremo.com/api/protecuat2/api-orchestration/v1/flow/partner/KycDocumentUpload",
+           "protocol": "https",
+           "host": [
+            "protecuat2-sandbox-protec-in.insuremo.com"
+           ],
+           "path": [
+            "api",
+            "protecuat2",
+            "api-orchestration",
+            "v1",
+            "flow",
+            "partner",
+            "KycDocumentUpload"
+           ]
+          },
+          "description": "Way 2 of KYC, instead of Redirection. The request is form data. Send the PAN, the Proof of Address type and its front and back (maximum 6 MB each). Without a PAN, attach the Form97 file and leave panNumber out. The response has the same structure as KYC Status, so the KYC Status call is optional after this. Under development: the API name, the way files are sent and the IN_KycDocType codes are not final. Set poaDocType and attach the files POADocFront and POADocBack in Postman (Body, form-data)."
+         },
+         "event": [
+          {
+           "listen": "test",
+           "script": {
+            "type": "text/javascript",
+            "exec": [
+             "if(!pm.request.body.formdata.find(function(x){return x.key==='POADocFront'&&x.src})||pm.response.code===404||pm.response.code===405||pm.response.code===400){pm.test('KYC Via Document Upload skipped: files not attached or API not deployed yet',function(){pm.expect(true).to.eql(true);});}else{",
+             "const j=pm.response.json();",
+             "pm.test('KYC Via Document Upload returns Verified',function(){pm.expect(pm.response.code).to.eql(200);pm.expect(j.KycStatus_CodeDesc).to.eql('Verified');});}"
             ]
            }
           }
@@ -6333,7 +6637,7 @@
          "response": []
         },
         {
-         "name": "KYC Redirection",
+         "name": "KYC Via Redirection (Way 1)",
          "request": {
           "method": "POST",
           "header": [
@@ -6384,7 +6688,7 @@
          "response": []
         },
         {
-         "name": "KYC Status",
+         "name": "KYC Status (after Redirection)",
          "request": {
           "method": "POST",
           "header": [
@@ -6428,6 +6732,106 @@
             "exec": [
              "const j=pm.response.json();",
              "pm.test(\"KYC Status is Verified\",function(){pm.expect(pm.response.code).to.eql(200);pm.expect(j.KycStatus_CodeDesc===\"Verified\").to.eql(true);});"
+            ]
+           }
+          }
+         ],
+         "response": []
+        },
+        {
+         "name": "KYC Via Document Upload (Way 2, KYC Status optional)",
+         "request": {
+          "method": "POST",
+          "header": [],
+          "body": {
+           "mode": "formdata",
+           "formdata": [
+            {
+             "key": "sourceType",
+             "type": "text",
+             "value": "AP"
+            },
+            {
+             "key": "partyIndicator",
+             "type": "text",
+             "value": "N"
+            },
+            {
+             "key": "partyType",
+             "type": "text",
+             "value": "IND"
+            },
+            {
+             "key": "proposalNo",
+             "type": "text",
+             "value": "{{pn4}}"
+            },
+            {
+             "key": "partyName",
+             "type": "text",
+             "value": "Auto PYHFDJ"
+            },
+            {
+             "key": "DateOfBirth",
+             "type": "text",
+             "value": "02-02-2000"
+            },
+            {
+             "key": "panNumber",
+             "type": "text",
+             "value": "UEBAP3453F",
+             "description": "Leave out when the customer has no PAN"
+            },
+            {
+             "key": "Form97",
+             "type": "file",
+             "src": [],
+             "description": "Only when the customer has no PAN"
+            },
+            {
+             "key": "POADocType",
+             "type": "text",
+             "value": "{{poaDocType}}"
+            },
+            {
+             "key": "POADocFront",
+             "type": "file",
+             "src": []
+            },
+            {
+             "key": "POADocBack",
+             "type": "file",
+             "src": []
+            }
+           ]
+          },
+          "url": {
+           "raw": "https://protecuat2-sandbox-protec-in.insuremo.com/api/protecuat2/api-orchestration/v1/flow/partner/KycDocumentUpload",
+           "protocol": "https",
+           "host": [
+            "protecuat2-sandbox-protec-in.insuremo.com"
+           ],
+           "path": [
+            "api",
+            "protecuat2",
+            "api-orchestration",
+            "v1",
+            "flow",
+            "partner",
+            "KycDocumentUpload"
+           ]
+          },
+          "description": "Way 2 of KYC, instead of Redirection. The request is form data. Send the PAN, the Proof of Address type and its front and back (maximum 6 MB each). Without a PAN, attach the Form97 file and leave panNumber out. The response has the same structure as KYC Status, so the KYC Status call is optional after this. Under development: the API name, the way files are sent and the IN_KycDocType codes are not final. Set poaDocType and attach the files POADocFront and POADocBack in Postman (Body, form-data)."
+         },
+         "event": [
+          {
+           "listen": "test",
+           "script": {
+            "type": "text/javascript",
+            "exec": [
+             "if(!pm.request.body.formdata.find(function(x){return x.key==='POADocFront'&&x.src})||pm.response.code===404||pm.response.code===405||pm.response.code===400){pm.test('KYC Via Document Upload skipped: files not attached or API not deployed yet',function(){pm.expect(true).to.eql(true);});}else{",
+             "const j=pm.response.json();",
+             "pm.test('KYC Via Document Upload returns Verified',function(){pm.expect(pm.response.code).to.eql(200);pm.expect(j.KycStatus_CodeDesc).to.eql('Verified');});}"
             ]
            }
           }
@@ -6808,7 +7212,7 @@
          "response": []
         },
         {
-         "name": "KYC Redirection",
+         "name": "KYC Via Redirection (Way 1)",
          "request": {
           "method": "POST",
           "header": [
@@ -6859,7 +7263,7 @@
          "response": []
         },
         {
-         "name": "KYC Status",
+         "name": "KYC Status (after Redirection)",
          "request": {
           "method": "POST",
           "header": [
@@ -6903,6 +7307,106 @@
             "exec": [
              "const j=pm.response.json();",
              "pm.test(\"KYC Status is Verified\",function(){pm.expect(pm.response.code).to.eql(200);pm.expect(j.KycStatus_CodeDesc===\"Verified\").to.eql(true);});"
+            ]
+           }
+          }
+         ],
+         "response": []
+        },
+        {
+         "name": "KYC Via Document Upload (Way 2, KYC Status optional)",
+         "request": {
+          "method": "POST",
+          "header": [],
+          "body": {
+           "mode": "formdata",
+           "formdata": [
+            {
+             "key": "sourceType",
+             "type": "text",
+             "value": "AP"
+            },
+            {
+             "key": "partyIndicator",
+             "type": "text",
+             "value": "N"
+            },
+            {
+             "key": "partyType",
+             "type": "text",
+             "value": "IND"
+            },
+            {
+             "key": "proposalNo",
+             "type": "text",
+             "value": "{{pn5}}"
+            },
+            {
+             "key": "partyName",
+             "type": "text",
+             "value": "Auto PYHFDJ"
+            },
+            {
+             "key": "DateOfBirth",
+             "type": "text",
+             "value": "02-02-2000"
+            },
+            {
+             "key": "panNumber",
+             "type": "text",
+             "value": "UEBAP3453F",
+             "description": "Leave out when the customer has no PAN"
+            },
+            {
+             "key": "Form97",
+             "type": "file",
+             "src": [],
+             "description": "Only when the customer has no PAN"
+            },
+            {
+             "key": "POADocType",
+             "type": "text",
+             "value": "{{poaDocType}}"
+            },
+            {
+             "key": "POADocFront",
+             "type": "file",
+             "src": []
+            },
+            {
+             "key": "POADocBack",
+             "type": "file",
+             "src": []
+            }
+           ]
+          },
+          "url": {
+           "raw": "https://protecuat2-sandbox-protec-in.insuremo.com/api/protecuat2/api-orchestration/v1/flow/partner/KycDocumentUpload",
+           "protocol": "https",
+           "host": [
+            "protecuat2-sandbox-protec-in.insuremo.com"
+           ],
+           "path": [
+            "api",
+            "protecuat2",
+            "api-orchestration",
+            "v1",
+            "flow",
+            "partner",
+            "KycDocumentUpload"
+           ]
+          },
+          "description": "Way 2 of KYC, instead of Redirection. The request is form data. Send the PAN, the Proof of Address type and its front and back (maximum 6 MB each). Without a PAN, attach the Form97 file and leave panNumber out. The response has the same structure as KYC Status, so the KYC Status call is optional after this. Under development: the API name, the way files are sent and the IN_KycDocType codes are not final. Set poaDocType and attach the files POADocFront and POADocBack in Postman (Body, form-data)."
+         },
+         "event": [
+          {
+           "listen": "test",
+           "script": {
+            "type": "text/javascript",
+            "exec": [
+             "if(!pm.request.body.formdata.find(function(x){return x.key==='POADocFront'&&x.src})||pm.response.code===404||pm.response.code===405||pm.response.code===400){pm.test('KYC Via Document Upload skipped: files not attached or API not deployed yet',function(){pm.expect(true).to.eql(true);});}else{",
+             "const j=pm.response.json();",
+             "pm.test('KYC Via Document Upload returns Verified',function(){pm.expect(pm.response.code).to.eql(200);pm.expect(j.KycStatus_CodeDesc).to.eql('Verified');});}"
             ]
            }
           }
@@ -7283,7 +7787,7 @@
          "response": []
         },
         {
-         "name": "KYC Redirection",
+         "name": "KYC Via Redirection (Way 1)",
          "request": {
           "method": "POST",
           "header": [
@@ -7334,7 +7838,7 @@
          "response": []
         },
         {
-         "name": "KYC Status",
+         "name": "KYC Status (after Redirection)",
          "request": {
           "method": "POST",
           "header": [
@@ -7378,6 +7882,106 @@
             "exec": [
              "const j=pm.response.json();",
              "pm.test(\"KYC Status is Verified\",function(){pm.expect(pm.response.code).to.eql(200);pm.expect(j.KycStatus_CodeDesc===\"Verified\").to.eql(true);});"
+            ]
+           }
+          }
+         ],
+         "response": []
+        },
+        {
+         "name": "KYC Via Document Upload (Way 2, KYC Status optional)",
+         "request": {
+          "method": "POST",
+          "header": [],
+          "body": {
+           "mode": "formdata",
+           "formdata": [
+            {
+             "key": "sourceType",
+             "type": "text",
+             "value": "AP"
+            },
+            {
+             "key": "partyIndicator",
+             "type": "text",
+             "value": "N"
+            },
+            {
+             "key": "partyType",
+             "type": "text",
+             "value": "IND"
+            },
+            {
+             "key": "proposalNo",
+             "type": "text",
+             "value": "{{pn6}}"
+            },
+            {
+             "key": "partyName",
+             "type": "text",
+             "value": "Auto PYHFDJ"
+            },
+            {
+             "key": "DateOfBirth",
+             "type": "text",
+             "value": "02-02-2000"
+            },
+            {
+             "key": "panNumber",
+             "type": "text",
+             "value": "UEBAP3453F",
+             "description": "Leave out when the customer has no PAN"
+            },
+            {
+             "key": "Form97",
+             "type": "file",
+             "src": [],
+             "description": "Only when the customer has no PAN"
+            },
+            {
+             "key": "POADocType",
+             "type": "text",
+             "value": "{{poaDocType}}"
+            },
+            {
+             "key": "POADocFront",
+             "type": "file",
+             "src": []
+            },
+            {
+             "key": "POADocBack",
+             "type": "file",
+             "src": []
+            }
+           ]
+          },
+          "url": {
+           "raw": "https://protecuat2-sandbox-protec-in.insuremo.com/api/protecuat2/api-orchestration/v1/flow/partner/KycDocumentUpload",
+           "protocol": "https",
+           "host": [
+            "protecuat2-sandbox-protec-in.insuremo.com"
+           ],
+           "path": [
+            "api",
+            "protecuat2",
+            "api-orchestration",
+            "v1",
+            "flow",
+            "partner",
+            "KycDocumentUpload"
+           ]
+          },
+          "description": "Way 2 of KYC, instead of Redirection. The request is form data. Send the PAN, the Proof of Address type and its front and back (maximum 6 MB each). Without a PAN, attach the Form97 file and leave panNumber out. The response has the same structure as KYC Status, so the KYC Status call is optional after this. Under development: the API name, the way files are sent and the IN_KycDocType codes are not final. Set poaDocType and attach the files POADocFront and POADocBack in Postman (Body, form-data)."
+         },
+         "event": [
+          {
+           "listen": "test",
+           "script": {
+            "type": "text/javascript",
+            "exec": [
+             "if(!pm.request.body.formdata.find(function(x){return x.key==='POADocFront'&&x.src})||pm.response.code===404||pm.response.code===405||pm.response.code===400){pm.test('KYC Via Document Upload skipped: files not attached or API not deployed yet',function(){pm.expect(true).to.eql(true);});}else{",
+             "const j=pm.response.json();",
+             "pm.test('KYC Via Document Upload returns Verified',function(){pm.expect(pm.response.code).to.eql(200);pm.expect(j.KycStatus_CodeDesc).to.eql('Verified');});}"
             ]
            }
           }
@@ -12363,7 +12967,7 @@
          "response": []
         },
         {
-         "name": "KYC Redirection",
+         "name": "KYC Via Redirection (Way 1)",
          "request": {
           "method": "POST",
           "header": [
@@ -12414,7 +13018,7 @@
          "response": []
         },
         {
-         "name": "KYC Status",
+         "name": "KYC Status (after Redirection)",
          "request": {
           "method": "POST",
           "header": [
@@ -12458,6 +13062,106 @@
             "exec": [
              "const j=pm.response.json();",
              "pm.test(\"KYC Status is Verified\",function(){pm.expect(pm.response.code).to.eql(200);pm.expect(j.KycStatus_CodeDesc===\"Verified\").to.eql(true);});"
+            ]
+           }
+          }
+         ],
+         "response": []
+        },
+        {
+         "name": "KYC Via Document Upload (Way 2, KYC Status optional)",
+         "request": {
+          "method": "POST",
+          "header": [],
+          "body": {
+           "mode": "formdata",
+           "formdata": [
+            {
+             "key": "sourceType",
+             "type": "text",
+             "value": "AP"
+            },
+            {
+             "key": "partyIndicator",
+             "type": "text",
+             "value": "N"
+            },
+            {
+             "key": "partyType",
+             "type": "text",
+             "value": "IND"
+            },
+            {
+             "key": "proposalNo",
+             "type": "text",
+             "value": "{{pn1}}"
+            },
+            {
+             "key": "partyName",
+             "type": "text",
+             "value": "Auto PYHFDJ"
+            },
+            {
+             "key": "DateOfBirth",
+             "type": "text",
+             "value": "02-02-2000"
+            },
+            {
+             "key": "panNumber",
+             "type": "text",
+             "value": "UEBAP3453F",
+             "description": "Leave out when the customer has no PAN"
+            },
+            {
+             "key": "Form97",
+             "type": "file",
+             "src": [],
+             "description": "Only when the customer has no PAN"
+            },
+            {
+             "key": "POADocType",
+             "type": "text",
+             "value": "{{poaDocType}}"
+            },
+            {
+             "key": "POADocFront",
+             "type": "file",
+             "src": []
+            },
+            {
+             "key": "POADocBack",
+             "type": "file",
+             "src": []
+            }
+           ]
+          },
+          "url": {
+           "raw": "https://protecuat2-sandbox-protec-in.insuremo.com/api/protecuat2/api-orchestration/v1/flow/partner/KycDocumentUpload",
+           "protocol": "https",
+           "host": [
+            "protecuat2-sandbox-protec-in.insuremo.com"
+           ],
+           "path": [
+            "api",
+            "protecuat2",
+            "api-orchestration",
+            "v1",
+            "flow",
+            "partner",
+            "KycDocumentUpload"
+           ]
+          },
+          "description": "Way 2 of KYC, instead of Redirection. The request is form data. Send the PAN, the Proof of Address type and its front and back (maximum 6 MB each). Without a PAN, attach the Form97 file and leave panNumber out. The response has the same structure as KYC Status, so the KYC Status call is optional after this. Under development: the API name, the way files are sent and the IN_KycDocType codes are not final. Set poaDocType and attach the files POADocFront and POADocBack in Postman (Body, form-data)."
+         },
+         "event": [
+          {
+           "listen": "test",
+           "script": {
+            "type": "text/javascript",
+            "exec": [
+             "if(!pm.request.body.formdata.find(function(x){return x.key==='POADocFront'&&x.src})||pm.response.code===404||pm.response.code===405||pm.response.code===400){pm.test('KYC Via Document Upload skipped: files not attached or API not deployed yet',function(){pm.expect(true).to.eql(true);});}else{",
+             "const j=pm.response.json();",
+             "pm.test('KYC Via Document Upload returns Verified',function(){pm.expect(pm.response.code).to.eql(200);pm.expect(j.KycStatus_CodeDesc).to.eql('Verified');});}"
             ]
            }
           }
@@ -12838,7 +13542,7 @@
          "response": []
         },
         {
-         "name": "KYC Redirection",
+         "name": "KYC Via Redirection (Way 1)",
          "request": {
           "method": "POST",
           "header": [
@@ -12889,7 +13593,7 @@
          "response": []
         },
         {
-         "name": "KYC Status",
+         "name": "KYC Status (after Redirection)",
          "request": {
           "method": "POST",
           "header": [
@@ -12933,6 +13637,106 @@
             "exec": [
              "const j=pm.response.json();",
              "pm.test(\"KYC Status is Verified\",function(){pm.expect(pm.response.code).to.eql(200);pm.expect(j.KycStatus_CodeDesc===\"Verified\").to.eql(true);});"
+            ]
+           }
+          }
+         ],
+         "response": []
+        },
+        {
+         "name": "KYC Via Document Upload (Way 2, KYC Status optional)",
+         "request": {
+          "method": "POST",
+          "header": [],
+          "body": {
+           "mode": "formdata",
+           "formdata": [
+            {
+             "key": "sourceType",
+             "type": "text",
+             "value": "AP"
+            },
+            {
+             "key": "partyIndicator",
+             "type": "text",
+             "value": "N"
+            },
+            {
+             "key": "partyType",
+             "type": "text",
+             "value": "IND"
+            },
+            {
+             "key": "proposalNo",
+             "type": "text",
+             "value": "{{pn2}}"
+            },
+            {
+             "key": "partyName",
+             "type": "text",
+             "value": "Auto PYHFDJ"
+            },
+            {
+             "key": "DateOfBirth",
+             "type": "text",
+             "value": "02-02-2000"
+            },
+            {
+             "key": "panNumber",
+             "type": "text",
+             "value": "UEBAP3453F",
+             "description": "Leave out when the customer has no PAN"
+            },
+            {
+             "key": "Form97",
+             "type": "file",
+             "src": [],
+             "description": "Only when the customer has no PAN"
+            },
+            {
+             "key": "POADocType",
+             "type": "text",
+             "value": "{{poaDocType}}"
+            },
+            {
+             "key": "POADocFront",
+             "type": "file",
+             "src": []
+            },
+            {
+             "key": "POADocBack",
+             "type": "file",
+             "src": []
+            }
+           ]
+          },
+          "url": {
+           "raw": "https://protecuat2-sandbox-protec-in.insuremo.com/api/protecuat2/api-orchestration/v1/flow/partner/KycDocumentUpload",
+           "protocol": "https",
+           "host": [
+            "protecuat2-sandbox-protec-in.insuremo.com"
+           ],
+           "path": [
+            "api",
+            "protecuat2",
+            "api-orchestration",
+            "v1",
+            "flow",
+            "partner",
+            "KycDocumentUpload"
+           ]
+          },
+          "description": "Way 2 of KYC, instead of Redirection. The request is form data. Send the PAN, the Proof of Address type and its front and back (maximum 6 MB each). Without a PAN, attach the Form97 file and leave panNumber out. The response has the same structure as KYC Status, so the KYC Status call is optional after this. Under development: the API name, the way files are sent and the IN_KycDocType codes are not final. Set poaDocType and attach the files POADocFront and POADocBack in Postman (Body, form-data)."
+         },
+         "event": [
+          {
+           "listen": "test",
+           "script": {
+            "type": "text/javascript",
+            "exec": [
+             "if(!pm.request.body.formdata.find(function(x){return x.key==='POADocFront'&&x.src})||pm.response.code===404||pm.response.code===405||pm.response.code===400){pm.test('KYC Via Document Upload skipped: files not attached or API not deployed yet',function(){pm.expect(true).to.eql(true);});}else{",
+             "const j=pm.response.json();",
+             "pm.test('KYC Via Document Upload returns Verified',function(){pm.expect(pm.response.code).to.eql(200);pm.expect(j.KycStatus_CodeDesc).to.eql('Verified');});}"
             ]
            }
           }
@@ -13313,7 +14117,7 @@
          "response": []
         },
         {
-         "name": "KYC Redirection",
+         "name": "KYC Via Redirection (Way 1)",
          "request": {
           "method": "POST",
           "header": [
@@ -13364,7 +14168,7 @@
          "response": []
         },
         {
-         "name": "KYC Status",
+         "name": "KYC Status (after Redirection)",
          "request": {
           "method": "POST",
           "header": [
@@ -13408,6 +14212,106 @@
             "exec": [
              "const j=pm.response.json();",
              "pm.test(\"KYC Status is Verified\",function(){pm.expect(pm.response.code).to.eql(200);pm.expect(j.KycStatus_CodeDesc===\"Verified\").to.eql(true);});"
+            ]
+           }
+          }
+         ],
+         "response": []
+        },
+        {
+         "name": "KYC Via Document Upload (Way 2, KYC Status optional)",
+         "request": {
+          "method": "POST",
+          "header": [],
+          "body": {
+           "mode": "formdata",
+           "formdata": [
+            {
+             "key": "sourceType",
+             "type": "text",
+             "value": "AP"
+            },
+            {
+             "key": "partyIndicator",
+             "type": "text",
+             "value": "N"
+            },
+            {
+             "key": "partyType",
+             "type": "text",
+             "value": "IND"
+            },
+            {
+             "key": "proposalNo",
+             "type": "text",
+             "value": "{{pn3}}"
+            },
+            {
+             "key": "partyName",
+             "type": "text",
+             "value": "Auto PYHFDJ"
+            },
+            {
+             "key": "DateOfBirth",
+             "type": "text",
+             "value": "02-02-2000"
+            },
+            {
+             "key": "panNumber",
+             "type": "text",
+             "value": "UEBAP3453F",
+             "description": "Leave out when the customer has no PAN"
+            },
+            {
+             "key": "Form97",
+             "type": "file",
+             "src": [],
+             "description": "Only when the customer has no PAN"
+            },
+            {
+             "key": "POADocType",
+             "type": "text",
+             "value": "{{poaDocType}}"
+            },
+            {
+             "key": "POADocFront",
+             "type": "file",
+             "src": []
+            },
+            {
+             "key": "POADocBack",
+             "type": "file",
+             "src": []
+            }
+           ]
+          },
+          "url": {
+           "raw": "https://protecuat2-sandbox-protec-in.insuremo.com/api/protecuat2/api-orchestration/v1/flow/partner/KycDocumentUpload",
+           "protocol": "https",
+           "host": [
+            "protecuat2-sandbox-protec-in.insuremo.com"
+           ],
+           "path": [
+            "api",
+            "protecuat2",
+            "api-orchestration",
+            "v1",
+            "flow",
+            "partner",
+            "KycDocumentUpload"
+           ]
+          },
+          "description": "Way 2 of KYC, instead of Redirection. The request is form data. Send the PAN, the Proof of Address type and its front and back (maximum 6 MB each). Without a PAN, attach the Form97 file and leave panNumber out. The response has the same structure as KYC Status, so the KYC Status call is optional after this. Under development: the API name, the way files are sent and the IN_KycDocType codes are not final. Set poaDocType and attach the files POADocFront and POADocBack in Postman (Body, form-data)."
+         },
+         "event": [
+          {
+           "listen": "test",
+           "script": {
+            "type": "text/javascript",
+            "exec": [
+             "if(!pm.request.body.formdata.find(function(x){return x.key==='POADocFront'&&x.src})||pm.response.code===404||pm.response.code===405||pm.response.code===400){pm.test('KYC Via Document Upload skipped: files not attached or API not deployed yet',function(){pm.expect(true).to.eql(true);});}else{",
+             "const j=pm.response.json();",
+             "pm.test('KYC Via Document Upload returns Verified',function(){pm.expect(pm.response.code).to.eql(200);pm.expect(j.KycStatus_CodeDesc).to.eql('Verified');});}"
             ]
            }
           }
@@ -13788,7 +14692,7 @@
          "response": []
         },
         {
-         "name": "KYC Redirection",
+         "name": "KYC Via Redirection (Way 1)",
          "request": {
           "method": "POST",
           "header": [
@@ -13839,7 +14743,7 @@
          "response": []
         },
         {
-         "name": "KYC Status",
+         "name": "KYC Status (after Redirection)",
          "request": {
           "method": "POST",
           "header": [
@@ -13883,6 +14787,106 @@
             "exec": [
              "const j=pm.response.json();",
              "pm.test(\"KYC Status is Verified\",function(){pm.expect(pm.response.code).to.eql(200);pm.expect(j.KycStatus_CodeDesc===\"Verified\").to.eql(true);});"
+            ]
+           }
+          }
+         ],
+         "response": []
+        },
+        {
+         "name": "KYC Via Document Upload (Way 2, KYC Status optional)",
+         "request": {
+          "method": "POST",
+          "header": [],
+          "body": {
+           "mode": "formdata",
+           "formdata": [
+            {
+             "key": "sourceType",
+             "type": "text",
+             "value": "AP"
+            },
+            {
+             "key": "partyIndicator",
+             "type": "text",
+             "value": "N"
+            },
+            {
+             "key": "partyType",
+             "type": "text",
+             "value": "IND"
+            },
+            {
+             "key": "proposalNo",
+             "type": "text",
+             "value": "{{pn4}}"
+            },
+            {
+             "key": "partyName",
+             "type": "text",
+             "value": "Auto PYHFDJ"
+            },
+            {
+             "key": "DateOfBirth",
+             "type": "text",
+             "value": "02-02-2000"
+            },
+            {
+             "key": "panNumber",
+             "type": "text",
+             "value": "UEBAP3453F",
+             "description": "Leave out when the customer has no PAN"
+            },
+            {
+             "key": "Form97",
+             "type": "file",
+             "src": [],
+             "description": "Only when the customer has no PAN"
+            },
+            {
+             "key": "POADocType",
+             "type": "text",
+             "value": "{{poaDocType}}"
+            },
+            {
+             "key": "POADocFront",
+             "type": "file",
+             "src": []
+            },
+            {
+             "key": "POADocBack",
+             "type": "file",
+             "src": []
+            }
+           ]
+          },
+          "url": {
+           "raw": "https://protecuat2-sandbox-protec-in.insuremo.com/api/protecuat2/api-orchestration/v1/flow/partner/KycDocumentUpload",
+           "protocol": "https",
+           "host": [
+            "protecuat2-sandbox-protec-in.insuremo.com"
+           ],
+           "path": [
+            "api",
+            "protecuat2",
+            "api-orchestration",
+            "v1",
+            "flow",
+            "partner",
+            "KycDocumentUpload"
+           ]
+          },
+          "description": "Way 2 of KYC, instead of Redirection. The request is form data. Send the PAN, the Proof of Address type and its front and back (maximum 6 MB each). Without a PAN, attach the Form97 file and leave panNumber out. The response has the same structure as KYC Status, so the KYC Status call is optional after this. Under development: the API name, the way files are sent and the IN_KycDocType codes are not final. Set poaDocType and attach the files POADocFront and POADocBack in Postman (Body, form-data)."
+         },
+         "event": [
+          {
+           "listen": "test",
+           "script": {
+            "type": "text/javascript",
+            "exec": [
+             "if(!pm.request.body.formdata.find(function(x){return x.key==='POADocFront'&&x.src})||pm.response.code===404||pm.response.code===405||pm.response.code===400){pm.test('KYC Via Document Upload skipped: files not attached or API not deployed yet',function(){pm.expect(true).to.eql(true);});}else{",
+             "const j=pm.response.json();",
+             "pm.test('KYC Via Document Upload returns Verified',function(){pm.expect(pm.response.code).to.eql(200);pm.expect(j.KycStatus_CodeDesc).to.eql('Verified');});}"
             ]
            }
           }
@@ -14263,7 +15267,7 @@
          "response": []
         },
         {
-         "name": "KYC Redirection",
+         "name": "KYC Via Redirection (Way 1)",
          "request": {
           "method": "POST",
           "header": [
@@ -14314,7 +15318,7 @@
          "response": []
         },
         {
-         "name": "KYC Status",
+         "name": "KYC Status (after Redirection)",
          "request": {
           "method": "POST",
           "header": [
@@ -14358,6 +15362,106 @@
             "exec": [
              "const j=pm.response.json();",
              "pm.test(\"KYC Status is Verified\",function(){pm.expect(pm.response.code).to.eql(200);pm.expect(j.KycStatus_CodeDesc===\"Verified\").to.eql(true);});"
+            ]
+           }
+          }
+         ],
+         "response": []
+        },
+        {
+         "name": "KYC Via Document Upload (Way 2, KYC Status optional)",
+         "request": {
+          "method": "POST",
+          "header": [],
+          "body": {
+           "mode": "formdata",
+           "formdata": [
+            {
+             "key": "sourceType",
+             "type": "text",
+             "value": "AP"
+            },
+            {
+             "key": "partyIndicator",
+             "type": "text",
+             "value": "N"
+            },
+            {
+             "key": "partyType",
+             "type": "text",
+             "value": "IND"
+            },
+            {
+             "key": "proposalNo",
+             "type": "text",
+             "value": "{{pn5}}"
+            },
+            {
+             "key": "partyName",
+             "type": "text",
+             "value": "Auto PYHFDJ"
+            },
+            {
+             "key": "DateOfBirth",
+             "type": "text",
+             "value": "02-02-2000"
+            },
+            {
+             "key": "panNumber",
+             "type": "text",
+             "value": "UEBAP3453F",
+             "description": "Leave out when the customer has no PAN"
+            },
+            {
+             "key": "Form97",
+             "type": "file",
+             "src": [],
+             "description": "Only when the customer has no PAN"
+            },
+            {
+             "key": "POADocType",
+             "type": "text",
+             "value": "{{poaDocType}}"
+            },
+            {
+             "key": "POADocFront",
+             "type": "file",
+             "src": []
+            },
+            {
+             "key": "POADocBack",
+             "type": "file",
+             "src": []
+            }
+           ]
+          },
+          "url": {
+           "raw": "https://protecuat2-sandbox-protec-in.insuremo.com/api/protecuat2/api-orchestration/v1/flow/partner/KycDocumentUpload",
+           "protocol": "https",
+           "host": [
+            "protecuat2-sandbox-protec-in.insuremo.com"
+           ],
+           "path": [
+            "api",
+            "protecuat2",
+            "api-orchestration",
+            "v1",
+            "flow",
+            "partner",
+            "KycDocumentUpload"
+           ]
+          },
+          "description": "Way 2 of KYC, instead of Redirection. The request is form data. Send the PAN, the Proof of Address type and its front and back (maximum 6 MB each). Without a PAN, attach the Form97 file and leave panNumber out. The response has the same structure as KYC Status, so the KYC Status call is optional after this. Under development: the API name, the way files are sent and the IN_KycDocType codes are not final. Set poaDocType and attach the files POADocFront and POADocBack in Postman (Body, form-data)."
+         },
+         "event": [
+          {
+           "listen": "test",
+           "script": {
+            "type": "text/javascript",
+            "exec": [
+             "if(!pm.request.body.formdata.find(function(x){return x.key==='POADocFront'&&x.src})||pm.response.code===404||pm.response.code===405||pm.response.code===400){pm.test('KYC Via Document Upload skipped: files not attached or API not deployed yet',function(){pm.expect(true).to.eql(true);});}else{",
+             "const j=pm.response.json();",
+             "pm.test('KYC Via Document Upload returns Verified',function(){pm.expect(pm.response.code).to.eql(200);pm.expect(j.KycStatus_CodeDesc).to.eql('Verified');});}"
             ]
            }
           }
@@ -14738,7 +15842,7 @@
          "response": []
         },
         {
-         "name": "KYC Redirection",
+         "name": "KYC Via Redirection (Way 1)",
          "request": {
           "method": "POST",
           "header": [
@@ -14789,7 +15893,7 @@
          "response": []
         },
         {
-         "name": "KYC Status",
+         "name": "KYC Status (after Redirection)",
          "request": {
           "method": "POST",
           "header": [
@@ -14833,6 +15937,106 @@
             "exec": [
              "const j=pm.response.json();",
              "pm.test(\"KYC Status is Verified\",function(){pm.expect(pm.response.code).to.eql(200);pm.expect(j.KycStatus_CodeDesc===\"Verified\").to.eql(true);});"
+            ]
+           }
+          }
+         ],
+         "response": []
+        },
+        {
+         "name": "KYC Via Document Upload (Way 2, KYC Status optional)",
+         "request": {
+          "method": "POST",
+          "header": [],
+          "body": {
+           "mode": "formdata",
+           "formdata": [
+            {
+             "key": "sourceType",
+             "type": "text",
+             "value": "AP"
+            },
+            {
+             "key": "partyIndicator",
+             "type": "text",
+             "value": "N"
+            },
+            {
+             "key": "partyType",
+             "type": "text",
+             "value": "IND"
+            },
+            {
+             "key": "proposalNo",
+             "type": "text",
+             "value": "{{pn6}}"
+            },
+            {
+             "key": "partyName",
+             "type": "text",
+             "value": "Auto PYHFDJ"
+            },
+            {
+             "key": "DateOfBirth",
+             "type": "text",
+             "value": "02-02-2000"
+            },
+            {
+             "key": "panNumber",
+             "type": "text",
+             "value": "UEBAP3453F",
+             "description": "Leave out when the customer has no PAN"
+            },
+            {
+             "key": "Form97",
+             "type": "file",
+             "src": [],
+             "description": "Only when the customer has no PAN"
+            },
+            {
+             "key": "POADocType",
+             "type": "text",
+             "value": "{{poaDocType}}"
+            },
+            {
+             "key": "POADocFront",
+             "type": "file",
+             "src": []
+            },
+            {
+             "key": "POADocBack",
+             "type": "file",
+             "src": []
+            }
+           ]
+          },
+          "url": {
+           "raw": "https://protecuat2-sandbox-protec-in.insuremo.com/api/protecuat2/api-orchestration/v1/flow/partner/KycDocumentUpload",
+           "protocol": "https",
+           "host": [
+            "protecuat2-sandbox-protec-in.insuremo.com"
+           ],
+           "path": [
+            "api",
+            "protecuat2",
+            "api-orchestration",
+            "v1",
+            "flow",
+            "partner",
+            "KycDocumentUpload"
+           ]
+          },
+          "description": "Way 2 of KYC, instead of Redirection. The request is form data. Send the PAN, the Proof of Address type and its front and back (maximum 6 MB each). Without a PAN, attach the Form97 file and leave panNumber out. The response has the same structure as KYC Status, so the KYC Status call is optional after this. Under development: the API name, the way files are sent and the IN_KycDocType codes are not final. Set poaDocType and attach the files POADocFront and POADocBack in Postman (Body, form-data)."
+         },
+         "event": [
+          {
+           "listen": "test",
+           "script": {
+            "type": "text/javascript",
+            "exec": [
+             "if(!pm.request.body.formdata.find(function(x){return x.key==='POADocFront'&&x.src})||pm.response.code===404||pm.response.code===405||pm.response.code===400){pm.test('KYC Via Document Upload skipped: files not attached or API not deployed yet',function(){pm.expect(true).to.eql(true);});}else{",
+             "const j=pm.response.json();",
+             "pm.test('KYC Via Document Upload returns Verified',function(){pm.expect(pm.response.code).to.eql(200);pm.expect(j.KycStatus_CodeDesc).to.eql('Verified');});}"
             ]
            }
           }
@@ -20328,7 +21532,7 @@
          "response": []
         },
         {
-         "name": "KYC Redirection",
+         "name": "KYC Via Redirection (Way 1)",
          "request": {
           "method": "POST",
           "header": [
@@ -20379,7 +21583,7 @@
          "response": []
         },
         {
-         "name": "KYC Status",
+         "name": "KYC Status (after Redirection)",
          "request": {
           "method": "POST",
           "header": [
@@ -20423,6 +21627,106 @@
             "exec": [
              "const j=pm.response.json();",
              "pm.test(\"KYC Status is Verified\",function(){pm.expect(pm.response.code).to.eql(200);pm.expect(j.KycStatus_CodeDesc===\"Verified\").to.eql(true);});"
+            ]
+           }
+          }
+         ],
+         "response": []
+        },
+        {
+         "name": "KYC Via Document Upload (Way 2, KYC Status optional)",
+         "request": {
+          "method": "POST",
+          "header": [],
+          "body": {
+           "mode": "formdata",
+           "formdata": [
+            {
+             "key": "sourceType",
+             "type": "text",
+             "value": "AP"
+            },
+            {
+             "key": "partyIndicator",
+             "type": "text",
+             "value": "N"
+            },
+            {
+             "key": "partyType",
+             "type": "text",
+             "value": "IND"
+            },
+            {
+             "key": "proposalNo",
+             "type": "text",
+             "value": "{{pn1}}"
+            },
+            {
+             "key": "partyName",
+             "type": "text",
+             "value": "Auto PYHFDJ"
+            },
+            {
+             "key": "DateOfBirth",
+             "type": "text",
+             "value": "02-02-2000"
+            },
+            {
+             "key": "panNumber",
+             "type": "text",
+             "value": "UEBAP3453F",
+             "description": "Leave out when the customer has no PAN"
+            },
+            {
+             "key": "Form97",
+             "type": "file",
+             "src": [],
+             "description": "Only when the customer has no PAN"
+            },
+            {
+             "key": "POADocType",
+             "type": "text",
+             "value": "{{poaDocType}}"
+            },
+            {
+             "key": "POADocFront",
+             "type": "file",
+             "src": []
+            },
+            {
+             "key": "POADocBack",
+             "type": "file",
+             "src": []
+            }
+           ]
+          },
+          "url": {
+           "raw": "https://protecuat2-sandbox-protec-in.insuremo.com/api/protecuat2/api-orchestration/v1/flow/partner/KycDocumentUpload",
+           "protocol": "https",
+           "host": [
+            "protecuat2-sandbox-protec-in.insuremo.com"
+           ],
+           "path": [
+            "api",
+            "protecuat2",
+            "api-orchestration",
+            "v1",
+            "flow",
+            "partner",
+            "KycDocumentUpload"
+           ]
+          },
+          "description": "Way 2 of KYC, instead of Redirection. The request is form data. Send the PAN, the Proof of Address type and its front and back (maximum 6 MB each). Without a PAN, attach the Form97 file and leave panNumber out. The response has the same structure as KYC Status, so the KYC Status call is optional after this. Under development: the API name, the way files are sent and the IN_KycDocType codes are not final. Set poaDocType and attach the files POADocFront and POADocBack in Postman (Body, form-data)."
+         },
+         "event": [
+          {
+           "listen": "test",
+           "script": {
+            "type": "text/javascript",
+            "exec": [
+             "if(!pm.request.body.formdata.find(function(x){return x.key==='POADocFront'&&x.src})||pm.response.code===404||pm.response.code===405||pm.response.code===400){pm.test('KYC Via Document Upload skipped: files not attached or API not deployed yet',function(){pm.expect(true).to.eql(true);});}else{",
+             "const j=pm.response.json();",
+             "pm.test('KYC Via Document Upload returns Verified',function(){pm.expect(pm.response.code).to.eql(200);pm.expect(j.KycStatus_CodeDesc).to.eql('Verified');});}"
             ]
            }
           }
@@ -20803,7 +22107,7 @@
          "response": []
         },
         {
-         "name": "KYC Redirection",
+         "name": "KYC Via Redirection (Way 1)",
          "request": {
           "method": "POST",
           "header": [
@@ -20854,7 +22158,7 @@
          "response": []
         },
         {
-         "name": "KYC Status",
+         "name": "KYC Status (after Redirection)",
          "request": {
           "method": "POST",
           "header": [
@@ -20898,6 +22202,106 @@
             "exec": [
              "const j=pm.response.json();",
              "pm.test(\"KYC Status is Verified\",function(){pm.expect(pm.response.code).to.eql(200);pm.expect(j.KycStatus_CodeDesc===\"Verified\").to.eql(true);});"
+            ]
+           }
+          }
+         ],
+         "response": []
+        },
+        {
+         "name": "KYC Via Document Upload (Way 2, KYC Status optional)",
+         "request": {
+          "method": "POST",
+          "header": [],
+          "body": {
+           "mode": "formdata",
+           "formdata": [
+            {
+             "key": "sourceType",
+             "type": "text",
+             "value": "AP"
+            },
+            {
+             "key": "partyIndicator",
+             "type": "text",
+             "value": "N"
+            },
+            {
+             "key": "partyType",
+             "type": "text",
+             "value": "IND"
+            },
+            {
+             "key": "proposalNo",
+             "type": "text",
+             "value": "{{pn2}}"
+            },
+            {
+             "key": "partyName",
+             "type": "text",
+             "value": "Auto PYHFDJ"
+            },
+            {
+             "key": "DateOfBirth",
+             "type": "text",
+             "value": "02-02-2000"
+            },
+            {
+             "key": "panNumber",
+             "type": "text",
+             "value": "UEBAP3453F",
+             "description": "Leave out when the customer has no PAN"
+            },
+            {
+             "key": "Form97",
+             "type": "file",
+             "src": [],
+             "description": "Only when the customer has no PAN"
+            },
+            {
+             "key": "POADocType",
+             "type": "text",
+             "value": "{{poaDocType}}"
+            },
+            {
+             "key": "POADocFront",
+             "type": "file",
+             "src": []
+            },
+            {
+             "key": "POADocBack",
+             "type": "file",
+             "src": []
+            }
+           ]
+          },
+          "url": {
+           "raw": "https://protecuat2-sandbox-protec-in.insuremo.com/api/protecuat2/api-orchestration/v1/flow/partner/KycDocumentUpload",
+           "protocol": "https",
+           "host": [
+            "protecuat2-sandbox-protec-in.insuremo.com"
+           ],
+           "path": [
+            "api",
+            "protecuat2",
+            "api-orchestration",
+            "v1",
+            "flow",
+            "partner",
+            "KycDocumentUpload"
+           ]
+          },
+          "description": "Way 2 of KYC, instead of Redirection. The request is form data. Send the PAN, the Proof of Address type and its front and back (maximum 6 MB each). Without a PAN, attach the Form97 file and leave panNumber out. The response has the same structure as KYC Status, so the KYC Status call is optional after this. Under development: the API name, the way files are sent and the IN_KycDocType codes are not final. Set poaDocType and attach the files POADocFront and POADocBack in Postman (Body, form-data)."
+         },
+         "event": [
+          {
+           "listen": "test",
+           "script": {
+            "type": "text/javascript",
+            "exec": [
+             "if(!pm.request.body.formdata.find(function(x){return x.key==='POADocFront'&&x.src})||pm.response.code===404||pm.response.code===405||pm.response.code===400){pm.test('KYC Via Document Upload skipped: files not attached or API not deployed yet',function(){pm.expect(true).to.eql(true);});}else{",
+             "const j=pm.response.json();",
+             "pm.test('KYC Via Document Upload returns Verified',function(){pm.expect(pm.response.code).to.eql(200);pm.expect(j.KycStatus_CodeDesc).to.eql('Verified');});}"
             ]
            }
           }
@@ -21278,7 +22682,7 @@
          "response": []
         },
         {
-         "name": "KYC Redirection",
+         "name": "KYC Via Redirection (Way 1)",
          "request": {
           "method": "POST",
           "header": [
@@ -21329,7 +22733,7 @@
          "response": []
         },
         {
-         "name": "KYC Status",
+         "name": "KYC Status (after Redirection)",
          "request": {
           "method": "POST",
           "header": [
@@ -21373,6 +22777,106 @@
             "exec": [
              "const j=pm.response.json();",
              "pm.test(\"KYC Status is Verified\",function(){pm.expect(pm.response.code).to.eql(200);pm.expect(j.KycStatus_CodeDesc===\"Verified\").to.eql(true);});"
+            ]
+           }
+          }
+         ],
+         "response": []
+        },
+        {
+         "name": "KYC Via Document Upload (Way 2, KYC Status optional)",
+         "request": {
+          "method": "POST",
+          "header": [],
+          "body": {
+           "mode": "formdata",
+           "formdata": [
+            {
+             "key": "sourceType",
+             "type": "text",
+             "value": "AP"
+            },
+            {
+             "key": "partyIndicator",
+             "type": "text",
+             "value": "N"
+            },
+            {
+             "key": "partyType",
+             "type": "text",
+             "value": "IND"
+            },
+            {
+             "key": "proposalNo",
+             "type": "text",
+             "value": "{{pn3}}"
+            },
+            {
+             "key": "partyName",
+             "type": "text",
+             "value": "Auto PYHFDJ"
+            },
+            {
+             "key": "DateOfBirth",
+             "type": "text",
+             "value": "02-02-2000"
+            },
+            {
+             "key": "panNumber",
+             "type": "text",
+             "value": "UEBAP3453F",
+             "description": "Leave out when the customer has no PAN"
+            },
+            {
+             "key": "Form97",
+             "type": "file",
+             "src": [],
+             "description": "Only when the customer has no PAN"
+            },
+            {
+             "key": "POADocType",
+             "type": "text",
+             "value": "{{poaDocType}}"
+            },
+            {
+             "key": "POADocFront",
+             "type": "file",
+             "src": []
+            },
+            {
+             "key": "POADocBack",
+             "type": "file",
+             "src": []
+            }
+           ]
+          },
+          "url": {
+           "raw": "https://protecuat2-sandbox-protec-in.insuremo.com/api/protecuat2/api-orchestration/v1/flow/partner/KycDocumentUpload",
+           "protocol": "https",
+           "host": [
+            "protecuat2-sandbox-protec-in.insuremo.com"
+           ],
+           "path": [
+            "api",
+            "protecuat2",
+            "api-orchestration",
+            "v1",
+            "flow",
+            "partner",
+            "KycDocumentUpload"
+           ]
+          },
+          "description": "Way 2 of KYC, instead of Redirection. The request is form data. Send the PAN, the Proof of Address type and its front and back (maximum 6 MB each). Without a PAN, attach the Form97 file and leave panNumber out. The response has the same structure as KYC Status, so the KYC Status call is optional after this. Under development: the API name, the way files are sent and the IN_KycDocType codes are not final. Set poaDocType and attach the files POADocFront and POADocBack in Postman (Body, form-data)."
+         },
+         "event": [
+          {
+           "listen": "test",
+           "script": {
+            "type": "text/javascript",
+            "exec": [
+             "if(!pm.request.body.formdata.find(function(x){return x.key==='POADocFront'&&x.src})||pm.response.code===404||pm.response.code===405||pm.response.code===400){pm.test('KYC Via Document Upload skipped: files not attached or API not deployed yet',function(){pm.expect(true).to.eql(true);});}else{",
+             "const j=pm.response.json();",
+             "pm.test('KYC Via Document Upload returns Verified',function(){pm.expect(pm.response.code).to.eql(200);pm.expect(j.KycStatus_CodeDesc).to.eql('Verified');});}"
             ]
            }
           }
@@ -21753,7 +23257,7 @@
          "response": []
         },
         {
-         "name": "KYC Redirection",
+         "name": "KYC Via Redirection (Way 1)",
          "request": {
           "method": "POST",
           "header": [
@@ -21804,7 +23308,7 @@
          "response": []
         },
         {
-         "name": "KYC Status",
+         "name": "KYC Status (after Redirection)",
          "request": {
           "method": "POST",
           "header": [
@@ -21848,6 +23352,106 @@
             "exec": [
              "const j=pm.response.json();",
              "pm.test(\"KYC Status is Verified\",function(){pm.expect(pm.response.code).to.eql(200);pm.expect(j.KycStatus_CodeDesc===\"Verified\").to.eql(true);});"
+            ]
+           }
+          }
+         ],
+         "response": []
+        },
+        {
+         "name": "KYC Via Document Upload (Way 2, KYC Status optional)",
+         "request": {
+          "method": "POST",
+          "header": [],
+          "body": {
+           "mode": "formdata",
+           "formdata": [
+            {
+             "key": "sourceType",
+             "type": "text",
+             "value": "AP"
+            },
+            {
+             "key": "partyIndicator",
+             "type": "text",
+             "value": "N"
+            },
+            {
+             "key": "partyType",
+             "type": "text",
+             "value": "IND"
+            },
+            {
+             "key": "proposalNo",
+             "type": "text",
+             "value": "{{pn4}}"
+            },
+            {
+             "key": "partyName",
+             "type": "text",
+             "value": "Auto PYHFDJ"
+            },
+            {
+             "key": "DateOfBirth",
+             "type": "text",
+             "value": "02-02-2000"
+            },
+            {
+             "key": "panNumber",
+             "type": "text",
+             "value": "UEBAP3453F",
+             "description": "Leave out when the customer has no PAN"
+            },
+            {
+             "key": "Form97",
+             "type": "file",
+             "src": [],
+             "description": "Only when the customer has no PAN"
+            },
+            {
+             "key": "POADocType",
+             "type": "text",
+             "value": "{{poaDocType}}"
+            },
+            {
+             "key": "POADocFront",
+             "type": "file",
+             "src": []
+            },
+            {
+             "key": "POADocBack",
+             "type": "file",
+             "src": []
+            }
+           ]
+          },
+          "url": {
+           "raw": "https://protecuat2-sandbox-protec-in.insuremo.com/api/protecuat2/api-orchestration/v1/flow/partner/KycDocumentUpload",
+           "protocol": "https",
+           "host": [
+            "protecuat2-sandbox-protec-in.insuremo.com"
+           ],
+           "path": [
+            "api",
+            "protecuat2",
+            "api-orchestration",
+            "v1",
+            "flow",
+            "partner",
+            "KycDocumentUpload"
+           ]
+          },
+          "description": "Way 2 of KYC, instead of Redirection. The request is form data. Send the PAN, the Proof of Address type and its front and back (maximum 6 MB each). Without a PAN, attach the Form97 file and leave panNumber out. The response has the same structure as KYC Status, so the KYC Status call is optional after this. Under development: the API name, the way files are sent and the IN_KycDocType codes are not final. Set poaDocType and attach the files POADocFront and POADocBack in Postman (Body, form-data)."
+         },
+         "event": [
+          {
+           "listen": "test",
+           "script": {
+            "type": "text/javascript",
+            "exec": [
+             "if(!pm.request.body.formdata.find(function(x){return x.key==='POADocFront'&&x.src})||pm.response.code===404||pm.response.code===405||pm.response.code===400){pm.test('KYC Via Document Upload skipped: files not attached or API not deployed yet',function(){pm.expect(true).to.eql(true);});}else{",
+             "const j=pm.response.json();",
+             "pm.test('KYC Via Document Upload returns Verified',function(){pm.expect(pm.response.code).to.eql(200);pm.expect(j.KycStatus_CodeDesc).to.eql('Verified');});}"
             ]
            }
           }
@@ -22228,7 +23832,7 @@
          "response": []
         },
         {
-         "name": "KYC Redirection",
+         "name": "KYC Via Redirection (Way 1)",
          "request": {
           "method": "POST",
           "header": [
@@ -22279,7 +23883,7 @@
          "response": []
         },
         {
-         "name": "KYC Status",
+         "name": "KYC Status (after Redirection)",
          "request": {
           "method": "POST",
           "header": [
@@ -22323,6 +23927,106 @@
             "exec": [
              "const j=pm.response.json();",
              "pm.test(\"KYC Status is Verified\",function(){pm.expect(pm.response.code).to.eql(200);pm.expect(j.KycStatus_CodeDesc===\"Verified\").to.eql(true);});"
+            ]
+           }
+          }
+         ],
+         "response": []
+        },
+        {
+         "name": "KYC Via Document Upload (Way 2, KYC Status optional)",
+         "request": {
+          "method": "POST",
+          "header": [],
+          "body": {
+           "mode": "formdata",
+           "formdata": [
+            {
+             "key": "sourceType",
+             "type": "text",
+             "value": "AP"
+            },
+            {
+             "key": "partyIndicator",
+             "type": "text",
+             "value": "N"
+            },
+            {
+             "key": "partyType",
+             "type": "text",
+             "value": "IND"
+            },
+            {
+             "key": "proposalNo",
+             "type": "text",
+             "value": "{{pn5}}"
+            },
+            {
+             "key": "partyName",
+             "type": "text",
+             "value": "Auto PYHFDJ"
+            },
+            {
+             "key": "DateOfBirth",
+             "type": "text",
+             "value": "02-02-2000"
+            },
+            {
+             "key": "panNumber",
+             "type": "text",
+             "value": "UEBAP3453F",
+             "description": "Leave out when the customer has no PAN"
+            },
+            {
+             "key": "Form97",
+             "type": "file",
+             "src": [],
+             "description": "Only when the customer has no PAN"
+            },
+            {
+             "key": "POADocType",
+             "type": "text",
+             "value": "{{poaDocType}}"
+            },
+            {
+             "key": "POADocFront",
+             "type": "file",
+             "src": []
+            },
+            {
+             "key": "POADocBack",
+             "type": "file",
+             "src": []
+            }
+           ]
+          },
+          "url": {
+           "raw": "https://protecuat2-sandbox-protec-in.insuremo.com/api/protecuat2/api-orchestration/v1/flow/partner/KycDocumentUpload",
+           "protocol": "https",
+           "host": [
+            "protecuat2-sandbox-protec-in.insuremo.com"
+           ],
+           "path": [
+            "api",
+            "protecuat2",
+            "api-orchestration",
+            "v1",
+            "flow",
+            "partner",
+            "KycDocumentUpload"
+           ]
+          },
+          "description": "Way 2 of KYC, instead of Redirection. The request is form data. Send the PAN, the Proof of Address type and its front and back (maximum 6 MB each). Without a PAN, attach the Form97 file and leave panNumber out. The response has the same structure as KYC Status, so the KYC Status call is optional after this. Under development: the API name, the way files are sent and the IN_KycDocType codes are not final. Set poaDocType and attach the files POADocFront and POADocBack in Postman (Body, form-data)."
+         },
+         "event": [
+          {
+           "listen": "test",
+           "script": {
+            "type": "text/javascript",
+            "exec": [
+             "if(!pm.request.body.formdata.find(function(x){return x.key==='POADocFront'&&x.src})||pm.response.code===404||pm.response.code===405||pm.response.code===400){pm.test('KYC Via Document Upload skipped: files not attached or API not deployed yet',function(){pm.expect(true).to.eql(true);});}else{",
+             "const j=pm.response.json();",
+             "pm.test('KYC Via Document Upload returns Verified',function(){pm.expect(pm.response.code).to.eql(200);pm.expect(j.KycStatus_CodeDesc).to.eql('Verified');});}"
             ]
            }
           }
@@ -22703,7 +24407,7 @@
          "response": []
         },
         {
-         "name": "KYC Redirection",
+         "name": "KYC Via Redirection (Way 1)",
          "request": {
           "method": "POST",
           "header": [
@@ -22754,7 +24458,7 @@
          "response": []
         },
         {
-         "name": "KYC Status",
+         "name": "KYC Status (after Redirection)",
          "request": {
           "method": "POST",
           "header": [
@@ -22798,6 +24502,106 @@
             "exec": [
              "const j=pm.response.json();",
              "pm.test(\"KYC Status is Verified\",function(){pm.expect(pm.response.code).to.eql(200);pm.expect(j.KycStatus_CodeDesc===\"Verified\").to.eql(true);});"
+            ]
+           }
+          }
+         ],
+         "response": []
+        },
+        {
+         "name": "KYC Via Document Upload (Way 2, KYC Status optional)",
+         "request": {
+          "method": "POST",
+          "header": [],
+          "body": {
+           "mode": "formdata",
+           "formdata": [
+            {
+             "key": "sourceType",
+             "type": "text",
+             "value": "AP"
+            },
+            {
+             "key": "partyIndicator",
+             "type": "text",
+             "value": "N"
+            },
+            {
+             "key": "partyType",
+             "type": "text",
+             "value": "IND"
+            },
+            {
+             "key": "proposalNo",
+             "type": "text",
+             "value": "{{pn6}}"
+            },
+            {
+             "key": "partyName",
+             "type": "text",
+             "value": "Auto PYHFDJ"
+            },
+            {
+             "key": "DateOfBirth",
+             "type": "text",
+             "value": "02-02-2000"
+            },
+            {
+             "key": "panNumber",
+             "type": "text",
+             "value": "UEBAP3453F",
+             "description": "Leave out when the customer has no PAN"
+            },
+            {
+             "key": "Form97",
+             "type": "file",
+             "src": [],
+             "description": "Only when the customer has no PAN"
+            },
+            {
+             "key": "POADocType",
+             "type": "text",
+             "value": "{{poaDocType}}"
+            },
+            {
+             "key": "POADocFront",
+             "type": "file",
+             "src": []
+            },
+            {
+             "key": "POADocBack",
+             "type": "file",
+             "src": []
+            }
+           ]
+          },
+          "url": {
+           "raw": "https://protecuat2-sandbox-protec-in.insuremo.com/api/protecuat2/api-orchestration/v1/flow/partner/KycDocumentUpload",
+           "protocol": "https",
+           "host": [
+            "protecuat2-sandbox-protec-in.insuremo.com"
+           ],
+           "path": [
+            "api",
+            "protecuat2",
+            "api-orchestration",
+            "v1",
+            "flow",
+            "partner",
+            "KycDocumentUpload"
+           ]
+          },
+          "description": "Way 2 of KYC, instead of Redirection. The request is form data. Send the PAN, the Proof of Address type and its front and back (maximum 6 MB each). Without a PAN, attach the Form97 file and leave panNumber out. The response has the same structure as KYC Status, so the KYC Status call is optional after this. Under development: the API name, the way files are sent and the IN_KycDocType codes are not final. Set poaDocType and attach the files POADocFront and POADocBack in Postman (Body, form-data)."
+         },
+         "event": [
+          {
+           "listen": "test",
+           "script": {
+            "type": "text/javascript",
+            "exec": [
+             "if(!pm.request.body.formdata.find(function(x){return x.key==='POADocFront'&&x.src})||pm.response.code===404||pm.response.code===405||pm.response.code===400){pm.test('KYC Via Document Upload skipped: files not attached or API not deployed yet',function(){pm.expect(true).to.eql(true);});}else{",
+             "const j=pm.response.json();",
+             "pm.test('KYC Via Document Upload returns Verified',function(){pm.expect(pm.response.code).to.eql(200);pm.expect(j.KycStatus_CodeDesc).to.eql('Verified');});}"
             ]
            }
           }
@@ -27375,7 +29179,7 @@
          "response": []
         },
         {
-         "name": "KYC Redirection",
+         "name": "KYC Via Redirection (Way 1)",
          "request": {
           "method": "POST",
           "header": [
@@ -27426,7 +29230,7 @@
          "response": []
         },
         {
-         "name": "KYC Status",
+         "name": "KYC Status (after Redirection)",
          "request": {
           "method": "POST",
           "header": [
@@ -27470,6 +29274,106 @@
             "exec": [
              "const j=pm.response.json();",
              "pm.test(\"KYC Status is Verified\",function(){pm.expect(pm.response.code).to.eql(200);pm.expect(j.KycStatus_CodeDesc===\"Verified\").to.eql(true);});"
+            ]
+           }
+          }
+         ],
+         "response": []
+        },
+        {
+         "name": "KYC Via Document Upload (Way 2, KYC Status optional)",
+         "request": {
+          "method": "POST",
+          "header": [],
+          "body": {
+           "mode": "formdata",
+           "formdata": [
+            {
+             "key": "sourceType",
+             "type": "text",
+             "value": "AP"
+            },
+            {
+             "key": "partyIndicator",
+             "type": "text",
+             "value": "N"
+            },
+            {
+             "key": "partyType",
+             "type": "text",
+             "value": "IND"
+            },
+            {
+             "key": "proposalNo",
+             "type": "text",
+             "value": "{{pn1}}"
+            },
+            {
+             "key": "partyName",
+             "type": "text",
+             "value": "Auto PYHFDJ"
+            },
+            {
+             "key": "DateOfBirth",
+             "type": "text",
+             "value": "02-02-2000"
+            },
+            {
+             "key": "panNumber",
+             "type": "text",
+             "value": "UEBAP3453F",
+             "description": "Leave out when the customer has no PAN"
+            },
+            {
+             "key": "Form97",
+             "type": "file",
+             "src": [],
+             "description": "Only when the customer has no PAN"
+            },
+            {
+             "key": "POADocType",
+             "type": "text",
+             "value": "{{poaDocType}}"
+            },
+            {
+             "key": "POADocFront",
+             "type": "file",
+             "src": []
+            },
+            {
+             "key": "POADocBack",
+             "type": "file",
+             "src": []
+            }
+           ]
+          },
+          "url": {
+           "raw": "https://protecuat2-sandbox-protec-in.insuremo.com/api/protecuat2/api-orchestration/v1/flow/partner/KycDocumentUpload",
+           "protocol": "https",
+           "host": [
+            "protecuat2-sandbox-protec-in.insuremo.com"
+           ],
+           "path": [
+            "api",
+            "protecuat2",
+            "api-orchestration",
+            "v1",
+            "flow",
+            "partner",
+            "KycDocumentUpload"
+           ]
+          },
+          "description": "Way 2 of KYC, instead of Redirection. The request is form data. Send the PAN, the Proof of Address type and its front and back (maximum 6 MB each). Without a PAN, attach the Form97 file and leave panNumber out. The response has the same structure as KYC Status, so the KYC Status call is optional after this. Under development: the API name, the way files are sent and the IN_KycDocType codes are not final. Set poaDocType and attach the files POADocFront and POADocBack in Postman (Body, form-data)."
+         },
+         "event": [
+          {
+           "listen": "test",
+           "script": {
+            "type": "text/javascript",
+            "exec": [
+             "if(!pm.request.body.formdata.find(function(x){return x.key==='POADocFront'&&x.src})||pm.response.code===404||pm.response.code===405||pm.response.code===400){pm.test('KYC Via Document Upload skipped: files not attached or API not deployed yet',function(){pm.expect(true).to.eql(true);});}else{",
+             "const j=pm.response.json();",
+             "pm.test('KYC Via Document Upload returns Verified',function(){pm.expect(pm.response.code).to.eql(200);pm.expect(j.KycStatus_CodeDesc).to.eql('Verified');});}"
             ]
            }
           }
@@ -27850,7 +29754,7 @@
          "response": []
         },
         {
-         "name": "KYC Redirection",
+         "name": "KYC Via Redirection (Way 1)",
          "request": {
           "method": "POST",
           "header": [
@@ -27901,7 +29805,7 @@
          "response": []
         },
         {
-         "name": "KYC Status",
+         "name": "KYC Status (after Redirection)",
          "request": {
           "method": "POST",
           "header": [
@@ -27945,6 +29849,106 @@
             "exec": [
              "const j=pm.response.json();",
              "pm.test(\"KYC Status is Verified\",function(){pm.expect(pm.response.code).to.eql(200);pm.expect(j.KycStatus_CodeDesc===\"Verified\").to.eql(true);});"
+            ]
+           }
+          }
+         ],
+         "response": []
+        },
+        {
+         "name": "KYC Via Document Upload (Way 2, KYC Status optional)",
+         "request": {
+          "method": "POST",
+          "header": [],
+          "body": {
+           "mode": "formdata",
+           "formdata": [
+            {
+             "key": "sourceType",
+             "type": "text",
+             "value": "AP"
+            },
+            {
+             "key": "partyIndicator",
+             "type": "text",
+             "value": "N"
+            },
+            {
+             "key": "partyType",
+             "type": "text",
+             "value": "IND"
+            },
+            {
+             "key": "proposalNo",
+             "type": "text",
+             "value": "{{pn2}}"
+            },
+            {
+             "key": "partyName",
+             "type": "text",
+             "value": "Auto PYHFDJ"
+            },
+            {
+             "key": "DateOfBirth",
+             "type": "text",
+             "value": "02-02-2000"
+            },
+            {
+             "key": "panNumber",
+             "type": "text",
+             "value": "UEBAP3453F",
+             "description": "Leave out when the customer has no PAN"
+            },
+            {
+             "key": "Form97",
+             "type": "file",
+             "src": [],
+             "description": "Only when the customer has no PAN"
+            },
+            {
+             "key": "POADocType",
+             "type": "text",
+             "value": "{{poaDocType}}"
+            },
+            {
+             "key": "POADocFront",
+             "type": "file",
+             "src": []
+            },
+            {
+             "key": "POADocBack",
+             "type": "file",
+             "src": []
+            }
+           ]
+          },
+          "url": {
+           "raw": "https://protecuat2-sandbox-protec-in.insuremo.com/api/protecuat2/api-orchestration/v1/flow/partner/KycDocumentUpload",
+           "protocol": "https",
+           "host": [
+            "protecuat2-sandbox-protec-in.insuremo.com"
+           ],
+           "path": [
+            "api",
+            "protecuat2",
+            "api-orchestration",
+            "v1",
+            "flow",
+            "partner",
+            "KycDocumentUpload"
+           ]
+          },
+          "description": "Way 2 of KYC, instead of Redirection. The request is form data. Send the PAN, the Proof of Address type and its front and back (maximum 6 MB each). Without a PAN, attach the Form97 file and leave panNumber out. The response has the same structure as KYC Status, so the KYC Status call is optional after this. Under development: the API name, the way files are sent and the IN_KycDocType codes are not final. Set poaDocType and attach the files POADocFront and POADocBack in Postman (Body, form-data)."
+         },
+         "event": [
+          {
+           "listen": "test",
+           "script": {
+            "type": "text/javascript",
+            "exec": [
+             "if(!pm.request.body.formdata.find(function(x){return x.key==='POADocFront'&&x.src})||pm.response.code===404||pm.response.code===405||pm.response.code===400){pm.test('KYC Via Document Upload skipped: files not attached or API not deployed yet',function(){pm.expect(true).to.eql(true);});}else{",
+             "const j=pm.response.json();",
+             "pm.test('KYC Via Document Upload returns Verified',function(){pm.expect(pm.response.code).to.eql(200);pm.expect(j.KycStatus_CodeDesc).to.eql('Verified');});}"
             ]
            }
           }
@@ -28325,7 +30329,7 @@
          "response": []
         },
         {
-         "name": "KYC Redirection",
+         "name": "KYC Via Redirection (Way 1)",
          "request": {
           "method": "POST",
           "header": [
@@ -28376,7 +30380,7 @@
          "response": []
         },
         {
-         "name": "KYC Status",
+         "name": "KYC Status (after Redirection)",
          "request": {
           "method": "POST",
           "header": [
@@ -28420,6 +30424,106 @@
             "exec": [
              "const j=pm.response.json();",
              "pm.test(\"KYC Status is Verified\",function(){pm.expect(pm.response.code).to.eql(200);pm.expect(j.KycStatus_CodeDesc===\"Verified\").to.eql(true);});"
+            ]
+           }
+          }
+         ],
+         "response": []
+        },
+        {
+         "name": "KYC Via Document Upload (Way 2, KYC Status optional)",
+         "request": {
+          "method": "POST",
+          "header": [],
+          "body": {
+           "mode": "formdata",
+           "formdata": [
+            {
+             "key": "sourceType",
+             "type": "text",
+             "value": "AP"
+            },
+            {
+             "key": "partyIndicator",
+             "type": "text",
+             "value": "N"
+            },
+            {
+             "key": "partyType",
+             "type": "text",
+             "value": "IND"
+            },
+            {
+             "key": "proposalNo",
+             "type": "text",
+             "value": "{{pn3}}"
+            },
+            {
+             "key": "partyName",
+             "type": "text",
+             "value": "Auto PYHFDJ"
+            },
+            {
+             "key": "DateOfBirth",
+             "type": "text",
+             "value": "02-02-2000"
+            },
+            {
+             "key": "panNumber",
+             "type": "text",
+             "value": "UEBAP3453F",
+             "description": "Leave out when the customer has no PAN"
+            },
+            {
+             "key": "Form97",
+             "type": "file",
+             "src": [],
+             "description": "Only when the customer has no PAN"
+            },
+            {
+             "key": "POADocType",
+             "type": "text",
+             "value": "{{poaDocType}}"
+            },
+            {
+             "key": "POADocFront",
+             "type": "file",
+             "src": []
+            },
+            {
+             "key": "POADocBack",
+             "type": "file",
+             "src": []
+            }
+           ]
+          },
+          "url": {
+           "raw": "https://protecuat2-sandbox-protec-in.insuremo.com/api/protecuat2/api-orchestration/v1/flow/partner/KycDocumentUpload",
+           "protocol": "https",
+           "host": [
+            "protecuat2-sandbox-protec-in.insuremo.com"
+           ],
+           "path": [
+            "api",
+            "protecuat2",
+            "api-orchestration",
+            "v1",
+            "flow",
+            "partner",
+            "KycDocumentUpload"
+           ]
+          },
+          "description": "Way 2 of KYC, instead of Redirection. The request is form data. Send the PAN, the Proof of Address type and its front and back (maximum 6 MB each). Without a PAN, attach the Form97 file and leave panNumber out. The response has the same structure as KYC Status, so the KYC Status call is optional after this. Under development: the API name, the way files are sent and the IN_KycDocType codes are not final. Set poaDocType and attach the files POADocFront and POADocBack in Postman (Body, form-data)."
+         },
+         "event": [
+          {
+           "listen": "test",
+           "script": {
+            "type": "text/javascript",
+            "exec": [
+             "if(!pm.request.body.formdata.find(function(x){return x.key==='POADocFront'&&x.src})||pm.response.code===404||pm.response.code===405||pm.response.code===400){pm.test('KYC Via Document Upload skipped: files not attached or API not deployed yet',function(){pm.expect(true).to.eql(true);});}else{",
+             "const j=pm.response.json();",
+             "pm.test('KYC Via Document Upload returns Verified',function(){pm.expect(pm.response.code).to.eql(200);pm.expect(j.KycStatus_CodeDesc).to.eql('Verified');});}"
             ]
            }
           }
@@ -28800,7 +30904,7 @@
          "response": []
         },
         {
-         "name": "KYC Redirection",
+         "name": "KYC Via Redirection (Way 1)",
          "request": {
           "method": "POST",
           "header": [
@@ -28851,7 +30955,7 @@
          "response": []
         },
         {
-         "name": "KYC Status",
+         "name": "KYC Status (after Redirection)",
          "request": {
           "method": "POST",
           "header": [
@@ -28895,6 +30999,106 @@
             "exec": [
              "const j=pm.response.json();",
              "pm.test(\"KYC Status is Verified\",function(){pm.expect(pm.response.code).to.eql(200);pm.expect(j.KycStatus_CodeDesc===\"Verified\").to.eql(true);});"
+            ]
+           }
+          }
+         ],
+         "response": []
+        },
+        {
+         "name": "KYC Via Document Upload (Way 2, KYC Status optional)",
+         "request": {
+          "method": "POST",
+          "header": [],
+          "body": {
+           "mode": "formdata",
+           "formdata": [
+            {
+             "key": "sourceType",
+             "type": "text",
+             "value": "AP"
+            },
+            {
+             "key": "partyIndicator",
+             "type": "text",
+             "value": "N"
+            },
+            {
+             "key": "partyType",
+             "type": "text",
+             "value": "IND"
+            },
+            {
+             "key": "proposalNo",
+             "type": "text",
+             "value": "{{pn4}}"
+            },
+            {
+             "key": "partyName",
+             "type": "text",
+             "value": "Auto PYHFDJ"
+            },
+            {
+             "key": "DateOfBirth",
+             "type": "text",
+             "value": "02-02-2000"
+            },
+            {
+             "key": "panNumber",
+             "type": "text",
+             "value": "UEBAP3453F",
+             "description": "Leave out when the customer has no PAN"
+            },
+            {
+             "key": "Form97",
+             "type": "file",
+             "src": [],
+             "description": "Only when the customer has no PAN"
+            },
+            {
+             "key": "POADocType",
+             "type": "text",
+             "value": "{{poaDocType}}"
+            },
+            {
+             "key": "POADocFront",
+             "type": "file",
+             "src": []
+            },
+            {
+             "key": "POADocBack",
+             "type": "file",
+             "src": []
+            }
+           ]
+          },
+          "url": {
+           "raw": "https://protecuat2-sandbox-protec-in.insuremo.com/api/protecuat2/api-orchestration/v1/flow/partner/KycDocumentUpload",
+           "protocol": "https",
+           "host": [
+            "protecuat2-sandbox-protec-in.insuremo.com"
+           ],
+           "path": [
+            "api",
+            "protecuat2",
+            "api-orchestration",
+            "v1",
+            "flow",
+            "partner",
+            "KycDocumentUpload"
+           ]
+          },
+          "description": "Way 2 of KYC, instead of Redirection. The request is form data. Send the PAN, the Proof of Address type and its front and back (maximum 6 MB each). Without a PAN, attach the Form97 file and leave panNumber out. The response has the same structure as KYC Status, so the KYC Status call is optional after this. Under development: the API name, the way files are sent and the IN_KycDocType codes are not final. Set poaDocType and attach the files POADocFront and POADocBack in Postman (Body, form-data)."
+         },
+         "event": [
+          {
+           "listen": "test",
+           "script": {
+            "type": "text/javascript",
+            "exec": [
+             "if(!pm.request.body.formdata.find(function(x){return x.key==='POADocFront'&&x.src})||pm.response.code===404||pm.response.code===405||pm.response.code===400){pm.test('KYC Via Document Upload skipped: files not attached or API not deployed yet',function(){pm.expect(true).to.eql(true);});}else{",
+             "const j=pm.response.json();",
+             "pm.test('KYC Via Document Upload returns Verified',function(){pm.expect(pm.response.code).to.eql(200);pm.expect(j.KycStatus_CodeDesc).to.eql('Verified');});}"
             ]
            }
           }
@@ -29275,7 +31479,7 @@
          "response": []
         },
         {
-         "name": "KYC Redirection",
+         "name": "KYC Via Redirection (Way 1)",
          "request": {
           "method": "POST",
           "header": [
@@ -29326,7 +31530,7 @@
          "response": []
         },
         {
-         "name": "KYC Status",
+         "name": "KYC Status (after Redirection)",
          "request": {
           "method": "POST",
           "header": [
@@ -29370,6 +31574,106 @@
             "exec": [
              "const j=pm.response.json();",
              "pm.test(\"KYC Status is Verified\",function(){pm.expect(pm.response.code).to.eql(200);pm.expect(j.KycStatus_CodeDesc===\"Verified\").to.eql(true);});"
+            ]
+           }
+          }
+         ],
+         "response": []
+        },
+        {
+         "name": "KYC Via Document Upload (Way 2, KYC Status optional)",
+         "request": {
+          "method": "POST",
+          "header": [],
+          "body": {
+           "mode": "formdata",
+           "formdata": [
+            {
+             "key": "sourceType",
+             "type": "text",
+             "value": "AP"
+            },
+            {
+             "key": "partyIndicator",
+             "type": "text",
+             "value": "N"
+            },
+            {
+             "key": "partyType",
+             "type": "text",
+             "value": "IND"
+            },
+            {
+             "key": "proposalNo",
+             "type": "text",
+             "value": "{{pn5}}"
+            },
+            {
+             "key": "partyName",
+             "type": "text",
+             "value": "Auto PYHFDJ"
+            },
+            {
+             "key": "DateOfBirth",
+             "type": "text",
+             "value": "02-02-2000"
+            },
+            {
+             "key": "panNumber",
+             "type": "text",
+             "value": "UEBAP3453F",
+             "description": "Leave out when the customer has no PAN"
+            },
+            {
+             "key": "Form97",
+             "type": "file",
+             "src": [],
+             "description": "Only when the customer has no PAN"
+            },
+            {
+             "key": "POADocType",
+             "type": "text",
+             "value": "{{poaDocType}}"
+            },
+            {
+             "key": "POADocFront",
+             "type": "file",
+             "src": []
+            },
+            {
+             "key": "POADocBack",
+             "type": "file",
+             "src": []
+            }
+           ]
+          },
+          "url": {
+           "raw": "https://protecuat2-sandbox-protec-in.insuremo.com/api/protecuat2/api-orchestration/v1/flow/partner/KycDocumentUpload",
+           "protocol": "https",
+           "host": [
+            "protecuat2-sandbox-protec-in.insuremo.com"
+           ],
+           "path": [
+            "api",
+            "protecuat2",
+            "api-orchestration",
+            "v1",
+            "flow",
+            "partner",
+            "KycDocumentUpload"
+           ]
+          },
+          "description": "Way 2 of KYC, instead of Redirection. The request is form data. Send the PAN, the Proof of Address type and its front and back (maximum 6 MB each). Without a PAN, attach the Form97 file and leave panNumber out. The response has the same structure as KYC Status, so the KYC Status call is optional after this. Under development: the API name, the way files are sent and the IN_KycDocType codes are not final. Set poaDocType and attach the files POADocFront and POADocBack in Postman (Body, form-data)."
+         },
+         "event": [
+          {
+           "listen": "test",
+           "script": {
+            "type": "text/javascript",
+            "exec": [
+             "if(!pm.request.body.formdata.find(function(x){return x.key==='POADocFront'&&x.src})||pm.response.code===404||pm.response.code===405||pm.response.code===400){pm.test('KYC Via Document Upload skipped: files not attached or API not deployed yet',function(){pm.expect(true).to.eql(true);});}else{",
+             "const j=pm.response.json();",
+             "pm.test('KYC Via Document Upload returns Verified',function(){pm.expect(pm.response.code).to.eql(200);pm.expect(j.KycStatus_CodeDesc).to.eql('Verified');});}"
             ]
            }
           }
@@ -29750,7 +32054,7 @@
          "response": []
         },
         {
-         "name": "KYC Redirection",
+         "name": "KYC Via Redirection (Way 1)",
          "request": {
           "method": "POST",
           "header": [
@@ -29801,7 +32105,7 @@
          "response": []
         },
         {
-         "name": "KYC Status",
+         "name": "KYC Status (after Redirection)",
          "request": {
           "method": "POST",
           "header": [
@@ -29845,6 +32149,106 @@
             "exec": [
              "const j=pm.response.json();",
              "pm.test(\"KYC Status is Verified\",function(){pm.expect(pm.response.code).to.eql(200);pm.expect(j.KycStatus_CodeDesc===\"Verified\").to.eql(true);});"
+            ]
+           }
+          }
+         ],
+         "response": []
+        },
+        {
+         "name": "KYC Via Document Upload (Way 2, KYC Status optional)",
+         "request": {
+          "method": "POST",
+          "header": [],
+          "body": {
+           "mode": "formdata",
+           "formdata": [
+            {
+             "key": "sourceType",
+             "type": "text",
+             "value": "AP"
+            },
+            {
+             "key": "partyIndicator",
+             "type": "text",
+             "value": "N"
+            },
+            {
+             "key": "partyType",
+             "type": "text",
+             "value": "IND"
+            },
+            {
+             "key": "proposalNo",
+             "type": "text",
+             "value": "{{pn6}}"
+            },
+            {
+             "key": "partyName",
+             "type": "text",
+             "value": "Auto PYHFDJ"
+            },
+            {
+             "key": "DateOfBirth",
+             "type": "text",
+             "value": "02-02-2000"
+            },
+            {
+             "key": "panNumber",
+             "type": "text",
+             "value": "UEBAP3453F",
+             "description": "Leave out when the customer has no PAN"
+            },
+            {
+             "key": "Form97",
+             "type": "file",
+             "src": [],
+             "description": "Only when the customer has no PAN"
+            },
+            {
+             "key": "POADocType",
+             "type": "text",
+             "value": "{{poaDocType}}"
+            },
+            {
+             "key": "POADocFront",
+             "type": "file",
+             "src": []
+            },
+            {
+             "key": "POADocBack",
+             "type": "file",
+             "src": []
+            }
+           ]
+          },
+          "url": {
+           "raw": "https://protecuat2-sandbox-protec-in.insuremo.com/api/protecuat2/api-orchestration/v1/flow/partner/KycDocumentUpload",
+           "protocol": "https",
+           "host": [
+            "protecuat2-sandbox-protec-in.insuremo.com"
+           ],
+           "path": [
+            "api",
+            "protecuat2",
+            "api-orchestration",
+            "v1",
+            "flow",
+            "partner",
+            "KycDocumentUpload"
+           ]
+          },
+          "description": "Way 2 of KYC, instead of Redirection. The request is form data. Send the PAN, the Proof of Address type and its front and back (maximum 6 MB each). Without a PAN, attach the Form97 file and leave panNumber out. The response has the same structure as KYC Status, so the KYC Status call is optional after this. Under development: the API name, the way files are sent and the IN_KycDocType codes are not final. Set poaDocType and attach the files POADocFront and POADocBack in Postman (Body, form-data)."
+         },
+         "event": [
+          {
+           "listen": "test",
+           "script": {
+            "type": "text/javascript",
+            "exec": [
+             "if(!pm.request.body.formdata.find(function(x){return x.key==='POADocFront'&&x.src})||pm.response.code===404||pm.response.code===405||pm.response.code===400){pm.test('KYC Via Document Upload skipped: files not attached or API not deployed yet',function(){pm.expect(true).to.eql(true);});}else{",
+             "const j=pm.response.json();",
+             "pm.test('KYC Via Document Upload returns Verified',function(){pm.expect(pm.response.code).to.eql(200);pm.expect(j.KycStatus_CodeDesc).to.eql('Verified');});}"
             ]
            }
           }

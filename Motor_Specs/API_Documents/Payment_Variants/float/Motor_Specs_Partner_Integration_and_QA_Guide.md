@@ -69,15 +69,16 @@ All calls are `POST {baseUrl}/api/{tenant}/api-orchestration/v1/flow/partner/<na
 | 1 | `masterData` | Reads code and data tables (variants, vehicle classes, payment methods and more) |
 | 2 | `quickQuote` | Calculates a premium. Nothing is saved |
 | 3 | `create-proposal` | Saves the proposal and returns `ProposalNo` |
-| 4 | `KycInitiate` | Starts KYC for the customer |
-| 5 | `kycStatus` | Returns the KYC result |
+| 4 | `KycInitiate` | KYC Way 1: starts KYC by redirection and returns a URL |
+| 5 | `kycStatus` | Returns the KYC result after the redirection |
+| 5a | KYC Via Document Upload (under development) | KYC Way 2: a form-data request (multipart) with the PAN or the Form 97 file and the Proof of Address front and back; the response carries the KYC status, so `kycStatus` is optional |
 | 6 | `proposal` | Submits the proposal and sets the payment mode |
 | 7 | `policyStatus` | Returns the proposal and policy status and `PolicyNo` |
 | 8 | `loadPolicy` | Returns the issued policy |
 | 9 | `policyDocument` | Returns the policy schedule as BASE64 |
 
 ```
-quickQuote -> create-proposal -> KYC -> proposal (Submit)
+quickQuote -> create-proposal -> KYC (redirection + kycStatus, or document upload) -> proposal (Submit)
                                          |-- 120 float: policy issued at Submit -> policyStatus
 policyStatus (until PolicyNo) -> loadPolicy -> policyDocument
 ```
