@@ -1,7 +1,7 @@
 {
  "info": {
   "name": "Protec Motor TP UAT: all products, add-ons and variations, Agent Float",
-  "description": "One agent and one customer, fixed values. Folders per product: A covers and add-ons (every case, Quick Quote and Create Proposal), folder B variations with agent float (120). Set username and password in the environment. Vehicle numbers and dates are fixed in each request: change them before each new run. Float runs issue real policies and debit the agent float. Every flow has two KYC ways: Way 1 KYC Via Redirection then KYC Status, or Way 2 KYC Via Document Upload, which returns the KYC status itself so KYC Status is optional.",
+  "description": "One agent and one customer, fixed values. Folders per product: A covers and add-ons (every case, Quick Quote and Create Proposal), folder B variations with agent float (120). Set username and password in the environment. Engine numbers, chassis numbers and dates are fixed in each request: change them before each new run, and keep a registration number that matches the vehicle class. Float runs issue real policies and debit the agent float. Every flow has two KYC ways: Way 1 KYC Via Redirection then KYC Status, or Way 2 KYC Via Document Upload, which returns the KYC status itself so KYC Status is optional.",
   "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
  },
  "auth": {

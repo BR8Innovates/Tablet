@@ -97,7 +97,7 @@ policyStatus (until PolicyNo) -> loadPolicy -> policyDocument
 4. Open a product folder, then folder `B`, then `B1`, and run the requests in order: Quick Quote, Create Proposal, KYC Redirection, KYC Status, Submit Proposal, Payment link.
 5. Open the payment link, pay on the test gateway, then run Policy Status, Load Policy and Policy Download.
 
-The collection uses fixed test values for one agent and one customer. Change the vehicle numbers and dates in the requests before each new run, because a vehicle number can be used on one proposal only.
+The collection uses fixed test values for one agent and one customer. Before each new run, change the engine number and the chassis number in the Create Proposal request, and the dates. Keep the registration number from the request: the platform checks it against the vehicle class (for example a two wheeler number for P2W), so a made-up registration number is rejected with a vehicle class mismatch.
 
 ## 6. Building the integration
 
@@ -120,7 +120,7 @@ Use `Authorization: Bearer <access_token>` on every API call. Refresh the token 
   | Live (expiry date is today or later) | Previous policy expiry date + 1 day |
 
 - **Variant:** `Variant` is the `VariantCode` from the variant master, filtered by product and make.
-- **Vehicle numbers:** registration, engine and chassis numbers are required at Create Proposal and must be new for each proposal. Quick Quote does not take engine and chassis numbers.
+- **Vehicle numbers:** registration, engine and chassis numbers are required at Create Proposal. Send a new engine number and a new chassis number for each proposal. The registration number must be a real number for the vehicle class (a two wheeler number for P2W, a car number for PCAR and so on): the platform checks it against the vehicle and rejects a mismatch with a vehicle class message. Quick Quote does not take engine and chassis numbers.
 - **Masters:** send codes exactly as returned by `masterData` (case sensitive).
 - **Quote, then proposal:** use the same variant, RTO, owner serial number, covers and dates at Create Proposal as in the quote the customer saw.
 - **Customer details at Submit** must match the details given at Create Proposal and verified at KYC.
@@ -197,7 +197,7 @@ Rules:
 - Every call is POST {baseUrl}/api/{tenant}/api-orchestration/v1/flow/partner/<name> with a Bearer token from {baseUrl}/cas/get-token.
 - Parse every response body, not just the HTTP status. Return {ok, code, message} for all failure shapes.
 - Build dates from the current date in IST. Do not hard-code dates.
-- Use new vehicle numbers for every Create Proposal.
+- Use a new engine number and a new chassis number for every Create Proposal, and a registration number that matches the vehicle class.
 - Retry policyDocument on PD-DOC-002 every 10 seconds up to 3 minutes.
 - Never log tokens, passwords, PAN, payment links or the BASE64 schedule.
 Task: implement <quote | proposal | submit | policy retrieval> for product <PCAR|P2W|PCV|GCV>, with unit tests that use mocked responses built from Sample_JSONs.
@@ -223,7 +223,7 @@ Do not invent fields or codes that are not in the document. Mark anything you ar
 ### 7.5 Reviewing AI-written code
 
 Check each item:
-- [ ] No hard-coded secrets, dates or vehicle numbers.
+- [ ] No hard-coded secrets, dates, engine numbers or chassis numbers.
 - [ ] Token refresh on 401.
 - [ ] Response parsing covers every failure shape.
 - [ ] Retry only for `PD-DOC-002` and `E9999`, never for an `ERRn` decline.
@@ -250,7 +250,7 @@ Check each item:
 | 2 | Quick Quote | Accepted with CPA; accepted with CPA exemption; mandatory field missing; wrong variant; wrong RTO |
 | 3 | Vehicle rules | A normal vehicle accepted; a vehicle in a decline rule gets an `ERRn` message; owner serial number above the limit is declined |
 | 4 | Covers | Each add-on alone; all add-ons together; no PACOD with CPA exemption; wrong sum insured; number of persons above seating capacity; a cover sent twice |
-| 5 | Create Proposal | Valid; previous policy details missing; claim in previous policy missing; vehicle numbers reused |
+| 5 | Create Proposal | Valid; previous policy details missing; claim in previous policy missing; engine or chassis number reused; registration number that does not match the vehicle class |
 | 6 | KYC | Initiate returns a URL; status Verified; status not verified blocks Submit |
 | 7 | Submit | Valid with 108; valid with a financed vehicle; email missing; customer details different from the proposal; consents missing |
 | 8 | Payment | Link returned; payment completed gives an issued policy; link not paid leaves status Waiting For Payment |
