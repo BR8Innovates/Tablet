@@ -5261,7 +5261,7 @@
           "policyDocument"
          ]
         },
-        "description": "PD-DOC-002 means the schedule is not stored yet; retry after some seconds."
+        "description": "Returns the policy schedule as base64 (Format BASE64). PD-DOC-002 means the schedule is not stored yet; retry after some seconds."
        },
        "event": [
         {
@@ -5270,7 +5270,7 @@
           "type": "text/javascript",
           "exec": [
            "const j=pm.response.json();",
-           "pm.test('Policy Download responds',function(){pm.expect(pm.response.code).to.eql(200);});"
+           "pm.test('Policy Download returns the PDF as base64',function(){pm.expect(pm.response.code).to.eql(200);pm.expect(j.ContentBase64||j.code==='PD-DOC-002').to.be.ok;});"
           ]
          }
         }
@@ -5725,7 +5725,7 @@
           "policyDocument"
          ]
         },
-        "description": "PD-DOC-002 means the schedule is not stored yet; retry after some seconds."
+        "description": "Returns the policy schedule as base64 (Format BASE64). PD-DOC-002 means the schedule is not stored yet; retry after some seconds."
        },
        "event": [
         {
@@ -5734,7 +5734,7 @@
           "type": "text/javascript",
           "exec": [
            "const j=pm.response.json();",
-           "pm.test('Policy Download responds',function(){pm.expect(pm.response.code).to.eql(200);});"
+           "pm.test('Policy Download returns the PDF as base64',function(){pm.expect(pm.response.code).to.eql(200);pm.expect(j.ContentBase64||j.code==='PD-DOC-002').to.be.ok;});"
           ]
          }
         }
@@ -6189,7 +6189,7 @@
           "policyDocument"
          ]
         },
-        "description": "PD-DOC-002 means the schedule is not stored yet; retry after some seconds."
+        "description": "Returns the policy schedule as base64 (Format BASE64). PD-DOC-002 means the schedule is not stored yet; retry after some seconds."
        },
        "event": [
         {
@@ -6198,7 +6198,7 @@
           "type": "text/javascript",
           "exec": [
            "const j=pm.response.json();",
-           "pm.test('Policy Download responds',function(){pm.expect(pm.response.code).to.eql(200);});"
+           "pm.test('Policy Download returns the PDF as base64',function(){pm.expect(pm.response.code).to.eql(200);pm.expect(j.ContentBase64||j.code==='PD-DOC-002').to.be.ok;});"
           ]
          }
         }
@@ -6653,7 +6653,7 @@
           "policyDocument"
          ]
         },
-        "description": "PD-DOC-002 means the schedule is not stored yet; retry after some seconds."
+        "description": "Returns the policy schedule as base64 (Format BASE64). PD-DOC-002 means the schedule is not stored yet; retry after some seconds."
        },
        "event": [
         {
@@ -6662,7 +6662,7 @@
           "type": "text/javascript",
           "exec": [
            "const j=pm.response.json();",
-           "pm.test('Policy Download responds',function(){pm.expect(pm.response.code).to.eql(200);});"
+           "pm.test('Policy Download returns the PDF as base64',function(){pm.expect(pm.response.code).to.eql(200);pm.expect(j.ContentBase64||j.code==='PD-DOC-002').to.be.ok;});"
           ]
          }
         }
@@ -7117,7 +7117,7 @@
           "policyDocument"
          ]
         },
-        "description": "PD-DOC-002 means the schedule is not stored yet; retry after some seconds."
+        "description": "Returns the policy schedule as base64 (Format BASE64). PD-DOC-002 means the schedule is not stored yet; retry after some seconds."
        },
        "event": [
         {
@@ -7126,7 +7126,7 @@
           "type": "text/javascript",
           "exec": [
            "const j=pm.response.json();",
-           "pm.test('Policy Download responds',function(){pm.expect(pm.response.code).to.eql(200);});"
+           "pm.test('Policy Download returns the PDF as base64',function(){pm.expect(pm.response.code).to.eql(200);pm.expect(j.ContentBase64||j.code==='PD-DOC-002').to.be.ok;});"
           ]
          }
         }
@@ -7581,7 +7581,7 @@
           "policyDocument"
          ]
         },
-        "description": "PD-DOC-002 means the schedule is not stored yet; retry after some seconds."
+        "description": "Returns the policy schedule as base64 (Format BASE64). PD-DOC-002 means the schedule is not stored yet; retry after some seconds."
        },
        "event": [
         {
@@ -7590,7 +7590,7 @@
           "type": "text/javascript",
           "exec": [
            "const j=pm.response.json();",
-           "pm.test('Policy Download responds',function(){pm.expect(pm.response.code).to.eql(200);});"
+           "pm.test('Policy Download returns the PDF as base64',function(){pm.expect(pm.response.code).to.eql(200);pm.expect(j.ContentBase64||j.code==='PD-DOC-002').to.be.ok;});"
           ]
          }
         }
@@ -7844,7 +7844,7 @@
             "policyDocument"
            ]
           },
-          "description": ""
+          "description": "Returns the policy schedule as base64 (Format BASE64). PD-DOC-002 means the schedule is not stored yet; retry after some seconds."
          },
          "event": [
           {
@@ -7853,7 +7853,7 @@
             "type": "text/javascript",
             "exec": [
              "const j=pm.response.json();",
-             "pm.test('Policy Download responds',function(){pm.expect(pm.response.code).to.eql(200);});"
+             "pm.test('Policy Download returns the PDF as base64',function(){pm.expect(pm.response.code).to.eql(200);pm.expect(j.ContentBase64||j.code==='PD-DOC-002').to.be.ok;});"
             ]
            }
           }
@@ -8104,7 +8104,7 @@
             "policyDocument"
            ]
           },
-          "description": ""
+          "description": "Returns the policy schedule as base64 (Format BASE64). PD-DOC-002 means the schedule is not stored yet; retry after some seconds."
          },
          "event": [
           {
@@ -8113,7 +8113,7 @@
             "type": "text/javascript",
             "exec": [
              "const j=pm.response.json();",
-             "pm.test('Policy Download responds',function(){pm.expect(pm.response.code).to.eql(200);});"
+             "pm.test('Policy Download returns the PDF as base64',function(){pm.expect(pm.response.code).to.eql(200);pm.expect(j.ContentBase64||j.code==='PD-DOC-002').to.be.ok;});"
             ]
            }
           }
@@ -8364,7 +8364,7 @@
             "policyDocument"
            ]
           },
-          "description": ""
+          "description": "Returns the policy schedule as base64 (Format BASE64). PD-DOC-002 means the schedule is not stored yet; retry after some seconds."
          },
          "event": [
           {
@@ -8373,7 +8373,7 @@
             "type": "text/javascript",
             "exec": [
              "const j=pm.response.json();",
-             "pm.test('Policy Download responds',function(){pm.expect(pm.response.code).to.eql(200);});"
+             "pm.test('Policy Download returns the PDF as base64',function(){pm.expect(pm.response.code).to.eql(200);pm.expect(j.ContentBase64||j.code==='PD-DOC-002').to.be.ok;});"
             ]
            }
           }
@@ -8624,7 +8624,7 @@
             "policyDocument"
            ]
           },
-          "description": ""
+          "description": "Returns the policy schedule as base64 (Format BASE64). PD-DOC-002 means the schedule is not stored yet; retry after some seconds."
          },
          "event": [
           {
@@ -8633,7 +8633,7 @@
             "type": "text/javascript",
             "exec": [
              "const j=pm.response.json();",
-             "pm.test('Policy Download responds',function(){pm.expect(pm.response.code).to.eql(200);});"
+             "pm.test('Policy Download returns the PDF as base64',function(){pm.expect(pm.response.code).to.eql(200);pm.expect(j.ContentBase64||j.code==='PD-DOC-002').to.be.ok;});"
             ]
            }
           }
@@ -8884,7 +8884,7 @@
             "policyDocument"
            ]
           },
-          "description": ""
+          "description": "Returns the policy schedule as base64 (Format BASE64). PD-DOC-002 means the schedule is not stored yet; retry after some seconds."
          },
          "event": [
           {
@@ -8893,7 +8893,7 @@
             "type": "text/javascript",
             "exec": [
              "const j=pm.response.json();",
-             "pm.test('Policy Download responds',function(){pm.expect(pm.response.code).to.eql(200);});"
+             "pm.test('Policy Download returns the PDF as base64',function(){pm.expect(pm.response.code).to.eql(200);pm.expect(j.ContentBase64||j.code==='PD-DOC-002').to.be.ok;});"
             ]
            }
           }
@@ -9144,7 +9144,7 @@
             "policyDocument"
            ]
           },
-          "description": ""
+          "description": "Returns the policy schedule as base64 (Format BASE64). PD-DOC-002 means the schedule is not stored yet; retry after some seconds."
          },
          "event": [
           {
@@ -9153,7 +9153,7 @@
             "type": "text/javascript",
             "exec": [
              "const j=pm.response.json();",
-             "pm.test('Policy Download responds',function(){pm.expect(pm.response.code).to.eql(200);});"
+             "pm.test('Policy Download returns the PDF as base64',function(){pm.expect(pm.response.code).to.eql(200);pm.expect(j.ContentBase64||j.code==='PD-DOC-002').to.be.ok;});"
             ]
            }
           }
@@ -14210,7 +14210,7 @@
           "policyDocument"
          ]
         },
-        "description": "PD-DOC-002 means the schedule is not stored yet; retry after some seconds."
+        "description": "Returns the policy schedule as base64 (Format BASE64). PD-DOC-002 means the schedule is not stored yet; retry after some seconds."
        },
        "event": [
         {
@@ -14219,7 +14219,7 @@
           "type": "text/javascript",
           "exec": [
            "const j=pm.response.json();",
-           "pm.test('Policy Download responds',function(){pm.expect(pm.response.code).to.eql(200);});"
+           "pm.test('Policy Download returns the PDF as base64',function(){pm.expect(pm.response.code).to.eql(200);pm.expect(j.ContentBase64||j.code==='PD-DOC-002').to.be.ok;});"
           ]
          }
         }
@@ -14674,7 +14674,7 @@
           "policyDocument"
          ]
         },
-        "description": "PD-DOC-002 means the schedule is not stored yet; retry after some seconds."
+        "description": "Returns the policy schedule as base64 (Format BASE64). PD-DOC-002 means the schedule is not stored yet; retry after some seconds."
        },
        "event": [
         {
@@ -14683,7 +14683,7 @@
           "type": "text/javascript",
           "exec": [
            "const j=pm.response.json();",
-           "pm.test('Policy Download responds',function(){pm.expect(pm.response.code).to.eql(200);});"
+           "pm.test('Policy Download returns the PDF as base64',function(){pm.expect(pm.response.code).to.eql(200);pm.expect(j.ContentBase64||j.code==='PD-DOC-002').to.be.ok;});"
           ]
          }
         }
@@ -15138,7 +15138,7 @@
           "policyDocument"
          ]
         },
-        "description": "PD-DOC-002 means the schedule is not stored yet; retry after some seconds."
+        "description": "Returns the policy schedule as base64 (Format BASE64). PD-DOC-002 means the schedule is not stored yet; retry after some seconds."
        },
        "event": [
         {
@@ -15147,7 +15147,7 @@
           "type": "text/javascript",
           "exec": [
            "const j=pm.response.json();",
-           "pm.test('Policy Download responds',function(){pm.expect(pm.response.code).to.eql(200);});"
+           "pm.test('Policy Download returns the PDF as base64',function(){pm.expect(pm.response.code).to.eql(200);pm.expect(j.ContentBase64||j.code==='PD-DOC-002').to.be.ok;});"
           ]
          }
         }
@@ -15602,7 +15602,7 @@
           "policyDocument"
          ]
         },
-        "description": "PD-DOC-002 means the schedule is not stored yet; retry after some seconds."
+        "description": "Returns the policy schedule as base64 (Format BASE64). PD-DOC-002 means the schedule is not stored yet; retry after some seconds."
        },
        "event": [
         {
@@ -15611,7 +15611,7 @@
           "type": "text/javascript",
           "exec": [
            "const j=pm.response.json();",
-           "pm.test('Policy Download responds',function(){pm.expect(pm.response.code).to.eql(200);});"
+           "pm.test('Policy Download returns the PDF as base64',function(){pm.expect(pm.response.code).to.eql(200);pm.expect(j.ContentBase64||j.code==='PD-DOC-002').to.be.ok;});"
           ]
          }
         }
@@ -16066,7 +16066,7 @@
           "policyDocument"
          ]
         },
-        "description": "PD-DOC-002 means the schedule is not stored yet; retry after some seconds."
+        "description": "Returns the policy schedule as base64 (Format BASE64). PD-DOC-002 means the schedule is not stored yet; retry after some seconds."
        },
        "event": [
         {
@@ -16075,7 +16075,7 @@
           "type": "text/javascript",
           "exec": [
            "const j=pm.response.json();",
-           "pm.test('Policy Download responds',function(){pm.expect(pm.response.code).to.eql(200);});"
+           "pm.test('Policy Download returns the PDF as base64',function(){pm.expect(pm.response.code).to.eql(200);pm.expect(j.ContentBase64||j.code==='PD-DOC-002').to.be.ok;});"
           ]
          }
         }
@@ -16530,7 +16530,7 @@
           "policyDocument"
          ]
         },
-        "description": "PD-DOC-002 means the schedule is not stored yet; retry after some seconds."
+        "description": "Returns the policy schedule as base64 (Format BASE64). PD-DOC-002 means the schedule is not stored yet; retry after some seconds."
        },
        "event": [
         {
@@ -16539,7 +16539,7 @@
           "type": "text/javascript",
           "exec": [
            "const j=pm.response.json();",
-           "pm.test('Policy Download responds',function(){pm.expect(pm.response.code).to.eql(200);});"
+           "pm.test('Policy Download returns the PDF as base64',function(){pm.expect(pm.response.code).to.eql(200);pm.expect(j.ContentBase64||j.code==='PD-DOC-002').to.be.ok;});"
           ]
          }
         }
@@ -16793,7 +16793,7 @@
             "policyDocument"
            ]
           },
-          "description": ""
+          "description": "Returns the policy schedule as base64 (Format BASE64). PD-DOC-002 means the schedule is not stored yet; retry after some seconds."
          },
          "event": [
           {
@@ -16802,7 +16802,7 @@
             "type": "text/javascript",
             "exec": [
              "const j=pm.response.json();",
-             "pm.test('Policy Download responds',function(){pm.expect(pm.response.code).to.eql(200);});"
+             "pm.test('Policy Download returns the PDF as base64',function(){pm.expect(pm.response.code).to.eql(200);pm.expect(j.ContentBase64||j.code==='PD-DOC-002').to.be.ok;});"
             ]
            }
           }
@@ -17053,7 +17053,7 @@
             "policyDocument"
            ]
           },
-          "description": ""
+          "description": "Returns the policy schedule as base64 (Format BASE64). PD-DOC-002 means the schedule is not stored yet; retry after some seconds."
          },
          "event": [
           {
@@ -17062,7 +17062,7 @@
             "type": "text/javascript",
             "exec": [
              "const j=pm.response.json();",
-             "pm.test('Policy Download responds',function(){pm.expect(pm.response.code).to.eql(200);});"
+             "pm.test('Policy Download returns the PDF as base64',function(){pm.expect(pm.response.code).to.eql(200);pm.expect(j.ContentBase64||j.code==='PD-DOC-002').to.be.ok;});"
             ]
            }
           }
@@ -17313,7 +17313,7 @@
             "policyDocument"
            ]
           },
-          "description": ""
+          "description": "Returns the policy schedule as base64 (Format BASE64). PD-DOC-002 means the schedule is not stored yet; retry after some seconds."
          },
          "event": [
           {
@@ -17322,7 +17322,7 @@
             "type": "text/javascript",
             "exec": [
              "const j=pm.response.json();",
-             "pm.test('Policy Download responds',function(){pm.expect(pm.response.code).to.eql(200);});"
+             "pm.test('Policy Download returns the PDF as base64',function(){pm.expect(pm.response.code).to.eql(200);pm.expect(j.ContentBase64||j.code==='PD-DOC-002').to.be.ok;});"
             ]
            }
           }
@@ -17573,7 +17573,7 @@
             "policyDocument"
            ]
           },
-          "description": ""
+          "description": "Returns the policy schedule as base64 (Format BASE64). PD-DOC-002 means the schedule is not stored yet; retry after some seconds."
          },
          "event": [
           {
@@ -17582,7 +17582,7 @@
             "type": "text/javascript",
             "exec": [
              "const j=pm.response.json();",
-             "pm.test('Policy Download responds',function(){pm.expect(pm.response.code).to.eql(200);});"
+             "pm.test('Policy Download returns the PDF as base64',function(){pm.expect(pm.response.code).to.eql(200);pm.expect(j.ContentBase64||j.code==='PD-DOC-002').to.be.ok;});"
             ]
            }
           }
@@ -17833,7 +17833,7 @@
             "policyDocument"
            ]
           },
-          "description": ""
+          "description": "Returns the policy schedule as base64 (Format BASE64). PD-DOC-002 means the schedule is not stored yet; retry after some seconds."
          },
          "event": [
           {
@@ -17842,7 +17842,7 @@
             "type": "text/javascript",
             "exec": [
              "const j=pm.response.json();",
-             "pm.test('Policy Download responds',function(){pm.expect(pm.response.code).to.eql(200);});"
+             "pm.test('Policy Download returns the PDF as base64',function(){pm.expect(pm.response.code).to.eql(200);pm.expect(j.ContentBase64||j.code==='PD-DOC-002').to.be.ok;});"
             ]
            }
           }
@@ -18093,7 +18093,7 @@
             "policyDocument"
            ]
           },
-          "description": ""
+          "description": "Returns the policy schedule as base64 (Format BASE64). PD-DOC-002 means the schedule is not stored yet; retry after some seconds."
          },
          "event": [
           {
@@ -18102,7 +18102,7 @@
             "type": "text/javascript",
             "exec": [
              "const j=pm.response.json();",
-             "pm.test('Policy Download responds',function(){pm.expect(pm.response.code).to.eql(200);});"
+             "pm.test('Policy Download returns the PDF as base64',function(){pm.expect(pm.response.code).to.eql(200);pm.expect(j.ContentBase64||j.code==='PD-DOC-002').to.be.ok;});"
             ]
            }
           }
@@ -23669,7 +23669,7 @@
           "policyDocument"
          ]
         },
-        "description": "PD-DOC-002 means the schedule is not stored yet; retry after some seconds."
+        "description": "Returns the policy schedule as base64 (Format BASE64). PD-DOC-002 means the schedule is not stored yet; retry after some seconds."
        },
        "event": [
         {
@@ -23678,7 +23678,7 @@
           "type": "text/javascript",
           "exec": [
            "const j=pm.response.json();",
-           "pm.test('Policy Download responds',function(){pm.expect(pm.response.code).to.eql(200);});"
+           "pm.test('Policy Download returns the PDF as base64',function(){pm.expect(pm.response.code).to.eql(200);pm.expect(j.ContentBase64||j.code==='PD-DOC-002').to.be.ok;});"
           ]
          }
         }
@@ -24133,7 +24133,7 @@
           "policyDocument"
          ]
         },
-        "description": "PD-DOC-002 means the schedule is not stored yet; retry after some seconds."
+        "description": "Returns the policy schedule as base64 (Format BASE64). PD-DOC-002 means the schedule is not stored yet; retry after some seconds."
        },
        "event": [
         {
@@ -24142,7 +24142,7 @@
           "type": "text/javascript",
           "exec": [
            "const j=pm.response.json();",
-           "pm.test('Policy Download responds',function(){pm.expect(pm.response.code).to.eql(200);});"
+           "pm.test('Policy Download returns the PDF as base64',function(){pm.expect(pm.response.code).to.eql(200);pm.expect(j.ContentBase64||j.code==='PD-DOC-002').to.be.ok;});"
           ]
          }
         }
@@ -24597,7 +24597,7 @@
           "policyDocument"
          ]
         },
-        "description": "PD-DOC-002 means the schedule is not stored yet; retry after some seconds."
+        "description": "Returns the policy schedule as base64 (Format BASE64). PD-DOC-002 means the schedule is not stored yet; retry after some seconds."
        },
        "event": [
         {
@@ -24606,7 +24606,7 @@
           "type": "text/javascript",
           "exec": [
            "const j=pm.response.json();",
-           "pm.test('Policy Download responds',function(){pm.expect(pm.response.code).to.eql(200);});"
+           "pm.test('Policy Download returns the PDF as base64',function(){pm.expect(pm.response.code).to.eql(200);pm.expect(j.ContentBase64||j.code==='PD-DOC-002').to.be.ok;});"
           ]
          }
         }
@@ -25061,7 +25061,7 @@
           "policyDocument"
          ]
         },
-        "description": "PD-DOC-002 means the schedule is not stored yet; retry after some seconds."
+        "description": "Returns the policy schedule as base64 (Format BASE64). PD-DOC-002 means the schedule is not stored yet; retry after some seconds."
        },
        "event": [
         {
@@ -25070,7 +25070,7 @@
           "type": "text/javascript",
           "exec": [
            "const j=pm.response.json();",
-           "pm.test('Policy Download responds',function(){pm.expect(pm.response.code).to.eql(200);});"
+           "pm.test('Policy Download returns the PDF as base64',function(){pm.expect(pm.response.code).to.eql(200);pm.expect(j.ContentBase64||j.code==='PD-DOC-002').to.be.ok;});"
           ]
          }
         }
@@ -25525,7 +25525,7 @@
           "policyDocument"
          ]
         },
-        "description": "PD-DOC-002 means the schedule is not stored yet; retry after some seconds."
+        "description": "Returns the policy schedule as base64 (Format BASE64). PD-DOC-002 means the schedule is not stored yet; retry after some seconds."
        },
        "event": [
         {
@@ -25534,7 +25534,7 @@
           "type": "text/javascript",
           "exec": [
            "const j=pm.response.json();",
-           "pm.test('Policy Download responds',function(){pm.expect(pm.response.code).to.eql(200);});"
+           "pm.test('Policy Download returns the PDF as base64',function(){pm.expect(pm.response.code).to.eql(200);pm.expect(j.ContentBase64||j.code==='PD-DOC-002').to.be.ok;});"
           ]
          }
         }
@@ -25989,7 +25989,7 @@
           "policyDocument"
          ]
         },
-        "description": "PD-DOC-002 means the schedule is not stored yet; retry after some seconds."
+        "description": "Returns the policy schedule as base64 (Format BASE64). PD-DOC-002 means the schedule is not stored yet; retry after some seconds."
        },
        "event": [
         {
@@ -25998,7 +25998,7 @@
           "type": "text/javascript",
           "exec": [
            "const j=pm.response.json();",
-           "pm.test('Policy Download responds',function(){pm.expect(pm.response.code).to.eql(200);});"
+           "pm.test('Policy Download returns the PDF as base64',function(){pm.expect(pm.response.code).to.eql(200);pm.expect(j.ContentBase64||j.code==='PD-DOC-002').to.be.ok;});"
           ]
          }
         }
@@ -26252,7 +26252,7 @@
             "policyDocument"
            ]
           },
-          "description": ""
+          "description": "Returns the policy schedule as base64 (Format BASE64). PD-DOC-002 means the schedule is not stored yet; retry after some seconds."
          },
          "event": [
           {
@@ -26261,7 +26261,7 @@
             "type": "text/javascript",
             "exec": [
              "const j=pm.response.json();",
-             "pm.test('Policy Download responds',function(){pm.expect(pm.response.code).to.eql(200);});"
+             "pm.test('Policy Download returns the PDF as base64',function(){pm.expect(pm.response.code).to.eql(200);pm.expect(j.ContentBase64||j.code==='PD-DOC-002').to.be.ok;});"
             ]
            }
           }
@@ -26512,7 +26512,7 @@
             "policyDocument"
            ]
           },
-          "description": ""
+          "description": "Returns the policy schedule as base64 (Format BASE64). PD-DOC-002 means the schedule is not stored yet; retry after some seconds."
          },
          "event": [
           {
@@ -26521,7 +26521,7 @@
             "type": "text/javascript",
             "exec": [
              "const j=pm.response.json();",
-             "pm.test('Policy Download responds',function(){pm.expect(pm.response.code).to.eql(200);});"
+             "pm.test('Policy Download returns the PDF as base64',function(){pm.expect(pm.response.code).to.eql(200);pm.expect(j.ContentBase64||j.code==='PD-DOC-002').to.be.ok;});"
             ]
            }
           }
@@ -26772,7 +26772,7 @@
             "policyDocument"
            ]
           },
-          "description": ""
+          "description": "Returns the policy schedule as base64 (Format BASE64). PD-DOC-002 means the schedule is not stored yet; retry after some seconds."
          },
          "event": [
           {
@@ -26781,7 +26781,7 @@
             "type": "text/javascript",
             "exec": [
              "const j=pm.response.json();",
-             "pm.test('Policy Download responds',function(){pm.expect(pm.response.code).to.eql(200);});"
+             "pm.test('Policy Download returns the PDF as base64',function(){pm.expect(pm.response.code).to.eql(200);pm.expect(j.ContentBase64||j.code==='PD-DOC-002').to.be.ok;});"
             ]
            }
           }
@@ -27032,7 +27032,7 @@
             "policyDocument"
            ]
           },
-          "description": ""
+          "description": "Returns the policy schedule as base64 (Format BASE64). PD-DOC-002 means the schedule is not stored yet; retry after some seconds."
          },
          "event": [
           {
@@ -27041,7 +27041,7 @@
             "type": "text/javascript",
             "exec": [
              "const j=pm.response.json();",
-             "pm.test('Policy Download responds',function(){pm.expect(pm.response.code).to.eql(200);});"
+             "pm.test('Policy Download returns the PDF as base64',function(){pm.expect(pm.response.code).to.eql(200);pm.expect(j.ContentBase64||j.code==='PD-DOC-002').to.be.ok;});"
             ]
            }
           }
@@ -27292,7 +27292,7 @@
             "policyDocument"
            ]
           },
-          "description": ""
+          "description": "Returns the policy schedule as base64 (Format BASE64). PD-DOC-002 means the schedule is not stored yet; retry after some seconds."
          },
          "event": [
           {
@@ -27301,7 +27301,7 @@
             "type": "text/javascript",
             "exec": [
              "const j=pm.response.json();",
-             "pm.test('Policy Download responds',function(){pm.expect(pm.response.code).to.eql(200);});"
+             "pm.test('Policy Download returns the PDF as base64',function(){pm.expect(pm.response.code).to.eql(200);pm.expect(j.ContentBase64||j.code==='PD-DOC-002').to.be.ok;});"
             ]
            }
           }
@@ -27552,7 +27552,7 @@
             "policyDocument"
            ]
           },
-          "description": ""
+          "description": "Returns the policy schedule as base64 (Format BASE64). PD-DOC-002 means the schedule is not stored yet; retry after some seconds."
          },
          "event": [
           {
@@ -27561,7 +27561,7 @@
             "type": "text/javascript",
             "exec": [
              "const j=pm.response.json();",
-             "pm.test('Policy Download responds',function(){pm.expect(pm.response.code).to.eql(200);});"
+             "pm.test('Policy Download returns the PDF as base64',function(){pm.expect(pm.response.code).to.eql(200);pm.expect(j.ContentBase64||j.code==='PD-DOC-002').to.be.ok;});"
             ]
            }
           }
@@ -32210,7 +32210,7 @@
           "policyDocument"
          ]
         },
-        "description": "PD-DOC-002 means the schedule is not stored yet; retry after some seconds."
+        "description": "Returns the policy schedule as base64 (Format BASE64). PD-DOC-002 means the schedule is not stored yet; retry after some seconds."
        },
        "event": [
         {
@@ -32219,7 +32219,7 @@
           "type": "text/javascript",
           "exec": [
            "const j=pm.response.json();",
-           "pm.test('Policy Download responds',function(){pm.expect(pm.response.code).to.eql(200);});"
+           "pm.test('Policy Download returns the PDF as base64',function(){pm.expect(pm.response.code).to.eql(200);pm.expect(j.ContentBase64||j.code==='PD-DOC-002').to.be.ok;});"
           ]
          }
         }
@@ -32674,7 +32674,7 @@
           "policyDocument"
          ]
         },
-        "description": "PD-DOC-002 means the schedule is not stored yet; retry after some seconds."
+        "description": "Returns the policy schedule as base64 (Format BASE64). PD-DOC-002 means the schedule is not stored yet; retry after some seconds."
        },
        "event": [
         {
@@ -32683,7 +32683,7 @@
           "type": "text/javascript",
           "exec": [
            "const j=pm.response.json();",
-           "pm.test('Policy Download responds',function(){pm.expect(pm.response.code).to.eql(200);});"
+           "pm.test('Policy Download returns the PDF as base64',function(){pm.expect(pm.response.code).to.eql(200);pm.expect(j.ContentBase64||j.code==='PD-DOC-002').to.be.ok;});"
           ]
          }
         }
@@ -33138,7 +33138,7 @@
           "policyDocument"
          ]
         },
-        "description": "PD-DOC-002 means the schedule is not stored yet; retry after some seconds."
+        "description": "Returns the policy schedule as base64 (Format BASE64). PD-DOC-002 means the schedule is not stored yet; retry after some seconds."
        },
        "event": [
         {
@@ -33147,7 +33147,7 @@
           "type": "text/javascript",
           "exec": [
            "const j=pm.response.json();",
-           "pm.test('Policy Download responds',function(){pm.expect(pm.response.code).to.eql(200);});"
+           "pm.test('Policy Download returns the PDF as base64',function(){pm.expect(pm.response.code).to.eql(200);pm.expect(j.ContentBase64||j.code==='PD-DOC-002').to.be.ok;});"
           ]
          }
         }
@@ -33602,7 +33602,7 @@
           "policyDocument"
          ]
         },
-        "description": "PD-DOC-002 means the schedule is not stored yet; retry after some seconds."
+        "description": "Returns the policy schedule as base64 (Format BASE64). PD-DOC-002 means the schedule is not stored yet; retry after some seconds."
        },
        "event": [
         {
@@ -33611,7 +33611,7 @@
           "type": "text/javascript",
           "exec": [
            "const j=pm.response.json();",
-           "pm.test('Policy Download responds',function(){pm.expect(pm.response.code).to.eql(200);});"
+           "pm.test('Policy Download returns the PDF as base64',function(){pm.expect(pm.response.code).to.eql(200);pm.expect(j.ContentBase64||j.code==='PD-DOC-002').to.be.ok;});"
           ]
          }
         }
@@ -34066,7 +34066,7 @@
           "policyDocument"
          ]
         },
-        "description": "PD-DOC-002 means the schedule is not stored yet; retry after some seconds."
+        "description": "Returns the policy schedule as base64 (Format BASE64). PD-DOC-002 means the schedule is not stored yet; retry after some seconds."
        },
        "event": [
         {
@@ -34075,7 +34075,7 @@
           "type": "text/javascript",
           "exec": [
            "const j=pm.response.json();",
-           "pm.test('Policy Download responds',function(){pm.expect(pm.response.code).to.eql(200);});"
+           "pm.test('Policy Download returns the PDF as base64',function(){pm.expect(pm.response.code).to.eql(200);pm.expect(j.ContentBase64||j.code==='PD-DOC-002').to.be.ok;});"
           ]
          }
         }
@@ -34530,7 +34530,7 @@
           "policyDocument"
          ]
         },
-        "description": "PD-DOC-002 means the schedule is not stored yet; retry after some seconds."
+        "description": "Returns the policy schedule as base64 (Format BASE64). PD-DOC-002 means the schedule is not stored yet; retry after some seconds."
        },
        "event": [
         {
@@ -34539,7 +34539,7 @@
           "type": "text/javascript",
           "exec": [
            "const j=pm.response.json();",
-           "pm.test('Policy Download responds',function(){pm.expect(pm.response.code).to.eql(200);});"
+           "pm.test('Policy Download returns the PDF as base64',function(){pm.expect(pm.response.code).to.eql(200);pm.expect(j.ContentBase64||j.code==='PD-DOC-002').to.be.ok;});"
           ]
          }
         }
@@ -34793,7 +34793,7 @@
             "policyDocument"
            ]
           },
-          "description": ""
+          "description": "Returns the policy schedule as base64 (Format BASE64). PD-DOC-002 means the schedule is not stored yet; retry after some seconds."
          },
          "event": [
           {
@@ -34802,7 +34802,7 @@
             "type": "text/javascript",
             "exec": [
              "const j=pm.response.json();",
-             "pm.test('Policy Download responds',function(){pm.expect(pm.response.code).to.eql(200);});"
+             "pm.test('Policy Download returns the PDF as base64',function(){pm.expect(pm.response.code).to.eql(200);pm.expect(j.ContentBase64||j.code==='PD-DOC-002').to.be.ok;});"
             ]
            }
           }
@@ -35053,7 +35053,7 @@
             "policyDocument"
            ]
           },
-          "description": ""
+          "description": "Returns the policy schedule as base64 (Format BASE64). PD-DOC-002 means the schedule is not stored yet; retry after some seconds."
          },
          "event": [
           {
@@ -35062,7 +35062,7 @@
             "type": "text/javascript",
             "exec": [
              "const j=pm.response.json();",
-             "pm.test('Policy Download responds',function(){pm.expect(pm.response.code).to.eql(200);});"
+             "pm.test('Policy Download returns the PDF as base64',function(){pm.expect(pm.response.code).to.eql(200);pm.expect(j.ContentBase64||j.code==='PD-DOC-002').to.be.ok;});"
             ]
            }
           }
@@ -35313,7 +35313,7 @@
             "policyDocument"
            ]
           },
-          "description": ""
+          "description": "Returns the policy schedule as base64 (Format BASE64). PD-DOC-002 means the schedule is not stored yet; retry after some seconds."
          },
          "event": [
           {
@@ -35322,7 +35322,7 @@
             "type": "text/javascript",
             "exec": [
              "const j=pm.response.json();",
-             "pm.test('Policy Download responds',function(){pm.expect(pm.response.code).to.eql(200);});"
+             "pm.test('Policy Download returns the PDF as base64',function(){pm.expect(pm.response.code).to.eql(200);pm.expect(j.ContentBase64||j.code==='PD-DOC-002').to.be.ok;});"
             ]
            }
           }
@@ -35573,7 +35573,7 @@
             "policyDocument"
            ]
           },
-          "description": ""
+          "description": "Returns the policy schedule as base64 (Format BASE64). PD-DOC-002 means the schedule is not stored yet; retry after some seconds."
          },
          "event": [
           {
@@ -35582,7 +35582,7 @@
             "type": "text/javascript",
             "exec": [
              "const j=pm.response.json();",
-             "pm.test('Policy Download responds',function(){pm.expect(pm.response.code).to.eql(200);});"
+             "pm.test('Policy Download returns the PDF as base64',function(){pm.expect(pm.response.code).to.eql(200);pm.expect(j.ContentBase64||j.code==='PD-DOC-002').to.be.ok;});"
             ]
            }
           }
@@ -35833,7 +35833,7 @@
             "policyDocument"
            ]
           },
-          "description": ""
+          "description": "Returns the policy schedule as base64 (Format BASE64). PD-DOC-002 means the schedule is not stored yet; retry after some seconds."
          },
          "event": [
           {
@@ -35842,7 +35842,7 @@
             "type": "text/javascript",
             "exec": [
              "const j=pm.response.json();",
-             "pm.test('Policy Download responds',function(){pm.expect(pm.response.code).to.eql(200);});"
+             "pm.test('Policy Download returns the PDF as base64',function(){pm.expect(pm.response.code).to.eql(200);pm.expect(j.ContentBase64||j.code==='PD-DOC-002').to.be.ok;});"
             ]
            }
           }
@@ -36093,7 +36093,7 @@
             "policyDocument"
            ]
           },
-          "description": ""
+          "description": "Returns the policy schedule as base64 (Format BASE64). PD-DOC-002 means the schedule is not stored yet; retry after some seconds."
          },
          "event": [
           {
@@ -36102,7 +36102,7 @@
             "type": "text/javascript",
             "exec": [
              "const j=pm.response.json();",
-             "pm.test('Policy Download responds',function(){pm.expect(pm.response.code).to.eql(200);});"
+             "pm.test('Policy Download returns the PDF as base64',function(){pm.expect(pm.response.code).to.eql(200);pm.expect(j.ContentBase64||j.code==='PD-DOC-002').to.be.ok;});"
             ]
            }
           }
