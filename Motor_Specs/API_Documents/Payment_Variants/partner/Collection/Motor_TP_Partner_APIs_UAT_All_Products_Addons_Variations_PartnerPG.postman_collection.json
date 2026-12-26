@@ -4923,7 +4923,7 @@
           ],
           "body": {
            "mode": "raw",
-           "raw": "{\n  \"sourceType\": \"AP\",\n  \"partyIndicator\": \"N\",\n  \"partyType\": \"IND\",\n  \"proposalNo\": \"{{pn1}}\",\n  \"partyName\": \"AITest TBMBQG\",\n  \"panNumber\": \"MXJTY2018G\",\n  \"returnUrl\": \"https://partner.example.com/kyc-return\"\n}",
+           "raw": "{\n  \"sourceType\": \"PAPI\",\n  \"partyIndicator\": \"N\",\n  \"partyType\": \"IND\",\n  \"proposalNo\": \"{{pn1}}\",\n  \"partyName\": \"AITest TBMBQG\",\n  \"panNumber\": \"MXJTY2018G\",\n  \"returnUrl\": \"https://partner.example.com/kyc-return\"\n}",
            "options": {
             "raw": {
              "language": "json"
@@ -5498,7 +5498,7 @@
           ],
           "body": {
            "mode": "raw",
-           "raw": "{\n  \"sourceType\": \"AP\",\n  \"partyIndicator\": \"N\",\n  \"partyType\": \"IND\",\n  \"proposalNo\": \"{{pn2}}\",\n  \"partyName\": \"AITest TBMBQG\",\n  \"panNumber\": \"MXJTY2018G\",\n  \"returnUrl\": \"https://partner.example.com/kyc-return\"\n}",
+           "raw": "{\n  \"sourceType\": \"PAPI\",\n  \"partyIndicator\": \"N\",\n  \"partyType\": \"IND\",\n  \"proposalNo\": \"{{pn2}}\",\n  \"partyName\": \"AITest TBMBQG\",\n  \"panNumber\": \"MXJTY2018G\",\n  \"returnUrl\": \"https://partner.example.com/kyc-return\"\n}",
            "options": {
             "raw": {
              "language": "json"
@@ -6073,7 +6073,7 @@
           ],
           "body": {
            "mode": "raw",
-           "raw": "{\n  \"sourceType\": \"AP\",\n  \"partyIndicator\": \"N\",\n  \"partyType\": \"IND\",\n  \"proposalNo\": \"{{pn3}}\",\n  \"partyName\": \"AITest TBMBQG\",\n  \"panNumber\": \"MXJTY2018G\",\n  \"returnUrl\": \"https://partner.example.com/kyc-return\"\n}",
+           "raw": "{\n  \"sourceType\": \"PAPI\",\n  \"partyIndicator\": \"N\",\n  \"partyType\": \"IND\",\n  \"proposalNo\": \"{{pn3}}\",\n  \"partyName\": \"AITest TBMBQG\",\n  \"panNumber\": \"MXJTY2018G\",\n  \"returnUrl\": \"https://partner.example.com/kyc-return\"\n}",
            "options": {
             "raw": {
              "language": "json"
@@ -6648,7 +6648,7 @@
           ],
           "body": {
            "mode": "raw",
-           "raw": "{\n  \"sourceType\": \"AP\",\n  \"partyIndicator\": \"N\",\n  \"partyType\": \"IND\",\n  \"proposalNo\": \"{{pn4}}\",\n  \"partyName\": \"AITest TBMBQG\",\n  \"panNumber\": \"MXJTY2018G\",\n  \"returnUrl\": \"https://partner.example.com/kyc-return\"\n}",
+           "raw": "{\n  \"sourceType\": \"PAPI\",\n  \"partyIndicator\": \"N\",\n  \"partyType\": \"IND\",\n  \"proposalNo\": \"{{pn4}}\",\n  \"partyName\": \"AITest TBMBQG\",\n  \"panNumber\": \"MXJTY2018G\",\n  \"returnUrl\": \"https://partner.example.com/kyc-return\"\n}",
            "options": {
             "raw": {
              "language": "json"
@@ -7223,7 +7223,7 @@
           ],
           "body": {
            "mode": "raw",
-           "raw": "{\n  \"sourceType\": \"AP\",\n  \"partyIndicator\": \"N\",\n  \"partyType\": \"IND\",\n  \"proposalNo\": \"{{pn5}}\",\n  \"partyName\": \"AITest TBMBQG\",\n  \"panNumber\": \"MXJTY2018G\",\n  \"returnUrl\": \"https://partner.example.com/kyc-return\"\n}",
+           "raw": "{\n  \"sourceType\": \"PAPI\",\n  \"partyIndicator\": \"N\",\n  \"partyType\": \"IND\",\n  \"proposalNo\": \"{{pn5}}\",\n  \"partyName\": \"AITest TBMBQG\",\n  \"panNumber\": \"MXJTY2018G\",\n  \"returnUrl\": \"https://partner.example.com/kyc-return\"\n}",
            "options": {
             "raw": {
              "language": "json"
@@ -7798,7 +7798,7 @@
           ],
           "body": {
            "mode": "raw",
-           "raw": "{\n  \"sourceType\": \"AP\",\n  \"partyIndicator\": \"N\",\n  \"partyType\": \"IND\",\n  \"proposalNo\": \"{{pn6}}\",\n  \"partyName\": \"AITest TBMBQG\",\n  \"panNumber\": \"MXJTY2018G\",\n  \"returnUrl\": \"https://partner.example.com/kyc-return\"\n}",
+           "raw": "{\n  \"sourceType\": \"PAPI\",\n  \"partyIndicator\": \"N\",\n  \"partyType\": \"IND\",\n  \"proposalNo\": \"{{pn6}}\",\n  \"partyName\": \"AITest TBMBQG\",\n  \"panNumber\": \"MXJTY2018G\",\n  \"returnUrl\": \"https://partner.example.com/kyc-return\"\n}",
            "options": {
             "raw": {
              "language": "json"
@@ -12978,7 +12978,7 @@
           ],
           "body": {
            "mode": "raw",
-           "raw": "{\n  \"sourceType\": \"AP\",\n  \"partyIndicator\": \"N\",\n  \"partyType\": \"IND\",\n  \"proposalNo\": \"{{pn1}}\",\n  \"partyName\": \"AITest TBMBQG\",\n  \"panNumber\": \"MXJTY2018G\",\n  \"returnUrl\": \"https://partner.example.com/kyc-return\"\n}",
+           "raw": "{\n  \"sourceType\": \"PAPI\",\n  \"partyIndicator\": \"N\",\n  \"partyType\": \"IND\",\n  \"proposalNo\": \"{{pn1}}\",\n  \"partyName\": \"AITest TBMBQG\",\n  \"panNumber\": \"MXJTY2018G\",\n  \"returnUrl\": \"https://partner.example.com/kyc-return\"\n}",
            "options": {
             "raw": {
              "language": "json"
@@ -13553,7 +13553,7 @@
           ],
           "body": {
            "mode": "raw",
-           "raw": "{\n  \"sourceType\": \"AP\",\n  \"partyIndicator\": \"N\",\n  \"partyType\": \"IND\",\n  \"proposalNo\": \"{{pn2}}\",\n  \"partyName\": \"AITest TBMBQG\",\n  \"panNumber\": \"MXJTY2018G\",\n  \"returnUrl\": \"https://partner.example.com/kyc-return\"\n}",
+           "raw": "{\n  \"sourceType\": \"PAPI\",\n  \"partyIndicator\": \"N\",\n  \"partyType\": \"IND\",\n  \"proposalNo\": \"{{pn2}}\",\n  \"partyName\": \"AITest TBMBQG\",\n  \"panNumber\": \"MXJTY2018G\",\n  \"returnUrl\": \"https://partner.example.com/kyc-return\"\n}",
            "options": {
             "raw": {
              "language": "json"
@@ -14128,7 +14128,7 @@
           ],
           "body": {
            "mode": "raw",
-           "raw": "{\n  \"sourceType\": \"AP\",\n  \"partyIndicator\": \"N\",\n  \"partyType\": \"IND\",\n  \"proposalNo\": \"{{pn3}}\",\n  \"partyName\": \"AITest TBMBQG\",\n  \"panNumber\": \"MXJTY2018G\",\n  \"returnUrl\": \"https://partner.example.com/kyc-return\"\n}",
+           "raw": "{\n  \"sourceType\": \"PAPI\",\n  \"partyIndicator\": \"N\",\n  \"partyType\": \"IND\",\n  \"proposalNo\": \"{{pn3}}\",\n  \"partyName\": \"AITest TBMBQG\",\n  \"panNumber\": \"MXJTY2018G\",\n  \"returnUrl\": \"https://partner.example.com/kyc-return\"\n}",
            "options": {
             "raw": {
              "language": "json"
@@ -14703,7 +14703,7 @@
           ],
           "body": {
            "mode": "raw",
-           "raw": "{\n  \"sourceType\": \"AP\",\n  \"partyIndicator\": \"N\",\n  \"partyType\": \"IND\",\n  \"proposalNo\": \"{{pn4}}\",\n  \"partyName\": \"AITest TBMBQG\",\n  \"panNumber\": \"MXJTY2018G\",\n  \"returnUrl\": \"https://partner.example.com/kyc-return\"\n}",
+           "raw": "{\n  \"sourceType\": \"PAPI\",\n  \"partyIndicator\": \"N\",\n  \"partyType\": \"IND\",\n  \"proposalNo\": \"{{pn4}}\",\n  \"partyName\": \"AITest TBMBQG\",\n  \"panNumber\": \"MXJTY2018G\",\n  \"returnUrl\": \"https://partner.example.com/kyc-return\"\n}",
            "options": {
             "raw": {
              "language": "json"
@@ -15278,7 +15278,7 @@
           ],
           "body": {
            "mode": "raw",
-           "raw": "{\n  \"sourceType\": \"AP\",\n  \"partyIndicator\": \"N\",\n  \"partyType\": \"IND\",\n  \"proposalNo\": \"{{pn5}}\",\n  \"partyName\": \"AITest TBMBQG\",\n  \"panNumber\": \"MXJTY2018G\",\n  \"returnUrl\": \"https://partner.example.com/kyc-return\"\n}",
+           "raw": "{\n  \"sourceType\": \"PAPI\",\n  \"partyIndicator\": \"N\",\n  \"partyType\": \"IND\",\n  \"proposalNo\": \"{{pn5}}\",\n  \"partyName\": \"AITest TBMBQG\",\n  \"panNumber\": \"MXJTY2018G\",\n  \"returnUrl\": \"https://partner.example.com/kyc-return\"\n}",
            "options": {
             "raw": {
              "language": "json"
@@ -15853,7 +15853,7 @@
           ],
           "body": {
            "mode": "raw",
-           "raw": "{\n  \"sourceType\": \"AP\",\n  \"partyIndicator\": \"N\",\n  \"partyType\": \"IND\",\n  \"proposalNo\": \"{{pn6}}\",\n  \"partyName\": \"AITest TBMBQG\",\n  \"panNumber\": \"MXJTY2018G\",\n  \"returnUrl\": \"https://partner.example.com/kyc-return\"\n}",
+           "raw": "{\n  \"sourceType\": \"PAPI\",\n  \"partyIndicator\": \"N\",\n  \"partyType\": \"IND\",\n  \"proposalNo\": \"{{pn6}}\",\n  \"partyName\": \"AITest TBMBQG\",\n  \"panNumber\": \"MXJTY2018G\",\n  \"returnUrl\": \"https://partner.example.com/kyc-return\"\n}",
            "options": {
             "raw": {
              "language": "json"
@@ -21543,7 +21543,7 @@
           ],
           "body": {
            "mode": "raw",
-           "raw": "{\n  \"sourceType\": \"AP\",\n  \"partyIndicator\": \"N\",\n  \"partyType\": \"IND\",\n  \"proposalNo\": \"{{pn1}}\",\n  \"partyName\": \"AITest TBMBQG\",\n  \"panNumber\": \"MXJTY2018G\",\n  \"returnUrl\": \"https://partner.example.com/kyc-return\"\n}",
+           "raw": "{\n  \"sourceType\": \"PAPI\",\n  \"partyIndicator\": \"N\",\n  \"partyType\": \"IND\",\n  \"proposalNo\": \"{{pn1}}\",\n  \"partyName\": \"AITest TBMBQG\",\n  \"panNumber\": \"MXJTY2018G\",\n  \"returnUrl\": \"https://partner.example.com/kyc-return\"\n}",
            "options": {
             "raw": {
              "language": "json"
@@ -22118,7 +22118,7 @@
           ],
           "body": {
            "mode": "raw",
-           "raw": "{\n  \"sourceType\": \"AP\",\n  \"partyIndicator\": \"N\",\n  \"partyType\": \"IND\",\n  \"proposalNo\": \"{{pn2}}\",\n  \"partyName\": \"AITest TBMBQG\",\n  \"panNumber\": \"MXJTY2018G\",\n  \"returnUrl\": \"https://partner.example.com/kyc-return\"\n}",
+           "raw": "{\n  \"sourceType\": \"PAPI\",\n  \"partyIndicator\": \"N\",\n  \"partyType\": \"IND\",\n  \"proposalNo\": \"{{pn2}}\",\n  \"partyName\": \"AITest TBMBQG\",\n  \"panNumber\": \"MXJTY2018G\",\n  \"returnUrl\": \"https://partner.example.com/kyc-return\"\n}",
            "options": {
             "raw": {
              "language": "json"
@@ -22693,7 +22693,7 @@
           ],
           "body": {
            "mode": "raw",
-           "raw": "{\n  \"sourceType\": \"AP\",\n  \"partyIndicator\": \"N\",\n  \"partyType\": \"IND\",\n  \"proposalNo\": \"{{pn3}}\",\n  \"partyName\": \"AITest TBMBQG\",\n  \"panNumber\": \"MXJTY2018G\",\n  \"returnUrl\": \"https://partner.example.com/kyc-return\"\n}",
+           "raw": "{\n  \"sourceType\": \"PAPI\",\n  \"partyIndicator\": \"N\",\n  \"partyType\": \"IND\",\n  \"proposalNo\": \"{{pn3}}\",\n  \"partyName\": \"AITest TBMBQG\",\n  \"panNumber\": \"MXJTY2018G\",\n  \"returnUrl\": \"https://partner.example.com/kyc-return\"\n}",
            "options": {
             "raw": {
              "language": "json"
@@ -23268,7 +23268,7 @@
           ],
           "body": {
            "mode": "raw",
-           "raw": "{\n  \"sourceType\": \"AP\",\n  \"partyIndicator\": \"N\",\n  \"partyType\": \"IND\",\n  \"proposalNo\": \"{{pn4}}\",\n  \"partyName\": \"AITest TBMBQG\",\n  \"panNumber\": \"MXJTY2018G\",\n  \"returnUrl\": \"https://partner.example.com/kyc-return\"\n}",
+           "raw": "{\n  \"sourceType\": \"PAPI\",\n  \"partyIndicator\": \"N\",\n  \"partyType\": \"IND\",\n  \"proposalNo\": \"{{pn4}}\",\n  \"partyName\": \"AITest TBMBQG\",\n  \"panNumber\": \"MXJTY2018G\",\n  \"returnUrl\": \"https://partner.example.com/kyc-return\"\n}",
            "options": {
             "raw": {
              "language": "json"
@@ -23843,7 +23843,7 @@
           ],
           "body": {
            "mode": "raw",
-           "raw": "{\n  \"sourceType\": \"AP\",\n  \"partyIndicator\": \"N\",\n  \"partyType\": \"IND\",\n  \"proposalNo\": \"{{pn5}}\",\n  \"partyName\": \"AITest TBMBQG\",\n  \"panNumber\": \"MXJTY2018G\",\n  \"returnUrl\": \"https://partner.example.com/kyc-return\"\n}",
+           "raw": "{\n  \"sourceType\": \"PAPI\",\n  \"partyIndicator\": \"N\",\n  \"partyType\": \"IND\",\n  \"proposalNo\": \"{{pn5}}\",\n  \"partyName\": \"AITest TBMBQG\",\n  \"panNumber\": \"MXJTY2018G\",\n  \"returnUrl\": \"https://partner.example.com/kyc-return\"\n}",
            "options": {
             "raw": {
              "language": "json"
@@ -24418,7 +24418,7 @@
           ],
           "body": {
            "mode": "raw",
-           "raw": "{\n  \"sourceType\": \"AP\",\n  \"partyIndicator\": \"N\",\n  \"partyType\": \"IND\",\n  \"proposalNo\": \"{{pn6}}\",\n  \"partyName\": \"AITest TBMBQG\",\n  \"panNumber\": \"MXJTY2018G\",\n  \"returnUrl\": \"https://partner.example.com/kyc-return\"\n}",
+           "raw": "{\n  \"sourceType\": \"PAPI\",\n  \"partyIndicator\": \"N\",\n  \"partyType\": \"IND\",\n  \"proposalNo\": \"{{pn6}}\",\n  \"partyName\": \"AITest TBMBQG\",\n  \"panNumber\": \"MXJTY2018G\",\n  \"returnUrl\": \"https://partner.example.com/kyc-return\"\n}",
            "options": {
             "raw": {
              "language": "json"
@@ -29190,7 +29190,7 @@
           ],
           "body": {
            "mode": "raw",
-           "raw": "{\n  \"sourceType\": \"AP\",\n  \"partyIndicator\": \"N\",\n  \"partyType\": \"IND\",\n  \"proposalNo\": \"{{pn1}}\",\n  \"partyName\": \"AITest TBMBQG\",\n  \"panNumber\": \"MXJTY2018G\",\n  \"returnUrl\": \"https://partner.example.com/kyc-return\"\n}",
+           "raw": "{\n  \"sourceType\": \"PAPI\",\n  \"partyIndicator\": \"N\",\n  \"partyType\": \"IND\",\n  \"proposalNo\": \"{{pn1}}\",\n  \"partyName\": \"AITest TBMBQG\",\n  \"panNumber\": \"MXJTY2018G\",\n  \"returnUrl\": \"https://partner.example.com/kyc-return\"\n}",
            "options": {
             "raw": {
              "language": "json"
@@ -29765,7 +29765,7 @@
           ],
           "body": {
            "mode": "raw",
-           "raw": "{\n  \"sourceType\": \"AP\",\n  \"partyIndicator\": \"N\",\n  \"partyType\": \"IND\",\n  \"proposalNo\": \"{{pn2}}\",\n  \"partyName\": \"AITest TBMBQG\",\n  \"panNumber\": \"MXJTY2018G\",\n  \"returnUrl\": \"https://partner.example.com/kyc-return\"\n}",
+           "raw": "{\n  \"sourceType\": \"PAPI\",\n  \"partyIndicator\": \"N\",\n  \"partyType\": \"IND\",\n  \"proposalNo\": \"{{pn2}}\",\n  \"partyName\": \"AITest TBMBQG\",\n  \"panNumber\": \"MXJTY2018G\",\n  \"returnUrl\": \"https://partner.example.com/kyc-return\"\n}",
            "options": {
             "raw": {
              "language": "json"
@@ -30340,7 +30340,7 @@
           ],
           "body": {
            "mode": "raw",
-           "raw": "{\n  \"sourceType\": \"AP\",\n  \"partyIndicator\": \"N\",\n  \"partyType\": \"IND\",\n  \"proposalNo\": \"{{pn3}}\",\n  \"partyName\": \"AITest TBMBQG\",\n  \"panNumber\": \"MXJTY2018G\",\n  \"returnUrl\": \"https://partner.example.com/kyc-return\"\n}",
+           "raw": "{\n  \"sourceType\": \"PAPI\",\n  \"partyIndicator\": \"N\",\n  \"partyType\": \"IND\",\n  \"proposalNo\": \"{{pn3}}\",\n  \"partyName\": \"AITest TBMBQG\",\n  \"panNumber\": \"MXJTY2018G\",\n  \"returnUrl\": \"https://partner.example.com/kyc-return\"\n}",
            "options": {
             "raw": {
              "language": "json"
@@ -30915,7 +30915,7 @@
           ],
           "body": {
            "mode": "raw",
-           "raw": "{\n  \"sourceType\": \"AP\",\n  \"partyIndicator\": \"N\",\n  \"partyType\": \"IND\",\n  \"proposalNo\": \"{{pn4}}\",\n  \"partyName\": \"AITest TBMBQG\",\n  \"panNumber\": \"MXJTY2018G\",\n  \"returnUrl\": \"https://partner.example.com/kyc-return\"\n}",
+           "raw": "{\n  \"sourceType\": \"PAPI\",\n  \"partyIndicator\": \"N\",\n  \"partyType\": \"IND\",\n  \"proposalNo\": \"{{pn4}}\",\n  \"partyName\": \"AITest TBMBQG\",\n  \"panNumber\": \"MXJTY2018G\",\n  \"returnUrl\": \"https://partner.example.com/kyc-return\"\n}",
            "options": {
             "raw": {
              "language": "json"
@@ -31490,7 +31490,7 @@
           ],
           "body": {
            "mode": "raw",
-           "raw": "{\n  \"sourceType\": \"AP\",\n  \"partyIndicator\": \"N\",\n  \"partyType\": \"IND\",\n  \"proposalNo\": \"{{pn5}}\",\n  \"partyName\": \"AITest TBMBQG\",\n  \"panNumber\": \"MXJTY2018G\",\n  \"returnUrl\": \"https://partner.example.com/kyc-return\"\n}",
+           "raw": "{\n  \"sourceType\": \"PAPI\",\n  \"partyIndicator\": \"N\",\n  \"partyType\": \"IND\",\n  \"proposalNo\": \"{{pn5}}\",\n  \"partyName\": \"AITest TBMBQG\",\n  \"panNumber\": \"MXJTY2018G\",\n  \"returnUrl\": \"https://partner.example.com/kyc-return\"\n}",
            "options": {
             "raw": {
              "language": "json"
@@ -32065,7 +32065,7 @@
           ],
           "body": {
            "mode": "raw",
-           "raw": "{\n  \"sourceType\": \"AP\",\n  \"partyIndicator\": \"N\",\n  \"partyType\": \"IND\",\n  \"proposalNo\": \"{{pn6}}\",\n  \"partyName\": \"AITest TBMBQG\",\n  \"panNumber\": \"MXJTY2018G\",\n  \"returnUrl\": \"https://partner.example.com/kyc-return\"\n}",
+           "raw": "{\n  \"sourceType\": \"PAPI\",\n  \"partyIndicator\": \"N\",\n  \"partyType\": \"IND\",\n  \"proposalNo\": \"{{pn6}}\",\n  \"partyName\": \"AITest TBMBQG\",\n  \"panNumber\": \"MXJTY2018G\",\n  \"returnUrl\": \"https://partner.example.com/kyc-return\"\n}",
            "options": {
             "raw": {
              "language": "json"

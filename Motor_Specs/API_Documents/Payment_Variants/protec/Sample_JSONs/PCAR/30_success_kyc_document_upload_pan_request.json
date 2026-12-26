@@ -1,7 +1,7 @@
 {
   "contentType": "multipart/form-data",
   "fields": {
-    "sourceType": "AP",
+    "sourceType": "PAPI",
     "partyIndicator": "N",
     "partyType": "IND",
     "proposalNo": "PQ-1005-26-00058727",

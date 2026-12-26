@@ -271,7 +271,7 @@
         ],
         "body": {
           "mode": "raw",
-          "raw": "{\n  \"sourceType\": \"AP\",\n  \"partyIndicator\": \"N\",\n  \"partyType\": \"IND\",\n  \"proposalNo\": \"{{proposalNo}}\",\n  \"partyName\": \"AITest NUVAYV\",\n  \"panNumber\": \"HQQFR2288U\",\n  \"redirectUrl\": \"https://partner.example.com/kyc-return\",\n  \"gstin\": \"27ABCDE1234F1Z5\"\n}",
+          "raw": "{\n  \"sourceType\": \"PAPI\",\n  \"partyIndicator\": \"N\",\n  \"partyType\": \"IND\",\n  \"proposalNo\": \"{{proposalNo}}\",\n  \"partyName\": \"AITest NUVAYV\",\n  \"panNumber\": \"HQQFR2288U\",\n  \"redirectUrl\": \"https://partner.example.com/kyc-return\",\n  \"gstin\": \"27ABCDE1234F1Z5\"\n}",
           "options": {
             "raw": {
               "language": "json"

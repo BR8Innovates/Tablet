@@ -324,7 +324,7 @@ PCAR sample data. Dates: `tpStart` = T+3, `tpEnd` = tpStart + 1 year - 1 day at 
 
 ```json
 {
-  "sourceType": "AP",
+  "sourceType": "PAPI",
   "partyIndicator": "N",
   "partyType": "IND",
   "proposalNo": "{{proposalNo}}",

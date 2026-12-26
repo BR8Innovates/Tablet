@@ -1972,7 +1972,7 @@
       ],
       "body": {
        "mode": "raw",
-       "raw": "{\n  \"sourceType\": \"AP\",\n  \"partyIndicator\": \"N\",\n  \"partyType\": \"IND\",\n  \"proposalNo\": \"{{proposalNo}}\",\n  \"partyName\": \"Test Customer\",\n  \"panNumber\": \"ABCDE1234F\",\n  \"redirectUrl\": \"https://partner.example.com/kyc-return\",\n  \"gstin\": \"27ABCDE1234F1Z5\"\n}",
+       "raw": "{\n  \"sourceType\": \"PAPI\",\n  \"partyIndicator\": \"N\",\n  \"partyType\": \"IND\",\n  \"proposalNo\": \"{{proposalNo}}\",\n  \"partyName\": \"Test Customer\",\n  \"panNumber\": \"ABCDE1234F\",\n  \"redirectUrl\": \"https://partner.example.com/kyc-return\",\n  \"gstin\": \"27ABCDE1234F1Z5\"\n}",
        "options": {
         "raw": {
          "language": "json"
@@ -2007,7 +2007,7 @@
         ],
         "body": {
          "mode": "raw",
-         "raw": "{\n  \"sourceType\": \"AP\",\n  \"partyIndicator\": \"N\",\n  \"partyType\": \"IND\",\n  \"proposalNo\": \"PQ-1005-26-00048532\",\n  \"partyName\": \"Test Customer\",\n  \"panNumber\": \"ABCDE1234F\",\n  \"redirectUrl\": \"https://partner.example.com/kyc-return\",\n  \"gstin\": \"27ABCDE1234F1Z5\"\n}",
+         "raw": "{\n  \"sourceType\": \"PAPI\",\n  \"partyIndicator\": \"N\",\n  \"partyType\": \"IND\",\n  \"proposalNo\": \"PQ-1005-26-00048532\",\n  \"partyName\": \"Test Customer\",\n  \"panNumber\": \"ABCDE1234F\",\n  \"redirectUrl\": \"https://partner.example.com/kyc-return\",\n  \"gstin\": \"27ABCDE1234F1Z5\"\n}",
          "options": {
           "raw": {
            "language": "json"
@@ -2064,7 +2064,7 @@
       ],
       "body": {
        "mode": "raw",
-       "raw": "{\n  \"sourceType\": \"PTY\",\n  \"partyIndicator\": \"E\",\n  \"partyType\": \"IND\",\n  \"partyCode\": \"PI-26-00017431\",\n  \"partyName\": \"AITest NUVAYV\",\n  \"panNumber\": \"HQQFR2288U\",\n  \"redirectUrl\": \"https://partner.example.com/kyc-return\"\n}",
+       "raw": "{\n  \"sourceType\": \"PAPI\",\n  \"partyIndicator\": \"E\",\n  \"partyType\": \"IND\",\n  \"partyCode\": \"PI-26-00017431\",\n  \"partyName\": \"AITest NUVAYV\",\n  \"panNumber\": \"HQQFR2288U\",\n  \"redirectUrl\": \"https://partner.example.com/kyc-return\"\n}",
        "options": {
         "raw": {
          "language": "json"
@@ -2099,7 +2099,7 @@
         ],
         "body": {
          "mode": "raw",
-         "raw": "{\n  \"sourceType\": \"PTY\",\n  \"partyIndicator\": \"E\",\n  \"partyType\": \"IND\",\n  \"partyCode\": \"PI-26-00017431\",\n  \"partyName\": \"AITest NUVAYV\",\n  \"panNumber\": \"HQQFR2288U\",\n  \"redirectUrl\": \"https://partner.example.com/kyc-return\"\n}",
+         "raw": "{\n  \"sourceType\": \"PAPI\",\n  \"partyIndicator\": \"E\",\n  \"partyType\": \"IND\",\n  \"partyCode\": \"PI-26-00017431\",\n  \"partyName\": \"AITest NUVAYV\",\n  \"panNumber\": \"HQQFR2288U\",\n  \"redirectUrl\": \"https://partner.example.com/kyc-return\"\n}",
          "options": {
           "raw": {
            "language": "json"
@@ -4337,7 +4337,7 @@
       ],
       "body": {
        "mode": "raw",
-       "raw": "{\n  \"sourceType\": \"AP\",\n  \"partyIndicator\": \"N\",\n  \"partyType\": \"IND\",\n  \"partyName\": \"Test Customer\",\n  \"panNumber\": \"ABCDE1234F\",\n  \"redirectUrl\": \"https://partner.example.com/kyc-return\",\n  \"gstin\": \"27ABCDE1234F1Z5\"\n}",
+       "raw": "{\n  \"sourceType\": \"PAPI\",\n  \"partyIndicator\": \"N\",\n  \"partyType\": \"IND\",\n  \"partyName\": \"Test Customer\",\n  \"panNumber\": \"ABCDE1234F\",\n  \"redirectUrl\": \"https://partner.example.com/kyc-return\",\n  \"gstin\": \"27ABCDE1234F1Z5\"\n}",
        "options": {
         "raw": {
          "language": "json"
@@ -4372,7 +4372,7 @@
         ],
         "body": {
          "mode": "raw",
-         "raw": "{\n  \"sourceType\": \"AP\",\n  \"partyIndicator\": \"N\",\n  \"partyType\": \"IND\",\n  \"partyName\": \"Test Customer\",\n  \"panNumber\": \"ABCDE1234F\",\n  \"redirectUrl\": \"https://partner.example.com/kyc-return\",\n  \"gstin\": \"27ABCDE1234F1Z5\"\n}",
+         "raw": "{\n  \"sourceType\": \"PAPI\",\n  \"partyIndicator\": \"N\",\n  \"partyType\": \"IND\",\n  \"partyName\": \"Test Customer\",\n  \"panNumber\": \"ABCDE1234F\",\n  \"redirectUrl\": \"https://partner.example.com/kyc-return\",\n  \"gstin\": \"27ABCDE1234F1Z5\"\n}",
          "options": {
           "raw": {
            "language": "json"
