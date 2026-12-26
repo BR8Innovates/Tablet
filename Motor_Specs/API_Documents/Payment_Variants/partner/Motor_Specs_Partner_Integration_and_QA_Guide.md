@@ -36,6 +36,7 @@ This guide is the starting point. The per-product API documents hold the exact f
 
 - Third Party (TP) cover, with a Compulsory Personal Accident (CPA) cover for the owner-driver. You can also offer the optional add-ons listed in each API document.
 - Rollover business. Individual customers only.
+- Every Quick Quote, Create Proposal and Submit request must carry `ChannelType` with the value `PAPI` (As per master ChannelType).
 - Payment: payment collected on your own gateway, the Partner Payment Gateway (PayModeCode 140).
 
 ## 3. Before you start: what Protec gives you

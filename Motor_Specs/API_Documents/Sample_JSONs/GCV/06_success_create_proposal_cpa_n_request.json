@@ -3,6 +3,7 @@
   "InsurerProductCode": "1204",
   "BusinessFrom": "Rollover",
   "AgentCode": "IA000017",
+  "ChannelType": "PAPI",
   "PolicyCustomerList": [
     {
       "CustomerType": "IndiCustomer",
