@@ -47,6 +47,7 @@ Ask your Protec contact for each environment you will use:
 |---|---|
 | Base URL and tenant | For example `https://<host>` and `<tenant>` |
 | API user name and password | Keep them in a secret store. Never put them in code, tickets or chat |
+| IMD details | Provide your IMD details to Protec. Protec adds them in core so you can test, and then issues your agent code |
 | Agent code | Sent in the `AgentCode` field of each request |
 | Test customer details | Use the customer Protec shares for testing. Do not use real customer data in a test environment |
 
