@@ -1,0 +1,6 @@
+{
+  "code": "KS-VAL-002",
+  "message": "PAN is not in the format AAAAA9999A.",
+  "status": 400,
+  "traceId": "5c0e8d7a31b94f6a92e4d1c8b7f3a206"
+}

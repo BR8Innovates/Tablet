@@ -101,7 +101,7 @@
   },
   {
    "key": "poaDocType",
-   "value": ""
+   "value": "2"
   }
  ],
  "item": [
@@ -1470,7 +1470,7 @@
           "quickQuote"
          ]
         },
-        "description": "MOTORTP missing. Type: Mandatory cover. Expected: Rejected. Work item D-40"
+        "description": "MOTORTP missing. Type: Mandatory cover. Expected: Rejected"
        },
        "event": [
         {
@@ -1521,7 +1521,7 @@
           "create-proposal"
          ]
         },
-        "description": "MOTORTP missing. Type: Mandatory cover. Expected: Rejected. Work item D-40"
+        "description": "MOTORTP missing. Type: Mandatory cover. Expected: Rejected"
        },
        "event": [
         {
@@ -1572,7 +1572,7 @@
           "quickQuote"
          ]
         },
-        "description": "BASICTP missing inside MOTORTP. Type: Mandatory cover. Expected: Rejected. Work item D-40"
+        "description": "BASICTP missing inside MOTORTP. Type: Mandatory cover. Expected: Rejected"
        },
        "event": [
         {
@@ -1623,7 +1623,7 @@
           "create-proposal"
          ]
         },
-        "description": "BASICTP missing inside MOTORTP. Type: Mandatory cover. Expected: Rejected. Work item D-40"
+        "description": "BASICTP missing inside MOTORTP. Type: Mandatory cover. Expected: Rejected"
        },
        "event": [
         {
@@ -1776,7 +1776,7 @@
           "quickQuote"
          ]
         },
-        "description": "PACOD sent twice. Type: Duplicate. Expected: Rejected. Work item D-42"
+        "description": "PACOD sent twice. Type: Duplicate. Expected: Rejected"
        },
        "event": [
         {
@@ -1827,7 +1827,7 @@
           "create-proposal"
          ]
         },
-        "description": "PACOD sent twice. Type: Duplicate. Expected: Rejected. Work item D-42"
+        "description": "PACOD sent twice. Type: Duplicate. Expected: Rejected"
        },
        "event": [
         {
@@ -1878,7 +1878,7 @@
           "quickQuote"
          ]
         },
-        "description": "IMT20 sent twice inside MOTORTP. Type: Duplicate. Expected: Rejected. Work item D-42"
+        "description": "IMT20 sent twice inside MOTORTP. Type: Duplicate. Expected: Rejected"
        },
        "event": [
         {
@@ -1929,7 +1929,7 @@
           "create-proposal"
          ]
         },
-        "description": "IMT20 sent twice inside MOTORTP. Type: Duplicate. Expected: Rejected. Work item D-42"
+        "description": "IMT20 sent twice inside MOTORTP. Type: Duplicate. Expected: Rejected"
        },
        "event": [
         {
@@ -1980,7 +1980,7 @@
           "quickQuote"
          ]
         },
-        "description": "PACOD SumInsured 1000000. Type: PACOD. Expected: Rejected. Work item D-41"
+        "description": "PACOD SumInsured 1000000. Type: PACOD. Expected: Rejected"
        },
        "event": [
         {
@@ -2031,7 +2031,7 @@
           "create-proposal"
          ]
         },
-        "description": "PACOD SumInsured 1000000. Type: PACOD. Expected: Rejected. Work item D-41"
+        "description": "PACOD SumInsured 1000000. Type: PACOD. Expected: Rejected"
        },
        "event": [
         {
@@ -2184,7 +2184,7 @@
           "quickQuote"
          ]
         },
-        "description": "ADPACOD SumInsured 1000000. Type: ADPACOD. Expected: Rejected. Work item D-41"
+        "description": "ADPACOD SumInsured 1000000. Type: ADPACOD. Expected: Rejected"
        },
        "event": [
         {
@@ -2235,7 +2235,7 @@
           "create-proposal"
          ]
         },
-        "description": "ADPACOD SumInsured 1000000. Type: ADPACOD. Expected: Rejected. Work item D-41"
+        "description": "ADPACOD SumInsured 1000000. Type: ADPACOD. Expected: Rejected"
        },
        "event": [
         {
@@ -2286,7 +2286,7 @@
           "quickQuote"
          ]
         },
-        "description": "ADPACOD without SumInsured. Type: ADPACOD. Expected: Rejected. Work item D-44 for PCV"
+        "description": "ADPACOD without SumInsured. Type: ADPACOD. Expected: Rejected"
        },
        "event": [
         {
@@ -2337,7 +2337,7 @@
           "create-proposal"
          ]
         },
-        "description": "ADPACOD without SumInsured. Type: ADPACOD. Expected: Rejected. Work item D-44 for PCV"
+        "description": "ADPACOD without SumInsured. Type: ADPACOD. Expected: Rejected"
        },
        "event": [
         {
@@ -2388,7 +2388,7 @@
           "quickQuote"
          ]
         },
-        "description": "ADPACOD without PACOD (CPAOwnerDriverCover N). Type: ADPACOD. Expected: Accepted or rejected; record the behaviour. The additional cover depends on the owner-driver cover"
+        "description": "ADPACOD without PACOD (CPAOwnerDriverCover N). Type: ADPACOD. Expected: Accepted or rejected. The additional cover depends on the owner-driver cover"
        },
        "event": [
         {
@@ -2439,7 +2439,7 @@
           "create-proposal"
          ]
         },
-        "description": "ADPACOD without PACOD (CPAOwnerDriverCover N). Type: ADPACOD. Expected: Accepted or rejected; record the behaviour. The additional cover depends on the owner-driver cover"
+        "description": "ADPACOD without PACOD (CPAOwnerDriverCover N). Type: ADPACOD. Expected: Accepted or rejected. The additional cover depends on the owner-driver cover"
        },
        "event": [
         {
@@ -2796,7 +2796,7 @@
           "quickQuote"
          ]
         },
-        "description": "PAOCC NumberOfPersons 6 (seating 5 for the sample variant). Type: PAOCC. Expected: Rejected. NumberOfPersons must not exceed the seating capacity (work item D-45)"
+        "description": "PAOCC NumberOfPersons 6 (seating 5 for the sample variant). Type: PAOCC. Expected: Rejected. NumberOfPersons must not exceed the seating capacity"
        },
        "event": [
         {
@@ -2847,7 +2847,7 @@
           "create-proposal"
          ]
         },
-        "description": "PAOCC NumberOfPersons 6 (seating 5 for the sample variant). Type: PAOCC. Expected: Rejected. NumberOfPersons must not exceed the seating capacity (work item D-45)"
+        "description": "PAOCC NumberOfPersons 6 (seating 5 for the sample variant). Type: PAOCC. Expected: Rejected. NumberOfPersons must not exceed the seating capacity"
        },
        "event": [
         {
@@ -2898,7 +2898,7 @@
           "quickQuote"
          ]
         },
-        "description": "PAOCC NumberOfPersons 0 (seating 5 for the sample variant). Type: PAOCC. Expected: Rejected. NumberOfPersons must not exceed the seating capacity (work item D-45)"
+        "description": "PAOCC NumberOfPersons 0 (seating 5 for the sample variant). Type: PAOCC. Expected: Rejected. NumberOfPersons must not exceed the seating capacity"
        },
        "event": [
         {
@@ -2949,7 +2949,7 @@
           "create-proposal"
          ]
         },
-        "description": "PAOCC NumberOfPersons 0 (seating 5 for the sample variant). Type: PAOCC. Expected: Rejected. NumberOfPersons must not exceed the seating capacity (work item D-45)"
+        "description": "PAOCC NumberOfPersons 0 (seating 5 for the sample variant). Type: PAOCC. Expected: Rejected. NumberOfPersons must not exceed the seating capacity"
        },
        "event": [
         {
@@ -3306,7 +3306,7 @@
           "quickQuote"
          ]
         },
-        "description": "IMT45 on PCAR (not configured). Type: Not offered. Expected: Rejected. Work item D-43"
+        "description": "IMT45 on PCAR (not configured). Type: Not offered. Expected: Rejected"
        },
        "event": [
         {
@@ -3357,7 +3357,7 @@
           "create-proposal"
          ]
         },
-        "description": "IMT45 on PCAR (not configured). Type: Not offered. Expected: Rejected. Work item D-43"
+        "description": "IMT45 on PCAR (not configured). Type: Not offered. Expected: Rejected"
        },
        "event": [
         {
@@ -3408,7 +3408,7 @@
           "quickQuote"
          ]
         },
-        "description": "ADPAPAS on PCAR (PCV cover only). Type: Not offered. Expected: Rejected. Work item D-43"
+        "description": "ADPAPAS on PCAR (PCV cover only). Type: Not offered. Expected: Rejected"
        },
        "event": [
         {
@@ -3459,7 +3459,7 @@
           "create-proposal"
          ]
         },
-        "description": "ADPAPAS on PCAR (PCV cover only). Type: Not offered. Expected: Rejected. Work item D-43"
+        "description": "ADPAPAS on PCAR (PCV cover only). Type: Not offered. Expected: Rejected"
        },
        "event": [
         {
@@ -3510,7 +3510,7 @@
           "quickQuote"
          ]
         },
-        "description": "Memo benefit IMT17 (not configured on the platform). Type: Not configured. Expected: Rejected. Work item D-54; the message names the code"
+        "description": "Memo benefit IMT17 (not configured on the platform). Type: Not configured. Expected: Rejected; the message names the code"
        },
        "event": [
         {
@@ -3561,7 +3561,7 @@
           "create-proposal"
          ]
         },
-        "description": "Memo benefit IMT17 (not configured on the platform). Type: Not configured. Expected: Rejected. Work item D-54; the message names the code"
+        "description": "Memo benefit IMT17 (not configured on the platform). Type: Not configured. Expected: Rejected; the message names the code"
        },
        "event": [
         {
@@ -3612,7 +3612,7 @@
           "quickQuote"
          ]
         },
-        "description": "Memo benefit IMT28 (not configured on the platform). Type: Not configured. Expected: Rejected. Work item D-54; the message names the code"
+        "description": "Memo benefit IMT28 (not configured on the platform). Type: Not configured. Expected: Rejected; the message names the code"
        },
        "event": [
         {
@@ -3663,7 +3663,7 @@
           "create-proposal"
          ]
         },
-        "description": "Memo benefit IMT28 (not configured on the platform). Type: Not configured. Expected: Rejected. Work item D-54; the message names the code"
+        "description": "Memo benefit IMT28 (not configured on the platform). Type: Not configured. Expected: Rejected; the message names the code"
        },
        "event": [
         {
@@ -3714,7 +3714,7 @@
           "quickQuote"
          ]
         },
-        "description": "Memo benefit IMT29 (not configured on the platform). Type: Not configured. Expected: Rejected. Work item D-54; the message names the code"
+        "description": "Memo benefit IMT29 (not configured on the platform). Type: Not configured. Expected: Rejected; the message names the code"
        },
        "event": [
         {
@@ -3765,7 +3765,7 @@
           "create-proposal"
          ]
         },
-        "description": "Memo benefit IMT29 (not configured on the platform). Type: Not configured. Expected: Rejected. Work item D-54; the message names the code"
+        "description": "Memo benefit IMT29 (not configured on the platform). Type: Not configured. Expected: Rejected; the message names the code"
        },
        "event": [
         {
@@ -3816,7 +3816,7 @@
           "quickQuote"
          ]
         },
-        "description": "Memo benefit IMT31 (not configured on the platform). Type: Not configured. Expected: Rejected. Work item D-54; the message names the code"
+        "description": "Memo benefit IMT31 (not configured on the platform). Type: Not configured. Expected: Rejected; the message names the code"
        },
        "event": [
         {
@@ -3867,7 +3867,7 @@
           "create-proposal"
          ]
         },
-        "description": "Memo benefit IMT31 (not configured on the platform). Type: Not configured. Expected: Rejected. Work item D-54; the message names the code"
+        "description": "Memo benefit IMT31 (not configured on the platform). Type: Not configured. Expected: Rejected; the message names the code"
        },
        "event": [
         {
@@ -3918,7 +3918,7 @@
           "quickQuote"
          ]
         },
-        "description": "Memo benefit IMT37 (not configured on the platform). Type: Not configured. Expected: Rejected. Work item D-54; the message names the code"
+        "description": "Memo benefit IMT37 (not configured on the platform). Type: Not configured. Expected: Rejected; the message names the code"
        },
        "event": [
         {
@@ -3969,7 +3969,7 @@
           "create-proposal"
          ]
         },
-        "description": "Memo benefit IMT37 (not configured on the platform). Type: Not configured. Expected: Rejected. Work item D-54; the message names the code"
+        "description": "Memo benefit IMT37 (not configured on the platform). Type: Not configured. Expected: Rejected; the message names the code"
        },
        "event": [
         {
@@ -4020,7 +4020,7 @@
           "quickQuote"
          ]
         },
-        "description": "Memo benefit IMT38 (not configured on the platform). Type: Not configured. Expected: Rejected. Work item D-54; the message names the code"
+        "description": "Memo benefit IMT38 (not configured on the platform). Type: Not configured. Expected: Rejected; the message names the code"
        },
        "event": [
         {
@@ -4071,7 +4071,7 @@
           "create-proposal"
          ]
         },
-        "description": "Memo benefit IMT38 (not configured on the platform). Type: Not configured. Expected: Rejected. Work item D-54; the message names the code"
+        "description": "Memo benefit IMT38 (not configured on the platform). Type: Not configured. Expected: Rejected; the message names the code"
        },
        "event": [
         {
@@ -4122,7 +4122,7 @@
           "quickQuote"
          ]
         },
-        "description": "Memo benefit IMT39 (not configured on the platform). Type: Not configured. Expected: Rejected. Work item D-54; the message names the code"
+        "description": "Memo benefit IMT39 (not configured on the platform). Type: Not configured. Expected: Rejected; the message names the code"
        },
        "event": [
         {
@@ -4173,7 +4173,7 @@
           "create-proposal"
          ]
         },
-        "description": "Memo benefit IMT39 (not configured on the platform). Type: Not configured. Expected: Rejected. Work item D-54; the message names the code"
+        "description": "Memo benefit IMT39 (not configured on the platform). Type: Not configured. Expected: Rejected; the message names the code"
        },
        "event": [
         {
@@ -4224,7 +4224,7 @@
           "quickQuote"
          ]
         },
-        "description": "Memo benefit IMT40 (not configured on the platform). Type: Not configured. Expected: Rejected. Work item D-54; the message names the code"
+        "description": "Memo benefit IMT40 (not configured on the platform). Type: Not configured. Expected: Rejected; the message names the code"
        },
        "event": [
         {
@@ -4275,7 +4275,7 @@
           "create-proposal"
          ]
         },
-        "description": "Memo benefit IMT40 (not configured on the platform). Type: Not configured. Expected: Rejected. Work item D-54; the message names the code"
+        "description": "Memo benefit IMT40 (not configured on the platform). Type: Not configured. Expected: Rejected; the message names the code"
        },
        "event": [
         {
@@ -4326,7 +4326,7 @@
           "quickQuote"
          ]
         },
-        "description": "Memo benefit LLEE (not configured on the platform). Type: Not configured. Expected: Rejected. Work item D-54; the message names the code"
+        "description": "Memo benefit LLEE (not configured on the platform). Type: Not configured. Expected: Rejected; the message names the code"
        },
        "event": [
         {
@@ -4377,7 +4377,7 @@
           "create-proposal"
          ]
         },
-        "description": "Memo benefit LLEE (not configured on the platform). Type: Not configured. Expected: Rejected. Work item D-54; the message names the code"
+        "description": "Memo benefit LLEE (not configured on the platform). Type: Not configured. Expected: Rejected; the message names the code"
        },
        "event": [
         {
@@ -4428,7 +4428,7 @@
           "quickQuote"
          ]
         },
-        "description": "Memo benefit LLDEMP (not configured on the platform). Type: Not configured. Expected: Rejected. Work item D-54; the message names the code"
+        "description": "Memo benefit LLDEMP (not configured on the platform). Type: Not configured. Expected: Rejected; the message names the code"
        },
        "event": [
         {
@@ -4479,7 +4479,7 @@
           "create-proposal"
          ]
         },
-        "description": "Memo benefit LLDEMP (not configured on the platform). Type: Not configured. Expected: Rejected. Work item D-54; the message names the code"
+        "description": "Memo benefit LLDEMP (not configured on the platform). Type: Not configured. Expected: Rejected; the message names the code"
        },
        "event": [
         {
@@ -4530,7 +4530,7 @@
           "quickQuote"
          ]
         },
-        "description": "Memo benefit ZZZZ (not configured on the platform). Type: Not configured. Expected: Rejected. Unknown code: work item D-43"
+        "description": "Memo benefit ZZZZ (not configured on the platform). Type: Not configured. Expected: Rejected. Unknown code"
        },
        "event": [
         {
@@ -4581,7 +4581,7 @@
           "create-proposal"
          ]
         },
-        "description": "Memo benefit ZZZZ (not configured on the platform). Type: Not configured. Expected: Rejected. Unknown code: work item D-43"
+        "description": "Memo benefit ZZZZ (not configured on the platform). Type: Not configured. Expected: Rejected. Unknown code"
        },
        "event": [
         {
@@ -5096,7 +5096,7 @@
             "KycDocumentUpload"
            ]
           },
-          "description": "Way 2 of KYC, instead of Redirection. The request is form data. Send the PAN, the Proof of Address type and its front and back (maximum 6 MB each). Without a PAN, attach the Form97 file and leave panNumber out. The response has the same structure as KYC Status, so the KYC Status call is optional after this. Under development: the API name, the way files are sent and the IN_KycDocType codes are not final. Set poaDocType and attach the files POADocFront and POADocBack in Postman (Body, form-data)."
+          "description": "Way 2 of KYC, instead of Redirection. The request is form data. Send the PAN, the Proof of Address type and its front and back (maximum 6 MB each). Without a PAN, attach the Form97 file and leave panNumber out. The response has the same structure as KYC Status, so the KYC Status call is optional after this. Set poaDocType (2 Aadhaar, 3 Passport, 6 Driving License Number, 7 Voter ID) and attach the files POADocFront and POADocBack in Postman (Body, form-data)."
          },
          "event": [
           {
@@ -5104,7 +5104,7 @@
            "script": {
             "type": "text/javascript",
             "exec": [
-             "if(!pm.request.body.formdata.find(function(x){return x.key==='POADocFront'&&x.src})||pm.response.code===404||pm.response.code===405||pm.response.code===400){pm.test('KYC Via Document Upload skipped: files not attached or API not deployed yet',function(){pm.expect(true).to.eql(true);});}else{",
+             "if(!pm.request.body.formdata.find(function(x){return x.key==='POADocFront'&&x.src})){pm.test('KYC Via Document Upload skipped: attach the files first',function(){pm.expect(true).to.eql(true);});}else{",
              "const j=pm.response.json();",
              "pm.test('KYC Via Document Upload returns Verified',function(){pm.expect(pm.response.code).to.eql(200);pm.expect(j.KycStatus_CodeDesc).to.eql('Verified');});}"
             ]
@@ -5671,7 +5671,7 @@
             "KycDocumentUpload"
            ]
           },
-          "description": "Way 2 of KYC, instead of Redirection. The request is form data. Send the PAN, the Proof of Address type and its front and back (maximum 6 MB each). Without a PAN, attach the Form97 file and leave panNumber out. The response has the same structure as KYC Status, so the KYC Status call is optional after this. Under development: the API name, the way files are sent and the IN_KycDocType codes are not final. Set poaDocType and attach the files POADocFront and POADocBack in Postman (Body, form-data)."
+          "description": "Way 2 of KYC, instead of Redirection. The request is form data. Send the PAN, the Proof of Address type and its front and back (maximum 6 MB each). Without a PAN, attach the Form97 file and leave panNumber out. The response has the same structure as KYC Status, so the KYC Status call is optional after this. Set poaDocType (2 Aadhaar, 3 Passport, 6 Driving License Number, 7 Voter ID) and attach the files POADocFront and POADocBack in Postman (Body, form-data)."
          },
          "event": [
           {
@@ -5679,7 +5679,7 @@
            "script": {
             "type": "text/javascript",
             "exec": [
-             "if(!pm.request.body.formdata.find(function(x){return x.key==='POADocFront'&&x.src})||pm.response.code===404||pm.response.code===405||pm.response.code===400){pm.test('KYC Via Document Upload skipped: files not attached or API not deployed yet',function(){pm.expect(true).to.eql(true);});}else{",
+             "if(!pm.request.body.formdata.find(function(x){return x.key==='POADocFront'&&x.src})){pm.test('KYC Via Document Upload skipped: attach the files first',function(){pm.expect(true).to.eql(true);});}else{",
              "const j=pm.response.json();",
              "pm.test('KYC Via Document Upload returns Verified',function(){pm.expect(pm.response.code).to.eql(200);pm.expect(j.KycStatus_CodeDesc).to.eql('Verified');});}"
             ]
@@ -6246,7 +6246,7 @@
             "KycDocumentUpload"
            ]
           },
-          "description": "Way 2 of KYC, instead of Redirection. The request is form data. Send the PAN, the Proof of Address type and its front and back (maximum 6 MB each). Without a PAN, attach the Form97 file and leave panNumber out. The response has the same structure as KYC Status, so the KYC Status call is optional after this. Under development: the API name, the way files are sent and the IN_KycDocType codes are not final. Set poaDocType and attach the files POADocFront and POADocBack in Postman (Body, form-data)."
+          "description": "Way 2 of KYC, instead of Redirection. The request is form data. Send the PAN, the Proof of Address type and its front and back (maximum 6 MB each). Without a PAN, attach the Form97 file and leave panNumber out. The response has the same structure as KYC Status, so the KYC Status call is optional after this. Set poaDocType (2 Aadhaar, 3 Passport, 6 Driving License Number, 7 Voter ID) and attach the files POADocFront and POADocBack in Postman (Body, form-data)."
          },
          "event": [
           {
@@ -6254,7 +6254,7 @@
            "script": {
             "type": "text/javascript",
             "exec": [
-             "if(!pm.request.body.formdata.find(function(x){return x.key==='POADocFront'&&x.src})||pm.response.code===404||pm.response.code===405||pm.response.code===400){pm.test('KYC Via Document Upload skipped: files not attached or API not deployed yet',function(){pm.expect(true).to.eql(true);});}else{",
+             "if(!pm.request.body.formdata.find(function(x){return x.key==='POADocFront'&&x.src})){pm.test('KYC Via Document Upload skipped: attach the files first',function(){pm.expect(true).to.eql(true);});}else{",
              "const j=pm.response.json();",
              "pm.test('KYC Via Document Upload returns Verified',function(){pm.expect(pm.response.code).to.eql(200);pm.expect(j.KycStatus_CodeDesc).to.eql('Verified');});}"
             ]
@@ -6821,7 +6821,7 @@
             "KycDocumentUpload"
            ]
           },
-          "description": "Way 2 of KYC, instead of Redirection. The request is form data. Send the PAN, the Proof of Address type and its front and back (maximum 6 MB each). Without a PAN, attach the Form97 file and leave panNumber out. The response has the same structure as KYC Status, so the KYC Status call is optional after this. Under development: the API name, the way files are sent and the IN_KycDocType codes are not final. Set poaDocType and attach the files POADocFront and POADocBack in Postman (Body, form-data)."
+          "description": "Way 2 of KYC, instead of Redirection. The request is form data. Send the PAN, the Proof of Address type and its front and back (maximum 6 MB each). Without a PAN, attach the Form97 file and leave panNumber out. The response has the same structure as KYC Status, so the KYC Status call is optional after this. Set poaDocType (2 Aadhaar, 3 Passport, 6 Driving License Number, 7 Voter ID) and attach the files POADocFront and POADocBack in Postman (Body, form-data)."
          },
          "event": [
           {
@@ -6829,7 +6829,7 @@
            "script": {
             "type": "text/javascript",
             "exec": [
-             "if(!pm.request.body.formdata.find(function(x){return x.key==='POADocFront'&&x.src})||pm.response.code===404||pm.response.code===405||pm.response.code===400){pm.test('KYC Via Document Upload skipped: files not attached or API not deployed yet',function(){pm.expect(true).to.eql(true);});}else{",
+             "if(!pm.request.body.formdata.find(function(x){return x.key==='POADocFront'&&x.src})){pm.test('KYC Via Document Upload skipped: attach the files first',function(){pm.expect(true).to.eql(true);});}else{",
              "const j=pm.response.json();",
              "pm.test('KYC Via Document Upload returns Verified',function(){pm.expect(pm.response.code).to.eql(200);pm.expect(j.KycStatus_CodeDesc).to.eql('Verified');});}"
             ]
@@ -7396,7 +7396,7 @@
             "KycDocumentUpload"
            ]
           },
-          "description": "Way 2 of KYC, instead of Redirection. The request is form data. Send the PAN, the Proof of Address type and its front and back (maximum 6 MB each). Without a PAN, attach the Form97 file and leave panNumber out. The response has the same structure as KYC Status, so the KYC Status call is optional after this. Under development: the API name, the way files are sent and the IN_KycDocType codes are not final. Set poaDocType and attach the files POADocFront and POADocBack in Postman (Body, form-data)."
+          "description": "Way 2 of KYC, instead of Redirection. The request is form data. Send the PAN, the Proof of Address type and its front and back (maximum 6 MB each). Without a PAN, attach the Form97 file and leave panNumber out. The response has the same structure as KYC Status, so the KYC Status call is optional after this. Set poaDocType (2 Aadhaar, 3 Passport, 6 Driving License Number, 7 Voter ID) and attach the files POADocFront and POADocBack in Postman (Body, form-data)."
          },
          "event": [
           {
@@ -7404,7 +7404,7 @@
            "script": {
             "type": "text/javascript",
             "exec": [
-             "if(!pm.request.body.formdata.find(function(x){return x.key==='POADocFront'&&x.src})||pm.response.code===404||pm.response.code===405||pm.response.code===400){pm.test('KYC Via Document Upload skipped: files not attached or API not deployed yet',function(){pm.expect(true).to.eql(true);});}else{",
+             "if(!pm.request.body.formdata.find(function(x){return x.key==='POADocFront'&&x.src})){pm.test('KYC Via Document Upload skipped: attach the files first',function(){pm.expect(true).to.eql(true);});}else{",
              "const j=pm.response.json();",
              "pm.test('KYC Via Document Upload returns Verified',function(){pm.expect(pm.response.code).to.eql(200);pm.expect(j.KycStatus_CodeDesc).to.eql('Verified');});}"
             ]
@@ -7971,7 +7971,7 @@
             "KycDocumentUpload"
            ]
           },
-          "description": "Way 2 of KYC, instead of Redirection. The request is form data. Send the PAN, the Proof of Address type and its front and back (maximum 6 MB each). Without a PAN, attach the Form97 file and leave panNumber out. The response has the same structure as KYC Status, so the KYC Status call is optional after this. Under development: the API name, the way files are sent and the IN_KycDocType codes are not final. Set poaDocType and attach the files POADocFront and POADocBack in Postman (Body, form-data)."
+          "description": "Way 2 of KYC, instead of Redirection. The request is form data. Send the PAN, the Proof of Address type and its front and back (maximum 6 MB each). Without a PAN, attach the Form97 file and leave panNumber out. The response has the same structure as KYC Status, so the KYC Status call is optional after this. Set poaDocType (2 Aadhaar, 3 Passport, 6 Driving License Number, 7 Voter ID) and attach the files POADocFront and POADocBack in Postman (Body, form-data)."
          },
          "event": [
           {
@@ -7979,7 +7979,7 @@
            "script": {
             "type": "text/javascript",
             "exec": [
-             "if(!pm.request.body.formdata.find(function(x){return x.key==='POADocFront'&&x.src})||pm.response.code===404||pm.response.code===405||pm.response.code===400){pm.test('KYC Via Document Upload skipped: files not attached or API not deployed yet',function(){pm.expect(true).to.eql(true);});}else{",
+             "if(!pm.request.body.formdata.find(function(x){return x.key==='POADocFront'&&x.src})){pm.test('KYC Via Document Upload skipped: attach the files first',function(){pm.expect(true).to.eql(true);});}else{",
              "const j=pm.response.json();",
              "pm.test('KYC Via Document Upload returns Verified',function(){pm.expect(pm.response.code).to.eql(200);pm.expect(j.KycStatus_CodeDesc).to.eql('Verified');});}"
             ]
@@ -9525,7 +9525,7 @@
           "quickQuote"
          ]
         },
-        "description": "MOTORTP missing. Type: Mandatory cover. Expected: Rejected. Work item D-40"
+        "description": "MOTORTP missing. Type: Mandatory cover. Expected: Rejected"
        },
        "event": [
         {
@@ -9576,7 +9576,7 @@
           "create-proposal"
          ]
         },
-        "description": "MOTORTP missing. Type: Mandatory cover. Expected: Rejected. Work item D-40"
+        "description": "MOTORTP missing. Type: Mandatory cover. Expected: Rejected"
        },
        "event": [
         {
@@ -9627,7 +9627,7 @@
           "quickQuote"
          ]
         },
-        "description": "BASICTP missing inside MOTORTP. Type: Mandatory cover. Expected: Rejected. Work item D-40"
+        "description": "BASICTP missing inside MOTORTP. Type: Mandatory cover. Expected: Rejected"
        },
        "event": [
         {
@@ -9678,7 +9678,7 @@
           "create-proposal"
          ]
         },
-        "description": "BASICTP missing inside MOTORTP. Type: Mandatory cover. Expected: Rejected. Work item D-40"
+        "description": "BASICTP missing inside MOTORTP. Type: Mandatory cover. Expected: Rejected"
        },
        "event": [
         {
@@ -9831,7 +9831,7 @@
           "quickQuote"
          ]
         },
-        "description": "PACOD sent twice. Type: Duplicate. Expected: Rejected. Work item D-42"
+        "description": "PACOD sent twice. Type: Duplicate. Expected: Rejected"
        },
        "event": [
         {
@@ -9882,7 +9882,7 @@
           "create-proposal"
          ]
         },
-        "description": "PACOD sent twice. Type: Duplicate. Expected: Rejected. Work item D-42"
+        "description": "PACOD sent twice. Type: Duplicate. Expected: Rejected"
        },
        "event": [
         {
@@ -9933,7 +9933,7 @@
           "quickQuote"
          ]
         },
-        "description": "IMT20 sent twice inside MOTORTP. Type: Duplicate. Expected: Rejected. Work item D-42"
+        "description": "IMT20 sent twice inside MOTORTP. Type: Duplicate. Expected: Rejected"
        },
        "event": [
         {
@@ -9984,7 +9984,7 @@
           "create-proposal"
          ]
         },
-        "description": "IMT20 sent twice inside MOTORTP. Type: Duplicate. Expected: Rejected. Work item D-42"
+        "description": "IMT20 sent twice inside MOTORTP. Type: Duplicate. Expected: Rejected"
        },
        "event": [
         {
@@ -10035,7 +10035,7 @@
           "quickQuote"
          ]
         },
-        "description": "PACOD SumInsured 1000000. Type: PACOD. Expected: Rejected. Work item D-41"
+        "description": "PACOD SumInsured 1000000. Type: PACOD. Expected: Rejected"
        },
        "event": [
         {
@@ -10086,7 +10086,7 @@
           "create-proposal"
          ]
         },
-        "description": "PACOD SumInsured 1000000. Type: PACOD. Expected: Rejected. Work item D-41"
+        "description": "PACOD SumInsured 1000000. Type: PACOD. Expected: Rejected"
        },
        "event": [
         {
@@ -10239,7 +10239,7 @@
           "quickQuote"
          ]
         },
-        "description": "ADPACOD SumInsured 1000000. Type: ADPACOD. Expected: Rejected. Work item D-41"
+        "description": "ADPACOD SumInsured 1000000. Type: ADPACOD. Expected: Rejected"
        },
        "event": [
         {
@@ -10290,7 +10290,7 @@
           "create-proposal"
          ]
         },
-        "description": "ADPACOD SumInsured 1000000. Type: ADPACOD. Expected: Rejected. Work item D-41"
+        "description": "ADPACOD SumInsured 1000000. Type: ADPACOD. Expected: Rejected"
        },
        "event": [
         {
@@ -10341,7 +10341,7 @@
           "quickQuote"
          ]
         },
-        "description": "ADPACOD without SumInsured. Type: ADPACOD. Expected: Rejected. Work item D-44 for PCV"
+        "description": "ADPACOD without SumInsured. Type: ADPACOD. Expected: Rejected"
        },
        "event": [
         {
@@ -10392,7 +10392,7 @@
           "create-proposal"
          ]
         },
-        "description": "ADPACOD without SumInsured. Type: ADPACOD. Expected: Rejected. Work item D-44 for PCV"
+        "description": "ADPACOD without SumInsured. Type: ADPACOD. Expected: Rejected"
        },
        "event": [
         {
@@ -10443,7 +10443,7 @@
           "quickQuote"
          ]
         },
-        "description": "ADPACOD without PACOD (CPAOwnerDriverCover N). Type: ADPACOD. Expected: Accepted or rejected; record the behaviour. The additional cover depends on the owner-driver cover"
+        "description": "ADPACOD without PACOD (CPAOwnerDriverCover N). Type: ADPACOD. Expected: Accepted or rejected. The additional cover depends on the owner-driver cover"
        },
        "event": [
         {
@@ -10494,7 +10494,7 @@
           "create-proposal"
          ]
         },
-        "description": "ADPACOD without PACOD (CPAOwnerDriverCover N). Type: ADPACOD. Expected: Accepted or rejected; record the behaviour. The additional cover depends on the owner-driver cover"
+        "description": "ADPACOD without PACOD (CPAOwnerDriverCover N). Type: ADPACOD. Expected: Accepted or rejected. The additional cover depends on the owner-driver cover"
        },
        "event": [
         {
@@ -10851,7 +10851,7 @@
           "quickQuote"
          ]
         },
-        "description": "PAOCC NumberOfPersons 3 (seating 2 for the sample variant). Type: PAOCC. Expected: Rejected. NumberOfPersons must not exceed the seating capacity (work item D-45)"
+        "description": "PAOCC NumberOfPersons 3 (seating 2 for the sample variant). Type: PAOCC. Expected: Rejected. NumberOfPersons must not exceed the seating capacity"
        },
        "event": [
         {
@@ -10902,7 +10902,7 @@
           "create-proposal"
          ]
         },
-        "description": "PAOCC NumberOfPersons 3 (seating 2 for the sample variant). Type: PAOCC. Expected: Rejected. NumberOfPersons must not exceed the seating capacity (work item D-45)"
+        "description": "PAOCC NumberOfPersons 3 (seating 2 for the sample variant). Type: PAOCC. Expected: Rejected. NumberOfPersons must not exceed the seating capacity"
        },
        "event": [
         {
@@ -10953,7 +10953,7 @@
           "quickQuote"
          ]
         },
-        "description": "PAOCC NumberOfPersons 0 (seating 2 for the sample variant). Type: PAOCC. Expected: Rejected. NumberOfPersons must not exceed the seating capacity (work item D-45)"
+        "description": "PAOCC NumberOfPersons 0 (seating 2 for the sample variant). Type: PAOCC. Expected: Rejected. NumberOfPersons must not exceed the seating capacity"
        },
        "event": [
         {
@@ -11004,7 +11004,7 @@
           "create-proposal"
          ]
         },
-        "description": "PAOCC NumberOfPersons 0 (seating 2 for the sample variant). Type: PAOCC. Expected: Rejected. NumberOfPersons must not exceed the seating capacity (work item D-45)"
+        "description": "PAOCC NumberOfPersons 0 (seating 2 for the sample variant). Type: PAOCC. Expected: Rejected. NumberOfPersons must not exceed the seating capacity"
        },
        "event": [
         {
@@ -11361,7 +11361,7 @@
           "quickQuote"
          ]
         },
-        "description": "IMT45 on P2W (not configured). Type: Not offered. Expected: Rejected. Work item D-43"
+        "description": "IMT45 on P2W (not configured). Type: Not offered. Expected: Rejected"
        },
        "event": [
         {
@@ -11412,7 +11412,7 @@
           "create-proposal"
          ]
         },
-        "description": "IMT45 on P2W (not configured). Type: Not offered. Expected: Rejected. Work item D-43"
+        "description": "IMT45 on P2W (not configured). Type: Not offered. Expected: Rejected"
        },
        "event": [
         {
@@ -11463,7 +11463,7 @@
           "quickQuote"
          ]
         },
-        "description": "ADPAPAS on P2W (PCV cover only). Type: Not offered. Expected: Rejected. Work item D-43"
+        "description": "ADPAPAS on P2W (PCV cover only). Type: Not offered. Expected: Rejected"
        },
        "event": [
         {
@@ -11514,7 +11514,7 @@
           "create-proposal"
          ]
         },
-        "description": "ADPAPAS on P2W (PCV cover only). Type: Not offered. Expected: Rejected. Work item D-43"
+        "description": "ADPAPAS on P2W (PCV cover only). Type: Not offered. Expected: Rejected"
        },
        "event": [
         {
@@ -11565,7 +11565,7 @@
           "quickQuote"
          ]
         },
-        "description": "Memo benefit IMT17 (not configured on the platform). Type: Not configured. Expected: Rejected. Work item D-54; the message names the code"
+        "description": "Memo benefit IMT17 (not configured on the platform). Type: Not configured. Expected: Rejected; the message names the code"
        },
        "event": [
         {
@@ -11616,7 +11616,7 @@
           "create-proposal"
          ]
         },
-        "description": "Memo benefit IMT17 (not configured on the platform). Type: Not configured. Expected: Rejected. Work item D-54; the message names the code"
+        "description": "Memo benefit IMT17 (not configured on the platform). Type: Not configured. Expected: Rejected; the message names the code"
        },
        "event": [
         {
@@ -11667,7 +11667,7 @@
           "quickQuote"
          ]
         },
-        "description": "Memo benefit IMT28 (not configured on the platform). Type: Not configured. Expected: Rejected. Work item D-54; the message names the code"
+        "description": "Memo benefit IMT28 (not configured on the platform). Type: Not configured. Expected: Rejected; the message names the code"
        },
        "event": [
         {
@@ -11718,7 +11718,7 @@
           "create-proposal"
          ]
         },
-        "description": "Memo benefit IMT28 (not configured on the platform). Type: Not configured. Expected: Rejected. Work item D-54; the message names the code"
+        "description": "Memo benefit IMT28 (not configured on the platform). Type: Not configured. Expected: Rejected; the message names the code"
        },
        "event": [
         {
@@ -11769,7 +11769,7 @@
           "quickQuote"
          ]
         },
-        "description": "Memo benefit IMT29 (not configured on the platform). Type: Not configured. Expected: Rejected. Work item D-54; the message names the code"
+        "description": "Memo benefit IMT29 (not configured on the platform). Type: Not configured. Expected: Rejected; the message names the code"
        },
        "event": [
         {
@@ -11820,7 +11820,7 @@
           "create-proposal"
          ]
         },
-        "description": "Memo benefit IMT29 (not configured on the platform). Type: Not configured. Expected: Rejected. Work item D-54; the message names the code"
+        "description": "Memo benefit IMT29 (not configured on the platform). Type: Not configured. Expected: Rejected; the message names the code"
        },
        "event": [
         {
@@ -11871,7 +11871,7 @@
           "quickQuote"
          ]
         },
-        "description": "Memo benefit IMT31 (not configured on the platform). Type: Not configured. Expected: Rejected. Work item D-54; the message names the code"
+        "description": "Memo benefit IMT31 (not configured on the platform). Type: Not configured. Expected: Rejected; the message names the code"
        },
        "event": [
         {
@@ -11922,7 +11922,7 @@
           "create-proposal"
          ]
         },
-        "description": "Memo benefit IMT31 (not configured on the platform). Type: Not configured. Expected: Rejected. Work item D-54; the message names the code"
+        "description": "Memo benefit IMT31 (not configured on the platform). Type: Not configured. Expected: Rejected; the message names the code"
        },
        "event": [
         {
@@ -11973,7 +11973,7 @@
           "quickQuote"
          ]
         },
-        "description": "Memo benefit IMT37 (not configured on the platform). Type: Not configured. Expected: Rejected. Work item D-54; the message names the code"
+        "description": "Memo benefit IMT37 (not configured on the platform). Type: Not configured. Expected: Rejected; the message names the code"
        },
        "event": [
         {
@@ -12024,7 +12024,7 @@
           "create-proposal"
          ]
         },
-        "description": "Memo benefit IMT37 (not configured on the platform). Type: Not configured. Expected: Rejected. Work item D-54; the message names the code"
+        "description": "Memo benefit IMT37 (not configured on the platform). Type: Not configured. Expected: Rejected; the message names the code"
        },
        "event": [
         {
@@ -12075,7 +12075,7 @@
           "quickQuote"
          ]
         },
-        "description": "Memo benefit IMT38 (not configured on the platform). Type: Not configured. Expected: Rejected. Work item D-54; the message names the code"
+        "description": "Memo benefit IMT38 (not configured on the platform). Type: Not configured. Expected: Rejected; the message names the code"
        },
        "event": [
         {
@@ -12126,7 +12126,7 @@
           "create-proposal"
          ]
         },
-        "description": "Memo benefit IMT38 (not configured on the platform). Type: Not configured. Expected: Rejected. Work item D-54; the message names the code"
+        "description": "Memo benefit IMT38 (not configured on the platform). Type: Not configured. Expected: Rejected; the message names the code"
        },
        "event": [
         {
@@ -12177,7 +12177,7 @@
           "quickQuote"
          ]
         },
-        "description": "Memo benefit IMT39 (not configured on the platform). Type: Not configured. Expected: Rejected. Work item D-54; the message names the code"
+        "description": "Memo benefit IMT39 (not configured on the platform). Type: Not configured. Expected: Rejected; the message names the code"
        },
        "event": [
         {
@@ -12228,7 +12228,7 @@
           "create-proposal"
          ]
         },
-        "description": "Memo benefit IMT39 (not configured on the platform). Type: Not configured. Expected: Rejected. Work item D-54; the message names the code"
+        "description": "Memo benefit IMT39 (not configured on the platform). Type: Not configured. Expected: Rejected; the message names the code"
        },
        "event": [
         {
@@ -12279,7 +12279,7 @@
           "quickQuote"
          ]
         },
-        "description": "Memo benefit IMT40 (not configured on the platform). Type: Not configured. Expected: Rejected. Work item D-54; the message names the code"
+        "description": "Memo benefit IMT40 (not configured on the platform). Type: Not configured. Expected: Rejected; the message names the code"
        },
        "event": [
         {
@@ -12330,7 +12330,7 @@
           "create-proposal"
          ]
         },
-        "description": "Memo benefit IMT40 (not configured on the platform). Type: Not configured. Expected: Rejected. Work item D-54; the message names the code"
+        "description": "Memo benefit IMT40 (not configured on the platform). Type: Not configured. Expected: Rejected; the message names the code"
        },
        "event": [
         {
@@ -12381,7 +12381,7 @@
           "quickQuote"
          ]
         },
-        "description": "Memo benefit LLEE (not configured on the platform). Type: Not configured. Expected: Rejected. Work item D-54; the message names the code"
+        "description": "Memo benefit LLEE (not configured on the platform). Type: Not configured. Expected: Rejected; the message names the code"
        },
        "event": [
         {
@@ -12432,7 +12432,7 @@
           "create-proposal"
          ]
         },
-        "description": "Memo benefit LLEE (not configured on the platform). Type: Not configured. Expected: Rejected. Work item D-54; the message names the code"
+        "description": "Memo benefit LLEE (not configured on the platform). Type: Not configured. Expected: Rejected; the message names the code"
        },
        "event": [
         {
@@ -12483,7 +12483,7 @@
           "quickQuote"
          ]
         },
-        "description": "Memo benefit LLDEMP (not configured on the platform). Type: Not configured. Expected: Rejected. Work item D-54; the message names the code"
+        "description": "Memo benefit LLDEMP (not configured on the platform). Type: Not configured. Expected: Rejected; the message names the code"
        },
        "event": [
         {
@@ -12534,7 +12534,7 @@
           "create-proposal"
          ]
         },
-        "description": "Memo benefit LLDEMP (not configured on the platform). Type: Not configured. Expected: Rejected. Work item D-54; the message names the code"
+        "description": "Memo benefit LLDEMP (not configured on the platform). Type: Not configured. Expected: Rejected; the message names the code"
        },
        "event": [
         {
@@ -12585,7 +12585,7 @@
           "quickQuote"
          ]
         },
-        "description": "Memo benefit ZZZZ (not configured on the platform). Type: Not configured. Expected: Rejected. Unknown code: work item D-43"
+        "description": "Memo benefit ZZZZ (not configured on the platform). Type: Not configured. Expected: Rejected. Unknown code"
        },
        "event": [
         {
@@ -12636,7 +12636,7 @@
           "create-proposal"
          ]
         },
-        "description": "Memo benefit ZZZZ (not configured on the platform). Type: Not configured. Expected: Rejected. Unknown code: work item D-43"
+        "description": "Memo benefit ZZZZ (not configured on the platform). Type: Not configured. Expected: Rejected. Unknown code"
        },
        "event": [
         {
@@ -13151,7 +13151,7 @@
             "KycDocumentUpload"
            ]
           },
-          "description": "Way 2 of KYC, instead of Redirection. The request is form data. Send the PAN, the Proof of Address type and its front and back (maximum 6 MB each). Without a PAN, attach the Form97 file and leave panNumber out. The response has the same structure as KYC Status, so the KYC Status call is optional after this. Under development: the API name, the way files are sent and the IN_KycDocType codes are not final. Set poaDocType and attach the files POADocFront and POADocBack in Postman (Body, form-data)."
+          "description": "Way 2 of KYC, instead of Redirection. The request is form data. Send the PAN, the Proof of Address type and its front and back (maximum 6 MB each). Without a PAN, attach the Form97 file and leave panNumber out. The response has the same structure as KYC Status, so the KYC Status call is optional after this. Set poaDocType (2 Aadhaar, 3 Passport, 6 Driving License Number, 7 Voter ID) and attach the files POADocFront and POADocBack in Postman (Body, form-data)."
          },
          "event": [
           {
@@ -13159,7 +13159,7 @@
            "script": {
             "type": "text/javascript",
             "exec": [
-             "if(!pm.request.body.formdata.find(function(x){return x.key==='POADocFront'&&x.src})||pm.response.code===404||pm.response.code===405||pm.response.code===400){pm.test('KYC Via Document Upload skipped: files not attached or API not deployed yet',function(){pm.expect(true).to.eql(true);});}else{",
+             "if(!pm.request.body.formdata.find(function(x){return x.key==='POADocFront'&&x.src})){pm.test('KYC Via Document Upload skipped: attach the files first',function(){pm.expect(true).to.eql(true);});}else{",
              "const j=pm.response.json();",
              "pm.test('KYC Via Document Upload returns Verified',function(){pm.expect(pm.response.code).to.eql(200);pm.expect(j.KycStatus_CodeDesc).to.eql('Verified');});}"
             ]
@@ -13726,7 +13726,7 @@
             "KycDocumentUpload"
            ]
           },
-          "description": "Way 2 of KYC, instead of Redirection. The request is form data. Send the PAN, the Proof of Address type and its front and back (maximum 6 MB each). Without a PAN, attach the Form97 file and leave panNumber out. The response has the same structure as KYC Status, so the KYC Status call is optional after this. Under development: the API name, the way files are sent and the IN_KycDocType codes are not final. Set poaDocType and attach the files POADocFront and POADocBack in Postman (Body, form-data)."
+          "description": "Way 2 of KYC, instead of Redirection. The request is form data. Send the PAN, the Proof of Address type and its front and back (maximum 6 MB each). Without a PAN, attach the Form97 file and leave panNumber out. The response has the same structure as KYC Status, so the KYC Status call is optional after this. Set poaDocType (2 Aadhaar, 3 Passport, 6 Driving License Number, 7 Voter ID) and attach the files POADocFront and POADocBack in Postman (Body, form-data)."
          },
          "event": [
           {
@@ -13734,7 +13734,7 @@
            "script": {
             "type": "text/javascript",
             "exec": [
-             "if(!pm.request.body.formdata.find(function(x){return x.key==='POADocFront'&&x.src})||pm.response.code===404||pm.response.code===405||pm.response.code===400){pm.test('KYC Via Document Upload skipped: files not attached or API not deployed yet',function(){pm.expect(true).to.eql(true);});}else{",
+             "if(!pm.request.body.formdata.find(function(x){return x.key==='POADocFront'&&x.src})){pm.test('KYC Via Document Upload skipped: attach the files first',function(){pm.expect(true).to.eql(true);});}else{",
              "const j=pm.response.json();",
              "pm.test('KYC Via Document Upload returns Verified',function(){pm.expect(pm.response.code).to.eql(200);pm.expect(j.KycStatus_CodeDesc).to.eql('Verified');});}"
             ]
@@ -14301,7 +14301,7 @@
             "KycDocumentUpload"
            ]
           },
-          "description": "Way 2 of KYC, instead of Redirection. The request is form data. Send the PAN, the Proof of Address type and its front and back (maximum 6 MB each). Without a PAN, attach the Form97 file and leave panNumber out. The response has the same structure as KYC Status, so the KYC Status call is optional after this. Under development: the API name, the way files are sent and the IN_KycDocType codes are not final. Set poaDocType and attach the files POADocFront and POADocBack in Postman (Body, form-data)."
+          "description": "Way 2 of KYC, instead of Redirection. The request is form data. Send the PAN, the Proof of Address type and its front and back (maximum 6 MB each). Without a PAN, attach the Form97 file and leave panNumber out. The response has the same structure as KYC Status, so the KYC Status call is optional after this. Set poaDocType (2 Aadhaar, 3 Passport, 6 Driving License Number, 7 Voter ID) and attach the files POADocFront and POADocBack in Postman (Body, form-data)."
          },
          "event": [
           {
@@ -14309,7 +14309,7 @@
            "script": {
             "type": "text/javascript",
             "exec": [
-             "if(!pm.request.body.formdata.find(function(x){return x.key==='POADocFront'&&x.src})||pm.response.code===404||pm.response.code===405||pm.response.code===400){pm.test('KYC Via Document Upload skipped: files not attached or API not deployed yet',function(){pm.expect(true).to.eql(true);});}else{",
+             "if(!pm.request.body.formdata.find(function(x){return x.key==='POADocFront'&&x.src})){pm.test('KYC Via Document Upload skipped: attach the files first',function(){pm.expect(true).to.eql(true);});}else{",
              "const j=pm.response.json();",
              "pm.test('KYC Via Document Upload returns Verified',function(){pm.expect(pm.response.code).to.eql(200);pm.expect(j.KycStatus_CodeDesc).to.eql('Verified');});}"
             ]
@@ -14876,7 +14876,7 @@
             "KycDocumentUpload"
            ]
           },
-          "description": "Way 2 of KYC, instead of Redirection. The request is form data. Send the PAN, the Proof of Address type and its front and back (maximum 6 MB each). Without a PAN, attach the Form97 file and leave panNumber out. The response has the same structure as KYC Status, so the KYC Status call is optional after this. Under development: the API name, the way files are sent and the IN_KycDocType codes are not final. Set poaDocType and attach the files POADocFront and POADocBack in Postman (Body, form-data)."
+          "description": "Way 2 of KYC, instead of Redirection. The request is form data. Send the PAN, the Proof of Address type and its front and back (maximum 6 MB each). Without a PAN, attach the Form97 file and leave panNumber out. The response has the same structure as KYC Status, so the KYC Status call is optional after this. Set poaDocType (2 Aadhaar, 3 Passport, 6 Driving License Number, 7 Voter ID) and attach the files POADocFront and POADocBack in Postman (Body, form-data)."
          },
          "event": [
           {
@@ -14884,7 +14884,7 @@
            "script": {
             "type": "text/javascript",
             "exec": [
-             "if(!pm.request.body.formdata.find(function(x){return x.key==='POADocFront'&&x.src})||pm.response.code===404||pm.response.code===405||pm.response.code===400){pm.test('KYC Via Document Upload skipped: files not attached or API not deployed yet',function(){pm.expect(true).to.eql(true);});}else{",
+             "if(!pm.request.body.formdata.find(function(x){return x.key==='POADocFront'&&x.src})){pm.test('KYC Via Document Upload skipped: attach the files first',function(){pm.expect(true).to.eql(true);});}else{",
              "const j=pm.response.json();",
              "pm.test('KYC Via Document Upload returns Verified',function(){pm.expect(pm.response.code).to.eql(200);pm.expect(j.KycStatus_CodeDesc).to.eql('Verified');});}"
             ]
@@ -15451,7 +15451,7 @@
             "KycDocumentUpload"
            ]
           },
-          "description": "Way 2 of KYC, instead of Redirection. The request is form data. Send the PAN, the Proof of Address type and its front and back (maximum 6 MB each). Without a PAN, attach the Form97 file and leave panNumber out. The response has the same structure as KYC Status, so the KYC Status call is optional after this. Under development: the API name, the way files are sent and the IN_KycDocType codes are not final. Set poaDocType and attach the files POADocFront and POADocBack in Postman (Body, form-data)."
+          "description": "Way 2 of KYC, instead of Redirection. The request is form data. Send the PAN, the Proof of Address type and its front and back (maximum 6 MB each). Without a PAN, attach the Form97 file and leave panNumber out. The response has the same structure as KYC Status, so the KYC Status call is optional after this. Set poaDocType (2 Aadhaar, 3 Passport, 6 Driving License Number, 7 Voter ID) and attach the files POADocFront and POADocBack in Postman (Body, form-data)."
          },
          "event": [
           {
@@ -15459,7 +15459,7 @@
            "script": {
             "type": "text/javascript",
             "exec": [
-             "if(!pm.request.body.formdata.find(function(x){return x.key==='POADocFront'&&x.src})||pm.response.code===404||pm.response.code===405||pm.response.code===400){pm.test('KYC Via Document Upload skipped: files not attached or API not deployed yet',function(){pm.expect(true).to.eql(true);});}else{",
+             "if(!pm.request.body.formdata.find(function(x){return x.key==='POADocFront'&&x.src})){pm.test('KYC Via Document Upload skipped: attach the files first',function(){pm.expect(true).to.eql(true);});}else{",
              "const j=pm.response.json();",
              "pm.test('KYC Via Document Upload returns Verified',function(){pm.expect(pm.response.code).to.eql(200);pm.expect(j.KycStatus_CodeDesc).to.eql('Verified');});}"
             ]
@@ -16026,7 +16026,7 @@
             "KycDocumentUpload"
            ]
           },
-          "description": "Way 2 of KYC, instead of Redirection. The request is form data. Send the PAN, the Proof of Address type and its front and back (maximum 6 MB each). Without a PAN, attach the Form97 file and leave panNumber out. The response has the same structure as KYC Status, so the KYC Status call is optional after this. Under development: the API name, the way files are sent and the IN_KycDocType codes are not final. Set poaDocType and attach the files POADocFront and POADocBack in Postman (Body, form-data)."
+          "description": "Way 2 of KYC, instead of Redirection. The request is form data. Send the PAN, the Proof of Address type and its front and back (maximum 6 MB each). Without a PAN, attach the Form97 file and leave panNumber out. The response has the same structure as KYC Status, so the KYC Status call is optional after this. Set poaDocType (2 Aadhaar, 3 Passport, 6 Driving License Number, 7 Voter ID) and attach the files POADocFront and POADocBack in Postman (Body, form-data)."
          },
          "event": [
           {
@@ -16034,7 +16034,7 @@
            "script": {
             "type": "text/javascript",
             "exec": [
-             "if(!pm.request.body.formdata.find(function(x){return x.key==='POADocFront'&&x.src})||pm.response.code===404||pm.response.code===405||pm.response.code===400){pm.test('KYC Via Document Upload skipped: files not attached or API not deployed yet',function(){pm.expect(true).to.eql(true);});}else{",
+             "if(!pm.request.body.formdata.find(function(x){return x.key==='POADocFront'&&x.src})){pm.test('KYC Via Document Upload skipped: attach the files first',function(){pm.expect(true).to.eql(true);});}else{",
              "const j=pm.response.json();",
              "pm.test('KYC Via Document Upload returns Verified',function(){pm.expect(pm.response.code).to.eql(200);pm.expect(j.KycStatus_CodeDesc).to.eql('Verified');});}"
             ]
@@ -18294,7 +18294,7 @@
           "quickQuote"
          ]
         },
-        "description": "MOTORTP missing. Type: Mandatory cover. Expected: Rejected. Work item D-40"
+        "description": "MOTORTP missing. Type: Mandatory cover. Expected: Rejected"
        },
        "event": [
         {
@@ -18345,7 +18345,7 @@
           "create-proposal"
          ]
         },
-        "description": "MOTORTP missing. Type: Mandatory cover. Expected: Rejected. Work item D-40"
+        "description": "MOTORTP missing. Type: Mandatory cover. Expected: Rejected"
        },
        "event": [
         {
@@ -18396,7 +18396,7 @@
           "quickQuote"
          ]
         },
-        "description": "BASICTP missing inside MOTORTP. Type: Mandatory cover. Expected: Rejected. Work item D-40"
+        "description": "BASICTP missing inside MOTORTP. Type: Mandatory cover. Expected: Rejected"
        },
        "event": [
         {
@@ -18447,7 +18447,7 @@
           "create-proposal"
          ]
         },
-        "description": "BASICTP missing inside MOTORTP. Type: Mandatory cover. Expected: Rejected. Work item D-40"
+        "description": "BASICTP missing inside MOTORTP. Type: Mandatory cover. Expected: Rejected"
        },
        "event": [
         {
@@ -18600,7 +18600,7 @@
           "quickQuote"
          ]
         },
-        "description": "PACOD sent twice. Type: Duplicate. Expected: Rejected. Work item D-42"
+        "description": "PACOD sent twice. Type: Duplicate. Expected: Rejected"
        },
        "event": [
         {
@@ -18651,7 +18651,7 @@
           "create-proposal"
          ]
         },
-        "description": "PACOD sent twice. Type: Duplicate. Expected: Rejected. Work item D-42"
+        "description": "PACOD sent twice. Type: Duplicate. Expected: Rejected"
        },
        "event": [
         {
@@ -18702,7 +18702,7 @@
           "quickQuote"
          ]
         },
-        "description": "IMT20 sent twice inside MOTORTP. Type: Duplicate. Expected: Rejected. Work item D-42"
+        "description": "IMT20 sent twice inside MOTORTP. Type: Duplicate. Expected: Rejected"
        },
        "event": [
         {
@@ -18753,7 +18753,7 @@
           "create-proposal"
          ]
         },
-        "description": "IMT20 sent twice inside MOTORTP. Type: Duplicate. Expected: Rejected. Work item D-42"
+        "description": "IMT20 sent twice inside MOTORTP. Type: Duplicate. Expected: Rejected"
        },
        "event": [
         {
@@ -18804,7 +18804,7 @@
           "quickQuote"
          ]
         },
-        "description": "PACOD SumInsured 1000000. Type: PACOD. Expected: Rejected. Work item D-41"
+        "description": "PACOD SumInsured 1000000. Type: PACOD. Expected: Rejected"
        },
        "event": [
         {
@@ -18855,7 +18855,7 @@
           "create-proposal"
          ]
         },
-        "description": "PACOD SumInsured 1000000. Type: PACOD. Expected: Rejected. Work item D-41"
+        "description": "PACOD SumInsured 1000000. Type: PACOD. Expected: Rejected"
        },
        "event": [
         {
@@ -19008,7 +19008,7 @@
           "quickQuote"
          ]
         },
-        "description": "ADPACOD SumInsured 1000000. Type: ADPACOD. Expected: Rejected. Work item D-41"
+        "description": "ADPACOD SumInsured 1000000. Type: ADPACOD. Expected: Rejected"
        },
        "event": [
         {
@@ -19059,7 +19059,7 @@
           "create-proposal"
          ]
         },
-        "description": "ADPACOD SumInsured 1000000. Type: ADPACOD. Expected: Rejected. Work item D-41"
+        "description": "ADPACOD SumInsured 1000000. Type: ADPACOD. Expected: Rejected"
        },
        "event": [
         {
@@ -19110,7 +19110,7 @@
           "quickQuote"
          ]
         },
-        "description": "ADPACOD without SumInsured. Type: ADPACOD. Expected: Rejected. Work item D-44 for PCV"
+        "description": "ADPACOD without SumInsured. Type: ADPACOD. Expected: Rejected"
        },
        "event": [
         {
@@ -19161,7 +19161,7 @@
           "create-proposal"
          ]
         },
-        "description": "ADPACOD without SumInsured. Type: ADPACOD. Expected: Rejected. Work item D-44 for PCV"
+        "description": "ADPACOD without SumInsured. Type: ADPACOD. Expected: Rejected"
        },
        "event": [
         {
@@ -19212,7 +19212,7 @@
           "quickQuote"
          ]
         },
-        "description": "ADPACOD without PACOD (CPAOwnerDriverCover N). Type: ADPACOD. Expected: Accepted or rejected; record the behaviour. The additional cover depends on the owner-driver cover"
+        "description": "ADPACOD without PACOD (CPAOwnerDriverCover N). Type: ADPACOD. Expected: Accepted or rejected. The additional cover depends on the owner-driver cover"
        },
        "event": [
         {
@@ -19263,7 +19263,7 @@
           "create-proposal"
          ]
         },
-        "description": "ADPACOD without PACOD (CPAOwnerDriverCover N). Type: ADPACOD. Expected: Accepted or rejected; record the behaviour. The additional cover depends on the owner-driver cover"
+        "description": "ADPACOD without PACOD (CPAOwnerDriverCover N). Type: ADPACOD. Expected: Accepted or rejected. The additional cover depends on the owner-driver cover"
        },
        "event": [
         {
@@ -19314,7 +19314,7 @@
           "quickQuote"
          ]
         },
-        "description": "IMT45 sent with a field (not needed). Type: IMT45. Expected: Accepted or rejected; record the behaviour. "
+        "description": "IMT45 sent with a field (not needed). Type: IMT45. Expected: Accepted or rejected. "
        },
        "event": [
         {
@@ -19365,7 +19365,7 @@
           "create-proposal"
          ]
         },
-        "description": "IMT45 sent with a field (not needed). Type: IMT45. Expected: Accepted or rejected; record the behaviour. "
+        "description": "IMT45 sent with a field (not needed). Type: IMT45. Expected: Accepted or rejected. "
        },
        "event": [
         {
@@ -19416,7 +19416,7 @@
           "quickQuote"
          ]
         },
-        "description": "PAOCC on PCV (PCAR and P2W cover only). Type: Not offered. Expected: Rejected. Work item D-43"
+        "description": "PAOCC on PCV (PCAR and P2W cover only). Type: Not offered. Expected: Rejected"
        },
        "event": [
         {
@@ -19467,7 +19467,7 @@
           "create-proposal"
          ]
         },
-        "description": "PAOCC on PCV (PCAR and P2W cover only). Type: Not offered. Expected: Rejected. Work item D-43"
+        "description": "PAOCC on PCV (PCAR and P2W cover only). Type: Not offered. Expected: Rejected"
        },
        "event": [
         {
@@ -19722,7 +19722,7 @@
           "quickQuote"
          ]
         },
-        "description": "ADPAPAS NumberOfPersons 100. Type: ADPAPAS. Expected: Rejected. NumberOfPersons must not exceed the seating capacity (work item D-45)"
+        "description": "ADPAPAS NumberOfPersons 100. Type: ADPAPAS. Expected: Rejected. NumberOfPersons must not exceed the seating capacity"
        },
        "event": [
         {
@@ -19773,7 +19773,7 @@
           "create-proposal"
          ]
         },
-        "description": "ADPAPAS NumberOfPersons 100. Type: ADPAPAS. Expected: Rejected. NumberOfPersons must not exceed the seating capacity (work item D-45)"
+        "description": "ADPAPAS NumberOfPersons 100. Type: ADPAPAS. Expected: Rejected. NumberOfPersons must not exceed the seating capacity"
        },
        "event": [
         {
@@ -19926,7 +19926,7 @@
           "quickQuote"
          ]
         },
-        "description": "ADPAPAS SumInsured 150000. Type: ADPAPAS. Expected: Rejected. Work item D-45"
+        "description": "ADPAPAS SumInsured 150000. Type: ADPAPAS. Expected: Rejected"
        },
        "event": [
         {
@@ -19977,7 +19977,7 @@
           "create-proposal"
          ]
         },
-        "description": "ADPAPAS SumInsured 150000. Type: ADPAPAS. Expected: Rejected. Work item D-45"
+        "description": "ADPAPAS SumInsured 150000. Type: ADPAPAS. Expected: Rejected"
        },
        "event": [
         {
@@ -20130,7 +20130,7 @@
           "quickQuote"
          ]
         },
-        "description": "Memo benefit IMT17 (not configured on the platform). Type: Not configured. Expected: Rejected. Work item D-54; the message names the code"
+        "description": "Memo benefit IMT17 (not configured on the platform). Type: Not configured. Expected: Rejected; the message names the code"
        },
        "event": [
         {
@@ -20181,7 +20181,7 @@
           "create-proposal"
          ]
         },
-        "description": "Memo benefit IMT17 (not configured on the platform). Type: Not configured. Expected: Rejected. Work item D-54; the message names the code"
+        "description": "Memo benefit IMT17 (not configured on the platform). Type: Not configured. Expected: Rejected; the message names the code"
        },
        "event": [
         {
@@ -20232,7 +20232,7 @@
           "quickQuote"
          ]
         },
-        "description": "Memo benefit IMT28 (not configured on the platform). Type: Not configured. Expected: Rejected. Work item D-54; the message names the code"
+        "description": "Memo benefit IMT28 (not configured on the platform). Type: Not configured. Expected: Rejected; the message names the code"
        },
        "event": [
         {
@@ -20283,7 +20283,7 @@
           "create-proposal"
          ]
         },
-        "description": "Memo benefit IMT28 (not configured on the platform). Type: Not configured. Expected: Rejected. Work item D-54; the message names the code"
+        "description": "Memo benefit IMT28 (not configured on the platform). Type: Not configured. Expected: Rejected; the message names the code"
        },
        "event": [
         {
@@ -20334,7 +20334,7 @@
           "quickQuote"
          ]
         },
-        "description": "Memo benefit IMT29 (not configured on the platform). Type: Not configured. Expected: Rejected. Work item D-54; the message names the code"
+        "description": "Memo benefit IMT29 (not configured on the platform). Type: Not configured. Expected: Rejected; the message names the code"
        },
        "event": [
         {
@@ -20385,7 +20385,7 @@
           "create-proposal"
          ]
         },
-        "description": "Memo benefit IMT29 (not configured on the platform). Type: Not configured. Expected: Rejected. Work item D-54; the message names the code"
+        "description": "Memo benefit IMT29 (not configured on the platform). Type: Not configured. Expected: Rejected; the message names the code"
        },
        "event": [
         {
@@ -20436,7 +20436,7 @@
           "quickQuote"
          ]
         },
-        "description": "Memo benefit IMT31 (not configured on the platform). Type: Not configured. Expected: Rejected. Work item D-54; the message names the code"
+        "description": "Memo benefit IMT31 (not configured on the platform). Type: Not configured. Expected: Rejected; the message names the code"
        },
        "event": [
         {
@@ -20487,7 +20487,7 @@
           "create-proposal"
          ]
         },
-        "description": "Memo benefit IMT31 (not configured on the platform). Type: Not configured. Expected: Rejected. Work item D-54; the message names the code"
+        "description": "Memo benefit IMT31 (not configured on the platform). Type: Not configured. Expected: Rejected; the message names the code"
        },
        "event": [
         {
@@ -20538,7 +20538,7 @@
           "quickQuote"
          ]
         },
-        "description": "Memo benefit IMT37 (not configured on the platform). Type: Not configured. Expected: Rejected. Work item D-54; the message names the code"
+        "description": "Memo benefit IMT37 (not configured on the platform). Type: Not configured. Expected: Rejected; the message names the code"
        },
        "event": [
         {
@@ -20589,7 +20589,7 @@
           "create-proposal"
          ]
         },
-        "description": "Memo benefit IMT37 (not configured on the platform). Type: Not configured. Expected: Rejected. Work item D-54; the message names the code"
+        "description": "Memo benefit IMT37 (not configured on the platform). Type: Not configured. Expected: Rejected; the message names the code"
        },
        "event": [
         {
@@ -20640,7 +20640,7 @@
           "quickQuote"
          ]
         },
-        "description": "Memo benefit IMT38 (not configured on the platform). Type: Not configured. Expected: Rejected. Work item D-54; the message names the code"
+        "description": "Memo benefit IMT38 (not configured on the platform). Type: Not configured. Expected: Rejected; the message names the code"
        },
        "event": [
         {
@@ -20691,7 +20691,7 @@
           "create-proposal"
          ]
         },
-        "description": "Memo benefit IMT38 (not configured on the platform). Type: Not configured. Expected: Rejected. Work item D-54; the message names the code"
+        "description": "Memo benefit IMT38 (not configured on the platform). Type: Not configured. Expected: Rejected; the message names the code"
        },
        "event": [
         {
@@ -20742,7 +20742,7 @@
           "quickQuote"
          ]
         },
-        "description": "Memo benefit IMT39 (not configured on the platform). Type: Not configured. Expected: Rejected. Work item D-54; the message names the code"
+        "description": "Memo benefit IMT39 (not configured on the platform). Type: Not configured. Expected: Rejected; the message names the code"
        },
        "event": [
         {
@@ -20793,7 +20793,7 @@
           "create-proposal"
          ]
         },
-        "description": "Memo benefit IMT39 (not configured on the platform). Type: Not configured. Expected: Rejected. Work item D-54; the message names the code"
+        "description": "Memo benefit IMT39 (not configured on the platform). Type: Not configured. Expected: Rejected; the message names the code"
        },
        "event": [
         {
@@ -20844,7 +20844,7 @@
           "quickQuote"
          ]
         },
-        "description": "Memo benefit IMT40 (not configured on the platform). Type: Not configured. Expected: Rejected. Work item D-54; the message names the code"
+        "description": "Memo benefit IMT40 (not configured on the platform). Type: Not configured. Expected: Rejected; the message names the code"
        },
        "event": [
         {
@@ -20895,7 +20895,7 @@
           "create-proposal"
          ]
         },
-        "description": "Memo benefit IMT40 (not configured on the platform). Type: Not configured. Expected: Rejected. Work item D-54; the message names the code"
+        "description": "Memo benefit IMT40 (not configured on the platform). Type: Not configured. Expected: Rejected; the message names the code"
        },
        "event": [
         {
@@ -20946,7 +20946,7 @@
           "quickQuote"
          ]
         },
-        "description": "Memo benefit LLEE (not configured on the platform). Type: Not configured. Expected: Rejected. Work item D-54; the message names the code"
+        "description": "Memo benefit LLEE (not configured on the platform). Type: Not configured. Expected: Rejected; the message names the code"
        },
        "event": [
         {
@@ -20997,7 +20997,7 @@
           "create-proposal"
          ]
         },
-        "description": "Memo benefit LLEE (not configured on the platform). Type: Not configured. Expected: Rejected. Work item D-54; the message names the code"
+        "description": "Memo benefit LLEE (not configured on the platform). Type: Not configured. Expected: Rejected; the message names the code"
        },
        "event": [
         {
@@ -21048,7 +21048,7 @@
           "quickQuote"
          ]
         },
-        "description": "Memo benefit LLDEMP (not configured on the platform). Type: Not configured. Expected: Rejected. Work item D-54; the message names the code"
+        "description": "Memo benefit LLDEMP (not configured on the platform). Type: Not configured. Expected: Rejected; the message names the code"
        },
        "event": [
         {
@@ -21099,7 +21099,7 @@
           "create-proposal"
          ]
         },
-        "description": "Memo benefit LLDEMP (not configured on the platform). Type: Not configured. Expected: Rejected. Work item D-54; the message names the code"
+        "description": "Memo benefit LLDEMP (not configured on the platform). Type: Not configured. Expected: Rejected; the message names the code"
        },
        "event": [
         {
@@ -21150,7 +21150,7 @@
           "quickQuote"
          ]
         },
-        "description": "Memo benefit ZZZZ (not configured on the platform). Type: Not configured. Expected: Rejected. Unknown code: work item D-43"
+        "description": "Memo benefit ZZZZ (not configured on the platform). Type: Not configured. Expected: Rejected. Unknown code"
        },
        "event": [
         {
@@ -21201,7 +21201,7 @@
           "create-proposal"
          ]
         },
-        "description": "Memo benefit ZZZZ (not configured on the platform). Type: Not configured. Expected: Rejected. Unknown code: work item D-43"
+        "description": "Memo benefit ZZZZ (not configured on the platform). Type: Not configured. Expected: Rejected. Unknown code"
        },
        "event": [
         {
@@ -21716,7 +21716,7 @@
             "KycDocumentUpload"
            ]
           },
-          "description": "Way 2 of KYC, instead of Redirection. The request is form data. Send the PAN, the Proof of Address type and its front and back (maximum 6 MB each). Without a PAN, attach the Form97 file and leave panNumber out. The response has the same structure as KYC Status, so the KYC Status call is optional after this. Under development: the API name, the way files are sent and the IN_KycDocType codes are not final. Set poaDocType and attach the files POADocFront and POADocBack in Postman (Body, form-data)."
+          "description": "Way 2 of KYC, instead of Redirection. The request is form data. Send the PAN, the Proof of Address type and its front and back (maximum 6 MB each). Without a PAN, attach the Form97 file and leave panNumber out. The response has the same structure as KYC Status, so the KYC Status call is optional after this. Set poaDocType (2 Aadhaar, 3 Passport, 6 Driving License Number, 7 Voter ID) and attach the files POADocFront and POADocBack in Postman (Body, form-data)."
          },
          "event": [
           {
@@ -21724,7 +21724,7 @@
            "script": {
             "type": "text/javascript",
             "exec": [
-             "if(!pm.request.body.formdata.find(function(x){return x.key==='POADocFront'&&x.src})||pm.response.code===404||pm.response.code===405||pm.response.code===400){pm.test('KYC Via Document Upload skipped: files not attached or API not deployed yet',function(){pm.expect(true).to.eql(true);});}else{",
+             "if(!pm.request.body.formdata.find(function(x){return x.key==='POADocFront'&&x.src})){pm.test('KYC Via Document Upload skipped: attach the files first',function(){pm.expect(true).to.eql(true);});}else{",
              "const j=pm.response.json();",
              "pm.test('KYC Via Document Upload returns Verified',function(){pm.expect(pm.response.code).to.eql(200);pm.expect(j.KycStatus_CodeDesc).to.eql('Verified');});}"
             ]
@@ -22291,7 +22291,7 @@
             "KycDocumentUpload"
            ]
           },
-          "description": "Way 2 of KYC, instead of Redirection. The request is form data. Send the PAN, the Proof of Address type and its front and back (maximum 6 MB each). Without a PAN, attach the Form97 file and leave panNumber out. The response has the same structure as KYC Status, so the KYC Status call is optional after this. Under development: the API name, the way files are sent and the IN_KycDocType codes are not final. Set poaDocType and attach the files POADocFront and POADocBack in Postman (Body, form-data)."
+          "description": "Way 2 of KYC, instead of Redirection. The request is form data. Send the PAN, the Proof of Address type and its front and back (maximum 6 MB each). Without a PAN, attach the Form97 file and leave panNumber out. The response has the same structure as KYC Status, so the KYC Status call is optional after this. Set poaDocType (2 Aadhaar, 3 Passport, 6 Driving License Number, 7 Voter ID) and attach the files POADocFront and POADocBack in Postman (Body, form-data)."
          },
          "event": [
           {
@@ -22299,7 +22299,7 @@
            "script": {
             "type": "text/javascript",
             "exec": [
-             "if(!pm.request.body.formdata.find(function(x){return x.key==='POADocFront'&&x.src})||pm.response.code===404||pm.response.code===405||pm.response.code===400){pm.test('KYC Via Document Upload skipped: files not attached or API not deployed yet',function(){pm.expect(true).to.eql(true);});}else{",
+             "if(!pm.request.body.formdata.find(function(x){return x.key==='POADocFront'&&x.src})){pm.test('KYC Via Document Upload skipped: attach the files first',function(){pm.expect(true).to.eql(true);});}else{",
              "const j=pm.response.json();",
              "pm.test('KYC Via Document Upload returns Verified',function(){pm.expect(pm.response.code).to.eql(200);pm.expect(j.KycStatus_CodeDesc).to.eql('Verified');});}"
             ]
@@ -22866,7 +22866,7 @@
             "KycDocumentUpload"
            ]
           },
-          "description": "Way 2 of KYC, instead of Redirection. The request is form data. Send the PAN, the Proof of Address type and its front and back (maximum 6 MB each). Without a PAN, attach the Form97 file and leave panNumber out. The response has the same structure as KYC Status, so the KYC Status call is optional after this. Under development: the API name, the way files are sent and the IN_KycDocType codes are not final. Set poaDocType and attach the files POADocFront and POADocBack in Postman (Body, form-data)."
+          "description": "Way 2 of KYC, instead of Redirection. The request is form data. Send the PAN, the Proof of Address type and its front and back (maximum 6 MB each). Without a PAN, attach the Form97 file and leave panNumber out. The response has the same structure as KYC Status, so the KYC Status call is optional after this. Set poaDocType (2 Aadhaar, 3 Passport, 6 Driving License Number, 7 Voter ID) and attach the files POADocFront and POADocBack in Postman (Body, form-data)."
          },
          "event": [
           {
@@ -22874,7 +22874,7 @@
            "script": {
             "type": "text/javascript",
             "exec": [
-             "if(!pm.request.body.formdata.find(function(x){return x.key==='POADocFront'&&x.src})||pm.response.code===404||pm.response.code===405||pm.response.code===400){pm.test('KYC Via Document Upload skipped: files not attached or API not deployed yet',function(){pm.expect(true).to.eql(true);});}else{",
+             "if(!pm.request.body.formdata.find(function(x){return x.key==='POADocFront'&&x.src})){pm.test('KYC Via Document Upload skipped: attach the files first',function(){pm.expect(true).to.eql(true);});}else{",
              "const j=pm.response.json();",
              "pm.test('KYC Via Document Upload returns Verified',function(){pm.expect(pm.response.code).to.eql(200);pm.expect(j.KycStatus_CodeDesc).to.eql('Verified');});}"
             ]
@@ -23441,7 +23441,7 @@
             "KycDocumentUpload"
            ]
           },
-          "description": "Way 2 of KYC, instead of Redirection. The request is form data. Send the PAN, the Proof of Address type and its front and back (maximum 6 MB each). Without a PAN, attach the Form97 file and leave panNumber out. The response has the same structure as KYC Status, so the KYC Status call is optional after this. Under development: the API name, the way files are sent and the IN_KycDocType codes are not final. Set poaDocType and attach the files POADocFront and POADocBack in Postman (Body, form-data)."
+          "description": "Way 2 of KYC, instead of Redirection. The request is form data. Send the PAN, the Proof of Address type and its front and back (maximum 6 MB each). Without a PAN, attach the Form97 file and leave panNumber out. The response has the same structure as KYC Status, so the KYC Status call is optional after this. Set poaDocType (2 Aadhaar, 3 Passport, 6 Driving License Number, 7 Voter ID) and attach the files POADocFront and POADocBack in Postman (Body, form-data)."
          },
          "event": [
           {
@@ -23449,7 +23449,7 @@
            "script": {
             "type": "text/javascript",
             "exec": [
-             "if(!pm.request.body.formdata.find(function(x){return x.key==='POADocFront'&&x.src})||pm.response.code===404||pm.response.code===405||pm.response.code===400){pm.test('KYC Via Document Upload skipped: files not attached or API not deployed yet',function(){pm.expect(true).to.eql(true);});}else{",
+             "if(!pm.request.body.formdata.find(function(x){return x.key==='POADocFront'&&x.src})){pm.test('KYC Via Document Upload skipped: attach the files first',function(){pm.expect(true).to.eql(true);});}else{",
              "const j=pm.response.json();",
              "pm.test('KYC Via Document Upload returns Verified',function(){pm.expect(pm.response.code).to.eql(200);pm.expect(j.KycStatus_CodeDesc).to.eql('Verified');});}"
             ]
@@ -24016,7 +24016,7 @@
             "KycDocumentUpload"
            ]
           },
-          "description": "Way 2 of KYC, instead of Redirection. The request is form data. Send the PAN, the Proof of Address type and its front and back (maximum 6 MB each). Without a PAN, attach the Form97 file and leave panNumber out. The response has the same structure as KYC Status, so the KYC Status call is optional after this. Under development: the API name, the way files are sent and the IN_KycDocType codes are not final. Set poaDocType and attach the files POADocFront and POADocBack in Postman (Body, form-data)."
+          "description": "Way 2 of KYC, instead of Redirection. The request is form data. Send the PAN, the Proof of Address type and its front and back (maximum 6 MB each). Without a PAN, attach the Form97 file and leave panNumber out. The response has the same structure as KYC Status, so the KYC Status call is optional after this. Set poaDocType (2 Aadhaar, 3 Passport, 6 Driving License Number, 7 Voter ID) and attach the files POADocFront and POADocBack in Postman (Body, form-data)."
          },
          "event": [
           {
@@ -24024,7 +24024,7 @@
            "script": {
             "type": "text/javascript",
             "exec": [
-             "if(!pm.request.body.formdata.find(function(x){return x.key==='POADocFront'&&x.src})||pm.response.code===404||pm.response.code===405||pm.response.code===400){pm.test('KYC Via Document Upload skipped: files not attached or API not deployed yet',function(){pm.expect(true).to.eql(true);});}else{",
+             "if(!pm.request.body.formdata.find(function(x){return x.key==='POADocFront'&&x.src})){pm.test('KYC Via Document Upload skipped: attach the files first',function(){pm.expect(true).to.eql(true);});}else{",
              "const j=pm.response.json();",
              "pm.test('KYC Via Document Upload returns Verified',function(){pm.expect(pm.response.code).to.eql(200);pm.expect(j.KycStatus_CodeDesc).to.eql('Verified');});}"
             ]
@@ -24591,7 +24591,7 @@
             "KycDocumentUpload"
            ]
           },
-          "description": "Way 2 of KYC, instead of Redirection. The request is form data. Send the PAN, the Proof of Address type and its front and back (maximum 6 MB each). Without a PAN, attach the Form97 file and leave panNumber out. The response has the same structure as KYC Status, so the KYC Status call is optional after this. Under development: the API name, the way files are sent and the IN_KycDocType codes are not final. Set poaDocType and attach the files POADocFront and POADocBack in Postman (Body, form-data)."
+          "description": "Way 2 of KYC, instead of Redirection. The request is form data. Send the PAN, the Proof of Address type and its front and back (maximum 6 MB each). Without a PAN, attach the Form97 file and leave panNumber out. The response has the same structure as KYC Status, so the KYC Status call is optional after this. Set poaDocType (2 Aadhaar, 3 Passport, 6 Driving License Number, 7 Voter ID) and attach the files POADocFront and POADocBack in Postman (Body, form-data)."
          },
          "event": [
           {
@@ -24599,7 +24599,7 @@
            "script": {
             "type": "text/javascript",
             "exec": [
-             "if(!pm.request.body.formdata.find(function(x){return x.key==='POADocFront'&&x.src})||pm.response.code===404||pm.response.code===405||pm.response.code===400){pm.test('KYC Via Document Upload skipped: files not attached or API not deployed yet',function(){pm.expect(true).to.eql(true);});}else{",
+             "if(!pm.request.body.formdata.find(function(x){return x.key==='POADocFront'&&x.src})){pm.test('KYC Via Document Upload skipped: attach the files first',function(){pm.expect(true).to.eql(true);});}else{",
              "const j=pm.response.json();",
              "pm.test('KYC Via Document Upload returns Verified',function(){pm.expect(pm.response.code).to.eql(200);pm.expect(j.KycStatus_CodeDesc).to.eql('Verified');});}"
             ]
@@ -26451,7 +26451,7 @@
           "quickQuote"
          ]
         },
-        "description": "MOTORTP missing. Type: Mandatory cover. Expected: Rejected. Work item D-40"
+        "description": "MOTORTP missing. Type: Mandatory cover. Expected: Rejected"
        },
        "event": [
         {
@@ -26502,7 +26502,7 @@
           "create-proposal"
          ]
         },
-        "description": "MOTORTP missing. Type: Mandatory cover. Expected: Rejected. Work item D-40"
+        "description": "MOTORTP missing. Type: Mandatory cover. Expected: Rejected"
        },
        "event": [
         {
@@ -26553,7 +26553,7 @@
           "quickQuote"
          ]
         },
-        "description": "BASICTP missing inside MOTORTP. Type: Mandatory cover. Expected: Rejected. Work item D-40"
+        "description": "BASICTP missing inside MOTORTP. Type: Mandatory cover. Expected: Rejected"
        },
        "event": [
         {
@@ -26604,7 +26604,7 @@
           "create-proposal"
          ]
         },
-        "description": "BASICTP missing inside MOTORTP. Type: Mandatory cover. Expected: Rejected. Work item D-40"
+        "description": "BASICTP missing inside MOTORTP. Type: Mandatory cover. Expected: Rejected"
        },
        "event": [
         {
@@ -26757,7 +26757,7 @@
           "quickQuote"
          ]
         },
-        "description": "PACOD sent twice. Type: Duplicate. Expected: Rejected. Work item D-42"
+        "description": "PACOD sent twice. Type: Duplicate. Expected: Rejected"
        },
        "event": [
         {
@@ -26808,7 +26808,7 @@
           "create-proposal"
          ]
         },
-        "description": "PACOD sent twice. Type: Duplicate. Expected: Rejected. Work item D-42"
+        "description": "PACOD sent twice. Type: Duplicate. Expected: Rejected"
        },
        "event": [
         {
@@ -26859,7 +26859,7 @@
           "quickQuote"
          ]
         },
-        "description": "IMT20 sent twice inside MOTORTP. Type: Duplicate. Expected: Rejected. Work item D-42"
+        "description": "IMT20 sent twice inside MOTORTP. Type: Duplicate. Expected: Rejected"
        },
        "event": [
         {
@@ -26910,7 +26910,7 @@
           "create-proposal"
          ]
         },
-        "description": "IMT20 sent twice inside MOTORTP. Type: Duplicate. Expected: Rejected. Work item D-42"
+        "description": "IMT20 sent twice inside MOTORTP. Type: Duplicate. Expected: Rejected"
        },
        "event": [
         {
@@ -26961,7 +26961,7 @@
           "quickQuote"
          ]
         },
-        "description": "PACOD SumInsured 1000000. Type: PACOD. Expected: Rejected. Work item D-41"
+        "description": "PACOD SumInsured 1000000. Type: PACOD. Expected: Rejected"
        },
        "event": [
         {
@@ -27012,7 +27012,7 @@
           "create-proposal"
          ]
         },
-        "description": "PACOD SumInsured 1000000. Type: PACOD. Expected: Rejected. Work item D-41"
+        "description": "PACOD SumInsured 1000000. Type: PACOD. Expected: Rejected"
        },
        "event": [
         {
@@ -27165,7 +27165,7 @@
           "quickQuote"
          ]
         },
-        "description": "ADPACOD SumInsured 1000000. Type: ADPACOD. Expected: Rejected. Work item D-41"
+        "description": "ADPACOD SumInsured 1000000. Type: ADPACOD. Expected: Rejected"
        },
        "event": [
         {
@@ -27216,7 +27216,7 @@
           "create-proposal"
          ]
         },
-        "description": "ADPACOD SumInsured 1000000. Type: ADPACOD. Expected: Rejected. Work item D-41"
+        "description": "ADPACOD SumInsured 1000000. Type: ADPACOD. Expected: Rejected"
        },
        "event": [
         {
@@ -27267,7 +27267,7 @@
           "quickQuote"
          ]
         },
-        "description": "ADPACOD without SumInsured. Type: ADPACOD. Expected: Rejected. Work item D-44 for PCV"
+        "description": "ADPACOD without SumInsured. Type: ADPACOD. Expected: Rejected"
        },
        "event": [
         {
@@ -27318,7 +27318,7 @@
           "create-proposal"
          ]
         },
-        "description": "ADPACOD without SumInsured. Type: ADPACOD. Expected: Rejected. Work item D-44 for PCV"
+        "description": "ADPACOD without SumInsured. Type: ADPACOD. Expected: Rejected"
        },
        "event": [
         {
@@ -27369,7 +27369,7 @@
           "quickQuote"
          ]
         },
-        "description": "ADPACOD without PACOD (CPAOwnerDriverCover N). Type: ADPACOD. Expected: Accepted or rejected; record the behaviour. The additional cover depends on the owner-driver cover"
+        "description": "ADPACOD without PACOD (CPAOwnerDriverCover N). Type: ADPACOD. Expected: Accepted or rejected. The additional cover depends on the owner-driver cover"
        },
        "event": [
         {
@@ -27420,7 +27420,7 @@
           "create-proposal"
          ]
         },
-        "description": "ADPACOD without PACOD (CPAOwnerDriverCover N). Type: ADPACOD. Expected: Accepted or rejected; record the behaviour. The additional cover depends on the owner-driver cover"
+        "description": "ADPACOD without PACOD (CPAOwnerDriverCover N). Type: ADPACOD. Expected: Accepted or rejected. The additional cover depends on the owner-driver cover"
        },
        "event": [
         {
@@ -27471,7 +27471,7 @@
           "quickQuote"
          ]
         },
-        "description": "IMT45 sent with a field (not needed). Type: IMT45. Expected: Accepted or rejected; record the behaviour. "
+        "description": "IMT45 sent with a field (not needed). Type: IMT45. Expected: Accepted or rejected. "
        },
        "event": [
         {
@@ -27522,7 +27522,7 @@
           "create-proposal"
          ]
         },
-        "description": "IMT45 sent with a field (not needed). Type: IMT45. Expected: Accepted or rejected; record the behaviour. "
+        "description": "IMT45 sent with a field (not needed). Type: IMT45. Expected: Accepted or rejected. "
        },
        "event": [
         {
@@ -27573,7 +27573,7 @@
           "quickQuote"
          ]
         },
-        "description": "PAOCC on GCV (PCAR and P2W cover only). Type: Not offered. Expected: Rejected. Work item D-43"
+        "description": "PAOCC on GCV (PCAR and P2W cover only). Type: Not offered. Expected: Rejected"
        },
        "event": [
         {
@@ -27624,7 +27624,7 @@
           "create-proposal"
          ]
         },
-        "description": "PAOCC on GCV (PCAR and P2W cover only). Type: Not offered. Expected: Rejected. Work item D-43"
+        "description": "PAOCC on GCV (PCAR and P2W cover only). Type: Not offered. Expected: Rejected"
        },
        "event": [
         {
@@ -27675,7 +27675,7 @@
           "quickQuote"
          ]
         },
-        "description": "ADPAPAS on GCV (PCV cover only). Type: Not offered. Expected: Rejected. Work item D-43"
+        "description": "ADPAPAS on GCV (PCV cover only). Type: Not offered. Expected: Rejected"
        },
        "event": [
         {
@@ -27726,7 +27726,7 @@
           "create-proposal"
          ]
         },
-        "description": "ADPAPAS on GCV (PCV cover only). Type: Not offered. Expected: Rejected. Work item D-43"
+        "description": "ADPAPAS on GCV (PCV cover only). Type: Not offered. Expected: Rejected"
        },
        "event": [
         {
@@ -27777,7 +27777,7 @@
           "quickQuote"
          ]
         },
-        "description": "Memo benefit IMT17 (not configured on the platform). Type: Not configured. Expected: Rejected. Work item D-54; the message names the code"
+        "description": "Memo benefit IMT17 (not configured on the platform). Type: Not configured. Expected: Rejected; the message names the code"
        },
        "event": [
         {
@@ -27828,7 +27828,7 @@
           "create-proposal"
          ]
         },
-        "description": "Memo benefit IMT17 (not configured on the platform). Type: Not configured. Expected: Rejected. Work item D-54; the message names the code"
+        "description": "Memo benefit IMT17 (not configured on the platform). Type: Not configured. Expected: Rejected; the message names the code"
        },
        "event": [
         {
@@ -27879,7 +27879,7 @@
           "quickQuote"
          ]
         },
-        "description": "Memo benefit IMT28 (not configured on the platform). Type: Not configured. Expected: Rejected. Work item D-54; the message names the code"
+        "description": "Memo benefit IMT28 (not configured on the platform). Type: Not configured. Expected: Rejected; the message names the code"
        },
        "event": [
         {
@@ -27930,7 +27930,7 @@
           "create-proposal"
          ]
         },
-        "description": "Memo benefit IMT28 (not configured on the platform). Type: Not configured. Expected: Rejected. Work item D-54; the message names the code"
+        "description": "Memo benefit IMT28 (not configured on the platform). Type: Not configured. Expected: Rejected; the message names the code"
        },
        "event": [
         {
@@ -27981,7 +27981,7 @@
           "quickQuote"
          ]
         },
-        "description": "Memo benefit IMT29 (not configured on the platform). Type: Not configured. Expected: Rejected. Work item D-54; the message names the code"
+        "description": "Memo benefit IMT29 (not configured on the platform). Type: Not configured. Expected: Rejected; the message names the code"
        },
        "event": [
         {
@@ -28032,7 +28032,7 @@
           "create-proposal"
          ]
         },
-        "description": "Memo benefit IMT29 (not configured on the platform). Type: Not configured. Expected: Rejected. Work item D-54; the message names the code"
+        "description": "Memo benefit IMT29 (not configured on the platform). Type: Not configured. Expected: Rejected; the message names the code"
        },
        "event": [
         {
@@ -28083,7 +28083,7 @@
           "quickQuote"
          ]
         },
-        "description": "Memo benefit IMT31 (not configured on the platform). Type: Not configured. Expected: Rejected. Work item D-54; the message names the code"
+        "description": "Memo benefit IMT31 (not configured on the platform). Type: Not configured. Expected: Rejected; the message names the code"
        },
        "event": [
         {
@@ -28134,7 +28134,7 @@
           "create-proposal"
          ]
         },
-        "description": "Memo benefit IMT31 (not configured on the platform). Type: Not configured. Expected: Rejected. Work item D-54; the message names the code"
+        "description": "Memo benefit IMT31 (not configured on the platform). Type: Not configured. Expected: Rejected; the message names the code"
        },
        "event": [
         {
@@ -28185,7 +28185,7 @@
           "quickQuote"
          ]
         },
-        "description": "Memo benefit IMT37 (not configured on the platform). Type: Not configured. Expected: Rejected. Work item D-54; the message names the code"
+        "description": "Memo benefit IMT37 (not configured on the platform). Type: Not configured. Expected: Rejected; the message names the code"
        },
        "event": [
         {
@@ -28236,7 +28236,7 @@
           "create-proposal"
          ]
         },
-        "description": "Memo benefit IMT37 (not configured on the platform). Type: Not configured. Expected: Rejected. Work item D-54; the message names the code"
+        "description": "Memo benefit IMT37 (not configured on the platform). Type: Not configured. Expected: Rejected; the message names the code"
        },
        "event": [
         {
@@ -28287,7 +28287,7 @@
           "quickQuote"
          ]
         },
-        "description": "Memo benefit IMT38 (not configured on the platform). Type: Not configured. Expected: Rejected. Work item D-54; the message names the code"
+        "description": "Memo benefit IMT38 (not configured on the platform). Type: Not configured. Expected: Rejected; the message names the code"
        },
        "event": [
         {
@@ -28338,7 +28338,7 @@
           "create-proposal"
          ]
         },
-        "description": "Memo benefit IMT38 (not configured on the platform). Type: Not configured. Expected: Rejected. Work item D-54; the message names the code"
+        "description": "Memo benefit IMT38 (not configured on the platform). Type: Not configured. Expected: Rejected; the message names the code"
        },
        "event": [
         {
@@ -28389,7 +28389,7 @@
           "quickQuote"
          ]
         },
-        "description": "Memo benefit IMT39 (not configured on the platform). Type: Not configured. Expected: Rejected. Work item D-54; the message names the code"
+        "description": "Memo benefit IMT39 (not configured on the platform). Type: Not configured. Expected: Rejected; the message names the code"
        },
        "event": [
         {
@@ -28440,7 +28440,7 @@
           "create-proposal"
          ]
         },
-        "description": "Memo benefit IMT39 (not configured on the platform). Type: Not configured. Expected: Rejected. Work item D-54; the message names the code"
+        "description": "Memo benefit IMT39 (not configured on the platform). Type: Not configured. Expected: Rejected; the message names the code"
        },
        "event": [
         {
@@ -28491,7 +28491,7 @@
           "quickQuote"
          ]
         },
-        "description": "Memo benefit IMT40 (not configured on the platform). Type: Not configured. Expected: Rejected. Work item D-54; the message names the code"
+        "description": "Memo benefit IMT40 (not configured on the platform). Type: Not configured. Expected: Rejected; the message names the code"
        },
        "event": [
         {
@@ -28542,7 +28542,7 @@
           "create-proposal"
          ]
         },
-        "description": "Memo benefit IMT40 (not configured on the platform). Type: Not configured. Expected: Rejected. Work item D-54; the message names the code"
+        "description": "Memo benefit IMT40 (not configured on the platform). Type: Not configured. Expected: Rejected; the message names the code"
        },
        "event": [
         {
@@ -28593,7 +28593,7 @@
           "quickQuote"
          ]
         },
-        "description": "Memo benefit LLEE (not configured on the platform). Type: Not configured. Expected: Rejected. Work item D-54; the message names the code"
+        "description": "Memo benefit LLEE (not configured on the platform). Type: Not configured. Expected: Rejected; the message names the code"
        },
        "event": [
         {
@@ -28644,7 +28644,7 @@
           "create-proposal"
          ]
         },
-        "description": "Memo benefit LLEE (not configured on the platform). Type: Not configured. Expected: Rejected. Work item D-54; the message names the code"
+        "description": "Memo benefit LLEE (not configured on the platform). Type: Not configured. Expected: Rejected; the message names the code"
        },
        "event": [
         {
@@ -28695,7 +28695,7 @@
           "quickQuote"
          ]
         },
-        "description": "Memo benefit LLDEMP (not configured on the platform). Type: Not configured. Expected: Rejected. Work item D-54; the message names the code"
+        "description": "Memo benefit LLDEMP (not configured on the platform). Type: Not configured. Expected: Rejected; the message names the code"
        },
        "event": [
         {
@@ -28746,7 +28746,7 @@
           "create-proposal"
          ]
         },
-        "description": "Memo benefit LLDEMP (not configured on the platform). Type: Not configured. Expected: Rejected. Work item D-54; the message names the code"
+        "description": "Memo benefit LLDEMP (not configured on the platform). Type: Not configured. Expected: Rejected; the message names the code"
        },
        "event": [
         {
@@ -28797,7 +28797,7 @@
           "quickQuote"
          ]
         },
-        "description": "Memo benefit ZZZZ (not configured on the platform). Type: Not configured. Expected: Rejected. Unknown code: work item D-43"
+        "description": "Memo benefit ZZZZ (not configured on the platform). Type: Not configured. Expected: Rejected. Unknown code"
        },
        "event": [
         {
@@ -28848,7 +28848,7 @@
           "create-proposal"
          ]
         },
-        "description": "Memo benefit ZZZZ (not configured on the platform). Type: Not configured. Expected: Rejected. Unknown code: work item D-43"
+        "description": "Memo benefit ZZZZ (not configured on the platform). Type: Not configured. Expected: Rejected. Unknown code"
        },
        "event": [
         {
@@ -29363,7 +29363,7 @@
             "KycDocumentUpload"
            ]
           },
-          "description": "Way 2 of KYC, instead of Redirection. The request is form data. Send the PAN, the Proof of Address type and its front and back (maximum 6 MB each). Without a PAN, attach the Form97 file and leave panNumber out. The response has the same structure as KYC Status, so the KYC Status call is optional after this. Under development: the API name, the way files are sent and the IN_KycDocType codes are not final. Set poaDocType and attach the files POADocFront and POADocBack in Postman (Body, form-data)."
+          "description": "Way 2 of KYC, instead of Redirection. The request is form data. Send the PAN, the Proof of Address type and its front and back (maximum 6 MB each). Without a PAN, attach the Form97 file and leave panNumber out. The response has the same structure as KYC Status, so the KYC Status call is optional after this. Set poaDocType (2 Aadhaar, 3 Passport, 6 Driving License Number, 7 Voter ID) and attach the files POADocFront and POADocBack in Postman (Body, form-data)."
          },
          "event": [
           {
@@ -29371,7 +29371,7 @@
            "script": {
             "type": "text/javascript",
             "exec": [
-             "if(!pm.request.body.formdata.find(function(x){return x.key==='POADocFront'&&x.src})||pm.response.code===404||pm.response.code===405||pm.response.code===400){pm.test('KYC Via Document Upload skipped: files not attached or API not deployed yet',function(){pm.expect(true).to.eql(true);});}else{",
+             "if(!pm.request.body.formdata.find(function(x){return x.key==='POADocFront'&&x.src})){pm.test('KYC Via Document Upload skipped: attach the files first',function(){pm.expect(true).to.eql(true);});}else{",
              "const j=pm.response.json();",
              "pm.test('KYC Via Document Upload returns Verified',function(){pm.expect(pm.response.code).to.eql(200);pm.expect(j.KycStatus_CodeDesc).to.eql('Verified');});}"
             ]
@@ -29938,7 +29938,7 @@
             "KycDocumentUpload"
            ]
           },
-          "description": "Way 2 of KYC, instead of Redirection. The request is form data. Send the PAN, the Proof of Address type and its front and back (maximum 6 MB each). Without a PAN, attach the Form97 file and leave panNumber out. The response has the same structure as KYC Status, so the KYC Status call is optional after this. Under development: the API name, the way files are sent and the IN_KycDocType codes are not final. Set poaDocType and attach the files POADocFront and POADocBack in Postman (Body, form-data)."
+          "description": "Way 2 of KYC, instead of Redirection. The request is form data. Send the PAN, the Proof of Address type and its front and back (maximum 6 MB each). Without a PAN, attach the Form97 file and leave panNumber out. The response has the same structure as KYC Status, so the KYC Status call is optional after this. Set poaDocType (2 Aadhaar, 3 Passport, 6 Driving License Number, 7 Voter ID) and attach the files POADocFront and POADocBack in Postman (Body, form-data)."
          },
          "event": [
           {
@@ -29946,7 +29946,7 @@
            "script": {
             "type": "text/javascript",
             "exec": [
-             "if(!pm.request.body.formdata.find(function(x){return x.key==='POADocFront'&&x.src})||pm.response.code===404||pm.response.code===405||pm.response.code===400){pm.test('KYC Via Document Upload skipped: files not attached or API not deployed yet',function(){pm.expect(true).to.eql(true);});}else{",
+             "if(!pm.request.body.formdata.find(function(x){return x.key==='POADocFront'&&x.src})){pm.test('KYC Via Document Upload skipped: attach the files first',function(){pm.expect(true).to.eql(true);});}else{",
              "const j=pm.response.json();",
              "pm.test('KYC Via Document Upload returns Verified',function(){pm.expect(pm.response.code).to.eql(200);pm.expect(j.KycStatus_CodeDesc).to.eql('Verified');});}"
             ]
@@ -30513,7 +30513,7 @@
             "KycDocumentUpload"
            ]
           },
-          "description": "Way 2 of KYC, instead of Redirection. The request is form data. Send the PAN, the Proof of Address type and its front and back (maximum 6 MB each). Without a PAN, attach the Form97 file and leave panNumber out. The response has the same structure as KYC Status, so the KYC Status call is optional after this. Under development: the API name, the way files are sent and the IN_KycDocType codes are not final. Set poaDocType and attach the files POADocFront and POADocBack in Postman (Body, form-data)."
+          "description": "Way 2 of KYC, instead of Redirection. The request is form data. Send the PAN, the Proof of Address type and its front and back (maximum 6 MB each). Without a PAN, attach the Form97 file and leave panNumber out. The response has the same structure as KYC Status, so the KYC Status call is optional after this. Set poaDocType (2 Aadhaar, 3 Passport, 6 Driving License Number, 7 Voter ID) and attach the files POADocFront and POADocBack in Postman (Body, form-data)."
          },
          "event": [
           {
@@ -30521,7 +30521,7 @@
            "script": {
             "type": "text/javascript",
             "exec": [
-             "if(!pm.request.body.formdata.find(function(x){return x.key==='POADocFront'&&x.src})||pm.response.code===404||pm.response.code===405||pm.response.code===400){pm.test('KYC Via Document Upload skipped: files not attached or API not deployed yet',function(){pm.expect(true).to.eql(true);});}else{",
+             "if(!pm.request.body.formdata.find(function(x){return x.key==='POADocFront'&&x.src})){pm.test('KYC Via Document Upload skipped: attach the files first',function(){pm.expect(true).to.eql(true);});}else{",
              "const j=pm.response.json();",
              "pm.test('KYC Via Document Upload returns Verified',function(){pm.expect(pm.response.code).to.eql(200);pm.expect(j.KycStatus_CodeDesc).to.eql('Verified');});}"
             ]
@@ -31088,7 +31088,7 @@
             "KycDocumentUpload"
            ]
           },
-          "description": "Way 2 of KYC, instead of Redirection. The request is form data. Send the PAN, the Proof of Address type and its front and back (maximum 6 MB each). Without a PAN, attach the Form97 file and leave panNumber out. The response has the same structure as KYC Status, so the KYC Status call is optional after this. Under development: the API name, the way files are sent and the IN_KycDocType codes are not final. Set poaDocType and attach the files POADocFront and POADocBack in Postman (Body, form-data)."
+          "description": "Way 2 of KYC, instead of Redirection. The request is form data. Send the PAN, the Proof of Address type and its front and back (maximum 6 MB each). Without a PAN, attach the Form97 file and leave panNumber out. The response has the same structure as KYC Status, so the KYC Status call is optional after this. Set poaDocType (2 Aadhaar, 3 Passport, 6 Driving License Number, 7 Voter ID) and attach the files POADocFront and POADocBack in Postman (Body, form-data)."
          },
          "event": [
           {
@@ -31096,7 +31096,7 @@
            "script": {
             "type": "text/javascript",
             "exec": [
-             "if(!pm.request.body.formdata.find(function(x){return x.key==='POADocFront'&&x.src})||pm.response.code===404||pm.response.code===405||pm.response.code===400){pm.test('KYC Via Document Upload skipped: files not attached or API not deployed yet',function(){pm.expect(true).to.eql(true);});}else{",
+             "if(!pm.request.body.formdata.find(function(x){return x.key==='POADocFront'&&x.src})){pm.test('KYC Via Document Upload skipped: attach the files first',function(){pm.expect(true).to.eql(true);});}else{",
              "const j=pm.response.json();",
              "pm.test('KYC Via Document Upload returns Verified',function(){pm.expect(pm.response.code).to.eql(200);pm.expect(j.KycStatus_CodeDesc).to.eql('Verified');});}"
             ]
@@ -31663,7 +31663,7 @@
             "KycDocumentUpload"
            ]
           },
-          "description": "Way 2 of KYC, instead of Redirection. The request is form data. Send the PAN, the Proof of Address type and its front and back (maximum 6 MB each). Without a PAN, attach the Form97 file and leave panNumber out. The response has the same structure as KYC Status, so the KYC Status call is optional after this. Under development: the API name, the way files are sent and the IN_KycDocType codes are not final. Set poaDocType and attach the files POADocFront and POADocBack in Postman (Body, form-data)."
+          "description": "Way 2 of KYC, instead of Redirection. The request is form data. Send the PAN, the Proof of Address type and its front and back (maximum 6 MB each). Without a PAN, attach the Form97 file and leave panNumber out. The response has the same structure as KYC Status, so the KYC Status call is optional after this. Set poaDocType (2 Aadhaar, 3 Passport, 6 Driving License Number, 7 Voter ID) and attach the files POADocFront and POADocBack in Postman (Body, form-data)."
          },
          "event": [
           {
@@ -31671,7 +31671,7 @@
            "script": {
             "type": "text/javascript",
             "exec": [
-             "if(!pm.request.body.formdata.find(function(x){return x.key==='POADocFront'&&x.src})||pm.response.code===404||pm.response.code===405||pm.response.code===400){pm.test('KYC Via Document Upload skipped: files not attached or API not deployed yet',function(){pm.expect(true).to.eql(true);});}else{",
+             "if(!pm.request.body.formdata.find(function(x){return x.key==='POADocFront'&&x.src})){pm.test('KYC Via Document Upload skipped: attach the files first',function(){pm.expect(true).to.eql(true);});}else{",
              "const j=pm.response.json();",
              "pm.test('KYC Via Document Upload returns Verified',function(){pm.expect(pm.response.code).to.eql(200);pm.expect(j.KycStatus_CodeDesc).to.eql('Verified');});}"
             ]
@@ -32238,7 +32238,7 @@
             "KycDocumentUpload"
            ]
           },
-          "description": "Way 2 of KYC, instead of Redirection. The request is form data. Send the PAN, the Proof of Address type and its front and back (maximum 6 MB each). Without a PAN, attach the Form97 file and leave panNumber out. The response has the same structure as KYC Status, so the KYC Status call is optional after this. Under development: the API name, the way files are sent and the IN_KycDocType codes are not final. Set poaDocType and attach the files POADocFront and POADocBack in Postman (Body, form-data)."
+          "description": "Way 2 of KYC, instead of Redirection. The request is form data. Send the PAN, the Proof of Address type and its front and back (maximum 6 MB each). Without a PAN, attach the Form97 file and leave panNumber out. The response has the same structure as KYC Status, so the KYC Status call is optional after this. Set poaDocType (2 Aadhaar, 3 Passport, 6 Driving License Number, 7 Voter ID) and attach the files POADocFront and POADocBack in Postman (Body, form-data)."
          },
          "event": [
           {
@@ -32246,7 +32246,7 @@
            "script": {
             "type": "text/javascript",
             "exec": [
-             "if(!pm.request.body.formdata.find(function(x){return x.key==='POADocFront'&&x.src})||pm.response.code===404||pm.response.code===405||pm.response.code===400){pm.test('KYC Via Document Upload skipped: files not attached or API not deployed yet',function(){pm.expect(true).to.eql(true);});}else{",
+             "if(!pm.request.body.formdata.find(function(x){return x.key==='POADocFront'&&x.src})){pm.test('KYC Via Document Upload skipped: attach the files first',function(){pm.expect(true).to.eql(true);});}else{",
              "const j=pm.response.json();",
              "pm.test('KYC Via Document Upload returns Verified',function(){pm.expect(pm.response.code).to.eql(200);pm.expect(j.KycStatus_CodeDesc).to.eql('Verified');});}"
             ]

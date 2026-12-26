@@ -1,6 +1,6 @@
 {
-  "_format": "multipart/form-data",
-  "text fields": {
+  "contentType": "multipart/form-data",
+  "fields": {
     "sourceType": "AP",
     "partyIndicator": "N",
     "partyType": "IND",
@@ -8,10 +8,10 @@
     "partyName": "AITest NUVAYV",
     "DateOfBirth": "",
     "panNumber": "HQQFR2288U",
-    "POADocType": "<IN_KycDocType code>"
+    "POADocType": "2"
   },
-  "file fields": {
-    "POADocFront": "Proof of Address front image or PDF, maximum 6 MB",
-    "POADocBack": "Proof of Address back image or PDF, maximum 6 MB"
+  "files": {
+    "POADocFront": "aadhaar_front.jpg",
+    "POADocBack": "aadhaar_back.jpg"
   }
 }

@@ -1,0 +1,17 @@
+{
+  "contentType": "multipart/form-data",
+  "fields": {
+    "sourceType": "AP",
+    "partyIndicator": "N",
+    "partyType": "IND",
+    "proposalNo": "PQ-1106-26-00048844",
+    "partyName": "AITest NUVAYV",
+    "DateOfBirth": "02-02-2000",
+    "panNumber": "ABCDE12345",
+    "POADocType": "2"
+  },
+  "files": {
+    "POADocFront": "aadhaar_front.jpg",
+    "POADocBack": "aadhaar_back.jpg"
+  }
+}

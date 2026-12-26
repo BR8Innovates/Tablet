@@ -73,7 +73,7 @@ All calls are `POST {baseUrl}/api/{tenant}/api-orchestration/v1/flow/partner/<na
 | 3 | `create-proposal` | Saves the proposal and returns `ProposalNo` |
 | 4 | `KycInitiate` | KYC Way 1: starts KYC by redirection and returns a URL |
 | 5 | `kycStatus` | Returns the KYC result after the redirection |
-| 5a | KYC Via Document Upload (under development) | KYC Way 2: a form-data request (multipart) with the PAN or the Form 97 file and the Proof of Address front and back; the response carries the KYC status, so `kycStatus` is optional |
+| 5a | KYC Via Document Upload | KYC Way 2: a form-data request (multipart) with the PAN or the Form 97 file and the Proof of Address front and back; the response carries the KYC status, so `kycStatus` is optional |
 | 6 | `proposal` | Submits the proposal and sets the payment mode |
 | 7 | `partnerPGPayment` | Reports the payment collected on your gateway (PayModeCode 140) |
 | 8 | `policyStatus` | Returns the proposal and policy status and `PolicyNo` |
