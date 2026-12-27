@@ -5,7 +5,8 @@
     "partyIndicator": "N",
     "partyType": "IND",
     "proposalNo": "PQ-1204-26-00038410",
-    "partyName": "Unknown Person",
+    "firstName": "Unknown",
+    "lastName": "Person",
     "DateOfBirth": "02-02-2000",
     "panNumber": "HQQFR2288U",
     "POADocType": "2"

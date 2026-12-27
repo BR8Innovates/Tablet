@@ -328,7 +328,8 @@ PCAR sample data. Dates: `tpStart` = T+3, `tpEnd` = tpStart + 1 year - 1 day at 
   "partyIndicator": "N",
   "partyType": "IND",
   "proposalNo": "{{proposalNo}}",
-  "partyName": "Test Customer",
+  "firstName": "Test",
+  "lastName": "Customer",
   "panNumber": "ABCDE1234F",
   "redirectUrl": "https://partner.example.com/kyc-return",
   "gstin": "27ABCDE1234F1Z5"

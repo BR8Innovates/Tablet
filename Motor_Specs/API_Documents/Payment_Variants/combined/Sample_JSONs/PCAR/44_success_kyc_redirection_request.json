@@ -3,7 +3,8 @@
   "partyIndicator": "N",
   "partyType": "IND",
   "proposalNo": "PQ-1005-26-00048532",
-  "partyName": "AITest NUVAYV",
+  "firstName": "AITest",
+  "lastName": "NUVAYV",
   "panNumber": "HQQFR2288U",
   "returnUrl": "https://partner.example.com/kyc-return"
 }

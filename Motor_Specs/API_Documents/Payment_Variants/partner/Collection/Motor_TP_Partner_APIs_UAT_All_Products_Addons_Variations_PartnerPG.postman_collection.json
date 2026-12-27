@@ -4923,7 +4923,7 @@
           ],
           "body": {
            "mode": "raw",
-           "raw": "{\n  \"sourceType\": \"PAPI\",\n  \"partyIndicator\": \"N\",\n  \"partyType\": \"IND\",\n  \"proposalNo\": \"{{pn1}}\",\n  \"partyName\": \"AITest TBMBQG\",\n  \"panNumber\": \"MXJTY2018G\",\n  \"returnUrl\": \"https://partner.example.com/kyc-return\"\n}",
+           "raw": "{\n  \"sourceType\": \"PAPI\",\n  \"partyIndicator\": \"N\",\n  \"partyType\": \"IND\",\n  \"proposalNo\": \"{{pn1}}\",\n  \"firstName\": \"AITest\",\n  \"lastName\": \"TBMBQG\",\n  \"panNumber\": \"MXJTY2018G\",\n  \"returnUrl\": \"https://partner.example.com/kyc-return\"\n}",
            "options": {
             "raw": {
              "language": "json"
@@ -5042,9 +5042,14 @@
              "value": "{{pn1}}"
             },
             {
-             "key": "partyName",
+             "key": "firstName",
              "type": "text",
-             "value": "AITest TBMBQG"
+             "value": "AITest"
+            },
+            {
+             "key": "lastName",
+             "type": "text",
+             "value": "TBMBQG"
             },
             {
              "key": "DateOfBirth",
@@ -5498,7 +5503,7 @@
           ],
           "body": {
            "mode": "raw",
-           "raw": "{\n  \"sourceType\": \"PAPI\",\n  \"partyIndicator\": \"N\",\n  \"partyType\": \"IND\",\n  \"proposalNo\": \"{{pn2}}\",\n  \"partyName\": \"AITest TBMBQG\",\n  \"panNumber\": \"MXJTY2018G\",\n  \"returnUrl\": \"https://partner.example.com/kyc-return\"\n}",
+           "raw": "{\n  \"sourceType\": \"PAPI\",\n  \"partyIndicator\": \"N\",\n  \"partyType\": \"IND\",\n  \"proposalNo\": \"{{pn2}}\",\n  \"firstName\": \"AITest\",\n  \"lastName\": \"TBMBQG\",\n  \"panNumber\": \"MXJTY2018G\",\n  \"returnUrl\": \"https://partner.example.com/kyc-return\"\n}",
            "options": {
             "raw": {
              "language": "json"
@@ -5617,9 +5622,14 @@
              "value": "{{pn2}}"
             },
             {
-             "key": "partyName",
+             "key": "firstName",
              "type": "text",
-             "value": "AITest TBMBQG"
+             "value": "AITest"
+            },
+            {
+             "key": "lastName",
+             "type": "text",
+             "value": "TBMBQG"
             },
             {
              "key": "DateOfBirth",
@@ -6073,7 +6083,7 @@
           ],
           "body": {
            "mode": "raw",
-           "raw": "{\n  \"sourceType\": \"PAPI\",\n  \"partyIndicator\": \"N\",\n  \"partyType\": \"IND\",\n  \"proposalNo\": \"{{pn3}}\",\n  \"partyName\": \"AITest TBMBQG\",\n  \"panNumber\": \"MXJTY2018G\",\n  \"returnUrl\": \"https://partner.example.com/kyc-return\"\n}",
+           "raw": "{\n  \"sourceType\": \"PAPI\",\n  \"partyIndicator\": \"N\",\n  \"partyType\": \"IND\",\n  \"proposalNo\": \"{{pn3}}\",\n  \"firstName\": \"AITest\",\n  \"lastName\": \"TBMBQG\",\n  \"panNumber\": \"MXJTY2018G\",\n  \"returnUrl\": \"https://partner.example.com/kyc-return\"\n}",
            "options": {
             "raw": {
              "language": "json"
@@ -6192,9 +6202,14 @@
              "value": "{{pn3}}"
             },
             {
-             "key": "partyName",
+             "key": "firstName",
              "type": "text",
-             "value": "AITest TBMBQG"
+             "value": "AITest"
+            },
+            {
+             "key": "lastName",
+             "type": "text",
+             "value": "TBMBQG"
             },
             {
              "key": "DateOfBirth",
@@ -6648,7 +6663,7 @@
           ],
           "body": {
            "mode": "raw",
-           "raw": "{\n  \"sourceType\": \"PAPI\",\n  \"partyIndicator\": \"N\",\n  \"partyType\": \"IND\",\n  \"proposalNo\": \"{{pn4}}\",\n  \"partyName\": \"AITest TBMBQG\",\n  \"panNumber\": \"MXJTY2018G\",\n  \"returnUrl\": \"https://partner.example.com/kyc-return\"\n}",
+           "raw": "{\n  \"sourceType\": \"PAPI\",\n  \"partyIndicator\": \"N\",\n  \"partyType\": \"IND\",\n  \"proposalNo\": \"{{pn4}}\",\n  \"firstName\": \"AITest\",\n  \"lastName\": \"TBMBQG\",\n  \"panNumber\": \"MXJTY2018G\",\n  \"returnUrl\": \"https://partner.example.com/kyc-return\"\n}",
            "options": {
             "raw": {
              "language": "json"
@@ -6767,9 +6782,14 @@
              "value": "{{pn4}}"
             },
             {
-             "key": "partyName",
+             "key": "firstName",
              "type": "text",
-             "value": "AITest TBMBQG"
+             "value": "AITest"
+            },
+            {
+             "key": "lastName",
+             "type": "text",
+             "value": "TBMBQG"
             },
             {
              "key": "DateOfBirth",
@@ -7223,7 +7243,7 @@
           ],
           "body": {
            "mode": "raw",
-           "raw": "{\n  \"sourceType\": \"PAPI\",\n  \"partyIndicator\": \"N\",\n  \"partyType\": \"IND\",\n  \"proposalNo\": \"{{pn5}}\",\n  \"partyName\": \"AITest TBMBQG\",\n  \"panNumber\": \"MXJTY2018G\",\n  \"returnUrl\": \"https://partner.example.com/kyc-return\"\n}",
+           "raw": "{\n  \"sourceType\": \"PAPI\",\n  \"partyIndicator\": \"N\",\n  \"partyType\": \"IND\",\n  \"proposalNo\": \"{{pn5}}\",\n  \"firstName\": \"AITest\",\n  \"lastName\": \"TBMBQG\",\n  \"panNumber\": \"MXJTY2018G\",\n  \"returnUrl\": \"https://partner.example.com/kyc-return\"\n}",
            "options": {
             "raw": {
              "language": "json"
@@ -7342,9 +7362,14 @@
              "value": "{{pn5}}"
             },
             {
-             "key": "partyName",
+             "key": "firstName",
              "type": "text",
-             "value": "AITest TBMBQG"
+             "value": "AITest"
+            },
+            {
+             "key": "lastName",
+             "type": "text",
+             "value": "TBMBQG"
             },
             {
              "key": "DateOfBirth",
@@ -7798,7 +7823,7 @@
           ],
           "body": {
            "mode": "raw",
-           "raw": "{\n  \"sourceType\": \"PAPI\",\n  \"partyIndicator\": \"N\",\n  \"partyType\": \"IND\",\n  \"proposalNo\": \"{{pn6}}\",\n  \"partyName\": \"AITest TBMBQG\",\n  \"panNumber\": \"MXJTY2018G\",\n  \"returnUrl\": \"https://partner.example.com/kyc-return\"\n}",
+           "raw": "{\n  \"sourceType\": \"PAPI\",\n  \"partyIndicator\": \"N\",\n  \"partyType\": \"IND\",\n  \"proposalNo\": \"{{pn6}}\",\n  \"firstName\": \"AITest\",\n  \"lastName\": \"TBMBQG\",\n  \"panNumber\": \"MXJTY2018G\",\n  \"returnUrl\": \"https://partner.example.com/kyc-return\"\n}",
            "options": {
             "raw": {
              "language": "json"
@@ -7917,9 +7942,14 @@
              "value": "{{pn6}}"
             },
             {
-             "key": "partyName",
+             "key": "firstName",
              "type": "text",
-             "value": "AITest TBMBQG"
+             "value": "AITest"
+            },
+            {
+             "key": "lastName",
+             "type": "text",
+             "value": "TBMBQG"
             },
             {
              "key": "DateOfBirth",
@@ -12978,7 +13008,7 @@
           ],
           "body": {
            "mode": "raw",
-           "raw": "{\n  \"sourceType\": \"PAPI\",\n  \"partyIndicator\": \"N\",\n  \"partyType\": \"IND\",\n  \"proposalNo\": \"{{pn1}}\",\n  \"partyName\": \"AITest TBMBQG\",\n  \"panNumber\": \"MXJTY2018G\",\n  \"returnUrl\": \"https://partner.example.com/kyc-return\"\n}",
+           "raw": "{\n  \"sourceType\": \"PAPI\",\n  \"partyIndicator\": \"N\",\n  \"partyType\": \"IND\",\n  \"proposalNo\": \"{{pn1}}\",\n  \"firstName\": \"AITest\",\n  \"lastName\": \"TBMBQG\",\n  \"panNumber\": \"MXJTY2018G\",\n  \"returnUrl\": \"https://partner.example.com/kyc-return\"\n}",
            "options": {
             "raw": {
              "language": "json"
@@ -13097,9 +13127,14 @@
              "value": "{{pn1}}"
             },
             {
-             "key": "partyName",
+             "key": "firstName",
              "type": "text",
-             "value": "AITest TBMBQG"
+             "value": "AITest"
+            },
+            {
+             "key": "lastName",
+             "type": "text",
+             "value": "TBMBQG"
             },
             {
              "key": "DateOfBirth",
@@ -13553,7 +13588,7 @@
           ],
           "body": {
            "mode": "raw",
-           "raw": "{\n  \"sourceType\": \"PAPI\",\n  \"partyIndicator\": \"N\",\n  \"partyType\": \"IND\",\n  \"proposalNo\": \"{{pn2}}\",\n  \"partyName\": \"AITest TBMBQG\",\n  \"panNumber\": \"MXJTY2018G\",\n  \"returnUrl\": \"https://partner.example.com/kyc-return\"\n}",
+           "raw": "{\n  \"sourceType\": \"PAPI\",\n  \"partyIndicator\": \"N\",\n  \"partyType\": \"IND\",\n  \"proposalNo\": \"{{pn2}}\",\n  \"firstName\": \"AITest\",\n  \"lastName\": \"TBMBQG\",\n  \"panNumber\": \"MXJTY2018G\",\n  \"returnUrl\": \"https://partner.example.com/kyc-return\"\n}",
            "options": {
             "raw": {
              "language": "json"
@@ -13672,9 +13707,14 @@
              "value": "{{pn2}}"
             },
             {
-             "key": "partyName",
+             "key": "firstName",
              "type": "text",
-             "value": "AITest TBMBQG"
+             "value": "AITest"
+            },
+            {
+             "key": "lastName",
+             "type": "text",
+             "value": "TBMBQG"
             },
             {
              "key": "DateOfBirth",
@@ -14128,7 +14168,7 @@
           ],
           "body": {
            "mode": "raw",
-           "raw": "{\n  \"sourceType\": \"PAPI\",\n  \"partyIndicator\": \"N\",\n  \"partyType\": \"IND\",\n  \"proposalNo\": \"{{pn3}}\",\n  \"partyName\": \"AITest TBMBQG\",\n  \"panNumber\": \"MXJTY2018G\",\n  \"returnUrl\": \"https://partner.example.com/kyc-return\"\n}",
+           "raw": "{\n  \"sourceType\": \"PAPI\",\n  \"partyIndicator\": \"N\",\n  \"partyType\": \"IND\",\n  \"proposalNo\": \"{{pn3}}\",\n  \"firstName\": \"AITest\",\n  \"lastName\": \"TBMBQG\",\n  \"panNumber\": \"MXJTY2018G\",\n  \"returnUrl\": \"https://partner.example.com/kyc-return\"\n}",
            "options": {
             "raw": {
              "language": "json"
@@ -14247,9 +14287,14 @@
              "value": "{{pn3}}"
             },
             {
-             "key": "partyName",
+             "key": "firstName",
              "type": "text",
-             "value": "AITest TBMBQG"
+             "value": "AITest"
+            },
+            {
+             "key": "lastName",
+             "type": "text",
+             "value": "TBMBQG"
             },
             {
              "key": "DateOfBirth",
@@ -14703,7 +14748,7 @@
           ],
           "body": {
            "mode": "raw",
-           "raw": "{\n  \"sourceType\": \"PAPI\",\n  \"partyIndicator\": \"N\",\n  \"partyType\": \"IND\",\n  \"proposalNo\": \"{{pn4}}\",\n  \"partyName\": \"AITest TBMBQG\",\n  \"panNumber\": \"MXJTY2018G\",\n  \"returnUrl\": \"https://partner.example.com/kyc-return\"\n}",
+           "raw": "{\n  \"sourceType\": \"PAPI\",\n  \"partyIndicator\": \"N\",\n  \"partyType\": \"IND\",\n  \"proposalNo\": \"{{pn4}}\",\n  \"firstName\": \"AITest\",\n  \"lastName\": \"TBMBQG\",\n  \"panNumber\": \"MXJTY2018G\",\n  \"returnUrl\": \"https://partner.example.com/kyc-return\"\n}",
            "options": {
             "raw": {
              "language": "json"
@@ -14822,9 +14867,14 @@
              "value": "{{pn4}}"
             },
             {
-             "key": "partyName",
+             "key": "firstName",
              "type": "text",
-             "value": "AITest TBMBQG"
+             "value": "AITest"
+            },
+            {
+             "key": "lastName",
+             "type": "text",
+             "value": "TBMBQG"
             },
             {
              "key": "DateOfBirth",
@@ -15278,7 +15328,7 @@
           ],
           "body": {
            "mode": "raw",
-           "raw": "{\n  \"sourceType\": \"PAPI\",\n  \"partyIndicator\": \"N\",\n  \"partyType\": \"IND\",\n  \"proposalNo\": \"{{pn5}}\",\n  \"partyName\": \"AITest TBMBQG\",\n  \"panNumber\": \"MXJTY2018G\",\n  \"returnUrl\": \"https://partner.example.com/kyc-return\"\n}",
+           "raw": "{\n  \"sourceType\": \"PAPI\",\n  \"partyIndicator\": \"N\",\n  \"partyType\": \"IND\",\n  \"proposalNo\": \"{{pn5}}\",\n  \"firstName\": \"AITest\",\n  \"lastName\": \"TBMBQG\",\n  \"panNumber\": \"MXJTY2018G\",\n  \"returnUrl\": \"https://partner.example.com/kyc-return\"\n}",
            "options": {
             "raw": {
              "language": "json"
@@ -15397,9 +15447,14 @@
              "value": "{{pn5}}"
             },
             {
-             "key": "partyName",
+             "key": "firstName",
              "type": "text",
-             "value": "AITest TBMBQG"
+             "value": "AITest"
+            },
+            {
+             "key": "lastName",
+             "type": "text",
+             "value": "TBMBQG"
             },
             {
              "key": "DateOfBirth",
@@ -15853,7 +15908,7 @@
           ],
           "body": {
            "mode": "raw",
-           "raw": "{\n  \"sourceType\": \"PAPI\",\n  \"partyIndicator\": \"N\",\n  \"partyType\": \"IND\",\n  \"proposalNo\": \"{{pn6}}\",\n  \"partyName\": \"AITest TBMBQG\",\n  \"panNumber\": \"MXJTY2018G\",\n  \"returnUrl\": \"https://partner.example.com/kyc-return\"\n}",
+           "raw": "{\n  \"sourceType\": \"PAPI\",\n  \"partyIndicator\": \"N\",\n  \"partyType\": \"IND\",\n  \"proposalNo\": \"{{pn6}}\",\n  \"firstName\": \"AITest\",\n  \"lastName\": \"TBMBQG\",\n  \"panNumber\": \"MXJTY2018G\",\n  \"returnUrl\": \"https://partner.example.com/kyc-return\"\n}",
            "options": {
             "raw": {
              "language": "json"
@@ -15972,9 +16027,14 @@
              "value": "{{pn6}}"
             },
             {
-             "key": "partyName",
+             "key": "firstName",
              "type": "text",
-             "value": "AITest TBMBQG"
+             "value": "AITest"
+            },
+            {
+             "key": "lastName",
+             "type": "text",
+             "value": "TBMBQG"
             },
             {
              "key": "DateOfBirth",
@@ -21543,7 +21603,7 @@
           ],
           "body": {
            "mode": "raw",
-           "raw": "{\n  \"sourceType\": \"PAPI\",\n  \"partyIndicator\": \"N\",\n  \"partyType\": \"IND\",\n  \"proposalNo\": \"{{pn1}}\",\n  \"partyName\": \"AITest TBMBQG\",\n  \"panNumber\": \"MXJTY2018G\",\n  \"returnUrl\": \"https://partner.example.com/kyc-return\"\n}",
+           "raw": "{\n  \"sourceType\": \"PAPI\",\n  \"partyIndicator\": \"N\",\n  \"partyType\": \"IND\",\n  \"proposalNo\": \"{{pn1}}\",\n  \"firstName\": \"AITest\",\n  \"lastName\": \"TBMBQG\",\n  \"panNumber\": \"MXJTY2018G\",\n  \"returnUrl\": \"https://partner.example.com/kyc-return\"\n}",
            "options": {
             "raw": {
              "language": "json"
@@ -21662,9 +21722,14 @@
              "value": "{{pn1}}"
             },
             {
-             "key": "partyName",
+             "key": "firstName",
              "type": "text",
-             "value": "AITest TBMBQG"
+             "value": "AITest"
+            },
+            {
+             "key": "lastName",
+             "type": "text",
+             "value": "TBMBQG"
             },
             {
              "key": "DateOfBirth",
@@ -22118,7 +22183,7 @@
           ],
           "body": {
            "mode": "raw",
-           "raw": "{\n  \"sourceType\": \"PAPI\",\n  \"partyIndicator\": \"N\",\n  \"partyType\": \"IND\",\n  \"proposalNo\": \"{{pn2}}\",\n  \"partyName\": \"AITest TBMBQG\",\n  \"panNumber\": \"MXJTY2018G\",\n  \"returnUrl\": \"https://partner.example.com/kyc-return\"\n}",
+           "raw": "{\n  \"sourceType\": \"PAPI\",\n  \"partyIndicator\": \"N\",\n  \"partyType\": \"IND\",\n  \"proposalNo\": \"{{pn2}}\",\n  \"firstName\": \"AITest\",\n  \"lastName\": \"TBMBQG\",\n  \"panNumber\": \"MXJTY2018G\",\n  \"returnUrl\": \"https://partner.example.com/kyc-return\"\n}",
            "options": {
             "raw": {
              "language": "json"
@@ -22237,9 +22302,14 @@
              "value": "{{pn2}}"
             },
             {
-             "key": "partyName",
+             "key": "firstName",
              "type": "text",
-             "value": "AITest TBMBQG"
+             "value": "AITest"
+            },
+            {
+             "key": "lastName",
+             "type": "text",
+             "value": "TBMBQG"
             },
             {
              "key": "DateOfBirth",
@@ -22693,7 +22763,7 @@
           ],
           "body": {
            "mode": "raw",
-           "raw": "{\n  \"sourceType\": \"PAPI\",\n  \"partyIndicator\": \"N\",\n  \"partyType\": \"IND\",\n  \"proposalNo\": \"{{pn3}}\",\n  \"partyName\": \"AITest TBMBQG\",\n  \"panNumber\": \"MXJTY2018G\",\n  \"returnUrl\": \"https://partner.example.com/kyc-return\"\n}",
+           "raw": "{\n  \"sourceType\": \"PAPI\",\n  \"partyIndicator\": \"N\",\n  \"partyType\": \"IND\",\n  \"proposalNo\": \"{{pn3}}\",\n  \"firstName\": \"AITest\",\n  \"lastName\": \"TBMBQG\",\n  \"panNumber\": \"MXJTY2018G\",\n  \"returnUrl\": \"https://partner.example.com/kyc-return\"\n}",
            "options": {
             "raw": {
              "language": "json"
@@ -22812,9 +22882,14 @@
              "value": "{{pn3}}"
             },
             {
-             "key": "partyName",
+             "key": "firstName",
              "type": "text",
-             "value": "AITest TBMBQG"
+             "value": "AITest"
+            },
+            {
+             "key": "lastName",
+             "type": "text",
+             "value": "TBMBQG"
             },
             {
              "key": "DateOfBirth",
@@ -23268,7 +23343,7 @@
           ],
           "body": {
            "mode": "raw",
-           "raw": "{\n  \"sourceType\": \"PAPI\",\n  \"partyIndicator\": \"N\",\n  \"partyType\": \"IND\",\n  \"proposalNo\": \"{{pn4}}\",\n  \"partyName\": \"AITest TBMBQG\",\n  \"panNumber\": \"MXJTY2018G\",\n  \"returnUrl\": \"https://partner.example.com/kyc-return\"\n}",
+           "raw": "{\n  \"sourceType\": \"PAPI\",\n  \"partyIndicator\": \"N\",\n  \"partyType\": \"IND\",\n  \"proposalNo\": \"{{pn4}}\",\n  \"firstName\": \"AITest\",\n  \"lastName\": \"TBMBQG\",\n  \"panNumber\": \"MXJTY2018G\",\n  \"returnUrl\": \"https://partner.example.com/kyc-return\"\n}",
            "options": {
             "raw": {
              "language": "json"
@@ -23387,9 +23462,14 @@
              "value": "{{pn4}}"
             },
             {
-             "key": "partyName",
+             "key": "firstName",
              "type": "text",
-             "value": "AITest TBMBQG"
+             "value": "AITest"
+            },
+            {
+             "key": "lastName",
+             "type": "text",
+             "value": "TBMBQG"
             },
             {
              "key": "DateOfBirth",
@@ -23843,7 +23923,7 @@
           ],
           "body": {
            "mode": "raw",
-           "raw": "{\n  \"sourceType\": \"PAPI\",\n  \"partyIndicator\": \"N\",\n  \"partyType\": \"IND\",\n  \"proposalNo\": \"{{pn5}}\",\n  \"partyName\": \"AITest TBMBQG\",\n  \"panNumber\": \"MXJTY2018G\",\n  \"returnUrl\": \"https://partner.example.com/kyc-return\"\n}",
+           "raw": "{\n  \"sourceType\": \"PAPI\",\n  \"partyIndicator\": \"N\",\n  \"partyType\": \"IND\",\n  \"proposalNo\": \"{{pn5}}\",\n  \"firstName\": \"AITest\",\n  \"lastName\": \"TBMBQG\",\n  \"panNumber\": \"MXJTY2018G\",\n  \"returnUrl\": \"https://partner.example.com/kyc-return\"\n}",
            "options": {
             "raw": {
              "language": "json"
@@ -23962,9 +24042,14 @@
              "value": "{{pn5}}"
             },
             {
-             "key": "partyName",
+             "key": "firstName",
              "type": "text",
-             "value": "AITest TBMBQG"
+             "value": "AITest"
+            },
+            {
+             "key": "lastName",
+             "type": "text",
+             "value": "TBMBQG"
             },
             {
              "key": "DateOfBirth",
@@ -24418,7 +24503,7 @@
           ],
           "body": {
            "mode": "raw",
-           "raw": "{\n  \"sourceType\": \"PAPI\",\n  \"partyIndicator\": \"N\",\n  \"partyType\": \"IND\",\n  \"proposalNo\": \"{{pn6}}\",\n  \"partyName\": \"AITest TBMBQG\",\n  \"panNumber\": \"MXJTY2018G\",\n  \"returnUrl\": \"https://partner.example.com/kyc-return\"\n}",
+           "raw": "{\n  \"sourceType\": \"PAPI\",\n  \"partyIndicator\": \"N\",\n  \"partyType\": \"IND\",\n  \"proposalNo\": \"{{pn6}}\",\n  \"firstName\": \"AITest\",\n  \"lastName\": \"TBMBQG\",\n  \"panNumber\": \"MXJTY2018G\",\n  \"returnUrl\": \"https://partner.example.com/kyc-return\"\n}",
            "options": {
             "raw": {
              "language": "json"
@@ -24537,9 +24622,14 @@
              "value": "{{pn6}}"
             },
             {
-             "key": "partyName",
+             "key": "firstName",
              "type": "text",
-             "value": "AITest TBMBQG"
+             "value": "AITest"
+            },
+            {
+             "key": "lastName",
+             "type": "text",
+             "value": "TBMBQG"
             },
             {
              "key": "DateOfBirth",
@@ -29190,7 +29280,7 @@
           ],
           "body": {
            "mode": "raw",
-           "raw": "{\n  \"sourceType\": \"PAPI\",\n  \"partyIndicator\": \"N\",\n  \"partyType\": \"IND\",\n  \"proposalNo\": \"{{pn1}}\",\n  \"partyName\": \"AITest TBMBQG\",\n  \"panNumber\": \"MXJTY2018G\",\n  \"returnUrl\": \"https://partner.example.com/kyc-return\"\n}",
+           "raw": "{\n  \"sourceType\": \"PAPI\",\n  \"partyIndicator\": \"N\",\n  \"partyType\": \"IND\",\n  \"proposalNo\": \"{{pn1}}\",\n  \"firstName\": \"AITest\",\n  \"lastName\": \"TBMBQG\",\n  \"panNumber\": \"MXJTY2018G\",\n  \"returnUrl\": \"https://partner.example.com/kyc-return\"\n}",
            "options": {
             "raw": {
              "language": "json"
@@ -29309,9 +29399,14 @@
              "value": "{{pn1}}"
             },
             {
-             "key": "partyName",
+             "key": "firstName",
              "type": "text",
-             "value": "AITest TBMBQG"
+             "value": "AITest"
+            },
+            {
+             "key": "lastName",
+             "type": "text",
+             "value": "TBMBQG"
             },
             {
              "key": "DateOfBirth",
@@ -29765,7 +29860,7 @@
           ],
           "body": {
            "mode": "raw",
-           "raw": "{\n  \"sourceType\": \"PAPI\",\n  \"partyIndicator\": \"N\",\n  \"partyType\": \"IND\",\n  \"proposalNo\": \"{{pn2}}\",\n  \"partyName\": \"AITest TBMBQG\",\n  \"panNumber\": \"MXJTY2018G\",\n  \"returnUrl\": \"https://partner.example.com/kyc-return\"\n}",
+           "raw": "{\n  \"sourceType\": \"PAPI\",\n  \"partyIndicator\": \"N\",\n  \"partyType\": \"IND\",\n  \"proposalNo\": \"{{pn2}}\",\n  \"firstName\": \"AITest\",\n  \"lastName\": \"TBMBQG\",\n  \"panNumber\": \"MXJTY2018G\",\n  \"returnUrl\": \"https://partner.example.com/kyc-return\"\n}",
            "options": {
             "raw": {
              "language": "json"
@@ -29884,9 +29979,14 @@
              "value": "{{pn2}}"
             },
             {
-             "key": "partyName",
+             "key": "firstName",
              "type": "text",
-             "value": "AITest TBMBQG"
+             "value": "AITest"
+            },
+            {
+             "key": "lastName",
+             "type": "text",
+             "value": "TBMBQG"
             },
             {
              "key": "DateOfBirth",
@@ -30340,7 +30440,7 @@
           ],
           "body": {
            "mode": "raw",
-           "raw": "{\n  \"sourceType\": \"PAPI\",\n  \"partyIndicator\": \"N\",\n  \"partyType\": \"IND\",\n  \"proposalNo\": \"{{pn3}}\",\n  \"partyName\": \"AITest TBMBQG\",\n  \"panNumber\": \"MXJTY2018G\",\n  \"returnUrl\": \"https://partner.example.com/kyc-return\"\n}",
+           "raw": "{\n  \"sourceType\": \"PAPI\",\n  \"partyIndicator\": \"N\",\n  \"partyType\": \"IND\",\n  \"proposalNo\": \"{{pn3}}\",\n  \"firstName\": \"AITest\",\n  \"lastName\": \"TBMBQG\",\n  \"panNumber\": \"MXJTY2018G\",\n  \"returnUrl\": \"https://partner.example.com/kyc-return\"\n}",
            "options": {
             "raw": {
              "language": "json"
@@ -30459,9 +30559,14 @@
              "value": "{{pn3}}"
             },
             {
-             "key": "partyName",
+             "key": "firstName",
              "type": "text",
-             "value": "AITest TBMBQG"
+             "value": "AITest"
+            },
+            {
+             "key": "lastName",
+             "type": "text",
+             "value": "TBMBQG"
             },
             {
              "key": "DateOfBirth",
@@ -30915,7 +31020,7 @@
           ],
           "body": {
            "mode": "raw",
-           "raw": "{\n  \"sourceType\": \"PAPI\",\n  \"partyIndicator\": \"N\",\n  \"partyType\": \"IND\",\n  \"proposalNo\": \"{{pn4}}\",\n  \"partyName\": \"AITest TBMBQG\",\n  \"panNumber\": \"MXJTY2018G\",\n  \"returnUrl\": \"https://partner.example.com/kyc-return\"\n}",
+           "raw": "{\n  \"sourceType\": \"PAPI\",\n  \"partyIndicator\": \"N\",\n  \"partyType\": \"IND\",\n  \"proposalNo\": \"{{pn4}}\",\n  \"firstName\": \"AITest\",\n  \"lastName\": \"TBMBQG\",\n  \"panNumber\": \"MXJTY2018G\",\n  \"returnUrl\": \"https://partner.example.com/kyc-return\"\n}",
            "options": {
             "raw": {
              "language": "json"
@@ -31034,9 +31139,14 @@
              "value": "{{pn4}}"
             },
             {
-             "key": "partyName",
+             "key": "firstName",
              "type": "text",
-             "value": "AITest TBMBQG"
+             "value": "AITest"
+            },
+            {
+             "key": "lastName",
+             "type": "text",
+             "value": "TBMBQG"
             },
             {
              "key": "DateOfBirth",
@@ -31490,7 +31600,7 @@
           ],
           "body": {
            "mode": "raw",
-           "raw": "{\n  \"sourceType\": \"PAPI\",\n  \"partyIndicator\": \"N\",\n  \"partyType\": \"IND\",\n  \"proposalNo\": \"{{pn5}}\",\n  \"partyName\": \"AITest TBMBQG\",\n  \"panNumber\": \"MXJTY2018G\",\n  \"returnUrl\": \"https://partner.example.com/kyc-return\"\n}",
+           "raw": "{\n  \"sourceType\": \"PAPI\",\n  \"partyIndicator\": \"N\",\n  \"partyType\": \"IND\",\n  \"proposalNo\": \"{{pn5}}\",\n  \"firstName\": \"AITest\",\n  \"lastName\": \"TBMBQG\",\n  \"panNumber\": \"MXJTY2018G\",\n  \"returnUrl\": \"https://partner.example.com/kyc-return\"\n}",
            "options": {
             "raw": {
              "language": "json"
@@ -31609,9 +31719,14 @@
              "value": "{{pn5}}"
             },
             {
-             "key": "partyName",
+             "key": "firstName",
              "type": "text",
-             "value": "AITest TBMBQG"
+             "value": "AITest"
+            },
+            {
+             "key": "lastName",
+             "type": "text",
+             "value": "TBMBQG"
             },
             {
              "key": "DateOfBirth",
@@ -32065,7 +32180,7 @@
           ],
           "body": {
            "mode": "raw",
-           "raw": "{\n  \"sourceType\": \"PAPI\",\n  \"partyIndicator\": \"N\",\n  \"partyType\": \"IND\",\n  \"proposalNo\": \"{{pn6}}\",\n  \"partyName\": \"AITest TBMBQG\",\n  \"panNumber\": \"MXJTY2018G\",\n  \"returnUrl\": \"https://partner.example.com/kyc-return\"\n}",
+           "raw": "{\n  \"sourceType\": \"PAPI\",\n  \"partyIndicator\": \"N\",\n  \"partyType\": \"IND\",\n  \"proposalNo\": \"{{pn6}}\",\n  \"firstName\": \"AITest\",\n  \"lastName\": \"TBMBQG\",\n  \"panNumber\": \"MXJTY2018G\",\n  \"returnUrl\": \"https://partner.example.com/kyc-return\"\n}",
            "options": {
             "raw": {
              "language": "json"
@@ -32184,9 +32299,14 @@
              "value": "{{pn6}}"
             },
             {
-             "key": "partyName",
+             "key": "firstName",
              "type": "text",
-             "value": "AITest TBMBQG"
+             "value": "AITest"
+            },
+            {
+             "key": "lastName",
+             "type": "text",
+             "value": "TBMBQG"
             },
             {
              "key": "DateOfBirth",
