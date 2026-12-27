@@ -5134,7 +5134,7 @@
            ]
           },
           "url": {
-           "raw": "https://protecuat-sandbox-protec-in.insuremo.com/api/protecuat/api-orchestration/v1/flow/partner/KycDocumentUpload",
+           "raw": "https://protecuat-sandbox-protec-in.insuremo.com/api/protecuat/api-orchestration/v1/flow/file/partner/KycDocumentUpload",
            "protocol": "https",
            "host": [
             "protecuat-sandbox-protec-in.insuremo.com"
@@ -5145,6 +5145,7 @@
             "api-orchestration",
             "v1",
             "flow",
+            "file",
             "partner",
             "KycDocumentUpload"
            ]
@@ -5703,7 +5704,7 @@
            ]
           },
           "url": {
-           "raw": "https://protecuat-sandbox-protec-in.insuremo.com/api/protecuat/api-orchestration/v1/flow/partner/KycDocumentUpload",
+           "raw": "https://protecuat-sandbox-protec-in.insuremo.com/api/protecuat/api-orchestration/v1/flow/file/partner/KycDocumentUpload",
            "protocol": "https",
            "host": [
             "protecuat-sandbox-protec-in.insuremo.com"
@@ -5714,6 +5715,7 @@
             "api-orchestration",
             "v1",
             "flow",
+            "file",
             "partner",
             "KycDocumentUpload"
            ]
@@ -6272,7 +6274,7 @@
            ]
           },
           "url": {
-           "raw": "https://protecuat-sandbox-protec-in.insuremo.com/api/protecuat/api-orchestration/v1/flow/partner/KycDocumentUpload",
+           "raw": "https://protecuat-sandbox-protec-in.insuremo.com/api/protecuat/api-orchestration/v1/flow/file/partner/KycDocumentUpload",
            "protocol": "https",
            "host": [
             "protecuat-sandbox-protec-in.insuremo.com"
@@ -6283,6 +6285,7 @@
             "api-orchestration",
             "v1",
             "flow",
+            "file",
             "partner",
             "KycDocumentUpload"
            ]
@@ -6841,7 +6844,7 @@
            ]
           },
           "url": {
-           "raw": "https://protecuat-sandbox-protec-in.insuremo.com/api/protecuat/api-orchestration/v1/flow/partner/KycDocumentUpload",
+           "raw": "https://protecuat-sandbox-protec-in.insuremo.com/api/protecuat/api-orchestration/v1/flow/file/partner/KycDocumentUpload",
            "protocol": "https",
            "host": [
             "protecuat-sandbox-protec-in.insuremo.com"
@@ -6852,6 +6855,7 @@
             "api-orchestration",
             "v1",
             "flow",
+            "file",
             "partner",
             "KycDocumentUpload"
            ]
@@ -7410,7 +7414,7 @@
            ]
           },
           "url": {
-           "raw": "https://protecuat-sandbox-protec-in.insuremo.com/api/protecuat/api-orchestration/v1/flow/partner/KycDocumentUpload",
+           "raw": "https://protecuat-sandbox-protec-in.insuremo.com/api/protecuat/api-orchestration/v1/flow/file/partner/KycDocumentUpload",
            "protocol": "https",
            "host": [
             "protecuat-sandbox-protec-in.insuremo.com"
@@ -7421,6 +7425,7 @@
             "api-orchestration",
             "v1",
             "flow",
+            "file",
             "partner",
             "KycDocumentUpload"
            ]
@@ -7979,7 +7984,7 @@
            ]
           },
           "url": {
-           "raw": "https://protecuat-sandbox-protec-in.insuremo.com/api/protecuat/api-orchestration/v1/flow/partner/KycDocumentUpload",
+           "raw": "https://protecuat-sandbox-protec-in.insuremo.com/api/protecuat/api-orchestration/v1/flow/file/partner/KycDocumentUpload",
            "protocol": "https",
            "host": [
             "protecuat-sandbox-protec-in.insuremo.com"
@@ -7990,6 +7995,7 @@
             "api-orchestration",
             "v1",
             "flow",
+            "file",
             "partner",
             "KycDocumentUpload"
            ]
@@ -8502,7 +8508,7 @@
            ]
           },
           "url": {
-           "raw": "https://protecuat-sandbox-protec-in.insuremo.com/api/protecuat/api-orchestration/v1/flow/partner/KycDocumentUpload",
+           "raw": "https://protecuat-sandbox-protec-in.insuremo.com/api/protecuat/api-orchestration/v1/flow/file/partner/KycDocumentUpload",
            "protocol": "https",
            "host": [
             "protecuat-sandbox-protec-in.insuremo.com"
@@ -8513,6 +8519,7 @@
             "api-orchestration",
             "v1",
             "flow",
+            "file",
             "partner",
             "KycDocumentUpload"
            ]
@@ -8969,7 +8976,7 @@
            ]
           },
           "url": {
-           "raw": "https://protecuat-sandbox-protec-in.insuremo.com/api/protecuat/api-orchestration/v1/flow/partner/KycDocumentUpload",
+           "raw": "https://protecuat-sandbox-protec-in.insuremo.com/api/protecuat/api-orchestration/v1/flow/file/partner/KycDocumentUpload",
            "protocol": "https",
            "host": [
             "protecuat-sandbox-protec-in.insuremo.com"
@@ -8980,6 +8987,7 @@
             "api-orchestration",
             "v1",
             "flow",
+            "file",
             "partner",
             "KycDocumentUpload"
            ]
@@ -9436,7 +9444,7 @@
            ]
           },
           "url": {
-           "raw": "https://protecuat-sandbox-protec-in.insuremo.com/api/protecuat/api-orchestration/v1/flow/partner/KycDocumentUpload",
+           "raw": "https://protecuat-sandbox-protec-in.insuremo.com/api/protecuat/api-orchestration/v1/flow/file/partner/KycDocumentUpload",
            "protocol": "https",
            "host": [
             "protecuat-sandbox-protec-in.insuremo.com"
@@ -9447,6 +9455,7 @@
             "api-orchestration",
             "v1",
             "flow",
+            "file",
             "partner",
             "KycDocumentUpload"
            ]
@@ -9903,7 +9912,7 @@
            ]
           },
           "url": {
-           "raw": "https://protecuat-sandbox-protec-in.insuremo.com/api/protecuat/api-orchestration/v1/flow/partner/KycDocumentUpload",
+           "raw": "https://protecuat-sandbox-protec-in.insuremo.com/api/protecuat/api-orchestration/v1/flow/file/partner/KycDocumentUpload",
            "protocol": "https",
            "host": [
             "protecuat-sandbox-protec-in.insuremo.com"
@@ -9914,6 +9923,7 @@
             "api-orchestration",
             "v1",
             "flow",
+            "file",
             "partner",
             "KycDocumentUpload"
            ]
@@ -10370,7 +10380,7 @@
            ]
           },
           "url": {
-           "raw": "https://protecuat-sandbox-protec-in.insuremo.com/api/protecuat/api-orchestration/v1/flow/partner/KycDocumentUpload",
+           "raw": "https://protecuat-sandbox-protec-in.insuremo.com/api/protecuat/api-orchestration/v1/flow/file/partner/KycDocumentUpload",
            "protocol": "https",
            "host": [
             "protecuat-sandbox-protec-in.insuremo.com"
@@ -10381,6 +10391,7 @@
             "api-orchestration",
             "v1",
             "flow",
+            "file",
             "partner",
             "KycDocumentUpload"
            ]
@@ -10837,7 +10848,7 @@
            ]
           },
           "url": {
-           "raw": "https://protecuat-sandbox-protec-in.insuremo.com/api/protecuat/api-orchestration/v1/flow/partner/KycDocumentUpload",
+           "raw": "https://protecuat-sandbox-protec-in.insuremo.com/api/protecuat/api-orchestration/v1/flow/file/partner/KycDocumentUpload",
            "protocol": "https",
            "host": [
             "protecuat-sandbox-protec-in.insuremo.com"
@@ -10848,6 +10859,7 @@
             "api-orchestration",
             "v1",
             "flow",
+            "file",
             "partner",
             "KycDocumentUpload"
            ]
@@ -11360,7 +11372,7 @@
            ]
           },
           "url": {
-           "raw": "https://protecuat-sandbox-protec-in.insuremo.com/api/protecuat/api-orchestration/v1/flow/partner/KycDocumentUpload",
+           "raw": "https://protecuat-sandbox-protec-in.insuremo.com/api/protecuat/api-orchestration/v1/flow/file/partner/KycDocumentUpload",
            "protocol": "https",
            "host": [
             "protecuat-sandbox-protec-in.insuremo.com"
@@ -11371,6 +11383,7 @@
             "api-orchestration",
             "v1",
             "flow",
+            "file",
             "partner",
             "KycDocumentUpload"
            ]
@@ -11940,7 +11953,7 @@
            ]
           },
           "url": {
-           "raw": "https://protecuat-sandbox-protec-in.insuremo.com/api/protecuat/api-orchestration/v1/flow/partner/KycDocumentUpload",
+           "raw": "https://protecuat-sandbox-protec-in.insuremo.com/api/protecuat/api-orchestration/v1/flow/file/partner/KycDocumentUpload",
            "protocol": "https",
            "host": [
             "protecuat-sandbox-protec-in.insuremo.com"
@@ -11951,6 +11964,7 @@
             "api-orchestration",
             "v1",
             "flow",
+            "file",
             "partner",
             "KycDocumentUpload"
            ]
@@ -12520,7 +12534,7 @@
            ]
           },
           "url": {
-           "raw": "https://protecuat-sandbox-protec-in.insuremo.com/api/protecuat/api-orchestration/v1/flow/partner/KycDocumentUpload",
+           "raw": "https://protecuat-sandbox-protec-in.insuremo.com/api/protecuat/api-orchestration/v1/flow/file/partner/KycDocumentUpload",
            "protocol": "https",
            "host": [
             "protecuat-sandbox-protec-in.insuremo.com"
@@ -12531,6 +12545,7 @@
             "api-orchestration",
             "v1",
             "flow",
+            "file",
             "partner",
             "KycDocumentUpload"
            ]
@@ -13100,7 +13115,7 @@
            ]
           },
           "url": {
-           "raw": "https://protecuat-sandbox-protec-in.insuremo.com/api/protecuat/api-orchestration/v1/flow/partner/KycDocumentUpload",
+           "raw": "https://protecuat-sandbox-protec-in.insuremo.com/api/protecuat/api-orchestration/v1/flow/file/partner/KycDocumentUpload",
            "protocol": "https",
            "host": [
             "protecuat-sandbox-protec-in.insuremo.com"
@@ -13111,6 +13126,7 @@
             "api-orchestration",
             "v1",
             "flow",
+            "file",
             "partner",
             "KycDocumentUpload"
            ]
@@ -13680,7 +13696,7 @@
            ]
           },
           "url": {
-           "raw": "https://protecuat-sandbox-protec-in.insuremo.com/api/protecuat/api-orchestration/v1/flow/partner/KycDocumentUpload",
+           "raw": "https://protecuat-sandbox-protec-in.insuremo.com/api/protecuat/api-orchestration/v1/flow/file/partner/KycDocumentUpload",
            "protocol": "https",
            "host": [
             "protecuat-sandbox-protec-in.insuremo.com"
@@ -13691,6 +13707,7 @@
             "api-orchestration",
             "v1",
             "flow",
+            "file",
             "partner",
             "KycDocumentUpload"
            ]
@@ -14260,7 +14277,7 @@
            ]
           },
           "url": {
-           "raw": "https://protecuat-sandbox-protec-in.insuremo.com/api/protecuat/api-orchestration/v1/flow/partner/KycDocumentUpload",
+           "raw": "https://protecuat-sandbox-protec-in.insuremo.com/api/protecuat/api-orchestration/v1/flow/file/partner/KycDocumentUpload",
            "protocol": "https",
            "host": [
             "protecuat-sandbox-protec-in.insuremo.com"
@@ -14271,6 +14288,7 @@
             "api-orchestration",
             "v1",
             "flow",
+            "file",
             "partner",
             "KycDocumentUpload"
            ]
@@ -19445,7 +19463,7 @@
            ]
           },
           "url": {
-           "raw": "https://protecuat-sandbox-protec-in.insuremo.com/api/protecuat/api-orchestration/v1/flow/partner/KycDocumentUpload",
+           "raw": "https://protecuat-sandbox-protec-in.insuremo.com/api/protecuat/api-orchestration/v1/flow/file/partner/KycDocumentUpload",
            "protocol": "https",
            "host": [
             "protecuat-sandbox-protec-in.insuremo.com"
@@ -19456,6 +19474,7 @@
             "api-orchestration",
             "v1",
             "flow",
+            "file",
             "partner",
             "KycDocumentUpload"
            ]
@@ -20014,7 +20033,7 @@
            ]
           },
           "url": {
-           "raw": "https://protecuat-sandbox-protec-in.insuremo.com/api/protecuat/api-orchestration/v1/flow/partner/KycDocumentUpload",
+           "raw": "https://protecuat-sandbox-protec-in.insuremo.com/api/protecuat/api-orchestration/v1/flow/file/partner/KycDocumentUpload",
            "protocol": "https",
            "host": [
             "protecuat-sandbox-protec-in.insuremo.com"
@@ -20025,6 +20044,7 @@
             "api-orchestration",
             "v1",
             "flow",
+            "file",
             "partner",
             "KycDocumentUpload"
            ]
@@ -20583,7 +20603,7 @@
            ]
           },
           "url": {
-           "raw": "https://protecuat-sandbox-protec-in.insuremo.com/api/protecuat/api-orchestration/v1/flow/partner/KycDocumentUpload",
+           "raw": "https://protecuat-sandbox-protec-in.insuremo.com/api/protecuat/api-orchestration/v1/flow/file/partner/KycDocumentUpload",
            "protocol": "https",
            "host": [
             "protecuat-sandbox-protec-in.insuremo.com"
@@ -20594,6 +20614,7 @@
             "api-orchestration",
             "v1",
             "flow",
+            "file",
             "partner",
             "KycDocumentUpload"
            ]
@@ -21152,7 +21173,7 @@
            ]
           },
           "url": {
-           "raw": "https://protecuat-sandbox-protec-in.insuremo.com/api/protecuat/api-orchestration/v1/flow/partner/KycDocumentUpload",
+           "raw": "https://protecuat-sandbox-protec-in.insuremo.com/api/protecuat/api-orchestration/v1/flow/file/partner/KycDocumentUpload",
            "protocol": "https",
            "host": [
             "protecuat-sandbox-protec-in.insuremo.com"
@@ -21163,6 +21184,7 @@
             "api-orchestration",
             "v1",
             "flow",
+            "file",
             "partner",
             "KycDocumentUpload"
            ]
@@ -21721,7 +21743,7 @@
            ]
           },
           "url": {
-           "raw": "https://protecuat-sandbox-protec-in.insuremo.com/api/protecuat/api-orchestration/v1/flow/partner/KycDocumentUpload",
+           "raw": "https://protecuat-sandbox-protec-in.insuremo.com/api/protecuat/api-orchestration/v1/flow/file/partner/KycDocumentUpload",
            "protocol": "https",
            "host": [
             "protecuat-sandbox-protec-in.insuremo.com"
@@ -21732,6 +21754,7 @@
             "api-orchestration",
             "v1",
             "flow",
+            "file",
             "partner",
             "KycDocumentUpload"
            ]
@@ -22290,7 +22313,7 @@
            ]
           },
           "url": {
-           "raw": "https://protecuat-sandbox-protec-in.insuremo.com/api/protecuat/api-orchestration/v1/flow/partner/KycDocumentUpload",
+           "raw": "https://protecuat-sandbox-protec-in.insuremo.com/api/protecuat/api-orchestration/v1/flow/file/partner/KycDocumentUpload",
            "protocol": "https",
            "host": [
             "protecuat-sandbox-protec-in.insuremo.com"
@@ -22301,6 +22324,7 @@
             "api-orchestration",
             "v1",
             "flow",
+            "file",
             "partner",
             "KycDocumentUpload"
            ]
@@ -22813,7 +22837,7 @@
            ]
           },
           "url": {
-           "raw": "https://protecuat-sandbox-protec-in.insuremo.com/api/protecuat/api-orchestration/v1/flow/partner/KycDocumentUpload",
+           "raw": "https://protecuat-sandbox-protec-in.insuremo.com/api/protecuat/api-orchestration/v1/flow/file/partner/KycDocumentUpload",
            "protocol": "https",
            "host": [
             "protecuat-sandbox-protec-in.insuremo.com"
@@ -22824,6 +22848,7 @@
             "api-orchestration",
             "v1",
             "flow",
+            "file",
             "partner",
             "KycDocumentUpload"
            ]
@@ -23280,7 +23305,7 @@
            ]
           },
           "url": {
-           "raw": "https://protecuat-sandbox-protec-in.insuremo.com/api/protecuat/api-orchestration/v1/flow/partner/KycDocumentUpload",
+           "raw": "https://protecuat-sandbox-protec-in.insuremo.com/api/protecuat/api-orchestration/v1/flow/file/partner/KycDocumentUpload",
            "protocol": "https",
            "host": [
             "protecuat-sandbox-protec-in.insuremo.com"
@@ -23291,6 +23316,7 @@
             "api-orchestration",
             "v1",
             "flow",
+            "file",
             "partner",
             "KycDocumentUpload"
            ]
@@ -23747,7 +23773,7 @@
            ]
           },
           "url": {
-           "raw": "https://protecuat-sandbox-protec-in.insuremo.com/api/protecuat/api-orchestration/v1/flow/partner/KycDocumentUpload",
+           "raw": "https://protecuat-sandbox-protec-in.insuremo.com/api/protecuat/api-orchestration/v1/flow/file/partner/KycDocumentUpload",
            "protocol": "https",
            "host": [
             "protecuat-sandbox-protec-in.insuremo.com"
@@ -23758,6 +23784,7 @@
             "api-orchestration",
             "v1",
             "flow",
+            "file",
             "partner",
             "KycDocumentUpload"
            ]
@@ -24214,7 +24241,7 @@
            ]
           },
           "url": {
-           "raw": "https://protecuat-sandbox-protec-in.insuremo.com/api/protecuat/api-orchestration/v1/flow/partner/KycDocumentUpload",
+           "raw": "https://protecuat-sandbox-protec-in.insuremo.com/api/protecuat/api-orchestration/v1/flow/file/partner/KycDocumentUpload",
            "protocol": "https",
            "host": [
             "protecuat-sandbox-protec-in.insuremo.com"
@@ -24225,6 +24252,7 @@
             "api-orchestration",
             "v1",
             "flow",
+            "file",
             "partner",
             "KycDocumentUpload"
            ]
@@ -24681,7 +24709,7 @@
            ]
           },
           "url": {
-           "raw": "https://protecuat-sandbox-protec-in.insuremo.com/api/protecuat/api-orchestration/v1/flow/partner/KycDocumentUpload",
+           "raw": "https://protecuat-sandbox-protec-in.insuremo.com/api/protecuat/api-orchestration/v1/flow/file/partner/KycDocumentUpload",
            "protocol": "https",
            "host": [
             "protecuat-sandbox-protec-in.insuremo.com"
@@ -24692,6 +24720,7 @@
             "api-orchestration",
             "v1",
             "flow",
+            "file",
             "partner",
             "KycDocumentUpload"
            ]
@@ -25148,7 +25177,7 @@
            ]
           },
           "url": {
-           "raw": "https://protecuat-sandbox-protec-in.insuremo.com/api/protecuat/api-orchestration/v1/flow/partner/KycDocumentUpload",
+           "raw": "https://protecuat-sandbox-protec-in.insuremo.com/api/protecuat/api-orchestration/v1/flow/file/partner/KycDocumentUpload",
            "protocol": "https",
            "host": [
             "protecuat-sandbox-protec-in.insuremo.com"
@@ -25159,6 +25188,7 @@
             "api-orchestration",
             "v1",
             "flow",
+            "file",
             "partner",
             "KycDocumentUpload"
            ]
@@ -25671,7 +25701,7 @@
            ]
           },
           "url": {
-           "raw": "https://protecuat-sandbox-protec-in.insuremo.com/api/protecuat/api-orchestration/v1/flow/partner/KycDocumentUpload",
+           "raw": "https://protecuat-sandbox-protec-in.insuremo.com/api/protecuat/api-orchestration/v1/flow/file/partner/KycDocumentUpload",
            "protocol": "https",
            "host": [
             "protecuat-sandbox-protec-in.insuremo.com"
@@ -25682,6 +25712,7 @@
             "api-orchestration",
             "v1",
             "flow",
+            "file",
             "partner",
             "KycDocumentUpload"
            ]
@@ -26251,7 +26282,7 @@
            ]
           },
           "url": {
-           "raw": "https://protecuat-sandbox-protec-in.insuremo.com/api/protecuat/api-orchestration/v1/flow/partner/KycDocumentUpload",
+           "raw": "https://protecuat-sandbox-protec-in.insuremo.com/api/protecuat/api-orchestration/v1/flow/file/partner/KycDocumentUpload",
            "protocol": "https",
            "host": [
             "protecuat-sandbox-protec-in.insuremo.com"
@@ -26262,6 +26293,7 @@
             "api-orchestration",
             "v1",
             "flow",
+            "file",
             "partner",
             "KycDocumentUpload"
            ]
@@ -26831,7 +26863,7 @@
            ]
           },
           "url": {
-           "raw": "https://protecuat-sandbox-protec-in.insuremo.com/api/protecuat/api-orchestration/v1/flow/partner/KycDocumentUpload",
+           "raw": "https://protecuat-sandbox-protec-in.insuremo.com/api/protecuat/api-orchestration/v1/flow/file/partner/KycDocumentUpload",
            "protocol": "https",
            "host": [
             "protecuat-sandbox-protec-in.insuremo.com"
@@ -26842,6 +26874,7 @@
             "api-orchestration",
             "v1",
             "flow",
+            "file",
             "partner",
             "KycDocumentUpload"
            ]
@@ -27411,7 +27444,7 @@
            ]
           },
           "url": {
-           "raw": "https://protecuat-sandbox-protec-in.insuremo.com/api/protecuat/api-orchestration/v1/flow/partner/KycDocumentUpload",
+           "raw": "https://protecuat-sandbox-protec-in.insuremo.com/api/protecuat/api-orchestration/v1/flow/file/partner/KycDocumentUpload",
            "protocol": "https",
            "host": [
             "protecuat-sandbox-protec-in.insuremo.com"
@@ -27422,6 +27455,7 @@
             "api-orchestration",
             "v1",
             "flow",
+            "file",
             "partner",
             "KycDocumentUpload"
            ]
@@ -27991,7 +28025,7 @@
            ]
           },
           "url": {
-           "raw": "https://protecuat-sandbox-protec-in.insuremo.com/api/protecuat/api-orchestration/v1/flow/partner/KycDocumentUpload",
+           "raw": "https://protecuat-sandbox-protec-in.insuremo.com/api/protecuat/api-orchestration/v1/flow/file/partner/KycDocumentUpload",
            "protocol": "https",
            "host": [
             "protecuat-sandbox-protec-in.insuremo.com"
@@ -28002,6 +28036,7 @@
             "api-orchestration",
             "v1",
             "flow",
+            "file",
             "partner",
             "KycDocumentUpload"
            ]
@@ -28571,7 +28606,7 @@
            ]
           },
           "url": {
-           "raw": "https://protecuat-sandbox-protec-in.insuremo.com/api/protecuat/api-orchestration/v1/flow/partner/KycDocumentUpload",
+           "raw": "https://protecuat-sandbox-protec-in.insuremo.com/api/protecuat/api-orchestration/v1/flow/file/partner/KycDocumentUpload",
            "protocol": "https",
            "host": [
             "protecuat-sandbox-protec-in.insuremo.com"
@@ -28582,6 +28617,7 @@
             "api-orchestration",
             "v1",
             "flow",
+            "file",
             "partner",
             "KycDocumentUpload"
            ]
@@ -34266,7 +34302,7 @@
            ]
           },
           "url": {
-           "raw": "https://protecuat-sandbox-protec-in.insuremo.com/api/protecuat/api-orchestration/v1/flow/partner/KycDocumentUpload",
+           "raw": "https://protecuat-sandbox-protec-in.insuremo.com/api/protecuat/api-orchestration/v1/flow/file/partner/KycDocumentUpload",
            "protocol": "https",
            "host": [
             "protecuat-sandbox-protec-in.insuremo.com"
@@ -34277,6 +34313,7 @@
             "api-orchestration",
             "v1",
             "flow",
+            "file",
             "partner",
             "KycDocumentUpload"
            ]
@@ -34835,7 +34872,7 @@
            ]
           },
           "url": {
-           "raw": "https://protecuat-sandbox-protec-in.insuremo.com/api/protecuat/api-orchestration/v1/flow/partner/KycDocumentUpload",
+           "raw": "https://protecuat-sandbox-protec-in.insuremo.com/api/protecuat/api-orchestration/v1/flow/file/partner/KycDocumentUpload",
            "protocol": "https",
            "host": [
             "protecuat-sandbox-protec-in.insuremo.com"
@@ -34846,6 +34883,7 @@
             "api-orchestration",
             "v1",
             "flow",
+            "file",
             "partner",
             "KycDocumentUpload"
            ]
@@ -35404,7 +35442,7 @@
            ]
           },
           "url": {
-           "raw": "https://protecuat-sandbox-protec-in.insuremo.com/api/protecuat/api-orchestration/v1/flow/partner/KycDocumentUpload",
+           "raw": "https://protecuat-sandbox-protec-in.insuremo.com/api/protecuat/api-orchestration/v1/flow/file/partner/KycDocumentUpload",
            "protocol": "https",
            "host": [
             "protecuat-sandbox-protec-in.insuremo.com"
@@ -35415,6 +35453,7 @@
             "api-orchestration",
             "v1",
             "flow",
+            "file",
             "partner",
             "KycDocumentUpload"
            ]
@@ -35973,7 +36012,7 @@
            ]
           },
           "url": {
-           "raw": "https://protecuat-sandbox-protec-in.insuremo.com/api/protecuat/api-orchestration/v1/flow/partner/KycDocumentUpload",
+           "raw": "https://protecuat-sandbox-protec-in.insuremo.com/api/protecuat/api-orchestration/v1/flow/file/partner/KycDocumentUpload",
            "protocol": "https",
            "host": [
             "protecuat-sandbox-protec-in.insuremo.com"
@@ -35984,6 +36023,7 @@
             "api-orchestration",
             "v1",
             "flow",
+            "file",
             "partner",
             "KycDocumentUpload"
            ]
@@ -36542,7 +36582,7 @@
            ]
           },
           "url": {
-           "raw": "https://protecuat-sandbox-protec-in.insuremo.com/api/protecuat/api-orchestration/v1/flow/partner/KycDocumentUpload",
+           "raw": "https://protecuat-sandbox-protec-in.insuremo.com/api/protecuat/api-orchestration/v1/flow/file/partner/KycDocumentUpload",
            "protocol": "https",
            "host": [
             "protecuat-sandbox-protec-in.insuremo.com"
@@ -36553,6 +36593,7 @@
             "api-orchestration",
             "v1",
             "flow",
+            "file",
             "partner",
             "KycDocumentUpload"
            ]
@@ -37111,7 +37152,7 @@
            ]
           },
           "url": {
-           "raw": "https://protecuat-sandbox-protec-in.insuremo.com/api/protecuat/api-orchestration/v1/flow/partner/KycDocumentUpload",
+           "raw": "https://protecuat-sandbox-protec-in.insuremo.com/api/protecuat/api-orchestration/v1/flow/file/partner/KycDocumentUpload",
            "protocol": "https",
            "host": [
             "protecuat-sandbox-protec-in.insuremo.com"
@@ -37122,6 +37163,7 @@
             "api-orchestration",
             "v1",
             "flow",
+            "file",
             "partner",
             "KycDocumentUpload"
            ]
@@ -37634,7 +37676,7 @@
            ]
           },
           "url": {
-           "raw": "https://protecuat-sandbox-protec-in.insuremo.com/api/protecuat/api-orchestration/v1/flow/partner/KycDocumentUpload",
+           "raw": "https://protecuat-sandbox-protec-in.insuremo.com/api/protecuat/api-orchestration/v1/flow/file/partner/KycDocumentUpload",
            "protocol": "https",
            "host": [
             "protecuat-sandbox-protec-in.insuremo.com"
@@ -37645,6 +37687,7 @@
             "api-orchestration",
             "v1",
             "flow",
+            "file",
             "partner",
             "KycDocumentUpload"
            ]
@@ -38101,7 +38144,7 @@
            ]
           },
           "url": {
-           "raw": "https://protecuat-sandbox-protec-in.insuremo.com/api/protecuat/api-orchestration/v1/flow/partner/KycDocumentUpload",
+           "raw": "https://protecuat-sandbox-protec-in.insuremo.com/api/protecuat/api-orchestration/v1/flow/file/partner/KycDocumentUpload",
            "protocol": "https",
            "host": [
             "protecuat-sandbox-protec-in.insuremo.com"
@@ -38112,6 +38155,7 @@
             "api-orchestration",
             "v1",
             "flow",
+            "file",
             "partner",
             "KycDocumentUpload"
            ]
@@ -38568,7 +38612,7 @@
            ]
           },
           "url": {
-           "raw": "https://protecuat-sandbox-protec-in.insuremo.com/api/protecuat/api-orchestration/v1/flow/partner/KycDocumentUpload",
+           "raw": "https://protecuat-sandbox-protec-in.insuremo.com/api/protecuat/api-orchestration/v1/flow/file/partner/KycDocumentUpload",
            "protocol": "https",
            "host": [
             "protecuat-sandbox-protec-in.insuremo.com"
@@ -38579,6 +38623,7 @@
             "api-orchestration",
             "v1",
             "flow",
+            "file",
             "partner",
             "KycDocumentUpload"
            ]
@@ -39035,7 +39080,7 @@
            ]
           },
           "url": {
-           "raw": "https://protecuat-sandbox-protec-in.insuremo.com/api/protecuat/api-orchestration/v1/flow/partner/KycDocumentUpload",
+           "raw": "https://protecuat-sandbox-protec-in.insuremo.com/api/protecuat/api-orchestration/v1/flow/file/partner/KycDocumentUpload",
            "protocol": "https",
            "host": [
             "protecuat-sandbox-protec-in.insuremo.com"
@@ -39046,6 +39091,7 @@
             "api-orchestration",
             "v1",
             "flow",
+            "file",
             "partner",
             "KycDocumentUpload"
            ]
@@ -39502,7 +39548,7 @@
            ]
           },
           "url": {
-           "raw": "https://protecuat-sandbox-protec-in.insuremo.com/api/protecuat/api-orchestration/v1/flow/partner/KycDocumentUpload",
+           "raw": "https://protecuat-sandbox-protec-in.insuremo.com/api/protecuat/api-orchestration/v1/flow/file/partner/KycDocumentUpload",
            "protocol": "https",
            "host": [
             "protecuat-sandbox-protec-in.insuremo.com"
@@ -39513,6 +39559,7 @@
             "api-orchestration",
             "v1",
             "flow",
+            "file",
             "partner",
             "KycDocumentUpload"
            ]
@@ -39969,7 +40016,7 @@
            ]
           },
           "url": {
-           "raw": "https://protecuat-sandbox-protec-in.insuremo.com/api/protecuat/api-orchestration/v1/flow/partner/KycDocumentUpload",
+           "raw": "https://protecuat-sandbox-protec-in.insuremo.com/api/protecuat/api-orchestration/v1/flow/file/partner/KycDocumentUpload",
            "protocol": "https",
            "host": [
             "protecuat-sandbox-protec-in.insuremo.com"
@@ -39980,6 +40027,7 @@
             "api-orchestration",
             "v1",
             "flow",
+            "file",
             "partner",
             "KycDocumentUpload"
            ]
@@ -40492,7 +40540,7 @@
            ]
           },
           "url": {
-           "raw": "https://protecuat-sandbox-protec-in.insuremo.com/api/protecuat/api-orchestration/v1/flow/partner/KycDocumentUpload",
+           "raw": "https://protecuat-sandbox-protec-in.insuremo.com/api/protecuat/api-orchestration/v1/flow/file/partner/KycDocumentUpload",
            "protocol": "https",
            "host": [
             "protecuat-sandbox-protec-in.insuremo.com"
@@ -40503,6 +40551,7 @@
             "api-orchestration",
             "v1",
             "flow",
+            "file",
             "partner",
             "KycDocumentUpload"
            ]
@@ -41072,7 +41121,7 @@
            ]
           },
           "url": {
-           "raw": "https://protecuat-sandbox-protec-in.insuremo.com/api/protecuat/api-orchestration/v1/flow/partner/KycDocumentUpload",
+           "raw": "https://protecuat-sandbox-protec-in.insuremo.com/api/protecuat/api-orchestration/v1/flow/file/partner/KycDocumentUpload",
            "protocol": "https",
            "host": [
             "protecuat-sandbox-protec-in.insuremo.com"
@@ -41083,6 +41132,7 @@
             "api-orchestration",
             "v1",
             "flow",
+            "file",
             "partner",
             "KycDocumentUpload"
            ]
@@ -41652,7 +41702,7 @@
            ]
           },
           "url": {
-           "raw": "https://protecuat-sandbox-protec-in.insuremo.com/api/protecuat/api-orchestration/v1/flow/partner/KycDocumentUpload",
+           "raw": "https://protecuat-sandbox-protec-in.insuremo.com/api/protecuat/api-orchestration/v1/flow/file/partner/KycDocumentUpload",
            "protocol": "https",
            "host": [
             "protecuat-sandbox-protec-in.insuremo.com"
@@ -41663,6 +41713,7 @@
             "api-orchestration",
             "v1",
             "flow",
+            "file",
             "partner",
             "KycDocumentUpload"
            ]
@@ -42232,7 +42283,7 @@
            ]
           },
           "url": {
-           "raw": "https://protecuat-sandbox-protec-in.insuremo.com/api/protecuat/api-orchestration/v1/flow/partner/KycDocumentUpload",
+           "raw": "https://protecuat-sandbox-protec-in.insuremo.com/api/protecuat/api-orchestration/v1/flow/file/partner/KycDocumentUpload",
            "protocol": "https",
            "host": [
             "protecuat-sandbox-protec-in.insuremo.com"
@@ -42243,6 +42294,7 @@
             "api-orchestration",
             "v1",
             "flow",
+            "file",
             "partner",
             "KycDocumentUpload"
            ]
@@ -42812,7 +42864,7 @@
            ]
           },
           "url": {
-           "raw": "https://protecuat-sandbox-protec-in.insuremo.com/api/protecuat/api-orchestration/v1/flow/partner/KycDocumentUpload",
+           "raw": "https://protecuat-sandbox-protec-in.insuremo.com/api/protecuat/api-orchestration/v1/flow/file/partner/KycDocumentUpload",
            "protocol": "https",
            "host": [
             "protecuat-sandbox-protec-in.insuremo.com"
@@ -42823,6 +42875,7 @@
             "api-orchestration",
             "v1",
             "flow",
+            "file",
             "partner",
             "KycDocumentUpload"
            ]
@@ -43392,7 +43445,7 @@
            ]
           },
           "url": {
-           "raw": "https://protecuat-sandbox-protec-in.insuremo.com/api/protecuat/api-orchestration/v1/flow/partner/KycDocumentUpload",
+           "raw": "https://protecuat-sandbox-protec-in.insuremo.com/api/protecuat/api-orchestration/v1/flow/file/partner/KycDocumentUpload",
            "protocol": "https",
            "host": [
             "protecuat-sandbox-protec-in.insuremo.com"
@@ -43403,6 +43456,7 @@
             "api-orchestration",
             "v1",
             "flow",
+            "file",
             "partner",
             "KycDocumentUpload"
            ]
@@ -48169,7 +48223,7 @@
            ]
           },
           "url": {
-           "raw": "https://protecuat-sandbox-protec-in.insuremo.com/api/protecuat/api-orchestration/v1/flow/partner/KycDocumentUpload",
+           "raw": "https://protecuat-sandbox-protec-in.insuremo.com/api/protecuat/api-orchestration/v1/flow/file/partner/KycDocumentUpload",
            "protocol": "https",
            "host": [
             "protecuat-sandbox-protec-in.insuremo.com"
@@ -48180,6 +48234,7 @@
             "api-orchestration",
             "v1",
             "flow",
+            "file",
             "partner",
             "KycDocumentUpload"
            ]
@@ -48738,7 +48793,7 @@
            ]
           },
           "url": {
-           "raw": "https://protecuat-sandbox-protec-in.insuremo.com/api/protecuat/api-orchestration/v1/flow/partner/KycDocumentUpload",
+           "raw": "https://protecuat-sandbox-protec-in.insuremo.com/api/protecuat/api-orchestration/v1/flow/file/partner/KycDocumentUpload",
            "protocol": "https",
            "host": [
             "protecuat-sandbox-protec-in.insuremo.com"
@@ -48749,6 +48804,7 @@
             "api-orchestration",
             "v1",
             "flow",
+            "file",
             "partner",
             "KycDocumentUpload"
            ]
@@ -49307,7 +49363,7 @@
            ]
           },
           "url": {
-           "raw": "https://protecuat-sandbox-protec-in.insuremo.com/api/protecuat/api-orchestration/v1/flow/partner/KycDocumentUpload",
+           "raw": "https://protecuat-sandbox-protec-in.insuremo.com/api/protecuat/api-orchestration/v1/flow/file/partner/KycDocumentUpload",
            "protocol": "https",
            "host": [
             "protecuat-sandbox-protec-in.insuremo.com"
@@ -49318,6 +49374,7 @@
             "api-orchestration",
             "v1",
             "flow",
+            "file",
             "partner",
             "KycDocumentUpload"
            ]
@@ -49876,7 +49933,7 @@
            ]
           },
           "url": {
-           "raw": "https://protecuat-sandbox-protec-in.insuremo.com/api/protecuat/api-orchestration/v1/flow/partner/KycDocumentUpload",
+           "raw": "https://protecuat-sandbox-protec-in.insuremo.com/api/protecuat/api-orchestration/v1/flow/file/partner/KycDocumentUpload",
            "protocol": "https",
            "host": [
             "protecuat-sandbox-protec-in.insuremo.com"
@@ -49887,6 +49944,7 @@
             "api-orchestration",
             "v1",
             "flow",
+            "file",
             "partner",
             "KycDocumentUpload"
            ]
@@ -50445,7 +50503,7 @@
            ]
           },
           "url": {
-           "raw": "https://protecuat-sandbox-protec-in.insuremo.com/api/protecuat/api-orchestration/v1/flow/partner/KycDocumentUpload",
+           "raw": "https://protecuat-sandbox-protec-in.insuremo.com/api/protecuat/api-orchestration/v1/flow/file/partner/KycDocumentUpload",
            "protocol": "https",
            "host": [
             "protecuat-sandbox-protec-in.insuremo.com"
@@ -50456,6 +50514,7 @@
             "api-orchestration",
             "v1",
             "flow",
+            "file",
             "partner",
             "KycDocumentUpload"
            ]
@@ -51014,7 +51073,7 @@
            ]
           },
           "url": {
-           "raw": "https://protecuat-sandbox-protec-in.insuremo.com/api/protecuat/api-orchestration/v1/flow/partner/KycDocumentUpload",
+           "raw": "https://protecuat-sandbox-protec-in.insuremo.com/api/protecuat/api-orchestration/v1/flow/file/partner/KycDocumentUpload",
            "protocol": "https",
            "host": [
             "protecuat-sandbox-protec-in.insuremo.com"
@@ -51025,6 +51084,7 @@
             "api-orchestration",
             "v1",
             "flow",
+            "file",
             "partner",
             "KycDocumentUpload"
            ]
@@ -51537,7 +51597,7 @@
            ]
           },
           "url": {
-           "raw": "https://protecuat-sandbox-protec-in.insuremo.com/api/protecuat/api-orchestration/v1/flow/partner/KycDocumentUpload",
+           "raw": "https://protecuat-sandbox-protec-in.insuremo.com/api/protecuat/api-orchestration/v1/flow/file/partner/KycDocumentUpload",
            "protocol": "https",
            "host": [
             "protecuat-sandbox-protec-in.insuremo.com"
@@ -51548,6 +51608,7 @@
             "api-orchestration",
             "v1",
             "flow",
+            "file",
             "partner",
             "KycDocumentUpload"
            ]
@@ -52004,7 +52065,7 @@
            ]
           },
           "url": {
-           "raw": "https://protecuat-sandbox-protec-in.insuremo.com/api/protecuat/api-orchestration/v1/flow/partner/KycDocumentUpload",
+           "raw": "https://protecuat-sandbox-protec-in.insuremo.com/api/protecuat/api-orchestration/v1/flow/file/partner/KycDocumentUpload",
            "protocol": "https",
            "host": [
             "protecuat-sandbox-protec-in.insuremo.com"
@@ -52015,6 +52076,7 @@
             "api-orchestration",
             "v1",
             "flow",
+            "file",
             "partner",
             "KycDocumentUpload"
            ]
@@ -52471,7 +52533,7 @@
            ]
           },
           "url": {
-           "raw": "https://protecuat-sandbox-protec-in.insuremo.com/api/protecuat/api-orchestration/v1/flow/partner/KycDocumentUpload",
+           "raw": "https://protecuat-sandbox-protec-in.insuremo.com/api/protecuat/api-orchestration/v1/flow/file/partner/KycDocumentUpload",
            "protocol": "https",
            "host": [
             "protecuat-sandbox-protec-in.insuremo.com"
@@ -52482,6 +52544,7 @@
             "api-orchestration",
             "v1",
             "flow",
+            "file",
             "partner",
             "KycDocumentUpload"
            ]
@@ -52938,7 +53001,7 @@
            ]
           },
           "url": {
-           "raw": "https://protecuat-sandbox-protec-in.insuremo.com/api/protecuat/api-orchestration/v1/flow/partner/KycDocumentUpload",
+           "raw": "https://protecuat-sandbox-protec-in.insuremo.com/api/protecuat/api-orchestration/v1/flow/file/partner/KycDocumentUpload",
            "protocol": "https",
            "host": [
             "protecuat-sandbox-protec-in.insuremo.com"
@@ -52949,6 +53012,7 @@
             "api-orchestration",
             "v1",
             "flow",
+            "file",
             "partner",
             "KycDocumentUpload"
            ]
@@ -53405,7 +53469,7 @@
            ]
           },
           "url": {
-           "raw": "https://protecuat-sandbox-protec-in.insuremo.com/api/protecuat/api-orchestration/v1/flow/partner/KycDocumentUpload",
+           "raw": "https://protecuat-sandbox-protec-in.insuremo.com/api/protecuat/api-orchestration/v1/flow/file/partner/KycDocumentUpload",
            "protocol": "https",
            "host": [
             "protecuat-sandbox-protec-in.insuremo.com"
@@ -53416,6 +53480,7 @@
             "api-orchestration",
             "v1",
             "flow",
+            "file",
             "partner",
             "KycDocumentUpload"
            ]
@@ -53872,7 +53937,7 @@
            ]
           },
           "url": {
-           "raw": "https://protecuat-sandbox-protec-in.insuremo.com/api/protecuat/api-orchestration/v1/flow/partner/KycDocumentUpload",
+           "raw": "https://protecuat-sandbox-protec-in.insuremo.com/api/protecuat/api-orchestration/v1/flow/file/partner/KycDocumentUpload",
            "protocol": "https",
            "host": [
             "protecuat-sandbox-protec-in.insuremo.com"
@@ -53883,6 +53948,7 @@
             "api-orchestration",
             "v1",
             "flow",
+            "file",
             "partner",
             "KycDocumentUpload"
            ]
@@ -54395,7 +54461,7 @@
            ]
           },
           "url": {
-           "raw": "https://protecuat-sandbox-protec-in.insuremo.com/api/protecuat/api-orchestration/v1/flow/partner/KycDocumentUpload",
+           "raw": "https://protecuat-sandbox-protec-in.insuremo.com/api/protecuat/api-orchestration/v1/flow/file/partner/KycDocumentUpload",
            "protocol": "https",
            "host": [
             "protecuat-sandbox-protec-in.insuremo.com"
@@ -54406,6 +54472,7 @@
             "api-orchestration",
             "v1",
             "flow",
+            "file",
             "partner",
             "KycDocumentUpload"
            ]
@@ -54975,7 +55042,7 @@
            ]
           },
           "url": {
-           "raw": "https://protecuat-sandbox-protec-in.insuremo.com/api/protecuat/api-orchestration/v1/flow/partner/KycDocumentUpload",
+           "raw": "https://protecuat-sandbox-protec-in.insuremo.com/api/protecuat/api-orchestration/v1/flow/file/partner/KycDocumentUpload",
            "protocol": "https",
            "host": [
             "protecuat-sandbox-protec-in.insuremo.com"
@@ -54986,6 +55053,7 @@
             "api-orchestration",
             "v1",
             "flow",
+            "file",
             "partner",
             "KycDocumentUpload"
            ]
@@ -55555,7 +55623,7 @@
            ]
           },
           "url": {
-           "raw": "https://protecuat-sandbox-protec-in.insuremo.com/api/protecuat/api-orchestration/v1/flow/partner/KycDocumentUpload",
+           "raw": "https://protecuat-sandbox-protec-in.insuremo.com/api/protecuat/api-orchestration/v1/flow/file/partner/KycDocumentUpload",
            "protocol": "https",
            "host": [
             "protecuat-sandbox-protec-in.insuremo.com"
@@ -55566,6 +55634,7 @@
             "api-orchestration",
             "v1",
             "flow",
+            "file",
             "partner",
             "KycDocumentUpload"
            ]
@@ -56135,7 +56204,7 @@
            ]
           },
           "url": {
-           "raw": "https://protecuat-sandbox-protec-in.insuremo.com/api/protecuat/api-orchestration/v1/flow/partner/KycDocumentUpload",
+           "raw": "https://protecuat-sandbox-protec-in.insuremo.com/api/protecuat/api-orchestration/v1/flow/file/partner/KycDocumentUpload",
            "protocol": "https",
            "host": [
             "protecuat-sandbox-protec-in.insuremo.com"
@@ -56146,6 +56215,7 @@
             "api-orchestration",
             "v1",
             "flow",
+            "file",
             "partner",
             "KycDocumentUpload"
            ]
@@ -56715,7 +56785,7 @@
            ]
           },
           "url": {
-           "raw": "https://protecuat-sandbox-protec-in.insuremo.com/api/protecuat/api-orchestration/v1/flow/partner/KycDocumentUpload",
+           "raw": "https://protecuat-sandbox-protec-in.insuremo.com/api/protecuat/api-orchestration/v1/flow/file/partner/KycDocumentUpload",
            "protocol": "https",
            "host": [
             "protecuat-sandbox-protec-in.insuremo.com"
@@ -56726,6 +56796,7 @@
             "api-orchestration",
             "v1",
             "flow",
+            "file",
             "partner",
             "KycDocumentUpload"
            ]
@@ -57295,7 +57366,7 @@
            ]
           },
           "url": {
-           "raw": "https://protecuat-sandbox-protec-in.insuremo.com/api/protecuat/api-orchestration/v1/flow/partner/KycDocumentUpload",
+           "raw": "https://protecuat-sandbox-protec-in.insuremo.com/api/protecuat/api-orchestration/v1/flow/file/partner/KycDocumentUpload",
            "protocol": "https",
            "host": [
             "protecuat-sandbox-protec-in.insuremo.com"
@@ -57306,6 +57377,7 @@
             "api-orchestration",
             "v1",
             "flow",
+            "file",
             "partner",
             "KycDocumentUpload"
            ]
