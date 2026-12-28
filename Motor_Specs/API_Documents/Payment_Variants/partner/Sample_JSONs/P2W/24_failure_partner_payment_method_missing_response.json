@@ -1,5 +1,5 @@
 {
-  "code": "Protec-PLATFORM-COMMON-B0001",
+  "code": "PROTEC-PLATFORM-COMMON-B0001",
   "message": "PaymentMethodId is mandatory.",
   "status": 400
 }
