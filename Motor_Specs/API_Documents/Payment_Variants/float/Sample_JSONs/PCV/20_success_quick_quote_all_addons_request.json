@@ -43,6 +43,40 @@
                 },
                 {
                   "ProductElementCode": "IMT34TP"
+                },
+                {
+                  "ProductElementCode": "IMT1TP"
+                },
+                {
+                  "ProductElementCode": "IMT28",
+                  "NumberOfPersons": 1
+                },
+                {
+                  "ProductElementCode": "IMT37",
+                  "NumberOfPersons": 1
+                },
+                {
+                  "ProductElementCode": "IMT37A",
+                  "NumberOfPersons": 1
+                },
+                {
+                  "ProductElementCode": "IMT38",
+                  "NumberOfPersons": 1
+                },
+                {
+                  "ProductElementCode": "IMT40",
+                  "NumberOfPersons": 1
+                },
+                {
+                  "ProductElementCode": "IMT25TP"
+                },
+                {
+                  "ProductElementCode": "IMT32"
+                },
+                {
+                  "ProductElementCode": "IMT17",
+                  "SumInsured": 100000,
+                  "NumberOfPersons": 1
                 }
               ]
             },
@@ -67,7 +101,9 @@
           "PermitType": "PUBLIC",
           "IsPermitTypeValid": "Y",
           "IsExternalCNGLPGKitFitted": "N",
-          "IsCNGLPGKitApplicable": "N"
+          "IsCNGLPGKitApplicable": "N",
+          "IsGeographicalExtension": "Y",
+          "CountryCode": "NP"
         }
       ]
     }

@@ -1,13 +1,13 @@
 {
   "AgentCode": "IA000003",
-  "BeforeVatPremium": 20961.25,
+  "BeforeVatPremium": 22581.25,
   "BusinessFrom": "Rollover",
   "CGST": 0,
   "ChannelType": "PAPI",
-  "DuePremium": 22647.25,
+  "DuePremium": 24551.25,
   "EffectiveDate": "2026-12-23",
   "ExpiryDate": "2027-12-22T23:59:59",
-  "IGST": 1686,
+  "IGST": 1970,
   "IN_StateOfficeCode": "27",
   "InsurerProductCode": "1204",
   "IsPremiumCalcSuccess": "Y",
@@ -39,9 +39,9 @@
           "OwnerSerialNumber": 1,
           "PolicyCoverageList": [
             {
-              "BeforeVatPremium": 20211.25,
+              "BeforeVatPremium": 21831.25,
               "CoverageName": "Liability to Third Parties",
-              "DuePremium": 21762.25,
+              "DuePremium": 23667.25,
               "PolicyBenefitList": [
                 {
                   "BeforeVatPremium": 16049,
@@ -67,6 +67,78 @@
                   "CoverageName": "IMT.34. USE  OF  COMMERCIAL  TYPE  VEHICLES  FOR  BOTH COMMERCIAL  AND  PRIVATE  PURPOSES (Applicable to Commercial Vehicle Policies only)",
                   "ProductElementCode": "IMT34TP",
                   "SumInsured": 9999999999
+                },
+                {
+                  "BeforeVatPremium": 100,
+                  "CoverageName": "IMT.1 Extension of Geographical Area (TP)",
+                  "ProductElementCode": "IMT1TP",
+                  "SumInsured": 9999999999
+                },
+                {
+                  "BeforeVatPremium": 50,
+                  "CoverageName": "IMT.28 Legal Liability to Paid Driver and/or Conductor and/or Cleaner",
+                  "ProductElementCode": "IMT28",
+                  "SumInsured": 9999999999
+                },
+                {
+                  "BeforeVatPremium": 75,
+                  "CoverageName": "IMT.37 Legal Liability to Non-Fare Paying Passengers (Commercial Vehicles)",
+                  "ProductElementCode": "IMT37",
+                  "SumInsured": 9999999999
+                },
+                {
+                  "BeforeVatPremium": 75,
+                  "CoverageName": "IMT.37A Legal Liability to Non-Fare Paying Passengers not Employees of Insured",
+                  "ProductElementCode": "IMT37A",
+                  "SumInsured": 9999999999
+                },
+                {
+                  "BeforeVatPremium": 100,
+                  "CoverageName": "IMT.38 Legal Liability to Fare Paying Passengers excl. Employees (Commercial and Motor Trade)",
+                  "ProductElementCode": "IMT38",
+                  "SumInsured": 9999999999
+                },
+                {
+                  "BeforeVatPremium": 50,
+                  "CoverageName": "IMT.40 Legal Liability to Paid Driver/Conductor/Cleaner (Buses/Taxis/3-4W Commercial)",
+                  "ProductElementCode": "IMT40",
+                  "SumInsured": 9999999999
+                },
+                {
+                  "BeforeVatPremium": 50,
+                  "CoverageName": "IMT.39 Legal Liability to Persons Employed in Operation/Maintenance/Loading/Unloading (Goods Vehicle)",
+                  "ProductElementCode": "IMT39",
+                  "SumInsured": 9999999999
+                },
+                {
+                  "BeforeVatPremium": 50,
+                  "CoverageName": "IMT.39A Legal Liability under Workmens Compensation Act (>6 Employees, Goods Carrying Vehicles)",
+                  "ProductElementCode": "IMT39A",
+                  "SumInsured": 9999999999
+                },
+                {
+                  "BeforeVatPremium": 60,
+                  "CoverageName": "IMT.25 CNG/LPG Kit (TP)",
+                  "ProductElementCode": "IMT25TP",
+                  "SumInsured": 9999999999
+                },
+                {
+                  "BeforeVatPremium": 100,
+                  "CoverageName": "IMT.32 Accidents to Soldiers/Sailors/Airmen Employed as Drivers",
+                  "ProductElementCode": "IMT32",
+                  "SumInsured": 9999999999
+                },
+                {
+                  "BeforeVatPremium": 850,
+                  "CoverageName": "IMT.42 Private Carriers (Goods Carrying Commercial Vehicles Only)",
+                  "ProductElementCode": "IMT42TP",
+                  "SumInsured": 9999999999
+                },
+                {
+                  "BeforeVatPremium": 60,
+                  "CoverageName": "IMT.17 Personal Accident Cover to Paid Drivers, Cleaners and Conductors",
+                  "ProductElementCode": "IMT17",
+                  "SumInsured": 100000
                 }
               ],
               "ProductElementCode": "MOTORTP",
@@ -75,7 +147,7 @@
             {
               "BeforeVatPremium": 375,
               "CoverageName": "Personal Accident Cover for Owner Driver",
-              "DuePremium": 443,
+              "DuePremium": 442,
               "ProductElementCode": "PACOD",
               "SumInsured": 1500000
             },
@@ -110,13 +182,13 @@
   "PrePolicyInfoList": [
     {
       "MotorPolicyType": "TP",
-      "PrePolExpDate": "2026-12-22"
+      "PrePolExpDate": "2026-12-28"
     }
   ],
   "PremiumCurrencyCode": "INR",
   "PremiumLocalExchangeRate": 1,
   "ProductCode": "GCV",
-  "ProposalDate": "2026-12-22",
+  "ProposalDate": "2026-12-28",
   "ProposalNo": "PQ-1204-26-00009925",
   "ProposalStatus": "1",
   "ProposalStatus_CodeDesc": "Quote",

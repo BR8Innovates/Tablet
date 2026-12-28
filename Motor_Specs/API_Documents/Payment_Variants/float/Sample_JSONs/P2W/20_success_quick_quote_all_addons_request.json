@@ -37,6 +37,46 @@
                 {
                   "ProductElementCode": "IMT20",
                   "TPPDLimit": 100000
+                },
+                {
+                  "ProductElementCode": "IMT1TP"
+                },
+                {
+                  "ProductElementCode": "IMT25TP"
+                },
+                {
+                  "ProductElementCode": "IMT28",
+                  "NumberOfPersons": 1
+                },
+                {
+                  "ProductElementCode": "IMT29",
+                  "NumberOfPersons": 1
+                },
+                {
+                  "ProductElementCode": "IMT31TP",
+                  "VenueDetails": "Test Venue",
+                  "EventName": "Test Event",
+                  "PromotersName": "Test Promoter",
+                  "EventStartDate": "2027-01-10",
+                  "EventEndDate": "2027-01-11"
+                },
+                {
+                  "ProductElementCode": "IMT32"
+                },
+                {
+                  "ProductElementCode": "IMT16",
+                  "SumInsured": 100000,
+                  "NumberOfPersons": 1
+                },
+                {
+                  "ProductElementCode": "IMT17",
+                  "SumInsured": 100000,
+                  "NumberOfPersons": 1
+                },
+                {
+                  "ProductElementCode": "IMT18",
+                  "SumInsured": 100000,
+                  "NumberOfPersons": 1
                 }
               ]
             },
@@ -58,7 +98,9 @@
           "ManufactureYearInteger": 2025,
           "VehicleUsage": "PRIVATE",
           "IsCNGLPGKitApplicable": "N",
-          "IsExternalCNGLPGKitFitted": "N"
+          "IsExternalCNGLPGKitFitted": "N",
+          "IsGeographicalExtension": "Y",
+          "CountryCode": "NP"
         }
       ]
     }

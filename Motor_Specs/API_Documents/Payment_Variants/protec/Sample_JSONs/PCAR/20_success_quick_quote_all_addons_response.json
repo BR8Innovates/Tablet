@@ -1,13 +1,13 @@
 {
   "AgentCode": "IA000003",
-  "BeforeVatPremium": 2669,
+  "BeforeVatPremium": 3169,
   "BusinessFrom": "Rollover",
   "CGST": 0,
   "ChannelType": "PAPI",
-  "DuePremium": 3149,
+  "DuePremium": 3739,
   "EffectiveDate": "2026-12-23",
   "ExpiryDate": "2027-12-22T23:59:59",
-  "IGST": 480,
+  "IGST": 570,
   "IN_StateOfficeCode": "27",
   "InsurerProductCode": "1005",
   "IsPremiumCalcSuccess": "Y",
@@ -32,9 +32,9 @@
           "IsNewVehicle": "N",
           "PolicyCoverageList": [
             {
-              "BeforeVatPremium": 2094,
+              "BeforeVatPremium": 2594,
               "CoverageName": "Liability to Third Parties",
-              "DuePremium": 2471,
+              "DuePremium": 3061,
               "PolicyBenefitList": [
                 {
                   "BeforeVatPremium": 2094,
@@ -48,6 +48,54 @@
                   "ProductElementCode": "IMT20",
                   "SumInsured": 750000,
                   "TPPDLimit": 750000
+                },
+                {
+                  "BeforeVatPremium": 100,
+                  "CoverageName": "IMT.1 Extension of Geographical Area (TP)",
+                  "ProductElementCode": "IMT1TP",
+                  "SumInsured": 9999999999
+                },
+                {
+                  "BeforeVatPremium": 60,
+                  "CoverageName": "IMT.25 CNG/LPG Kit (TP)",
+                  "ProductElementCode": "IMT25TP",
+                  "SumInsured": 9999999999
+                },
+                {
+                  "BeforeVatPremium": 50,
+                  "CoverageName": "IMT.28 Legal Liability to Paid Driver and/or Conductor and/or Cleaner",
+                  "ProductElementCode": "IMT28",
+                  "SumInsured": 9999999999
+                },
+                {
+                  "BeforeVatPremium": 50,
+                  "CoverageName": "IMT.29 Legal Liability to Employees of the Insured other than Paid Driver/Conductor/Cleaner",
+                  "ProductElementCode": "IMT29",
+                  "SumInsured": 9999999999
+                },
+                {
+                  "BeforeVatPremium": 40,
+                  "CoverageName": "IMT.31 Reliability Trials and Rallies (TP)",
+                  "ProductElementCode": "IMT31TP",
+                  "SumInsured": 9999999999
+                },
+                {
+                  "BeforeVatPremium": 100,
+                  "CoverageName": "IMT.32 Accidents to Soldiers/Sailors/Airmen Employed as Drivers",
+                  "ProductElementCode": "IMT32",
+                  "SumInsured": 9999999999
+                },
+                {
+                  "BeforeVatPremium": 50,
+                  "CoverageName": "IMT.16 Personal Accident to Unnamed Passengers other than Insured and the Paid Driver and Cleaner",
+                  "ProductElementCode": "IMT16",
+                  "SumInsured": 100000
+                },
+                {
+                  "BeforeVatPremium": 50,
+                  "CoverageName": "IMT.17 Personal Accident Cover to Paid Drivers, Cleaners and Conductors",
+                  "ProductElementCode": "IMT17",
+                  "SumInsured": 100000
                 }
               ],
               "ProductElementCode": "MOTORTP",
