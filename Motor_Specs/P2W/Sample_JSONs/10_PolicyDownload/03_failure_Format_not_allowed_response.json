@@ -1,5 +1,5 @@
 {
-  "code": "MO-PLATFORM-COMMON-B0001",
+  "code": "Protec-PLATFORM-COMMON-B0001",
   "message": "Format 'URL' is not allowed. Allowed: LINK, BASE64.",
   "status": 400
 }

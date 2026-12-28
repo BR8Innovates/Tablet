@@ -18,7 +18,7 @@
 | BUG-02 | Critical | Payment API | Requote fails: Reason category is not a RequoteReason code: PaymentRequote | Whole Protec PG (108) flow: no payment link |
 | BUG-03 | Critical | Submit Proposal (COF) | COF fields are written straight to the Policy and fail: CofConsentedAt not defined in data dictionary | COF consent, therefore issuance with COF |
 | BUG-04 | High | Submit Proposal (KYC) | KYC check only applies to existing parties. A new customer with no KYC record is issued; an existing customer with KYC Failed is blocked | Compliance: policies issued without KYC |
-| BUG-05 | Medium | Submit, KYC Status, Policy Status, Policy Download | Deployed flows still return custom codes with HTTP 200 (PR-ISS-001, PR-VAL-001, KS-NF-001, PS-VAL-001, PD-DOC-001/002) instead of MO-PLATFORM-COMMON-B0001 with HTTP 400 | Spec v2.0 error handling |
+| BUG-05 | Medium | Submit, KYC Status, Policy Status, Policy Download | Deployed flows still return custom codes with HTTP 200 (PR-ISS-001, PR-VAL-001, KS-NF-001, PS-VAL-001, PD-DOC-001/002) instead of Protec-PLATFORM-COMMON-B0001 with HTTP 400 | Spec v2.0 error handling |
 | BUG-06 | Low | Policy Download | Right after issuance returns PD-DOC-002 "schedule is not stored yet"; works on retry | Download immediately after issuance |
 | BUG-07 | High | KYC Status | Success response: codes instead of display values, TempData (masking keys) returned, AddressLine2/3 missing | KYC Status response spec |
 | BUG-08 | Medium | Submit Proposal, Load Policy | Success response loses MOTORTP SumInsured and PremiumLocalExchangeRate; Load Policy has no IsInstallment | Submit / Load Policy response spec |
@@ -43,7 +43,7 @@ Same behaviour on PQ-1005-26-00048532 (PP-1005-26-00023571-00), PQ-1005-26-00048
 
 **Expected (spec 07):** for a Bound (2) or Waiting For Payment (6) proposal, the flow runs Requote, Validate, Save, Bind and SendPrepayment, then returns the payment link from `/proteccodev/1.0/payment-links`.
 
-**Actual:** the first step, Requote, fails. The response is `MO-PLATFORM-COMMON-B0001`, HTTP 200 (spec says 400), message "The policy could not be issued." and Messages "Reason category is not a RequoteReason code: PaymentRequote". The proposal stays Bound.
+**Actual:** the first step, Requote, fails. The response is `Protec-PLATFORM-COMMON-B0001`, HTTP 200 (spec says 400), message "The policy could not be issued." and Messages "Reason category is not a RequoteReason code: PaymentRequote". The proposal stays Bound.
 
 | Proposal | Status before | Time (UTC) | Trace ID |
 |---|---|---|---|
@@ -67,19 +67,19 @@ Same behaviour on PQ-1005-26-00048532 (PP-1005-26-00023571-00), PQ-1005-26-00048
 
 **Actual:** the request's COF fields are copied straight onto the Policy and the save fails. The flow returns PR-VAL-001 and passes the raw backend body through:
 
-`MO-PA-COMMON-B0003 Parse Failed: Property:CofConsentedAt not defined in data dictionary, model:Policy, path /v1/save`
+`Protec-PA-COMMON-B0003 Parse Failed: Property:CofConsentedAt not defined in data dictionary, model:Policy, path /v1/save`
 
 | Proposal | Pay mode | Time (UTC) | Trace ID |
 |---|---|---|---|
 | PQ-1005-26-00048545 | 108 | 10:07:25 | `9d94de5aa21396182017f1ef3e531deb` |
 
-Earlier test (PQ-1005-26-00048483): CofRequestId exists in the Policy DD, but CofConsent and CofConsentTime do not (same MO-PA-COMMON-B0003).
+Earlier test (PQ-1005-26-00048483): CofRequestId exists in the Policy DD, but CofConsent and CofConsentTime do not (same Protec-PA-COMMON-B0003).
 
 **Fix:**
 
 - Add CofConsent and CofConsentTime to the Policy-level DD.
 - Do not copy request COF fields onto the Policy. Call the COF API and save only the mapped response fields.
-- Return `MO-PLATFORM-COMMON-B0001` with a clear message instead of the raw backend body.
+- Return `Protec-PLATFORM-COMMON-B0001` with a clear message instead of the raw backend body.
 
 ## BUG-04 — KYC check skipped for new customers
 
@@ -92,7 +92,7 @@ Earlier test (PQ-1005-26-00048483): CofRequestId exists in the Policy DD, but Co
 
 ## BUG-05 — Custom error codes still returned (spec v2.0)
 
-**Expected (spec v2.0 Final):** no custom codes. Business errors return `MO-PLATFORM-COMMON-B0001` with HTTP 400; system errors return `MO-PLATFORM-COMMON-E9999` with HTTP 500.
+**Expected (spec v2.0 Final):** no custom codes. Business errors return `Protec-PLATFORM-COMMON-B0001` with HTTP 400; system errors return `Protec-PLATFORM-COMMON-E9999` with HTTP 500.
 
 **Actual:** custom codes with HTTP 200.
 
@@ -103,9 +103,9 @@ Earlier test (PQ-1005-26-00048483): CofRequestId exists in the Policy DD, but Co
 | KYC Status | KS-NF-001 | No party matches the PAN, date of birth and name. | 10:10:49 | `7610848c0f5f305fd3d5184338145809` |
 | Policy Status | PS-VAL-001 | AgentCode is mandatory | 10:10:49 | `b0329eaa4b8ea1f9bfbef51962e4524b` |
 | Policy Download | PD-DOC-001 | The policy schedule is available only after the policy is issued. | 10:08:49 | `a07eab24c7de404063c568276fc2e035` |
-| Payment API | MO-PLATFORM-COMMON-B0001, but HTTP 200 | Reason category is not a RequoteReason code… | 10:09:05 | `221d0462a1f25b4ab08a3c1e8666ed5b` |
+| Payment API | Protec-PLATFORM-COMMON-B0001, but HTTP 200 | Reason category is not a RequoteReason code… | 10:09:05 | `221d0462a1f25b4ab08a3c1e8666ed5b` |
 
-**Fix:** map these to `MO-PLATFORM-COMMON-B0001` with HTTP 400, keeping the same messages, as listed in each v2.0 spec's Error section.
+**Fix:** map these to `Protec-PLATFORM-COMMON-B0001` with HTTP 400, keeping the same messages, as listed in each v2.0 spec's Error section.
 
 ## BUG-06 — Policy Download straight after issuance
 
@@ -113,7 +113,7 @@ PQ-1005-26-00048532 (PP-1005-26-00023571-00): the first download right after iss
 
 The later retest on PQ-1005-26-00048544 returned the PDF 20 seconds after issuance (trace `71580b2b7300ff62b5c138d14875dd0a`).
 
-**Fix:** either generate the schedule as part of issuance, or keep the retry message but return it as `MO-PLATFORM-COMMON-B0001` (see BUG-05).
+**Fix:** either generate the schedule as part of issuance, or keep the retry message but return it as `Protec-PLATFORM-COMMON-B0001` (see BUG-05).
 
 ## Success responses against v2.0 Final
 

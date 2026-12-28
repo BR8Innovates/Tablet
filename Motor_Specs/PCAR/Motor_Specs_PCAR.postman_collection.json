@@ -2006,7 +2006,7 @@
          "value": "application/json"
         }
        ],
-       "body": "{\n  \"code\": \"MO-PLATFORM-COMMON-E9999\",\n  \"message\": \"Table PCAR_TECH_UnknownTable not found.\",\n  \"status\": 500\n}"
+       "body": "{\n  \"code\": \"Protec-PLATFORM-COMMON-E9999\",\n  \"message\": \"Table PCAR_TECH_UnknownTable not found.\",\n  \"status\": 500\n}"
       }
      ],
      "event": [
@@ -2100,7 +2100,7 @@
          "value": "application/json"
         }
        ],
-       "body": "{\n  \"Code\": \"MO-PLATFORM-Rule-B4000\",\n  \"Messages\": [\n    {\n      \"Code\": \"MO-PLATFORM-Rule-B4000\",\n      \"Message\": \"TP Tenure 2 is not allowed for product PCAR.\"\n    },\n    {\n      \"Code\": \"MO-PLATFORM-Rule-B4000\",\n      \"Message\": \"Policy TP End Date is not consistent with TP Tenure.\"\n    }\n  ]\n}"
+       "body": "{\n  \"Code\": \"Protec-PLATFORM-Rule-B4000\",\n  \"Messages\": [\n    {\n      \"Code\": \"Protec-PLATFORM-Rule-B4000\",\n      \"Message\": \"TP Tenure 2 is not allowed for product PCAR.\"\n    },\n    {\n      \"Code\": \"Protec-PLATFORM-Rule-B4000\",\n      \"Message\": \"Policy TP End Date is not consistent with TP Tenure.\"\n    }\n  ]\n}"
       }
      ],
      "event": [
@@ -2194,7 +2194,7 @@
          "value": "application/json"
         }
        ],
-       "body": "{\n  \"code\": \"MO-PLATFORM-DD-B4003\",\n  \"message\": \"Model is PolicyRisk, code is VEHICLE, field RTOCode is mapped with the code table PCAR_TECH_RTOMaster, the value XX99 of the field is not within the code table value range\",\n  \"status\": 400\n}"
+       "body": "{\n  \"code\": \"Protec-PLATFORM-DD-B4003\",\n  \"message\": \"Model is PolicyRisk, code is VEHICLE, field RTOCode is mapped with the code table PCAR_TECH_RTOMaster, the value XX99 of the field is not within the code table value range\",\n  \"status\": 400\n}"
       }
      ],
      "event": [
@@ -2288,7 +2288,7 @@
          "value": "application/json"
         }
        ],
-       "body": "{\n  \"Code\": \"MO-PLATFORM-Rule-B4000\",\n  \"Messages\": [\n    {\n      \"Code\": \"MO-PLATFORM-Rule-B4000\",\n      \"Message\": \"Agent PTY00000000099999 is not active.\"\n    }\n  ]\n}"
+       "body": "{\n  \"Code\": \"Protec-PLATFORM-Rule-B4000\",\n  \"Messages\": [\n    {\n      \"Code\": \"Protec-PLATFORM-Rule-B4000\",\n      \"Message\": \"Agent PTY00000000099999 is not active.\"\n    }\n  ]\n}"
       }
      ],
      "event": [
@@ -2382,7 +2382,7 @@
          "value": "application/json"
         }
        ],
-       "body": "{\n  \"code\": \"MO-PLATFORM-DD-B4003\",\n  \"message\": \"Model is PolicyRisk, code is VEHICLE, field VehicleUsage is mapped with the code table PCAR_TECH_VehicleUsage, the value XYZ of the field is not within the code table value range\",\n  \"status\": 400\n}"
+       "body": "{\n  \"code\": \"Protec-PLATFORM-DD-B4003\",\n  \"message\": \"Model is PolicyRisk, code is VEHICLE, field VehicleUsage is mapped with the code table PCAR_TECH_VehicleUsage, the value XYZ of the field is not within the code table value range\",\n  \"status\": 400\n}"
       }
      ],
      "event": [
@@ -2570,7 +2570,7 @@
          "value": "application/json"
         }
        ],
-       "body": "{\n  \"code\": \"MO-PLATFORM-COMMON-B0001\",\n  \"message\": \"No party matches the PAN, date of birth and name.\",\n  \"status\": 400\n}"
+       "body": "{\n  \"code\": \"Protec-PLATFORM-COMMON-B0001\",\n  \"message\": \"No party matches the PAN, date of birth and name.\",\n  \"status\": 400\n}"
       }
      ],
      "event": [
@@ -2664,7 +2664,7 @@
          "value": "application/json"
         }
        ],
-       "body": "{\n  \"code\": \"MO-PLATFORM-COMMON-B0001\",\n  \"message\": \"PAN is not in the format AAAAA9999A.\",\n  \"status\": 400\n}"
+       "body": "{\n  \"code\": \"Protec-PLATFORM-COMMON-B0001\",\n  \"message\": \"PAN is not in the format AAAAA9999A.\",\n  \"status\": 400\n}"
       }
      ],
      "event": [
@@ -2850,7 +2850,7 @@
          "value": "application/json"
         }
        ],
-       "body": "{\n  \"code\": \"MO-PLATFORM-COMMON-B0001\",\n  \"message\": \"Customer PI-26-00000001 has not completed KYC verification (current KYC status: none). The customer must be KYC-verified before prepayment/issue.\",\n  \"status\": 400\n}"
+       "body": "{\n  \"code\": \"Protec-PLATFORM-COMMON-B0001\",\n  \"message\": \"Customer PI-26-00000001 has not completed KYC verification (current KYC status: none). The customer must be KYC-verified before prepayment/issue.\",\n  \"status\": 400\n}"
       }
      ],
      "event": [
@@ -2944,7 +2944,7 @@
          "value": "application/json"
         }
        ],
-       "body": "{\n  \"code\": \"MO-PLATFORM-COMMON-B0001\",\n  \"message\": \"These customer identity fields differ from the KYC-verified customer and cannot be changed here: PolicyCustomerList[0].DateOfBirth\",\n  \"status\": 400\n}"
+       "body": "{\n  \"code\": \"Protec-PLATFORM-COMMON-B0001\",\n  \"message\": \"These customer identity fields differ from the KYC-verified customer and cannot be changed here: PolicyCustomerList[0].DateOfBirth\",\n  \"status\": 400\n}"
       }
      ],
      "event": [
@@ -3038,7 +3038,7 @@
          "value": "application/json"
         }
        ],
-       "body": "{\n  \"code\": \"MO-PLATFORM-COMMON-B0001\",\n  \"message\": \"The proposal is Bound or Issued and cannot be changed.\",\n  \"status\": 400\n}"
+       "body": "{\n  \"code\": \"Protec-PLATFORM-COMMON-B0001\",\n  \"message\": \"The proposal is Bound or Issued and cannot be changed.\",\n  \"status\": 400\n}"
       }
      ],
      "event": [
@@ -3132,7 +3132,7 @@
          "value": "application/json"
         }
        ],
-       "body": "{\n  \"Code\": \"MO-PLATFORM-Rule-B4000\",\n  \"Messages\": [\n    {\n      \"Code\": \"MO-PLATFORM-Rule-B4000\",\n      \"Message\": \"Field CofConsentMode is mandatory for COF consent.\"\n    }\n  ]\n}"
+       "body": "{\n  \"Code\": \"Protec-PLATFORM-Rule-B4000\",\n  \"Messages\": [\n    {\n      \"Code\": \"Protec-PLATFORM-Rule-B4000\",\n      \"Message\": \"Field CofConsentMode is mandatory for COF consent.\"\n    }\n  ]\n}"
       }
      ],
      "event": [
@@ -3226,7 +3226,7 @@
          "value": "application/json"
         }
        ],
-       "body": "{\n  \"code\": \"MO-PLATFORM-COMMON-B0001\",\n  \"message\": \"No proposal found for the given number.\",\n  \"status\": 400\n}"
+       "body": "{\n  \"code\": \"Protec-PLATFORM-COMMON-B0001\",\n  \"message\": \"No proposal found for the given number.\",\n  \"status\": 400\n}"
       }
      ],
      "event": [
@@ -3320,7 +3320,7 @@
          "value": "application/json"
         }
        ],
-       "body": "{\n  \"Code\": \"MO-PLATFORM-Rule-B4000\",\n  \"Messages\": [\n    {\n      \"Code\": \"MO-PLATFORM-Rule-B4000\",\n      \"Message\": \"Proposal PQ-1005-26-00048533 is UnderWriting and cannot be paid.\"\n    }\n  ]\n}"
+       "body": "{\n  \"Code\": \"Protec-PLATFORM-Rule-B4000\",\n  \"Messages\": [\n    {\n      \"Code\": \"Protec-PLATFORM-Rule-B4000\",\n      \"Message\": \"Proposal PQ-1005-26-00048533 is UnderWriting and cannot be paid.\"\n    }\n  ]\n}"
       }
      ],
      "event": [
@@ -3414,7 +3414,7 @@
          "value": "application/json"
         }
        ],
-       "body": "{\n  \"code\": \"MO-PLATFORM-COMMON-B0001\",\n  \"message\": \"No proposal found for the given number.\",\n  \"status\": 400\n}"
+       "body": "{\n  \"code\": \"Protec-PLATFORM-COMMON-B0001\",\n  \"message\": \"No proposal found for the given number.\",\n  \"status\": 400\n}"
       }
      ],
      "event": [
@@ -3508,7 +3508,7 @@
          "value": "application/json"
         }
        ],
-       "body": "{\n  \"code\": \"MO-PLATFORM-COMMON-B0001\",\n  \"message\": \"No proposal or policy found for the given number.\",\n  \"status\": 400\n}"
+       "body": "{\n  \"code\": \"Protec-PLATFORM-COMMON-B0001\",\n  \"message\": \"No proposal or policy found for the given number.\",\n  \"status\": 400\n}"
       }
      ],
      "event": [
@@ -3602,7 +3602,7 @@
          "value": "application/json"
         }
        ],
-       "body": "{\n  \"code\": \"MO-PLATFORM-COMMON-B0001\",\n  \"message\": \"The policy schedule is available only after the policy is issued.\",\n  \"status\": 400\n}"
+       "body": "{\n  \"code\": \"Protec-PLATFORM-COMMON-B0001\",\n  \"message\": \"The policy schedule is available only after the policy is issued.\",\n  \"status\": 400\n}"
       }
      ],
      "event": [
@@ -3696,7 +3696,7 @@
          "value": "application/json"
         }
        ],
-       "body": "{\n  \"code\": \"MO-PLATFORM-COMMON-B0001\",\n  \"message\": \"Format 'URL' is not allowed. Allowed: LINK, BASE64.\",\n  \"status\": 400\n}"
+       "body": "{\n  \"code\": \"Protec-PLATFORM-COMMON-B0001\",\n  \"message\": \"Format 'URL' is not allowed. Allowed: LINK, BASE64.\",\n  \"status\": 400\n}"
       }
      ],
      "event": [

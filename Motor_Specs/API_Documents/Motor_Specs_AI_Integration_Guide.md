@@ -214,7 +214,7 @@ Cache master data for a session. Full value lists are in section "Master tables"
 
 | Where | Success signal | Failure signal |
 |---|---|---|
-| `quickQuote` | `IsPremiumCalcSuccess` = `Y` and `DuePremium` present | `messages[]` with `ERRn` or `MO-PA-Validation-B4000` text |
+| `quickQuote` | `IsPremiumCalcSuccess` = `Y` and `DuePremium` present | `messages[]` with `ERRn` or `Protec-PA-Validation-B4000` text |
 | `create-proposal` | `ProposalNo` present and no `Messages`/`messages` | `Code` and `Message`, or `Messages[]` |
 | `KycInitiate` | `result.startKycUrl` | `code`, `message`, `status` |
 | `kycStatus` | `KycStatus_CodeDesc` = `Verified` | other status |

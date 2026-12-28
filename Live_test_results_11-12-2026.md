@@ -8,9 +8,9 @@ Quick Quote requests pass IN_State. 'Expected' = tests run on the trimmed-versio
 | QQ02 Rollover PCV | 200 | 5/5 | 3/5 | ExpiryDate returned; DuePremium = 20768 (vehicle fields taken from Variant) |
 | QQ03 Long Term PCAR 3y | 200 | 5/5 | 4/5 | ExpiryDate returned |
 | QQ04 PCAR RTO MH12 (no rule) | 200 | 5/5 | 4/5 | ExpiryDate returned |
-| QQ05 PCAR RTO TS07 (ERR134 expected) | 200 | 3/3 | 0/3 | Rejected with rule envelope MO-PLATFORM-Rule-B4000; Message ERR134 (EA-PA-Validation-B0026); No premium returned |
-| QQ06 PCAR DL10 CNG (ERR71 expected) | 200 | 3/3 | 0/3 | Rejected with rule envelope MO-PLATFORM-Rule-B4000; Message ERR71 (EA-PA-Validation-B0026); No premium returned |
-| QQ07 PCAR TR01 DIESEL 1248cc (ERR42 expected) | 200 | 3/3 | 0/3 | Rejected with rule envelope MO-PLATFORM-Rule-B4000; Message ERR42 (EA-PA-Validation-B0026); No premium returned |
+| QQ05 PCAR RTO TS07 (ERR134 expected) | 200 | 3/3 | 0/3 | Rejected with rule envelope Protec-PLATFORM-Rule-B4000; Message ERR134 (EA-PA-Validation-B0026); No premium returned |
+| QQ06 PCAR DL10 CNG (ERR71 expected) | 200 | 3/3 | 0/3 | Rejected with rule envelope Protec-PLATFORM-Rule-B4000; Message ERR71 (EA-PA-Validation-B0026); No premium returned |
+| QQ07 PCAR TR01 DIESEL 1248cc (ERR42 expected) | 200 | 3/3 | 0/3 | Rejected with rule envelope Protec-PLATFORM-Rule-B4000; Message ERR42 (EA-PA-Validation-B0026); No premium returned |
 | PS01 Issued policy (kit) | 200 | 6/6 | 2/6 | Trimmed: only allowed fields; No _CodeDesc fields; PolicyCustomerList has CustomerName only; ProposalStatus is a display value |
 | PS02 Proposal in Entry | 200 | 6/6 | 2/6 | Trimmed: only allowed fields; No _CodeDesc fields; PolicyCustomerList has CustomerName only; ProposalStatus is a display value |
 | PS03 Unknown proposal | 200 | 3/3 | 2/3 | HTTP 404 (same as body status) |

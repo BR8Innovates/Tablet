@@ -447,7 +447,7 @@
                 "type": "text/javascript",
                 "exec": [
                   "const b=pm.response.json();",
-                  "pm.test('Rejected with rule envelope MO-PLATFORM-Rule-B4000', ()=>pm.expect(b.Code).to.eql('MO-PLATFORM-Rule-B4000'));",
+                  "pm.test('Rejected with rule envelope Protec-PLATFORM-Rule-B4000', ()=>pm.expect(b.Code).to.eql('Protec-PLATFORM-Rule-B4000'));",
                   "pm.test('Message ERR134 (EA-PA-Validation-B0026)', ()=>{const m=(b.Messages||[])[0]||{};pm.expect(m.Code).to.eql('EA-PA-Validation-B0026');pm.expect(m.Message).to.match(/^ERR134:/);});",
                   "pm.test('No premium returned', ()=>pm.expect(b).to.not.have.property('DuePremium'));"
                 ]
@@ -545,7 +545,7 @@
                 "type": "text/javascript",
                 "exec": [
                   "const b=pm.response.json();",
-                  "pm.test('Rejected with rule envelope MO-PLATFORM-Rule-B4000', ()=>pm.expect(b.Code).to.eql('MO-PLATFORM-Rule-B4000'));",
+                  "pm.test('Rejected with rule envelope Protec-PLATFORM-Rule-B4000', ()=>pm.expect(b.Code).to.eql('Protec-PLATFORM-Rule-B4000'));",
                   "pm.test('Message ERR71 (EA-PA-Validation-B0026)', ()=>{const m=(b.Messages||[])[0]||{};pm.expect(m.Code).to.eql('EA-PA-Validation-B0026');pm.expect(m.Message).to.match(/^ERR71:/);});",
                   "pm.test('No premium returned', ()=>pm.expect(b).to.not.have.property('DuePremium'));"
                 ]
@@ -643,7 +643,7 @@
                 "type": "text/javascript",
                 "exec": [
                   "const b=pm.response.json();",
-                  "pm.test('Rejected with rule envelope MO-PLATFORM-Rule-B4000', ()=>pm.expect(b.Code).to.eql('MO-PLATFORM-Rule-B4000'));",
+                  "pm.test('Rejected with rule envelope Protec-PLATFORM-Rule-B4000', ()=>pm.expect(b.Code).to.eql('Protec-PLATFORM-Rule-B4000'));",
                   "pm.test('Message ERR42 (EA-PA-Validation-B0026)', ()=>{const m=(b.Messages||[])[0]||{};pm.expect(m.Code).to.eql('EA-PA-Validation-B0026');pm.expect(m.Message).to.match(/^ERR42:/);});",
                   "pm.test('No premium returned', ()=>pm.expect(b).to.not.have.property('DuePremium'));"
                 ]

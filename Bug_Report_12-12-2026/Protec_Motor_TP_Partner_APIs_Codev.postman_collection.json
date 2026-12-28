@@ -1420,7 +1420,7 @@
                   "value": "221d0462a1f25b4ab08a3c1e8666ed5b"
                 }
               ],
-              "body": "{\n  \"Messages\": [\n    {\n      \"Message\": \"Reason category is not a RequoteReason code: PaymentRequote\"\n    }\n  ],\n  \"code\": \"MO-PLATFORM-COMMON-B0001\",\n  \"message\": \"The policy could not be issued.\",\n  \"status\": 400\n}"
+              "body": "{\n  \"Messages\": [\n    {\n      \"Message\": \"Reason category is not a RequoteReason code: PaymentRequote\"\n    }\n  ],\n  \"code\": \"Protec-PLATFORM-COMMON-B0001\",\n  \"message\": \"The policy could not be issued.\",\n  \"status\": 400\n}"
             }
           ],
           "event": [

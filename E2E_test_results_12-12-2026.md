@@ -9,7 +9,7 @@ Product PCAR 1005, used vehicle, placeholder customer (Test Customer, ABCDE1234F
 | 3 KYC Redirection (KycInitiate) | OK: KYC link and transactionId returned | OK |
 | 4 KYC Status | KS-NF-001 (404 in body): placeholder customer has no KYC; KYC cannot be completed in a test run | Same |
 | 5 Submit Proposal | **Fails**: PR-ISS-001 "The policy could not be issued." - "No suspense has available balance for prepay" (agent float balance empty). Proposal left in 6 Waiting For Payment | OK: status 2 Bound (as required) |
-| 6 Payment API | not applicable | **Fails**: MO-PLATFORM-COMMON-B0001 "The policy could not be issued." - "Reason category is not a RequoteReason code: PaymentRequote" |
+| 6 Payment API | not applicable | **Fails**: Protec-PLATFORM-COMMON-B0001 "The policy could not be issued." - "Reason category is not a RequoteReason code: PaymentRequote" |
 | 7 Policy Status | OK: status 6 Waiting For Payment | OK: status 2 Bound |
 | 8 Load Policy | OK: status 6 | OK: status 2 |
 | 9 Policy Download | PD-DOC-001: not issued (correct) | PD-DOC-001: not issued (correct) |
@@ -20,7 +20,7 @@ Extra checks
 | --- | --- |
 | Payment API on an issued proposal (PQ-1005-26-00044957) | OK: status 3 Issued, PolicyNo PP-1005-26-00021019-00, PaymentLink empty |
 | Policy Status / Policy Download on the issued proposal | OK: PolicyStatus 2; PDF 822538 bytes |
-| Submit with COF fields (PQ-1005-26-00048483) | **Fails**: MO-PA-COMMON-B0003 "Property:CofConsentedAt not defined in data dictionary" (COF not built; fields passed into Policy) |
+| Submit with COF fields (PQ-1005-26-00048483) | **Fails**: Protec-PA-COMMON-B0003 "Property:CofConsentedAt not defined in data dictionary" (COF not built; fields passed into Policy) |
 | KYC check at Submit | Not enforced: Submit (108) bound a proposal whose customer has no KYC |
 
 Blockers to issuance
