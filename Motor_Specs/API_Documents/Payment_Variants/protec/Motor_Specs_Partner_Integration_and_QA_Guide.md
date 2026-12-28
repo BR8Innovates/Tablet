@@ -94,7 +94,7 @@ policyStatus (until PolicyNo) -> loadPolicy -> policyDocument
 1. Import the collection from `Collection/` and the matching environment file into Postman.
 2. In the environment, enter your user name and password (they are blank in the file).
 3. Run `00 Get Token`. The token is stored for the other requests.
-4. Open a product folder, then folder `B`, then `B1`, and run the requests in order: Quick Quote, Create Proposal, KYC Redirection, KYC Status, Submit Proposal, Payment link.
+4. Open a product folder, then folder `B`, then `B1`, and run the requests in order: Quick Quote, Create Proposal, KYC Status (a Verified existing customer skips KYC), KYC Redirection, KYC Status, Submit Proposal, Payment link.
 5. Open the payment link, pay on the test gateway, then run Policy Status, Load Policy and Policy Download.
 
 The collection uses fixed test values for one agent and one customer. Before each new run, change the engine number and the chassis number in the Create Proposal request, and the dates. Keep the registration number from the request: the platform checks it against the vehicle class (for example a two wheeler number for P2W), so a made-up registration number is rejected with a vehicle class mismatch.
