@@ -102,8 +102,8 @@
           "EngineNo": "K12MN2125660",
           "OwnerSerialNumber": 1,
           "ClaimInPreviousPolicy": "N",
-          "IsCNGLPGKitApplicable": "N",
-          "IsExternalCNGLPGKitFitted": "N",
+          "IsCNGLPGKitApplicable": "Y",
+          "IsExternalCNGLPGKitFitted": "Y",
           "IsGeographicalExtension": "Y",
           "CountryCode": "NP"
         }

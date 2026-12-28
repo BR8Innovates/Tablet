@@ -101,12 +101,12 @@
           "VehicleSubType": "TAXI",
           "PermitType": "PUBLIC",
           "IsPermitTypeValid": "Y",
-          "IsExternalCNGLPGKitFitted": "N",
+          "IsExternalCNGLPGKitFitted": "Y",
           "RegistrationNo": "JK20AB3530",
           "EngineNo": "K12MN2782609",
           "OwnerSerialNumber": 1,
           "ClaimInPreviousPolicy": "N",
-          "IsCNGLPGKitApplicable": "N",
+          "IsCNGLPGKitApplicable": "Y",
           "IsGeographicalExtension": "Y",
           "CountryCode": "NP"
         }

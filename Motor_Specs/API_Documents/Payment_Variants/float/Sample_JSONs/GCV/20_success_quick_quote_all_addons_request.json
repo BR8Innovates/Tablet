@@ -104,10 +104,10 @@
           "ManufactureYearInteger": 2025,
           "VehicleUsage": "GOODS",
           "VehicleSubType": "TRUCK",
-          "PermitType": "PUBLIC",
+          "PermitType": "PRIVATE",
           "IsPermitTypeValid": "Y",
-          "IsExternalCNGLPGKitFitted": "N",
-          "IsCNGLPGKitApplicable": "N",
+          "IsExternalCNGLPGKitFitted": "Y",
+          "IsCNGLPGKitApplicable": "Y",
           "IsGeographicalExtension": "Y",
           "CountryCode": "NP"
         }

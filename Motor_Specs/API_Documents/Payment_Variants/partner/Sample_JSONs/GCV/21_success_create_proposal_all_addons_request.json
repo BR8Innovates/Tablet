@@ -105,14 +105,14 @@
           "VehicleUsage": "GOODS",
           "ChassisNo": "MA3EWDE1G28112759",
           "VehicleSubType": "TRUCK",
-          "PermitType": "PUBLIC",
+          "PermitType": "PRIVATE",
           "IsPermitTypeValid": "Y",
-          "IsExternalCNGLPGKitFitted": "N",
+          "IsExternalCNGLPGKitFitted": "Y",
           "RegistrationNo": "JK20AB0029",
           "EngineNo": "K12MN0089139",
           "OwnerSerialNumber": 1,
           "ClaimInPreviousPolicy": "N",
-          "IsCNGLPGKitApplicable": "N",
+          "IsCNGLPGKitApplicable": "Y",
           "IsGeographicalExtension": "Y",
           "CountryCode": "NP"
         }

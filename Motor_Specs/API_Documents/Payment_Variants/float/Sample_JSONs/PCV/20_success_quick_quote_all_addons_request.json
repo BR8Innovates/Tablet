@@ -100,8 +100,8 @@
           "VehicleSubType": "TAXI",
           "PermitType": "PUBLIC",
           "IsPermitTypeValid": "Y",
-          "IsExternalCNGLPGKitFitted": "N",
-          "IsCNGLPGKitApplicable": "N",
+          "IsExternalCNGLPGKitFitted": "Y",
+          "IsCNGLPGKitApplicable": "Y",
           "IsGeographicalExtension": "Y",
           "CountryCode": "NP"
         }
