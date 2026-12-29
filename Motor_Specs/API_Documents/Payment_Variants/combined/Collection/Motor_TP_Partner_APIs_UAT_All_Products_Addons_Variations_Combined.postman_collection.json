@@ -150,6 +150,30 @@
   {
    "key": "poaDocType",
    "value": "2"
+  },
+  {
+   "key": "ref1",
+   "value": ""
+  },
+  {
+   "key": "ref2",
+   "value": ""
+  },
+  {
+   "key": "ref3",
+   "value": ""
+  },
+  {
+   "key": "ref4",
+   "value": ""
+  },
+  {
+   "key": "ref5",
+   "value": ""
+  },
+  {
+   "key": "ref6",
+   "value": ""
   }
  ],
  "item": [
@@ -6579,7 +6603,7 @@
             "payment"
            ]
           },
-          "description": "Open the link and pay. Then run Policy Status, Load Policy and Policy Download."
+          "description": "Returns the payment link and its ReferenceId. Open the link and pay. Payment Status shows the state of the link; then run Policy Status, Load Policy and Policy Download."
          },
          "event": [
           {
@@ -6588,7 +6612,59 @@
             "type": "text/javascript",
             "exec": [
              "const j=pm.response.json();",
-             "pm.test(\"Payment link returned\",function(){pm.expect(pm.response.code).to.eql(200);pm.expect(typeof j.PaymentLink===\"string\").to.eql(true);});"
+             "pm.test(\"Payment link returned\",function(){pm.expect(pm.response.code).to.eql(200);pm.expect(typeof j.PaymentLink===\"string\").to.eql(true);pm.expect(typeof j.ReferenceId===\"string\").to.eql(true);});",
+             "pm.collectionVariables.set(\"ref1\",j.ReferenceId);"
+            ]
+           }
+          }
+         ],
+         "response": []
+        },
+        {
+         "name": "Payment Status",
+         "request": {
+          "method": "POST",
+          "header": [
+           {
+            "key": "Content-Type",
+            "value": "application/json"
+           }
+          ],
+          "body": {
+           "mode": "raw",
+           "raw": "{\n  \"ReferenceId\": \"{{ref1}}\"\n}",
+           "options": {
+            "raw": {
+             "language": "json"
+            }
+           }
+          },
+          "url": {
+           "raw": "https://protecuat-sandbox-protec-in.insuremo.com/api/protecuat/api-orchestration/v1/flow/partner/paymentstatus",
+           "protocol": "https",
+           "host": [
+            "protecuat-sandbox-protec-in.insuremo.com"
+           ],
+           "path": [
+            "api",
+            "protecuat",
+            "api-orchestration",
+            "v1",
+            "flow",
+            "partner",
+            "paymentstatus"
+           ]
+          },
+          "description": "State of the payment link: ACTIVE (link generated), OPENED (customer opened it), PAID, EXPIRED (call Payment again for a new link) or DEACTIVATED. Run it again after the customer opens or pays the link."
+         },
+         "event": [
+          {
+           "listen": "test",
+           "script": {
+            "type": "text/javascript",
+            "exec": [
+             "const j=pm.response.json();",
+             "pm.test(\"Payment status returned\",function(){pm.expect(pm.response.code).to.eql(200);pm.expect([\"ACTIVE\",\"OPENED\",\"PAID\",\"EXPIRED\",\"DEACTIVATED\"]).to.include(j.PaymentStatus);});"
             ]
            }
           }
@@ -7149,7 +7225,7 @@
             "payment"
            ]
           },
-          "description": "Open the link and pay. Then run Policy Status, Load Policy and Policy Download."
+          "description": "Returns the payment link and its ReferenceId. Open the link and pay. Payment Status shows the state of the link; then run Policy Status, Load Policy and Policy Download."
          },
          "event": [
           {
@@ -7158,7 +7234,59 @@
             "type": "text/javascript",
             "exec": [
              "const j=pm.response.json();",
-             "pm.test(\"Payment link returned\",function(){pm.expect(pm.response.code).to.eql(200);pm.expect(typeof j.PaymentLink===\"string\").to.eql(true);});"
+             "pm.test(\"Payment link returned\",function(){pm.expect(pm.response.code).to.eql(200);pm.expect(typeof j.PaymentLink===\"string\").to.eql(true);pm.expect(typeof j.ReferenceId===\"string\").to.eql(true);});",
+             "pm.collectionVariables.set(\"ref2\",j.ReferenceId);"
+            ]
+           }
+          }
+         ],
+         "response": []
+        },
+        {
+         "name": "Payment Status",
+         "request": {
+          "method": "POST",
+          "header": [
+           {
+            "key": "Content-Type",
+            "value": "application/json"
+           }
+          ],
+          "body": {
+           "mode": "raw",
+           "raw": "{\n  \"ReferenceId\": \"{{ref2}}\"\n}",
+           "options": {
+            "raw": {
+             "language": "json"
+            }
+           }
+          },
+          "url": {
+           "raw": "https://protecuat-sandbox-protec-in.insuremo.com/api/protecuat/api-orchestration/v1/flow/partner/paymentstatus",
+           "protocol": "https",
+           "host": [
+            "protecuat-sandbox-protec-in.insuremo.com"
+           ],
+           "path": [
+            "api",
+            "protecuat",
+            "api-orchestration",
+            "v1",
+            "flow",
+            "partner",
+            "paymentstatus"
+           ]
+          },
+          "description": "State of the payment link: ACTIVE (link generated), OPENED (customer opened it), PAID, EXPIRED (call Payment again for a new link) or DEACTIVATED. Run it again after the customer opens or pays the link."
+         },
+         "event": [
+          {
+           "listen": "test",
+           "script": {
+            "type": "text/javascript",
+            "exec": [
+             "const j=pm.response.json();",
+             "pm.test(\"Payment status returned\",function(){pm.expect(pm.response.code).to.eql(200);pm.expect([\"ACTIVE\",\"OPENED\",\"PAID\",\"EXPIRED\",\"DEACTIVATED\"]).to.include(j.PaymentStatus);});"
             ]
            }
           }
@@ -7719,7 +7847,7 @@
             "payment"
            ]
           },
-          "description": "Open the link and pay. Then run Policy Status, Load Policy and Policy Download."
+          "description": "Returns the payment link and its ReferenceId. Open the link and pay. Payment Status shows the state of the link; then run Policy Status, Load Policy and Policy Download."
          },
          "event": [
           {
@@ -7728,7 +7856,59 @@
             "type": "text/javascript",
             "exec": [
              "const j=pm.response.json();",
-             "pm.test(\"Payment link returned\",function(){pm.expect(pm.response.code).to.eql(200);pm.expect(typeof j.PaymentLink===\"string\").to.eql(true);});"
+             "pm.test(\"Payment link returned\",function(){pm.expect(pm.response.code).to.eql(200);pm.expect(typeof j.PaymentLink===\"string\").to.eql(true);pm.expect(typeof j.ReferenceId===\"string\").to.eql(true);});",
+             "pm.collectionVariables.set(\"ref3\",j.ReferenceId);"
+            ]
+           }
+          }
+         ],
+         "response": []
+        },
+        {
+         "name": "Payment Status",
+         "request": {
+          "method": "POST",
+          "header": [
+           {
+            "key": "Content-Type",
+            "value": "application/json"
+           }
+          ],
+          "body": {
+           "mode": "raw",
+           "raw": "{\n  \"ReferenceId\": \"{{ref3}}\"\n}",
+           "options": {
+            "raw": {
+             "language": "json"
+            }
+           }
+          },
+          "url": {
+           "raw": "https://protecuat-sandbox-protec-in.insuremo.com/api/protecuat/api-orchestration/v1/flow/partner/paymentstatus",
+           "protocol": "https",
+           "host": [
+            "protecuat-sandbox-protec-in.insuremo.com"
+           ],
+           "path": [
+            "api",
+            "protecuat",
+            "api-orchestration",
+            "v1",
+            "flow",
+            "partner",
+            "paymentstatus"
+           ]
+          },
+          "description": "State of the payment link: ACTIVE (link generated), OPENED (customer opened it), PAID, EXPIRED (call Payment again for a new link) or DEACTIVATED. Run it again after the customer opens or pays the link."
+         },
+         "event": [
+          {
+           "listen": "test",
+           "script": {
+            "type": "text/javascript",
+            "exec": [
+             "const j=pm.response.json();",
+             "pm.test(\"Payment status returned\",function(){pm.expect(pm.response.code).to.eql(200);pm.expect([\"ACTIVE\",\"OPENED\",\"PAID\",\"EXPIRED\",\"DEACTIVATED\"]).to.include(j.PaymentStatus);});"
             ]
            }
           }
@@ -8289,7 +8469,7 @@
             "payment"
            ]
           },
-          "description": "Open the link and pay. Then run Policy Status, Load Policy and Policy Download."
+          "description": "Returns the payment link and its ReferenceId. Open the link and pay. Payment Status shows the state of the link; then run Policy Status, Load Policy and Policy Download."
          },
          "event": [
           {
@@ -8298,7 +8478,59 @@
             "type": "text/javascript",
             "exec": [
              "const j=pm.response.json();",
-             "pm.test(\"Payment link returned\",function(){pm.expect(pm.response.code).to.eql(200);pm.expect(typeof j.PaymentLink===\"string\").to.eql(true);});"
+             "pm.test(\"Payment link returned\",function(){pm.expect(pm.response.code).to.eql(200);pm.expect(typeof j.PaymentLink===\"string\").to.eql(true);pm.expect(typeof j.ReferenceId===\"string\").to.eql(true);});",
+             "pm.collectionVariables.set(\"ref4\",j.ReferenceId);"
+            ]
+           }
+          }
+         ],
+         "response": []
+        },
+        {
+         "name": "Payment Status",
+         "request": {
+          "method": "POST",
+          "header": [
+           {
+            "key": "Content-Type",
+            "value": "application/json"
+           }
+          ],
+          "body": {
+           "mode": "raw",
+           "raw": "{\n  \"ReferenceId\": \"{{ref4}}\"\n}",
+           "options": {
+            "raw": {
+             "language": "json"
+            }
+           }
+          },
+          "url": {
+           "raw": "https://protecuat-sandbox-protec-in.insuremo.com/api/protecuat/api-orchestration/v1/flow/partner/paymentstatus",
+           "protocol": "https",
+           "host": [
+            "protecuat-sandbox-protec-in.insuremo.com"
+           ],
+           "path": [
+            "api",
+            "protecuat",
+            "api-orchestration",
+            "v1",
+            "flow",
+            "partner",
+            "paymentstatus"
+           ]
+          },
+          "description": "State of the payment link: ACTIVE (link generated), OPENED (customer opened it), PAID, EXPIRED (call Payment again for a new link) or DEACTIVATED. Run it again after the customer opens or pays the link."
+         },
+         "event": [
+          {
+           "listen": "test",
+           "script": {
+            "type": "text/javascript",
+            "exec": [
+             "const j=pm.response.json();",
+             "pm.test(\"Payment status returned\",function(){pm.expect(pm.response.code).to.eql(200);pm.expect([\"ACTIVE\",\"OPENED\",\"PAID\",\"EXPIRED\",\"DEACTIVATED\"]).to.include(j.PaymentStatus);});"
             ]
            }
           }
@@ -8859,7 +9091,7 @@
             "payment"
            ]
           },
-          "description": "Open the link and pay. Then run Policy Status, Load Policy and Policy Download."
+          "description": "Returns the payment link and its ReferenceId. Open the link and pay. Payment Status shows the state of the link; then run Policy Status, Load Policy and Policy Download."
          },
          "event": [
           {
@@ -8868,7 +9100,59 @@
             "type": "text/javascript",
             "exec": [
              "const j=pm.response.json();",
-             "pm.test(\"Payment link returned\",function(){pm.expect(pm.response.code).to.eql(200);pm.expect(typeof j.PaymentLink===\"string\").to.eql(true);});"
+             "pm.test(\"Payment link returned\",function(){pm.expect(pm.response.code).to.eql(200);pm.expect(typeof j.PaymentLink===\"string\").to.eql(true);pm.expect(typeof j.ReferenceId===\"string\").to.eql(true);});",
+             "pm.collectionVariables.set(\"ref5\",j.ReferenceId);"
+            ]
+           }
+          }
+         ],
+         "response": []
+        },
+        {
+         "name": "Payment Status",
+         "request": {
+          "method": "POST",
+          "header": [
+           {
+            "key": "Content-Type",
+            "value": "application/json"
+           }
+          ],
+          "body": {
+           "mode": "raw",
+           "raw": "{\n  \"ReferenceId\": \"{{ref5}}\"\n}",
+           "options": {
+            "raw": {
+             "language": "json"
+            }
+           }
+          },
+          "url": {
+           "raw": "https://protecuat-sandbox-protec-in.insuremo.com/api/protecuat/api-orchestration/v1/flow/partner/paymentstatus",
+           "protocol": "https",
+           "host": [
+            "protecuat-sandbox-protec-in.insuremo.com"
+           ],
+           "path": [
+            "api",
+            "protecuat",
+            "api-orchestration",
+            "v1",
+            "flow",
+            "partner",
+            "paymentstatus"
+           ]
+          },
+          "description": "State of the payment link: ACTIVE (link generated), OPENED (customer opened it), PAID, EXPIRED (call Payment again for a new link) or DEACTIVATED. Run it again after the customer opens or pays the link."
+         },
+         "event": [
+          {
+           "listen": "test",
+           "script": {
+            "type": "text/javascript",
+            "exec": [
+             "const j=pm.response.json();",
+             "pm.test(\"Payment status returned\",function(){pm.expect(pm.response.code).to.eql(200);pm.expect([\"ACTIVE\",\"OPENED\",\"PAID\",\"EXPIRED\",\"DEACTIVATED\"]).to.include(j.PaymentStatus);});"
             ]
            }
           }
@@ -9429,7 +9713,7 @@
             "payment"
            ]
           },
-          "description": "Open the link and pay. Then run Policy Status, Load Policy and Policy Download."
+          "description": "Returns the payment link and its ReferenceId. Open the link and pay. Payment Status shows the state of the link; then run Policy Status, Load Policy and Policy Download."
          },
          "event": [
           {
@@ -9438,7 +9722,59 @@
             "type": "text/javascript",
             "exec": [
              "const j=pm.response.json();",
-             "pm.test(\"Payment link returned\",function(){pm.expect(pm.response.code).to.eql(200);pm.expect(typeof j.PaymentLink===\"string\").to.eql(true);});"
+             "pm.test(\"Payment link returned\",function(){pm.expect(pm.response.code).to.eql(200);pm.expect(typeof j.PaymentLink===\"string\").to.eql(true);pm.expect(typeof j.ReferenceId===\"string\").to.eql(true);});",
+             "pm.collectionVariables.set(\"ref6\",j.ReferenceId);"
+            ]
+           }
+          }
+         ],
+         "response": []
+        },
+        {
+         "name": "Payment Status",
+         "request": {
+          "method": "POST",
+          "header": [
+           {
+            "key": "Content-Type",
+            "value": "application/json"
+           }
+          ],
+          "body": {
+           "mode": "raw",
+           "raw": "{\n  \"ReferenceId\": \"{{ref6}}\"\n}",
+           "options": {
+            "raw": {
+             "language": "json"
+            }
+           }
+          },
+          "url": {
+           "raw": "https://protecuat-sandbox-protec-in.insuremo.com/api/protecuat/api-orchestration/v1/flow/partner/paymentstatus",
+           "protocol": "https",
+           "host": [
+            "protecuat-sandbox-protec-in.insuremo.com"
+           ],
+           "path": [
+            "api",
+            "protecuat",
+            "api-orchestration",
+            "v1",
+            "flow",
+            "partner",
+            "paymentstatus"
+           ]
+          },
+          "description": "State of the payment link: ACTIVE (link generated), OPENED (customer opened it), PAID, EXPIRED (call Payment again for a new link) or DEACTIVATED. Run it again after the customer opens or pays the link."
+         },
+         "event": [
+          {
+           "listen": "test",
+           "script": {
+            "type": "text/javascript",
+            "exec": [
+             "const j=pm.response.json();",
+             "pm.test(\"Payment status returned\",function(){pm.expect(pm.response.code).to.eql(200);pm.expect([\"ACTIVE\",\"OPENED\",\"PAID\",\"EXPIRED\",\"DEACTIVATED\"]).to.include(j.PaymentStatus);});"
             ]
            }
           }
@@ -22336,7 +22672,7 @@
             "payment"
            ]
           },
-          "description": "Open the link and pay. Then run Policy Status, Load Policy and Policy Download."
+          "description": "Returns the payment link and its ReferenceId. Open the link and pay. Payment Status shows the state of the link; then run Policy Status, Load Policy and Policy Download."
          },
          "event": [
           {
@@ -22345,7 +22681,59 @@
             "type": "text/javascript",
             "exec": [
              "const j=pm.response.json();",
-             "pm.test(\"Payment link returned\",function(){pm.expect(pm.response.code).to.eql(200);pm.expect(typeof j.PaymentLink===\"string\").to.eql(true);});"
+             "pm.test(\"Payment link returned\",function(){pm.expect(pm.response.code).to.eql(200);pm.expect(typeof j.PaymentLink===\"string\").to.eql(true);pm.expect(typeof j.ReferenceId===\"string\").to.eql(true);});",
+             "pm.collectionVariables.set(\"ref1\",j.ReferenceId);"
+            ]
+           }
+          }
+         ],
+         "response": []
+        },
+        {
+         "name": "Payment Status",
+         "request": {
+          "method": "POST",
+          "header": [
+           {
+            "key": "Content-Type",
+            "value": "application/json"
+           }
+          ],
+          "body": {
+           "mode": "raw",
+           "raw": "{\n  \"ReferenceId\": \"{{ref1}}\"\n}",
+           "options": {
+            "raw": {
+             "language": "json"
+            }
+           }
+          },
+          "url": {
+           "raw": "https://protecuat-sandbox-protec-in.insuremo.com/api/protecuat/api-orchestration/v1/flow/partner/paymentstatus",
+           "protocol": "https",
+           "host": [
+            "protecuat-sandbox-protec-in.insuremo.com"
+           ],
+           "path": [
+            "api",
+            "protecuat",
+            "api-orchestration",
+            "v1",
+            "flow",
+            "partner",
+            "paymentstatus"
+           ]
+          },
+          "description": "State of the payment link: ACTIVE (link generated), OPENED (customer opened it), PAID, EXPIRED (call Payment again for a new link) or DEACTIVATED. Run it again after the customer opens or pays the link."
+         },
+         "event": [
+          {
+           "listen": "test",
+           "script": {
+            "type": "text/javascript",
+            "exec": [
+             "const j=pm.response.json();",
+             "pm.test(\"Payment status returned\",function(){pm.expect(pm.response.code).to.eql(200);pm.expect([\"ACTIVE\",\"OPENED\",\"PAID\",\"EXPIRED\",\"DEACTIVATED\"]).to.include(j.PaymentStatus);});"
             ]
            }
           }
@@ -22906,7 +23294,7 @@
             "payment"
            ]
           },
-          "description": "Open the link and pay. Then run Policy Status, Load Policy and Policy Download."
+          "description": "Returns the payment link and its ReferenceId. Open the link and pay. Payment Status shows the state of the link; then run Policy Status, Load Policy and Policy Download."
          },
          "event": [
           {
@@ -22915,7 +23303,59 @@
             "type": "text/javascript",
             "exec": [
              "const j=pm.response.json();",
-             "pm.test(\"Payment link returned\",function(){pm.expect(pm.response.code).to.eql(200);pm.expect(typeof j.PaymentLink===\"string\").to.eql(true);});"
+             "pm.test(\"Payment link returned\",function(){pm.expect(pm.response.code).to.eql(200);pm.expect(typeof j.PaymentLink===\"string\").to.eql(true);pm.expect(typeof j.ReferenceId===\"string\").to.eql(true);});",
+             "pm.collectionVariables.set(\"ref2\",j.ReferenceId);"
+            ]
+           }
+          }
+         ],
+         "response": []
+        },
+        {
+         "name": "Payment Status",
+         "request": {
+          "method": "POST",
+          "header": [
+           {
+            "key": "Content-Type",
+            "value": "application/json"
+           }
+          ],
+          "body": {
+           "mode": "raw",
+           "raw": "{\n  \"ReferenceId\": \"{{ref2}}\"\n}",
+           "options": {
+            "raw": {
+             "language": "json"
+            }
+           }
+          },
+          "url": {
+           "raw": "https://protecuat-sandbox-protec-in.insuremo.com/api/protecuat/api-orchestration/v1/flow/partner/paymentstatus",
+           "protocol": "https",
+           "host": [
+            "protecuat-sandbox-protec-in.insuremo.com"
+           ],
+           "path": [
+            "api",
+            "protecuat",
+            "api-orchestration",
+            "v1",
+            "flow",
+            "partner",
+            "paymentstatus"
+           ]
+          },
+          "description": "State of the payment link: ACTIVE (link generated), OPENED (customer opened it), PAID, EXPIRED (call Payment again for a new link) or DEACTIVATED. Run it again after the customer opens or pays the link."
+         },
+         "event": [
+          {
+           "listen": "test",
+           "script": {
+            "type": "text/javascript",
+            "exec": [
+             "const j=pm.response.json();",
+             "pm.test(\"Payment status returned\",function(){pm.expect(pm.response.code).to.eql(200);pm.expect([\"ACTIVE\",\"OPENED\",\"PAID\",\"EXPIRED\",\"DEACTIVATED\"]).to.include(j.PaymentStatus);});"
             ]
            }
           }
@@ -23476,7 +23916,7 @@
             "payment"
            ]
           },
-          "description": "Open the link and pay. Then run Policy Status, Load Policy and Policy Download."
+          "description": "Returns the payment link and its ReferenceId. Open the link and pay. Payment Status shows the state of the link; then run Policy Status, Load Policy and Policy Download."
          },
          "event": [
           {
@@ -23485,7 +23925,59 @@
             "type": "text/javascript",
             "exec": [
              "const j=pm.response.json();",
-             "pm.test(\"Payment link returned\",function(){pm.expect(pm.response.code).to.eql(200);pm.expect(typeof j.PaymentLink===\"string\").to.eql(true);});"
+             "pm.test(\"Payment link returned\",function(){pm.expect(pm.response.code).to.eql(200);pm.expect(typeof j.PaymentLink===\"string\").to.eql(true);pm.expect(typeof j.ReferenceId===\"string\").to.eql(true);});",
+             "pm.collectionVariables.set(\"ref3\",j.ReferenceId);"
+            ]
+           }
+          }
+         ],
+         "response": []
+        },
+        {
+         "name": "Payment Status",
+         "request": {
+          "method": "POST",
+          "header": [
+           {
+            "key": "Content-Type",
+            "value": "application/json"
+           }
+          ],
+          "body": {
+           "mode": "raw",
+           "raw": "{\n  \"ReferenceId\": \"{{ref3}}\"\n}",
+           "options": {
+            "raw": {
+             "language": "json"
+            }
+           }
+          },
+          "url": {
+           "raw": "https://protecuat-sandbox-protec-in.insuremo.com/api/protecuat/api-orchestration/v1/flow/partner/paymentstatus",
+           "protocol": "https",
+           "host": [
+            "protecuat-sandbox-protec-in.insuremo.com"
+           ],
+           "path": [
+            "api",
+            "protecuat",
+            "api-orchestration",
+            "v1",
+            "flow",
+            "partner",
+            "paymentstatus"
+           ]
+          },
+          "description": "State of the payment link: ACTIVE (link generated), OPENED (customer opened it), PAID, EXPIRED (call Payment again for a new link) or DEACTIVATED. Run it again after the customer opens or pays the link."
+         },
+         "event": [
+          {
+           "listen": "test",
+           "script": {
+            "type": "text/javascript",
+            "exec": [
+             "const j=pm.response.json();",
+             "pm.test(\"Payment status returned\",function(){pm.expect(pm.response.code).to.eql(200);pm.expect([\"ACTIVE\",\"OPENED\",\"PAID\",\"EXPIRED\",\"DEACTIVATED\"]).to.include(j.PaymentStatus);});"
             ]
            }
           }
@@ -24046,7 +24538,7 @@
             "payment"
            ]
           },
-          "description": "Open the link and pay. Then run Policy Status, Load Policy and Policy Download."
+          "description": "Returns the payment link and its ReferenceId. Open the link and pay. Payment Status shows the state of the link; then run Policy Status, Load Policy and Policy Download."
          },
          "event": [
           {
@@ -24055,7 +24547,59 @@
             "type": "text/javascript",
             "exec": [
              "const j=pm.response.json();",
-             "pm.test(\"Payment link returned\",function(){pm.expect(pm.response.code).to.eql(200);pm.expect(typeof j.PaymentLink===\"string\").to.eql(true);});"
+             "pm.test(\"Payment link returned\",function(){pm.expect(pm.response.code).to.eql(200);pm.expect(typeof j.PaymentLink===\"string\").to.eql(true);pm.expect(typeof j.ReferenceId===\"string\").to.eql(true);});",
+             "pm.collectionVariables.set(\"ref4\",j.ReferenceId);"
+            ]
+           }
+          }
+         ],
+         "response": []
+        },
+        {
+         "name": "Payment Status",
+         "request": {
+          "method": "POST",
+          "header": [
+           {
+            "key": "Content-Type",
+            "value": "application/json"
+           }
+          ],
+          "body": {
+           "mode": "raw",
+           "raw": "{\n  \"ReferenceId\": \"{{ref4}}\"\n}",
+           "options": {
+            "raw": {
+             "language": "json"
+            }
+           }
+          },
+          "url": {
+           "raw": "https://protecuat-sandbox-protec-in.insuremo.com/api/protecuat/api-orchestration/v1/flow/partner/paymentstatus",
+           "protocol": "https",
+           "host": [
+            "protecuat-sandbox-protec-in.insuremo.com"
+           ],
+           "path": [
+            "api",
+            "protecuat",
+            "api-orchestration",
+            "v1",
+            "flow",
+            "partner",
+            "paymentstatus"
+           ]
+          },
+          "description": "State of the payment link: ACTIVE (link generated), OPENED (customer opened it), PAID, EXPIRED (call Payment again for a new link) or DEACTIVATED. Run it again after the customer opens or pays the link."
+         },
+         "event": [
+          {
+           "listen": "test",
+           "script": {
+            "type": "text/javascript",
+            "exec": [
+             "const j=pm.response.json();",
+             "pm.test(\"Payment status returned\",function(){pm.expect(pm.response.code).to.eql(200);pm.expect([\"ACTIVE\",\"OPENED\",\"PAID\",\"EXPIRED\",\"DEACTIVATED\"]).to.include(j.PaymentStatus);});"
             ]
            }
           }
@@ -24616,7 +25160,7 @@
             "payment"
            ]
           },
-          "description": "Open the link and pay. Then run Policy Status, Load Policy and Policy Download."
+          "description": "Returns the payment link and its ReferenceId. Open the link and pay. Payment Status shows the state of the link; then run Policy Status, Load Policy and Policy Download."
          },
          "event": [
           {
@@ -24625,7 +25169,59 @@
             "type": "text/javascript",
             "exec": [
              "const j=pm.response.json();",
-             "pm.test(\"Payment link returned\",function(){pm.expect(pm.response.code).to.eql(200);pm.expect(typeof j.PaymentLink===\"string\").to.eql(true);});"
+             "pm.test(\"Payment link returned\",function(){pm.expect(pm.response.code).to.eql(200);pm.expect(typeof j.PaymentLink===\"string\").to.eql(true);pm.expect(typeof j.ReferenceId===\"string\").to.eql(true);});",
+             "pm.collectionVariables.set(\"ref5\",j.ReferenceId);"
+            ]
+           }
+          }
+         ],
+         "response": []
+        },
+        {
+         "name": "Payment Status",
+         "request": {
+          "method": "POST",
+          "header": [
+           {
+            "key": "Content-Type",
+            "value": "application/json"
+           }
+          ],
+          "body": {
+           "mode": "raw",
+           "raw": "{\n  \"ReferenceId\": \"{{ref5}}\"\n}",
+           "options": {
+            "raw": {
+             "language": "json"
+            }
+           }
+          },
+          "url": {
+           "raw": "https://protecuat-sandbox-protec-in.insuremo.com/api/protecuat/api-orchestration/v1/flow/partner/paymentstatus",
+           "protocol": "https",
+           "host": [
+            "protecuat-sandbox-protec-in.insuremo.com"
+           ],
+           "path": [
+            "api",
+            "protecuat",
+            "api-orchestration",
+            "v1",
+            "flow",
+            "partner",
+            "paymentstatus"
+           ]
+          },
+          "description": "State of the payment link: ACTIVE (link generated), OPENED (customer opened it), PAID, EXPIRED (call Payment again for a new link) or DEACTIVATED. Run it again after the customer opens or pays the link."
+         },
+         "event": [
+          {
+           "listen": "test",
+           "script": {
+            "type": "text/javascript",
+            "exec": [
+             "const j=pm.response.json();",
+             "pm.test(\"Payment status returned\",function(){pm.expect(pm.response.code).to.eql(200);pm.expect([\"ACTIVE\",\"OPENED\",\"PAID\",\"EXPIRED\",\"DEACTIVATED\"]).to.include(j.PaymentStatus);});"
             ]
            }
           }
@@ -25186,7 +25782,7 @@
             "payment"
            ]
           },
-          "description": "Open the link and pay. Then run Policy Status, Load Policy and Policy Download."
+          "description": "Returns the payment link and its ReferenceId. Open the link and pay. Payment Status shows the state of the link; then run Policy Status, Load Policy and Policy Download."
          },
          "event": [
           {
@@ -25195,7 +25791,59 @@
             "type": "text/javascript",
             "exec": [
              "const j=pm.response.json();",
-             "pm.test(\"Payment link returned\",function(){pm.expect(pm.response.code).to.eql(200);pm.expect(typeof j.PaymentLink===\"string\").to.eql(true);});"
+             "pm.test(\"Payment link returned\",function(){pm.expect(pm.response.code).to.eql(200);pm.expect(typeof j.PaymentLink===\"string\").to.eql(true);pm.expect(typeof j.ReferenceId===\"string\").to.eql(true);});",
+             "pm.collectionVariables.set(\"ref6\",j.ReferenceId);"
+            ]
+           }
+          }
+         ],
+         "response": []
+        },
+        {
+         "name": "Payment Status",
+         "request": {
+          "method": "POST",
+          "header": [
+           {
+            "key": "Content-Type",
+            "value": "application/json"
+           }
+          ],
+          "body": {
+           "mode": "raw",
+           "raw": "{\n  \"ReferenceId\": \"{{ref6}}\"\n}",
+           "options": {
+            "raw": {
+             "language": "json"
+            }
+           }
+          },
+          "url": {
+           "raw": "https://protecuat-sandbox-protec-in.insuremo.com/api/protecuat/api-orchestration/v1/flow/partner/paymentstatus",
+           "protocol": "https",
+           "host": [
+            "protecuat-sandbox-protec-in.insuremo.com"
+           ],
+           "path": [
+            "api",
+            "protecuat",
+            "api-orchestration",
+            "v1",
+            "flow",
+            "partner",
+            "paymentstatus"
+           ]
+          },
+          "description": "State of the payment link: ACTIVE (link generated), OPENED (customer opened it), PAID, EXPIRED (call Payment again for a new link) or DEACTIVATED. Run it again after the customer opens or pays the link."
+         },
+         "event": [
+          {
+           "listen": "test",
+           "script": {
+            "type": "text/javascript",
+            "exec": [
+             "const j=pm.response.json();",
+             "pm.test(\"Payment status returned\",function(){pm.expect(pm.response.code).to.eql(200);pm.expect([\"ACTIVE\",\"OPENED\",\"PAID\",\"EXPIRED\",\"DEACTIVATED\"]).to.include(j.PaymentStatus);});"
             ]
            }
           }
@@ -37991,7 +38639,7 @@
             "payment"
            ]
           },
-          "description": "Open the link and pay. Then run Policy Status, Load Policy and Policy Download."
+          "description": "Returns the payment link and its ReferenceId. Open the link and pay. Payment Status shows the state of the link; then run Policy Status, Load Policy and Policy Download."
          },
          "event": [
           {
@@ -38000,7 +38648,59 @@
             "type": "text/javascript",
             "exec": [
              "const j=pm.response.json();",
-             "pm.test(\"Payment link returned\",function(){pm.expect(pm.response.code).to.eql(200);pm.expect(typeof j.PaymentLink===\"string\").to.eql(true);});"
+             "pm.test(\"Payment link returned\",function(){pm.expect(pm.response.code).to.eql(200);pm.expect(typeof j.PaymentLink===\"string\").to.eql(true);pm.expect(typeof j.ReferenceId===\"string\").to.eql(true);});",
+             "pm.collectionVariables.set(\"ref1\",j.ReferenceId);"
+            ]
+           }
+          }
+         ],
+         "response": []
+        },
+        {
+         "name": "Payment Status",
+         "request": {
+          "method": "POST",
+          "header": [
+           {
+            "key": "Content-Type",
+            "value": "application/json"
+           }
+          ],
+          "body": {
+           "mode": "raw",
+           "raw": "{\n  \"ReferenceId\": \"{{ref1}}\"\n}",
+           "options": {
+            "raw": {
+             "language": "json"
+            }
+           }
+          },
+          "url": {
+           "raw": "https://protecuat-sandbox-protec-in.insuremo.com/api/protecuat/api-orchestration/v1/flow/partner/paymentstatus",
+           "protocol": "https",
+           "host": [
+            "protecuat-sandbox-protec-in.insuremo.com"
+           ],
+           "path": [
+            "api",
+            "protecuat",
+            "api-orchestration",
+            "v1",
+            "flow",
+            "partner",
+            "paymentstatus"
+           ]
+          },
+          "description": "State of the payment link: ACTIVE (link generated), OPENED (customer opened it), PAID, EXPIRED (call Payment again for a new link) or DEACTIVATED. Run it again after the customer opens or pays the link."
+         },
+         "event": [
+          {
+           "listen": "test",
+           "script": {
+            "type": "text/javascript",
+            "exec": [
+             "const j=pm.response.json();",
+             "pm.test(\"Payment status returned\",function(){pm.expect(pm.response.code).to.eql(200);pm.expect([\"ACTIVE\",\"OPENED\",\"PAID\",\"EXPIRED\",\"DEACTIVATED\"]).to.include(j.PaymentStatus);});"
             ]
            }
           }
@@ -38561,7 +39261,7 @@
             "payment"
            ]
           },
-          "description": "Open the link and pay. Then run Policy Status, Load Policy and Policy Download."
+          "description": "Returns the payment link and its ReferenceId. Open the link and pay. Payment Status shows the state of the link; then run Policy Status, Load Policy and Policy Download."
          },
          "event": [
           {
@@ -38570,7 +39270,59 @@
             "type": "text/javascript",
             "exec": [
              "const j=pm.response.json();",
-             "pm.test(\"Payment link returned\",function(){pm.expect(pm.response.code).to.eql(200);pm.expect(typeof j.PaymentLink===\"string\").to.eql(true);});"
+             "pm.test(\"Payment link returned\",function(){pm.expect(pm.response.code).to.eql(200);pm.expect(typeof j.PaymentLink===\"string\").to.eql(true);pm.expect(typeof j.ReferenceId===\"string\").to.eql(true);});",
+             "pm.collectionVariables.set(\"ref2\",j.ReferenceId);"
+            ]
+           }
+          }
+         ],
+         "response": []
+        },
+        {
+         "name": "Payment Status",
+         "request": {
+          "method": "POST",
+          "header": [
+           {
+            "key": "Content-Type",
+            "value": "application/json"
+           }
+          ],
+          "body": {
+           "mode": "raw",
+           "raw": "{\n  \"ReferenceId\": \"{{ref2}}\"\n}",
+           "options": {
+            "raw": {
+             "language": "json"
+            }
+           }
+          },
+          "url": {
+           "raw": "https://protecuat-sandbox-protec-in.insuremo.com/api/protecuat/api-orchestration/v1/flow/partner/paymentstatus",
+           "protocol": "https",
+           "host": [
+            "protecuat-sandbox-protec-in.insuremo.com"
+           ],
+           "path": [
+            "api",
+            "protecuat",
+            "api-orchestration",
+            "v1",
+            "flow",
+            "partner",
+            "paymentstatus"
+           ]
+          },
+          "description": "State of the payment link: ACTIVE (link generated), OPENED (customer opened it), PAID, EXPIRED (call Payment again for a new link) or DEACTIVATED. Run it again after the customer opens or pays the link."
+         },
+         "event": [
+          {
+           "listen": "test",
+           "script": {
+            "type": "text/javascript",
+            "exec": [
+             "const j=pm.response.json();",
+             "pm.test(\"Payment status returned\",function(){pm.expect(pm.response.code).to.eql(200);pm.expect([\"ACTIVE\",\"OPENED\",\"PAID\",\"EXPIRED\",\"DEACTIVATED\"]).to.include(j.PaymentStatus);});"
             ]
            }
           }
@@ -39131,7 +39883,7 @@
             "payment"
            ]
           },
-          "description": "Open the link and pay. Then run Policy Status, Load Policy and Policy Download."
+          "description": "Returns the payment link and its ReferenceId. Open the link and pay. Payment Status shows the state of the link; then run Policy Status, Load Policy and Policy Download."
          },
          "event": [
           {
@@ -39140,7 +39892,59 @@
             "type": "text/javascript",
             "exec": [
              "const j=pm.response.json();",
-             "pm.test(\"Payment link returned\",function(){pm.expect(pm.response.code).to.eql(200);pm.expect(typeof j.PaymentLink===\"string\").to.eql(true);});"
+             "pm.test(\"Payment link returned\",function(){pm.expect(pm.response.code).to.eql(200);pm.expect(typeof j.PaymentLink===\"string\").to.eql(true);pm.expect(typeof j.ReferenceId===\"string\").to.eql(true);});",
+             "pm.collectionVariables.set(\"ref3\",j.ReferenceId);"
+            ]
+           }
+          }
+         ],
+         "response": []
+        },
+        {
+         "name": "Payment Status",
+         "request": {
+          "method": "POST",
+          "header": [
+           {
+            "key": "Content-Type",
+            "value": "application/json"
+           }
+          ],
+          "body": {
+           "mode": "raw",
+           "raw": "{\n  \"ReferenceId\": \"{{ref3}}\"\n}",
+           "options": {
+            "raw": {
+             "language": "json"
+            }
+           }
+          },
+          "url": {
+           "raw": "https://protecuat-sandbox-protec-in.insuremo.com/api/protecuat/api-orchestration/v1/flow/partner/paymentstatus",
+           "protocol": "https",
+           "host": [
+            "protecuat-sandbox-protec-in.insuremo.com"
+           ],
+           "path": [
+            "api",
+            "protecuat",
+            "api-orchestration",
+            "v1",
+            "flow",
+            "partner",
+            "paymentstatus"
+           ]
+          },
+          "description": "State of the payment link: ACTIVE (link generated), OPENED (customer opened it), PAID, EXPIRED (call Payment again for a new link) or DEACTIVATED. Run it again after the customer opens or pays the link."
+         },
+         "event": [
+          {
+           "listen": "test",
+           "script": {
+            "type": "text/javascript",
+            "exec": [
+             "const j=pm.response.json();",
+             "pm.test(\"Payment status returned\",function(){pm.expect(pm.response.code).to.eql(200);pm.expect([\"ACTIVE\",\"OPENED\",\"PAID\",\"EXPIRED\",\"DEACTIVATED\"]).to.include(j.PaymentStatus);});"
             ]
            }
           }
@@ -39701,7 +40505,7 @@
             "payment"
            ]
           },
-          "description": "Open the link and pay. Then run Policy Status, Load Policy and Policy Download."
+          "description": "Returns the payment link and its ReferenceId. Open the link and pay. Payment Status shows the state of the link; then run Policy Status, Load Policy and Policy Download."
          },
          "event": [
           {
@@ -39710,7 +40514,59 @@
             "type": "text/javascript",
             "exec": [
              "const j=pm.response.json();",
-             "pm.test(\"Payment link returned\",function(){pm.expect(pm.response.code).to.eql(200);pm.expect(typeof j.PaymentLink===\"string\").to.eql(true);});"
+             "pm.test(\"Payment link returned\",function(){pm.expect(pm.response.code).to.eql(200);pm.expect(typeof j.PaymentLink===\"string\").to.eql(true);pm.expect(typeof j.ReferenceId===\"string\").to.eql(true);});",
+             "pm.collectionVariables.set(\"ref4\",j.ReferenceId);"
+            ]
+           }
+          }
+         ],
+         "response": []
+        },
+        {
+         "name": "Payment Status",
+         "request": {
+          "method": "POST",
+          "header": [
+           {
+            "key": "Content-Type",
+            "value": "application/json"
+           }
+          ],
+          "body": {
+           "mode": "raw",
+           "raw": "{\n  \"ReferenceId\": \"{{ref4}}\"\n}",
+           "options": {
+            "raw": {
+             "language": "json"
+            }
+           }
+          },
+          "url": {
+           "raw": "https://protecuat-sandbox-protec-in.insuremo.com/api/protecuat/api-orchestration/v1/flow/partner/paymentstatus",
+           "protocol": "https",
+           "host": [
+            "protecuat-sandbox-protec-in.insuremo.com"
+           ],
+           "path": [
+            "api",
+            "protecuat",
+            "api-orchestration",
+            "v1",
+            "flow",
+            "partner",
+            "paymentstatus"
+           ]
+          },
+          "description": "State of the payment link: ACTIVE (link generated), OPENED (customer opened it), PAID, EXPIRED (call Payment again for a new link) or DEACTIVATED. Run it again after the customer opens or pays the link."
+         },
+         "event": [
+          {
+           "listen": "test",
+           "script": {
+            "type": "text/javascript",
+            "exec": [
+             "const j=pm.response.json();",
+             "pm.test(\"Payment status returned\",function(){pm.expect(pm.response.code).to.eql(200);pm.expect([\"ACTIVE\",\"OPENED\",\"PAID\",\"EXPIRED\",\"DEACTIVATED\"]).to.include(j.PaymentStatus);});"
             ]
            }
           }
@@ -40271,7 +41127,7 @@
             "payment"
            ]
           },
-          "description": "Open the link and pay. Then run Policy Status, Load Policy and Policy Download."
+          "description": "Returns the payment link and its ReferenceId. Open the link and pay. Payment Status shows the state of the link; then run Policy Status, Load Policy and Policy Download."
          },
          "event": [
           {
@@ -40280,7 +41136,59 @@
             "type": "text/javascript",
             "exec": [
              "const j=pm.response.json();",
-             "pm.test(\"Payment link returned\",function(){pm.expect(pm.response.code).to.eql(200);pm.expect(typeof j.PaymentLink===\"string\").to.eql(true);});"
+             "pm.test(\"Payment link returned\",function(){pm.expect(pm.response.code).to.eql(200);pm.expect(typeof j.PaymentLink===\"string\").to.eql(true);pm.expect(typeof j.ReferenceId===\"string\").to.eql(true);});",
+             "pm.collectionVariables.set(\"ref5\",j.ReferenceId);"
+            ]
+           }
+          }
+         ],
+         "response": []
+        },
+        {
+         "name": "Payment Status",
+         "request": {
+          "method": "POST",
+          "header": [
+           {
+            "key": "Content-Type",
+            "value": "application/json"
+           }
+          ],
+          "body": {
+           "mode": "raw",
+           "raw": "{\n  \"ReferenceId\": \"{{ref5}}\"\n}",
+           "options": {
+            "raw": {
+             "language": "json"
+            }
+           }
+          },
+          "url": {
+           "raw": "https://protecuat-sandbox-protec-in.insuremo.com/api/protecuat/api-orchestration/v1/flow/partner/paymentstatus",
+           "protocol": "https",
+           "host": [
+            "protecuat-sandbox-protec-in.insuremo.com"
+           ],
+           "path": [
+            "api",
+            "protecuat",
+            "api-orchestration",
+            "v1",
+            "flow",
+            "partner",
+            "paymentstatus"
+           ]
+          },
+          "description": "State of the payment link: ACTIVE (link generated), OPENED (customer opened it), PAID, EXPIRED (call Payment again for a new link) or DEACTIVATED. Run it again after the customer opens or pays the link."
+         },
+         "event": [
+          {
+           "listen": "test",
+           "script": {
+            "type": "text/javascript",
+            "exec": [
+             "const j=pm.response.json();",
+             "pm.test(\"Payment status returned\",function(){pm.expect(pm.response.code).to.eql(200);pm.expect([\"ACTIVE\",\"OPENED\",\"PAID\",\"EXPIRED\",\"DEACTIVATED\"]).to.include(j.PaymentStatus);});"
             ]
            }
           }
@@ -40841,7 +41749,7 @@
             "payment"
            ]
           },
-          "description": "Open the link and pay. Then run Policy Status, Load Policy and Policy Download."
+          "description": "Returns the payment link and its ReferenceId. Open the link and pay. Payment Status shows the state of the link; then run Policy Status, Load Policy and Policy Download."
          },
          "event": [
           {
@@ -40850,7 +41758,59 @@
             "type": "text/javascript",
             "exec": [
              "const j=pm.response.json();",
-             "pm.test(\"Payment link returned\",function(){pm.expect(pm.response.code).to.eql(200);pm.expect(typeof j.PaymentLink===\"string\").to.eql(true);});"
+             "pm.test(\"Payment link returned\",function(){pm.expect(pm.response.code).to.eql(200);pm.expect(typeof j.PaymentLink===\"string\").to.eql(true);pm.expect(typeof j.ReferenceId===\"string\").to.eql(true);});",
+             "pm.collectionVariables.set(\"ref6\",j.ReferenceId);"
+            ]
+           }
+          }
+         ],
+         "response": []
+        },
+        {
+         "name": "Payment Status",
+         "request": {
+          "method": "POST",
+          "header": [
+           {
+            "key": "Content-Type",
+            "value": "application/json"
+           }
+          ],
+          "body": {
+           "mode": "raw",
+           "raw": "{\n  \"ReferenceId\": \"{{ref6}}\"\n}",
+           "options": {
+            "raw": {
+             "language": "json"
+            }
+           }
+          },
+          "url": {
+           "raw": "https://protecuat-sandbox-protec-in.insuremo.com/api/protecuat/api-orchestration/v1/flow/partner/paymentstatus",
+           "protocol": "https",
+           "host": [
+            "protecuat-sandbox-protec-in.insuremo.com"
+           ],
+           "path": [
+            "api",
+            "protecuat",
+            "api-orchestration",
+            "v1",
+            "flow",
+            "partner",
+            "paymentstatus"
+           ]
+          },
+          "description": "State of the payment link: ACTIVE (link generated), OPENED (customer opened it), PAID, EXPIRED (call Payment again for a new link) or DEACTIVATED. Run it again after the customer opens or pays the link."
+         },
+         "event": [
+          {
+           "listen": "test",
+           "script": {
+            "type": "text/javascript",
+            "exec": [
+             "const j=pm.response.json();",
+             "pm.test(\"Payment status returned\",function(){pm.expect(pm.response.code).to.eql(200);pm.expect([\"ACTIVE\",\"OPENED\",\"PAID\",\"EXPIRED\",\"DEACTIVATED\"]).to.include(j.PaymentStatus);});"
             ]
            }
           }
@@ -53136,7 +54096,7 @@
             "payment"
            ]
           },
-          "description": "Open the link and pay. Then run Policy Status, Load Policy and Policy Download."
+          "description": "Returns the payment link and its ReferenceId. Open the link and pay. Payment Status shows the state of the link; then run Policy Status, Load Policy and Policy Download."
          },
          "event": [
           {
@@ -53145,7 +54105,59 @@
             "type": "text/javascript",
             "exec": [
              "const j=pm.response.json();",
-             "pm.test(\"Payment link returned\",function(){pm.expect(pm.response.code).to.eql(200);pm.expect(typeof j.PaymentLink===\"string\").to.eql(true);});"
+             "pm.test(\"Payment link returned\",function(){pm.expect(pm.response.code).to.eql(200);pm.expect(typeof j.PaymentLink===\"string\").to.eql(true);pm.expect(typeof j.ReferenceId===\"string\").to.eql(true);});",
+             "pm.collectionVariables.set(\"ref1\",j.ReferenceId);"
+            ]
+           }
+          }
+         ],
+         "response": []
+        },
+        {
+         "name": "Payment Status",
+         "request": {
+          "method": "POST",
+          "header": [
+           {
+            "key": "Content-Type",
+            "value": "application/json"
+           }
+          ],
+          "body": {
+           "mode": "raw",
+           "raw": "{\n  \"ReferenceId\": \"{{ref1}}\"\n}",
+           "options": {
+            "raw": {
+             "language": "json"
+            }
+           }
+          },
+          "url": {
+           "raw": "https://protecuat-sandbox-protec-in.insuremo.com/api/protecuat/api-orchestration/v1/flow/partner/paymentstatus",
+           "protocol": "https",
+           "host": [
+            "protecuat-sandbox-protec-in.insuremo.com"
+           ],
+           "path": [
+            "api",
+            "protecuat",
+            "api-orchestration",
+            "v1",
+            "flow",
+            "partner",
+            "paymentstatus"
+           ]
+          },
+          "description": "State of the payment link: ACTIVE (link generated), OPENED (customer opened it), PAID, EXPIRED (call Payment again for a new link) or DEACTIVATED. Run it again after the customer opens or pays the link."
+         },
+         "event": [
+          {
+           "listen": "test",
+           "script": {
+            "type": "text/javascript",
+            "exec": [
+             "const j=pm.response.json();",
+             "pm.test(\"Payment status returned\",function(){pm.expect(pm.response.code).to.eql(200);pm.expect([\"ACTIVE\",\"OPENED\",\"PAID\",\"EXPIRED\",\"DEACTIVATED\"]).to.include(j.PaymentStatus);});"
             ]
            }
           }
@@ -53706,7 +54718,7 @@
             "payment"
            ]
           },
-          "description": "Open the link and pay. Then run Policy Status, Load Policy and Policy Download."
+          "description": "Returns the payment link and its ReferenceId. Open the link and pay. Payment Status shows the state of the link; then run Policy Status, Load Policy and Policy Download."
          },
          "event": [
           {
@@ -53715,7 +54727,59 @@
             "type": "text/javascript",
             "exec": [
              "const j=pm.response.json();",
-             "pm.test(\"Payment link returned\",function(){pm.expect(pm.response.code).to.eql(200);pm.expect(typeof j.PaymentLink===\"string\").to.eql(true);});"
+             "pm.test(\"Payment link returned\",function(){pm.expect(pm.response.code).to.eql(200);pm.expect(typeof j.PaymentLink===\"string\").to.eql(true);pm.expect(typeof j.ReferenceId===\"string\").to.eql(true);});",
+             "pm.collectionVariables.set(\"ref2\",j.ReferenceId);"
+            ]
+           }
+          }
+         ],
+         "response": []
+        },
+        {
+         "name": "Payment Status",
+         "request": {
+          "method": "POST",
+          "header": [
+           {
+            "key": "Content-Type",
+            "value": "application/json"
+           }
+          ],
+          "body": {
+           "mode": "raw",
+           "raw": "{\n  \"ReferenceId\": \"{{ref2}}\"\n}",
+           "options": {
+            "raw": {
+             "language": "json"
+            }
+           }
+          },
+          "url": {
+           "raw": "https://protecuat-sandbox-protec-in.insuremo.com/api/protecuat/api-orchestration/v1/flow/partner/paymentstatus",
+           "protocol": "https",
+           "host": [
+            "protecuat-sandbox-protec-in.insuremo.com"
+           ],
+           "path": [
+            "api",
+            "protecuat",
+            "api-orchestration",
+            "v1",
+            "flow",
+            "partner",
+            "paymentstatus"
+           ]
+          },
+          "description": "State of the payment link: ACTIVE (link generated), OPENED (customer opened it), PAID, EXPIRED (call Payment again for a new link) or DEACTIVATED. Run it again after the customer opens or pays the link."
+         },
+         "event": [
+          {
+           "listen": "test",
+           "script": {
+            "type": "text/javascript",
+            "exec": [
+             "const j=pm.response.json();",
+             "pm.test(\"Payment status returned\",function(){pm.expect(pm.response.code).to.eql(200);pm.expect([\"ACTIVE\",\"OPENED\",\"PAID\",\"EXPIRED\",\"DEACTIVATED\"]).to.include(j.PaymentStatus);});"
             ]
            }
           }
@@ -54276,7 +55340,7 @@
             "payment"
            ]
           },
-          "description": "Open the link and pay. Then run Policy Status, Load Policy and Policy Download."
+          "description": "Returns the payment link and its ReferenceId. Open the link and pay. Payment Status shows the state of the link; then run Policy Status, Load Policy and Policy Download."
          },
          "event": [
           {
@@ -54285,7 +55349,59 @@
             "type": "text/javascript",
             "exec": [
              "const j=pm.response.json();",
-             "pm.test(\"Payment link returned\",function(){pm.expect(pm.response.code).to.eql(200);pm.expect(typeof j.PaymentLink===\"string\").to.eql(true);});"
+             "pm.test(\"Payment link returned\",function(){pm.expect(pm.response.code).to.eql(200);pm.expect(typeof j.PaymentLink===\"string\").to.eql(true);pm.expect(typeof j.ReferenceId===\"string\").to.eql(true);});",
+             "pm.collectionVariables.set(\"ref3\",j.ReferenceId);"
+            ]
+           }
+          }
+         ],
+         "response": []
+        },
+        {
+         "name": "Payment Status",
+         "request": {
+          "method": "POST",
+          "header": [
+           {
+            "key": "Content-Type",
+            "value": "application/json"
+           }
+          ],
+          "body": {
+           "mode": "raw",
+           "raw": "{\n  \"ReferenceId\": \"{{ref3}}\"\n}",
+           "options": {
+            "raw": {
+             "language": "json"
+            }
+           }
+          },
+          "url": {
+           "raw": "https://protecuat-sandbox-protec-in.insuremo.com/api/protecuat/api-orchestration/v1/flow/partner/paymentstatus",
+           "protocol": "https",
+           "host": [
+            "protecuat-sandbox-protec-in.insuremo.com"
+           ],
+           "path": [
+            "api",
+            "protecuat",
+            "api-orchestration",
+            "v1",
+            "flow",
+            "partner",
+            "paymentstatus"
+           ]
+          },
+          "description": "State of the payment link: ACTIVE (link generated), OPENED (customer opened it), PAID, EXPIRED (call Payment again for a new link) or DEACTIVATED. Run it again after the customer opens or pays the link."
+         },
+         "event": [
+          {
+           "listen": "test",
+           "script": {
+            "type": "text/javascript",
+            "exec": [
+             "const j=pm.response.json();",
+             "pm.test(\"Payment status returned\",function(){pm.expect(pm.response.code).to.eql(200);pm.expect([\"ACTIVE\",\"OPENED\",\"PAID\",\"EXPIRED\",\"DEACTIVATED\"]).to.include(j.PaymentStatus);});"
             ]
            }
           }
@@ -54846,7 +55962,7 @@
             "payment"
            ]
           },
-          "description": "Open the link and pay. Then run Policy Status, Load Policy and Policy Download."
+          "description": "Returns the payment link and its ReferenceId. Open the link and pay. Payment Status shows the state of the link; then run Policy Status, Load Policy and Policy Download."
          },
          "event": [
           {
@@ -54855,7 +55971,59 @@
             "type": "text/javascript",
             "exec": [
              "const j=pm.response.json();",
-             "pm.test(\"Payment link returned\",function(){pm.expect(pm.response.code).to.eql(200);pm.expect(typeof j.PaymentLink===\"string\").to.eql(true);});"
+             "pm.test(\"Payment link returned\",function(){pm.expect(pm.response.code).to.eql(200);pm.expect(typeof j.PaymentLink===\"string\").to.eql(true);pm.expect(typeof j.ReferenceId===\"string\").to.eql(true);});",
+             "pm.collectionVariables.set(\"ref4\",j.ReferenceId);"
+            ]
+           }
+          }
+         ],
+         "response": []
+        },
+        {
+         "name": "Payment Status",
+         "request": {
+          "method": "POST",
+          "header": [
+           {
+            "key": "Content-Type",
+            "value": "application/json"
+           }
+          ],
+          "body": {
+           "mode": "raw",
+           "raw": "{\n  \"ReferenceId\": \"{{ref4}}\"\n}",
+           "options": {
+            "raw": {
+             "language": "json"
+            }
+           }
+          },
+          "url": {
+           "raw": "https://protecuat-sandbox-protec-in.insuremo.com/api/protecuat/api-orchestration/v1/flow/partner/paymentstatus",
+           "protocol": "https",
+           "host": [
+            "protecuat-sandbox-protec-in.insuremo.com"
+           ],
+           "path": [
+            "api",
+            "protecuat",
+            "api-orchestration",
+            "v1",
+            "flow",
+            "partner",
+            "paymentstatus"
+           ]
+          },
+          "description": "State of the payment link: ACTIVE (link generated), OPENED (customer opened it), PAID, EXPIRED (call Payment again for a new link) or DEACTIVATED. Run it again after the customer opens or pays the link."
+         },
+         "event": [
+          {
+           "listen": "test",
+           "script": {
+            "type": "text/javascript",
+            "exec": [
+             "const j=pm.response.json();",
+             "pm.test(\"Payment status returned\",function(){pm.expect(pm.response.code).to.eql(200);pm.expect([\"ACTIVE\",\"OPENED\",\"PAID\",\"EXPIRED\",\"DEACTIVATED\"]).to.include(j.PaymentStatus);});"
             ]
            }
           }
@@ -55416,7 +56584,7 @@
             "payment"
            ]
           },
-          "description": "Open the link and pay. Then run Policy Status, Load Policy and Policy Download."
+          "description": "Returns the payment link and its ReferenceId. Open the link and pay. Payment Status shows the state of the link; then run Policy Status, Load Policy and Policy Download."
          },
          "event": [
           {
@@ -55425,7 +56593,59 @@
             "type": "text/javascript",
             "exec": [
              "const j=pm.response.json();",
-             "pm.test(\"Payment link returned\",function(){pm.expect(pm.response.code).to.eql(200);pm.expect(typeof j.PaymentLink===\"string\").to.eql(true);});"
+             "pm.test(\"Payment link returned\",function(){pm.expect(pm.response.code).to.eql(200);pm.expect(typeof j.PaymentLink===\"string\").to.eql(true);pm.expect(typeof j.ReferenceId===\"string\").to.eql(true);});",
+             "pm.collectionVariables.set(\"ref5\",j.ReferenceId);"
+            ]
+           }
+          }
+         ],
+         "response": []
+        },
+        {
+         "name": "Payment Status",
+         "request": {
+          "method": "POST",
+          "header": [
+           {
+            "key": "Content-Type",
+            "value": "application/json"
+           }
+          ],
+          "body": {
+           "mode": "raw",
+           "raw": "{\n  \"ReferenceId\": \"{{ref5}}\"\n}",
+           "options": {
+            "raw": {
+             "language": "json"
+            }
+           }
+          },
+          "url": {
+           "raw": "https://protecuat-sandbox-protec-in.insuremo.com/api/protecuat/api-orchestration/v1/flow/partner/paymentstatus",
+           "protocol": "https",
+           "host": [
+            "protecuat-sandbox-protec-in.insuremo.com"
+           ],
+           "path": [
+            "api",
+            "protecuat",
+            "api-orchestration",
+            "v1",
+            "flow",
+            "partner",
+            "paymentstatus"
+           ]
+          },
+          "description": "State of the payment link: ACTIVE (link generated), OPENED (customer opened it), PAID, EXPIRED (call Payment again for a new link) or DEACTIVATED. Run it again after the customer opens or pays the link."
+         },
+         "event": [
+          {
+           "listen": "test",
+           "script": {
+            "type": "text/javascript",
+            "exec": [
+             "const j=pm.response.json();",
+             "pm.test(\"Payment status returned\",function(){pm.expect(pm.response.code).to.eql(200);pm.expect([\"ACTIVE\",\"OPENED\",\"PAID\",\"EXPIRED\",\"DEACTIVATED\"]).to.include(j.PaymentStatus);});"
             ]
            }
           }
@@ -55986,7 +57206,7 @@
             "payment"
            ]
           },
-          "description": "Open the link and pay. Then run Policy Status, Load Policy and Policy Download."
+          "description": "Returns the payment link and its ReferenceId. Open the link and pay. Payment Status shows the state of the link; then run Policy Status, Load Policy and Policy Download."
          },
          "event": [
           {
@@ -55995,7 +57215,59 @@
             "type": "text/javascript",
             "exec": [
              "const j=pm.response.json();",
-             "pm.test(\"Payment link returned\",function(){pm.expect(pm.response.code).to.eql(200);pm.expect(typeof j.PaymentLink===\"string\").to.eql(true);});"
+             "pm.test(\"Payment link returned\",function(){pm.expect(pm.response.code).to.eql(200);pm.expect(typeof j.PaymentLink===\"string\").to.eql(true);pm.expect(typeof j.ReferenceId===\"string\").to.eql(true);});",
+             "pm.collectionVariables.set(\"ref6\",j.ReferenceId);"
+            ]
+           }
+          }
+         ],
+         "response": []
+        },
+        {
+         "name": "Payment Status",
+         "request": {
+          "method": "POST",
+          "header": [
+           {
+            "key": "Content-Type",
+            "value": "application/json"
+           }
+          ],
+          "body": {
+           "mode": "raw",
+           "raw": "{\n  \"ReferenceId\": \"{{ref6}}\"\n}",
+           "options": {
+            "raw": {
+             "language": "json"
+            }
+           }
+          },
+          "url": {
+           "raw": "https://protecuat-sandbox-protec-in.insuremo.com/api/protecuat/api-orchestration/v1/flow/partner/paymentstatus",
+           "protocol": "https",
+           "host": [
+            "protecuat-sandbox-protec-in.insuremo.com"
+           ],
+           "path": [
+            "api",
+            "protecuat",
+            "api-orchestration",
+            "v1",
+            "flow",
+            "partner",
+            "paymentstatus"
+           ]
+          },
+          "description": "State of the payment link: ACTIVE (link generated), OPENED (customer opened it), PAID, EXPIRED (call Payment again for a new link) or DEACTIVATED. Run it again after the customer opens or pays the link."
+         },
+         "event": [
+          {
+           "listen": "test",
+           "script": {
+            "type": "text/javascript",
+            "exec": [
+             "const j=pm.response.json();",
+             "pm.test(\"Payment status returned\",function(){pm.expect(pm.response.code).to.eql(200);pm.expect([\"ACTIVE\",\"OPENED\",\"PAID\",\"EXPIRED\",\"DEACTIVATED\"]).to.include(j.PaymentStatus);});"
             ]
            }
           }

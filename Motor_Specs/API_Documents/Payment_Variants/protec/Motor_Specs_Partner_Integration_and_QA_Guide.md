@@ -74,14 +74,15 @@ All calls are `POST {baseUrl}/api/{tenant}/api-orchestration/v1/flow/partner/<na
 | 5 | `kycStatus` | Returns the KYC result after the redirection |
 | 5a | KYC Via Document Upload | KYC Way 2: a form-data request (multipart) with the PAN or the Form 97 file and the Proof of Address front and back; the response carries the KYC status, so `kycStatus` is optional |
 | 6 | `proposal` | Submits the proposal and sets the payment mode |
-| 7 | `payment` | Returns a payment link (PayModeCode 108) |
-| 8 | `policyStatus` | Returns the proposal and policy status and `PolicyNo` |
-| 9 | `loadPolicy` | Returns the issued policy |
-| 10 | `policyDocument` | Returns the policy schedule as BASE64 |
+| 7 | `payment` | Returns a payment link and its ReferenceId (PayModeCode 108) |
+| 8 | `paymentstatus` | Returns the state of the payment link for a ReferenceId |
+| 9 | `policyStatus` | Returns the proposal and policy status and `PolicyNo` |
+| 10 | `loadPolicy` | Returns the issued policy |
+| 11 | `policyDocument` | Returns the policy schedule as BASE64 |
 
 ```
 quickQuote -> create-proposal -> KYC (redirection + kycStatus, or document upload) -> proposal (Submit)
-                                         |-- 108 online: payment link -> customer pays -> policyStatus
+                                         |-- 108 online: payment link -> (paymentstatus) -> customer pays -> policyStatus
 policyStatus (until PolicyNo) -> loadPolicy -> policyDocument
 ```
 

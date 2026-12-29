@@ -1,0 +1,5 @@
+{
+  "code": "PROTEC-PLATFORM-COMMON-B0001",
+  "message": "ReferenceId is mandatory.",
+  "status": 400
+}
